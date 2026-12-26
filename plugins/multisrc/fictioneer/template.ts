@@ -112,7 +112,6 @@ export class FictioneerPlugin implements Plugin.PluginBase {
     { showLatestNovels }: Plugin.PopularNovelsOptions<typeof this.filters>,
   ): Promise<Plugin.NovelItem[]> {
     if (showLatestNovels) {
-      // Latest updates come from a search results page, so use searchCard.
       const req = await fetchApi(
         this.resolveUrl(
           `${pageNo === 1 ? '' : 'page/' + pageNo + '/'}?s=&post_type=fcn_story&orderby=modified&order=desc`,
@@ -176,6 +175,40 @@ export class FictioneerPlugin implements Plugin.PluginBase {
       .trim()
       .replace(/\n{3,}/g, '\n\n');
 
+    // Load folded chapters (e.g. Illusia "Mostrar X mais" button)
+    const foldingButtons = loadedCheerio(
+      'button.chapter-group__folding-toggle[data-illusia-lista]',
+    ).toArray();
+    console.log('[Illusia] Botões encontrados:', foldingButtons.length);
+
+    for (const btn of foldingButtons) {
+      const btnEl = loadedCheerio(btn);
+      const listUrl = btnEl.attr('data-illusia-lista');
+      if (!listUrl) continue;
+
+      const fullUrl = listUrl.startsWith('http')
+        ? listUrl
+        : `${this.site.replace(/\/+$/, '')}${listUrl.startsWith('/') ? '' : '/'}${listUrl}`;
+      console.log('[Illusia] Buscando:', fullUrl);
+
+      try {
+        const ajaxReq = await fetchApi(fullUrl);
+        console.log('[Illusia] Status:', ajaxReq.status);
+        const ajaxHtml = await ajaxReq.text();
+        console.log('[Illusia] Tamanho HTML:', ajaxHtml.length);
+        if (ajaxHtml) {
+          const toggleLi = btnEl.closest('li.chapter-group__list-item');
+          if (toggleLi.length) {
+            toggleLi.replaceWith(ajaxHtml);
+          } else {
+            btnEl.replaceWith(ajaxHtml);
+          }
+        }
+      } catch (err) {
+        console.error('[Illusia] Erro ao buscar capítulos ocultos:', err);
+      }
+    }
+
     novel.chapters = loadedCheerio('li.chapter-group__list-item._publish')
       .filter((i, el) => !el.attribs['class'].includes('_password'))
       .filter(
@@ -195,13 +228,11 @@ export class FictioneerPlugin implements Plugin.PluginBase {
           path: this.toPath(chapterUrl),
         };
 
-        // Chapter number regex supporting acronyms (e.g. "GRMFBS CH315", "Chapter 1")
         const chapterNumber = chapterName.match(
           /(?:^|\b)(?:cap[íi]tulo|chapter|ch\.?|ep\.?|episode)\s*(\d+(?:\.\d+)?)/i,
         );
         if (chapterNumber) chapter.chapterNumber = Number(chapterNumber[1]);
 
-        // Release time extraction from Fictioneer <time> tag
         const timeEl = loadedCheerio(el)
           .find('time.chapter-group__list-item-date, time')
           .first();
@@ -223,8 +254,6 @@ export class FictioneerPlugin implements Plugin.PluginBase {
       })
       .toArray();
 
-    // The status class ("_" + lowercase Fictioneer status) is
-    // language-independent; the English text is a fallback.
     const statusElement = loadedCheerio('span.story__status');
     const status = statusElement.text().trim().toLowerCase();
     if (statusElement.hasClass('_ongoing') || status === 'ongoing')

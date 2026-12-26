@@ -66,6 +66,7 @@
       "browsePage": "historias",
       "lang": "Portuguese",
       "trimTrailingSlash": true,
+      "versionIncrements": 1,
       "selectors": {
         "browseCard": "#list-of-stories > li.illusia-card",
         "searchCard": "#search-result-list > li.illusia-card",

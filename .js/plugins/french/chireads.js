@@ -1,1 +1,471 @@
-var e=this&&this.__assign||function(){return e=Object.assign||function(e){for(var t,a=1,r=arguments.length;a<r;a++)for(var n in t=arguments[a])Object.prototype.hasOwnProperty.call(t,n)&&(e[n]=t[n]);return e},e.apply(this,arguments)},t=this&&this.__awaiter||function(e,t,a,r){return new(a||(a=Promise))((function(n,i){function l(e){try{o(r.next(e))}catch(e){i(e)}}function s(e){try{o(r.throw(e))}catch(e){i(e)}}function o(e){var t;e.done?n(e.value):(t=e.value,t instanceof a?t:new a((function(e){e(t)}))).then(l,s)}o((r=r.apply(e,t||[])).next())}))},a=this&&this.__generator||function(e,t){var a,r,n,i={label:0,sent:function(){if(1&n[0])throw n[1];return n[1]},trys:[],ops:[]},l=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return l.next=s(0),l.throw=s(1),l.return=s(2),"function"==typeof Symbol&&(l[Symbol.iterator]=function(){return this}),l;function s(s){return function(o){return function(s){if(a)throw new TypeError("Generator is already executing.");for(;l&&(l=0,s[0]&&(i=0)),i;)try{if(a=1,r&&(n=2&s[0]?r.return:s[0]?r.throw||((n=r.return)&&n.call(r),0):r.next)&&!(n=n.call(r,s[1])).done)return n;switch(r=0,n&&(s=[2&s[0],n.value]),s[0]){case 0:case 1:n=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,r=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(n=i.trys,(n=n.length>0&&n[n.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!n||s[1]>n[0]&&s[1]<n[3])){i.label=s[1];break}if(6===s[0]&&i.label<n[1]){i.label=n[1],n=s;break}if(n&&i.label<n[2]){i.label=n[2],i.ops.push(s);break}n[2]&&i.ops.pop(),i.trys.pop();continue}s=t.call(e,i)}catch(e){s=[6,e],r=0}finally{a=n=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,o])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("cheerio"),n=require("@libs/fetch"),i=require("@libs/filterInputs"),l=require("@libs/novelStatus"),s=function(){function s(){this.id="chireads",this.name="Chireads",this.icon="src/fr/chireads/icon.png",this.site="https://chireads.com",this.version="2.3.5",this.browserHeaders={Accept:"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8","User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36"},this.restHeaders={Accept:"application/json, */*;q=0.8","User-Agent":this.browserHeaders["User-Agent"]},this.filters={tag:{type:i.FilterTypes.Picker,label:"Tag",value:"all",options:[{label:"Tous",value:"all"},{label:"Arts martiaux",value:"arts-martiaux"},{label:"De faible à fort",value:"de-faible-a-fort"},{label:"Adapté en manhua",value:"adapte-en-manhua"},{label:"Cultivation",value:"cultivation"},{label:"Action",value:"action"},{label:"Aventure",value:"aventure"},{label:"Monstres",value:"monstres"},{label:"Xuanhuan",value:"xuanhuan"},{label:"Fantastique",value:"fantastique"},{label:"Adapté en Animé",value:"adapte-en-anime"},{label:"Alchimie",value:"alchimie"},{label:"Éléments de jeux",value:"elements-de-jeux"},{label:"Calme Protagoniste",value:"calme-protagoniste"},{label:"Protagoniste intelligent",value:"protagoniste-intelligent"},{label:"Polygamie",value:"polygamie"},{label:"Belle femelle Lea",value:"belle-femelle-lea"},{label:"Personnages arrogants",value:"personnages-arrogants"},{label:"Système de niveau",value:"systeme-de-niveau"},{label:"Cheat",value:"cheat"},{label:"Protagoniste génie",value:"protagoniste-genie"},{label:"Comédie",value:"comedie"},{label:"Gamer",value:"gamer"},{label:"Mariage",value:"mariage"},{label:"seeking Protag",value:"seeking-protag"},{label:"Romance précoce",value:"romance-precoce"},{label:"Croissance accélérée",value:"croissance-acceleree"},{label:"Artefacts",value:"artefacts"},{label:"Intelligence artificielle",value:"intelligence-artificielle"},{label:"Mariage arrangé",value:"mariage-arrange"},{label:"Mature",value:"mature"},{label:"Adulte",value:"adulte"},{label:"Administrateur de système",value:"administrateur-de-systeme"},{label:"Beau protagoniste",value:"beau-protagoniste"},{label:"Protagoniste charismatique",value:"protagoniste-charismatique"},{label:"Protagoniste masculin",value:"protagoniste-masculin"},{label:"Démons",value:"demons"},{label:"Reincarnation",value:"reincarnation"},{label:"Académie",value:"academie"},{label:"Cacher les vraies capacités",value:"cacher-les-vraies-capacites"},{label:"Protagoniste surpuissant",value:"protagoniste-surpuissant"},{label:"Joueur",value:"joueur"},{label:"Protagoniste fort dès le départ",value:"protagoniste-fort-des-le-depart"},{label:"Immortels",value:"immortels"},{label:"Cultivation rapide",value:"cultivation-rapide"},{label:"Harem",value:"harem"},{label:"Assasins",value:"assasins"},{label:"De pauvre à riche",value:"de-pauvre-a-riche"},{label:"Système de classement de jeux",value:"systeme-de-classement-de-jeux"},{label:"Capacités spéciales",value:"capacites-speciales"},{label:"Vengeance",value:"vengeance"}]}}}return s.prototype.getCheerio=function(e){return t(this,void 0,void 0,(function(){var t,i;return a(this,(function(a){switch(a.label){case 0:return[4,(0,n.fetchApi)(e,{headers:this.browserHeaders})];case 1:if(!(t=a.sent()).ok)throw new Error("HTTP ".concat(t.status," while loading ").concat(e));return[4,t.text()];case 2:return i=a.sent(),[2,(0,r.load)(i)]}}))}))},s.prototype.absoluteUrl=function(e){if(e)try{var t=new URL(e,this.site);return/^https?:$/.test(t.protocol)?t.href:void 0}catch(e){return}},s.prototype.toPath=function(e){if(!e)return"";var t=new URL(e,this.site);return/(?:^|\.)chireads\.com$/i.test(t.hostname)?"".concat(t.pathname).concat(t.search):""},s.prototype.compactChapterPath=function(e){if(!e)return"";var t=new URL(e,this.site);if(!/(?:^|\.)chireads\.com$/i.test(t.hostname))return"";var a=t.pathname.split("/").filter(Boolean);if("c"===a[0]&&a[1])return"/c/".concat(a[1],"/");var r=function(e){return a[a.length-e]},n=/^\d{4}$/.test(r(3)||"")&&/^\d{1,2}$/.test(r(2)||"")&&/^\d{1,2}$/.test(r(1)||""),i=r(n?4:1);return i?"/c/".concat(i,"/"):""},s.prototype.parseCards=function(e){var t=this,a=[],r=new Set;return e("ul.refresh-card-grid li.refresh-card").each((function(n,i){var l=e(i).find(".refresh-card-title a").attr("href");l&&!r.has(l)&&(r.add(l),a.push({name:e(i).find(".refresh-card-title a").text().trim(),cover:t.absoluteUrl(e(i).find(".refresh-card-cover img").attr("src")),path:t.toPath(l)}))})),a},s.prototype.popularNovels=function(r,n){return t(this,arguments,void 0,(function(r,n){var i,l,s,o,c,u,h,p,f,d,v,m,b,g,y,w,C,x,P,A,S=this,j=n.filters,k=n.showLatestNovels;return a(this,(function(n){switch(n.label){case 0:return k?1!==r?[2,[]]:[4,this.getCheerio(this.site)]:[3,3];case 1:return i=n.sent(),l=[],s=new Set,i(".dernieres-tabel tbody tr").each((function(e,t){var a=i(t).find("td").first().find("a").attr("href");a&&!s.has(a)&&(s.add(a),l.push({name:i(t).find("td").first().find("a").text().trim().replace(/^\[[TO]\]\s*/,""),path:S.toPath(a)}))})),[4,Promise.allSettled(l.map((function(e){return t(S,void 0,void 0,(function(){var t,r;return a(this,(function(a){switch(a.label){case 0:return[4,this.getCheerio(this.site+e.path)];case 1:return t=a.sent(),[2,(r=t(".refresh-detail-cover img").attr("src")||t(".refresh-detail-cover img").attr("data-src"))?this.absoluteUrl(r):void 0]}}))}))})))];case 2:return o=n.sent(),[2,l.map((function(t,a){var r;return e(e({},t),{cover:"fulfilled"===(null===(r=o[a])||void 0===r?void 0:r.status)?o[a].value:void 0})}))];case 3:return c=null===(A=null==j?void 0:j.tag)||void 0===A?void 0:A.value,h=(u="string"!=typeof c||""===c||"all"===c)?["/category/translatedtales","/category/original"]:["/tag/".concat(c)],u?[4,Promise.allSettled(h.map((function(e){return S.getCheerio("".concat(S.site).concat(e,"/page/").concat(r))})))]:[3,5];case 4:return f=n.sent(),[3,7];case 5:return P={status:"fulfilled"},[4,this.getCheerio("".concat(this.site).concat(h[0],"/page/").concat(r))];case 6:f=[(P.value=n.sent(),P)],n.label=7;case 7:if(p=f,u&&p.every((function(e){return"rejected"===e.status})))throw new Error("All catalogue pages failed");for(d=[],v=new Set,m=0,b=p;m<b.length;m++)if("fulfilled"===(g=b[m]).status)for(y=g.value,w=0,C=this.parseCards(y);w<C.length;w++)x=C[w],v.has(x.path)||(v.add(x.path),d.push(x));return[2,d]}}))}))},s.prototype.parseNovel=function(r){return t(this,void 0,void 0,(function(){var t,n,i,s=this;return a(this,(function(a){switch(a.label){case 0:return t={path:this.toPath(r),name:""},[4,this.getCheerio(this.site+t.path)];case 1:return n=a.sent(),t.name=n("h1.refresh-detail-title").first().text().trim(),t.cover=this.absoluteUrl(n(".refresh-detail-cover img").attr("src")||n(".refresh-detail-cover img").attr("data-src")),t.summary=n(".refresh-detail-summary-content").text().trim(),n(".refresh-detail-meta > div").each((function(e,a){var r=n(a).find("dt").text().trim(),i=n(a).find("dd").text().trim();if(r.includes("Auteur"))t.author=i;else if(r.includes("Statut")){var s=i.toLowerCase();s.includes("en pause")||s.includes("hiatus")?t.status=l.NovelStatus.OnHiatus:s.includes("complet")||s.includes("termin")?t.status=l.NovelStatus.Completed:t.status=l.NovelStatus.Ongoing}})),i=new Map,n(".refresh-detail-chapter-list a").each((function(t,a){var r=n(a).attr("href"),l=s.compactChapterPath(r);if(l&&!i.has(l)){var o=n(a).text().trim(),c=o.match(/^Chapitre\s+(\d+(?:[.,]\d+)?)\s*(?:(?:–|-|:)\s*)?(.*)$/i),u=new URL(r,s.site).pathname.split("/").filter(Boolean).slice(-3),h=/^\d{4}$/.test(u[0]||"")&&/^\d{1,2}$/.test(u[1]||"")&&/^\d{1,2}$/.test(u[2]||"");i.set(l,e(e({name:c?"".concat(c[1]).concat(c[2]?" - ".concat(c[2].trim()):""):o,path:l},c?{chapterNumber:Number(c[1].replace(",","."))}:{}),h?{releaseTime:"".concat(u[0],"-").concat(u[1].padStart(2,"0"),"-").concat(u[2].padStart(2,"0"))}:{}))}})),t.chapters=Array.from(i.values()),[2,t]}}))}))},s.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,r;return a(this,(function(a){switch(a.label){case 0:return[4,this.getCheerio(this.site+this.compactChapterPath(e))];case 1:if(t=a.sent(),(r=t("#content").first()).find("script, style, iframe, form, nav, footer, .sharedaddy, .ads").remove(),r.text().replace(/\s+/g," ").trim().length<200)throw new Error("Chapter content is not readable");return[2,r.html()||""]}}))}))},s.prototype.searchNovels=function(e,r){return t(this,void 0,void 0,(function(){var i,l,s,o=this;return a(this,(function(c){switch(c.label){case 0:return[4,Promise.allSettled([2,811].map((function(i){return t(o,void 0,void 0,(function(){var t,l;return a(this,(function(a){switch(a.label){case 0:return[4,(0,n.fetchApi)("".concat(this.site,"/wp-json/wp/v2/categories?parent=").concat(i,"&search=").concat(encodeURIComponent(e),"&per_page=100&page=").concat(r),{headers:this.restHeaders})];case 1:if(!(t=a.sent()).ok)throw new Error("Search parent ".concat(i," failed"));return[4,t.json()];case 2:if(l=a.sent(),!Array.isArray(l)||!l.every((function(e){return null!==e&&"object"==typeof e&&"string"==typeof e.name&&"string"==typeof e.link})))throw new Error("Search parent ".concat(i," returned invalid data"));return[2,l]}}))}))})))];case 1:if(i=c.sent(),l=i.flatMap((function(e){return"fulfilled"===e.status?e.value:[]})),i.every((function(e){return"rejected"===e.status})))throw new Error("Chireads search failed for all category parents");return s=new Set,[2,l.map((function(e){return{name:e.name,path:o.toPath(e.link)}})).filter((function(e){return(e.path.startsWith("/category/translatedtales/")||e.path.startsWith("/category/original/"))&&!s.has(e.path)&&Boolean(s.add(e.path))}))]}}))}))},s}();exports.default=new s;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var novelStatus_1 = require("@libs/novelStatus");
+var ChireadsPlugin = /** @class */ (function () {
+    function ChireadsPlugin() {
+        this.id = 'chireads';
+        this.name = 'Chireads';
+        this.icon = 'src/fr/chireads/icon.png';
+        this.site = 'https://chireads.com';
+        this.version = '2.3.5';
+        // The site is fronted by Cloudflare, which serves different HTML/JSON to a
+        // plain device User-Agent (the mobile app injects its own UA via fetchApi)
+        // than to a desktop browser. Send the same desktop Chrome UA on every
+        // request — HTML pages and the wp-json REST endpoints alike — so a novel's
+        // chapter list survives on the app.
+        this.browserHeaders = {
+            Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36',
+        };
+        this.restHeaders = {
+            Accept: 'application/json, */*;q=0.8',
+            'User-Agent': this.browserHeaders['User-Agent'],
+        };
+        this.filters = {
+            tag: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Tag',
+                value: 'all',
+                options: [
+                    { label: 'Tous', value: 'all' },
+                    { label: 'Arts martiaux', value: 'arts-martiaux' },
+                    { label: 'De faible à fort', value: 'de-faible-a-fort' },
+                    { label: 'Adapté en manhua', value: 'adapte-en-manhua' },
+                    { label: 'Cultivation', value: 'cultivation' },
+                    { label: 'Action', value: 'action' },
+                    { label: 'Aventure', value: 'aventure' },
+                    { label: 'Monstres', value: 'monstres' },
+                    { label: 'Xuanhuan', value: 'xuanhuan' },
+                    { label: 'Fantastique', value: 'fantastique' },
+                    { label: 'Adapté en Animé', value: 'adapte-en-anime' },
+                    { label: 'Alchimie', value: 'alchimie' },
+                    { label: 'Éléments de jeux', value: 'elements-de-jeux' },
+                    { label: 'Calme Protagoniste', value: 'calme-protagoniste' },
+                    {
+                        label: 'Protagoniste intelligent',
+                        value: 'protagoniste-intelligent',
+                    },
+                    { label: 'Polygamie', value: 'polygamie' },
+                    { label: 'Belle femelle Lea', value: 'belle-femelle-lea' },
+                    { label: 'Personnages arrogants', value: 'personnages-arrogants' },
+                    { label: 'Système de niveau', value: 'systeme-de-niveau' },
+                    { label: 'Cheat', value: 'cheat' },
+                    { label: 'Protagoniste génie', value: 'protagoniste-genie' },
+                    { label: 'Comédie', value: 'comedie' },
+                    { label: 'Gamer', value: 'gamer' },
+                    { label: 'Mariage', value: 'mariage' },
+                    { label: 'seeking Protag', value: 'seeking-protag' },
+                    { label: 'Romance précoce', value: 'romance-precoce' },
+                    { label: 'Croissance accélérée', value: 'croissance-acceleree' },
+                    { label: 'Artefacts', value: 'artefacts' },
+                    {
+                        label: 'Intelligence artificielle',
+                        value: 'intelligence-artificielle',
+                    },
+                    { label: 'Mariage arrangé', value: 'mariage-arrange' },
+                    { label: 'Mature', value: 'mature' },
+                    { label: 'Adulte', value: 'adulte' },
+                    {
+                        label: 'Administrateur de système',
+                        value: 'administrateur-de-systeme',
+                    },
+                    { label: 'Beau protagoniste', value: 'beau-protagoniste' },
+                    {
+                        label: 'Protagoniste charismatique',
+                        value: 'protagoniste-charismatique',
+                    },
+                    { label: 'Protagoniste masculin', value: 'protagoniste-masculin' },
+                    { label: 'Démons', value: 'demons' },
+                    { label: 'Reincarnation', value: 'reincarnation' },
+                    { label: 'Académie', value: 'academie' },
+                    {
+                        label: 'Cacher les vraies capacités',
+                        value: 'cacher-les-vraies-capacites',
+                    },
+                    {
+                        label: 'Protagoniste surpuissant',
+                        value: 'protagoniste-surpuissant',
+                    },
+                    { label: 'Joueur', value: 'joueur' },
+                    {
+                        label: 'Protagoniste fort dès le départ',
+                        value: 'protagoniste-fort-des-le-depart',
+                    },
+                    { label: 'Immortels', value: 'immortels' },
+                    { label: 'Cultivation rapide', value: 'cultivation-rapide' },
+                    { label: 'Harem', value: 'harem' },
+                    { label: 'Assasins', value: 'assasins' },
+                    { label: 'De pauvre à riche', value: 'de-pauvre-a-riche' },
+                    {
+                        label: 'Système de classement de jeux',
+                        value: 'systeme-de-classement-de-jeux',
+                    },
+                    { label: 'Capacités spéciales', value: 'capacites-speciales' },
+                    { label: 'Vengeance', value: 'vengeance' },
+                ],
+            },
+        };
+    }
+    ChireadsPlugin.prototype.getCheerio = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var r, body;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url, { headers: this.browserHeaders })];
+                    case 1:
+                        r = _a.sent();
+                        if (!r.ok)
+                            throw new Error("HTTP ".concat(r.status, " while loading ").concat(url));
+                        return [4 /*yield*/, r.text()];
+                    case 2:
+                        body = _a.sent();
+                        return [2 /*return*/, (0, cheerio_1.load)(body)];
+                }
+            });
+        });
+    };
+    ChireadsPlugin.prototype.absoluteUrl = function (url) {
+        if (!url)
+            return undefined;
+        try {
+            var absolute = new URL(url, this.site);
+            return /^https?:$/.test(absolute.protocol) ? absolute.href : undefined;
+        }
+        catch (_a) {
+            return undefined;
+        }
+    };
+    ChireadsPlugin.prototype.toPath = function (url) {
+        if (!url)
+            return '';
+        var parsed = new URL(url, this.site);
+        if (!/(?:^|\.)chireads\.com$/i.test(parsed.hostname))
+            return '';
+        return "".concat(parsed.pathname).concat(parsed.search);
+    };
+    ChireadsPlugin.prototype.compactChapterPath = function (url) {
+        if (!url)
+            return '';
+        var parsed = new URL(url, this.site);
+        if (!/(?:^|\.)chireads\.com$/i.test(parsed.hostname))
+            return '';
+        var segments = parsed.pathname.split('/').filter(Boolean);
+        if (segments[0] === 'c' && segments[1])
+            return "/c/".concat(segments[1], "/");
+        var last = function (offset) { return segments[segments.length - offset]; };
+        var hasDateSuffix = /^\d{4}$/.test(last(3) || '') &&
+            /^\d{1,2}$/.test(last(2) || '') &&
+            /^\d{1,2}$/.test(last(1) || '');
+        var chapterSlug = last(hasDateSuffix ? 4 : 1);
+        return chapterSlug ? "/c/".concat(chapterSlug, "/") : '';
+    };
+    ChireadsPlugin.prototype.parseCards = function ($) {
+        var _this = this;
+        var novels = [];
+        var seen = new Set();
+        $('ul.refresh-card-grid li.refresh-card').each(function (i, el) {
+            var novelUrl = $(el).find('.refresh-card-title a').attr('href');
+            if (!novelUrl || seen.has(novelUrl))
+                return;
+            seen.add(novelUrl);
+            novels.push({
+                name: $(el).find('.refresh-card-title a').text().trim(),
+                cover: _this.absoluteUrl($(el).find('.refresh-card-cover img').attr('src')),
+                path: _this.toPath(novelUrl),
+            });
+        });
+        return novels;
+    };
+    ChireadsPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var $_1, novels_1, seen_1, covers_1, tag, isAll, bases, catalogues, _c, novels, seen, _i, catalogues_1, catalogue, $, _d, _e, novel;
+            var _f;
+            var _this = this;
+            var _g;
+            var filters = _b.filters, showLatestNovels = _b.showLatestNovels;
+            return __generator(this, function (_h) {
+                switch (_h.label) {
+                    case 0:
+                        if (!showLatestNovels) return [3 /*break*/, 3];
+                        if (pageNo !== 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.getCheerio(this.site)];
+                    case 1:
+                        $_1 = _h.sent();
+                        novels_1 = [];
+                        seen_1 = new Set();
+                        $_1('.dernieres-tabel tbody tr').each(function (i, el) {
+                            var novelUrl = $_1(el).find('td').first().find('a').attr('href');
+                            if (!novelUrl || seen_1.has(novelUrl))
+                                return;
+                            seen_1.add(novelUrl);
+                            novels_1.push({
+                                name: $_1(el)
+                                    .find('td')
+                                    .first()
+                                    .find('a')
+                                    .text()
+                                    .trim()
+                                    .replace(/^\[[TO]\]\s*/, ''),
+                                path: _this.toPath(novelUrl),
+                            });
+                        });
+                        return [4 /*yield*/, Promise.allSettled(novels_1.map(function (novel) { return __awaiter(_this, void 0, void 0, function () {
+                                var page, cover;
+                                return __generator(this, function (_a) {
+                                    switch (_a.label) {
+                                        case 0: return [4 /*yield*/, this.getCheerio(this.site + novel.path)];
+                                        case 1:
+                                            page = _a.sent();
+                                            cover = page('.refresh-detail-cover img').attr('src') ||
+                                                page('.refresh-detail-cover img').attr('data-src');
+                                            return [2 /*return*/, cover ? this.absoluteUrl(cover) : undefined];
+                                    }
+                                });
+                            }); }))];
+                    case 2:
+                        covers_1 = _h.sent();
+                        return [2 /*return*/, novels_1.map(function (novel, index) {
+                                var _a;
+                                return (__assign(__assign({}, novel), { cover: ((_a = covers_1[index]) === null || _a === void 0 ? void 0 : _a.status) === 'fulfilled'
+                                        ? covers_1[index].value
+                                        : undefined }));
+                            })];
+                    case 3:
+                        tag = (_g = filters === null || filters === void 0 ? void 0 : filters.tag) === null || _g === void 0 ? void 0 : _g.value;
+                        isAll = typeof tag !== 'string' || tag === '' || tag === 'all';
+                        bases = isAll
+                            ? ['/category/translatedtales', '/category/original']
+                            : ["/tag/".concat(tag)];
+                        if (!isAll) return [3 /*break*/, 5];
+                        return [4 /*yield*/, Promise.allSettled(bases.map(function (base) {
+                                return _this.getCheerio("".concat(_this.site).concat(base, "/page/").concat(pageNo));
+                            }))];
+                    case 4:
+                        _c = _h.sent();
+                        return [3 /*break*/, 7];
+                    case 5:
+                        _f = {
+                            status: 'fulfilled'
+                        };
+                        return [4 /*yield*/, this.getCheerio("".concat(this.site).concat(bases[0], "/page/").concat(pageNo))];
+                    case 6:
+                        _c = [
+                            (_f.value = _h.sent(),
+                                _f)
+                        ];
+                        _h.label = 7;
+                    case 7:
+                        catalogues = _c;
+                        if (isAll &&
+                            catalogues.every(function (catalogue) { return catalogue.status === 'rejected'; })) {
+                            throw new Error('All catalogue pages failed');
+                        }
+                        novels = [];
+                        seen = new Set();
+                        for (_i = 0, catalogues_1 = catalogues; _i < catalogues_1.length; _i++) {
+                            catalogue = catalogues_1[_i];
+                            if (catalogue.status !== 'fulfilled')
+                                continue;
+                            $ = catalogue.value;
+                            for (_d = 0, _e = this.parseCards($); _d < _e.length; _d++) {
+                                novel = _e[_d];
+                                if (seen.has(novel.path))
+                                    continue;
+                                seen.add(novel.path);
+                                novels.push(novel);
+                            }
+                        }
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    ChireadsPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novel, $, chapters;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        novel = {
+                            path: this.toPath(novelPath),
+                            name: '',
+                        };
+                        return [4 /*yield*/, this.getCheerio(this.site + novel.path)];
+                    case 1:
+                        $ = _a.sent();
+                        novel.name = $('h1.refresh-detail-title').first().text().trim();
+                        novel.cover = this.absoluteUrl($('.refresh-detail-cover img').attr('src') ||
+                            $('.refresh-detail-cover img').attr('data-src'));
+                        novel.summary = $('.refresh-detail-summary-content').text().trim();
+                        $('.refresh-detail-meta > div').each(function (i, el) {
+                            var label = $(el).find('dt').text().trim();
+                            var value = $(el).find('dd').text().trim();
+                            if (label.includes('Auteur'))
+                                novel.author = value;
+                            else if (label.includes('Statut')) {
+                                var status_1 = value.toLowerCase();
+                                if (status_1.includes('en pause') || status_1.includes('hiatus'))
+                                    novel.status = novelStatus_1.NovelStatus.OnHiatus;
+                                else if (status_1.includes('complet') || status_1.includes('termin'))
+                                    novel.status = novelStatus_1.NovelStatus.Completed;
+                                else
+                                    novel.status = novelStatus_1.NovelStatus.Ongoing;
+                            }
+                        });
+                        chapters = new Map();
+                        $('.refresh-detail-chapter-list a').each(function (i, el) {
+                            var chapterUrl = $(el).attr('href');
+                            var path = _this.compactChapterPath(chapterUrl);
+                            if (!path || chapters.has(path))
+                                return;
+                            var title = $(el).text().trim();
+                            var match = title.match(/^Chapitre\s+(\d+(?:[.,]\d+)?)\s*(?:(?:–|-|:)\s*)?(.*)$/i);
+                            var segments = new URL(chapterUrl, _this.site).pathname
+                                .split('/')
+                                .filter(Boolean);
+                            var date = segments.slice(-3);
+                            var hasDate = /^\d{4}$/.test(date[0] || '') &&
+                                /^\d{1,2}$/.test(date[1] || '') &&
+                                /^\d{1,2}$/.test(date[2] || '');
+                            chapters.set(path, __assign(__assign({ name: match
+                                    ? "".concat(match[1]).concat(match[2] ? " - ".concat(match[2].trim()) : '')
+                                    : title, path: path }, (match ? { chapterNumber: Number(match[1].replace(',', '.')) } : {})), (hasDate
+                                ? {
+                                    releaseTime: "".concat(date[0], "-").concat(date[1].padStart(2, '0'), "-").concat(date[2].padStart(2, '0')),
+                                }
+                                : {})));
+                        });
+                        novel.chapters = Array.from(chapters.values());
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    ChireadsPlugin.prototype.parseChapter = function (chapterUrl) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, content;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getCheerio(this.site + this.compactChapterPath(chapterUrl))];
+                    case 1:
+                        $ = _a.sent();
+                        content = $('#content').first();
+                        content
+                            .find('script, style, iframe, form, nav, footer, .sharedaddy, .ads')
+                            .remove();
+                        if (content.text().replace(/\s+/g, ' ').trim().length < 200) {
+                            throw new Error('Chapter content is not readable');
+                        }
+                        return [2 /*return*/, content.html() || ''];
+                }
+            });
+        });
+    };
+    ChireadsPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var parents, categories, seen;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, Promise.allSettled([2, 811].map(function (parent) { return __awaiter(_this, void 0, void 0, function () {
+                            var response, categories;
+                            return __generator(this, function (_a) {
+                                switch (_a.label) {
+                                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site, "/wp-json/wp/v2/categories?parent=").concat(parent, "&search=").concat(encodeURIComponent(searchTerm), "&per_page=100&page=").concat(pageNo), { headers: this.restHeaders })];
+                                    case 1:
+                                        response = _a.sent();
+                                        if (!response.ok)
+                                            throw new Error("Search parent ".concat(parent, " failed"));
+                                        return [4 /*yield*/, response.json()];
+                                    case 2:
+                                        categories = _a.sent();
+                                        if (!Array.isArray(categories) ||
+                                            !categories.every(function (category) {
+                                                return category !== null &&
+                                                    typeof category === 'object' &&
+                                                    typeof category.name === 'string' &&
+                                                    typeof category.link === 'string';
+                                            }))
+                                            throw new Error("Search parent ".concat(parent, " returned invalid data"));
+                                        return [2 /*return*/, categories];
+                                }
+                            });
+                        }); }))];
+                    case 1:
+                        parents = _a.sent();
+                        categories = parents.flatMap(function (parent) {
+                            return parent.status === 'fulfilled' ? parent.value : [];
+                        });
+                        if (parents.every(function (parent) { return parent.status === 'rejected'; }))
+                            throw new Error('Chireads search failed for all category parents');
+                        seen = new Set();
+                        return [2 /*return*/, categories
+                                .map(function (category) { return ({
+                                name: category.name,
+                                path: _this.toPath(category.link),
+                            }); })
+                                .filter(function (novel) {
+                                return (novel.path.startsWith('/category/translatedtales/') ||
+                                    novel.path.startsWith('/category/original/')) &&
+                                    !seen.has(novel.path) &&
+                                    Boolean(seen.add(novel.path));
+                            })];
+                }
+            });
+        });
+    };
+    return ChireadsPlugin;
+}());
+exports.default = new ChireadsPlugin();

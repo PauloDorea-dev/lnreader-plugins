@@ -1,1 +1,312 @@
-var e=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(i,o){function a(e){try{c(n.next(e))}catch(e){o(e)}}function s(e){try{c(n.throw(e))}catch(e){o(e)}}function c(e){var t;e.done?i(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(a,s)}c((n=n.apply(e,t||[])).next())}))},t=this&&this.__generator||function(e,t){var r,n,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(c){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(o=0)),o;)try{if(r=1,n&&(i=2&s[0]?n.return:s[0]?n.throw||((i=n.return)&&i.call(n),0):n.next)&&!(i=i.call(n,s[1])).done)return i;switch(n=0,i&&(s=[2&s[0],i.value]),s[0]){case 0:case 1:i=s;break;case 4:return o.label++,{value:s[1],done:!1};case 5:o.label++,n=s[1],s=[0];continue;case 7:s=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==s[0]&&2!==s[0])){o=0;continue}if(3===s[0]&&(!i||s[1]>i[0]&&s[1]<i[3])){o.label=s[1];break}if(6===s[0]&&o.label<i[1]){o.label=i[1],i=s;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(s);break}i[2]&&o.ops.pop(),o.trys.pop();continue}s=t.call(e,o)}catch(e){s=[6,e],n=0}finally{r=i=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),n=require("cheerio");var i=function(){function i(){this.id="mylasted",this.name="Machine Editing (MyLasted)",this.site="https://mylasted.blogspot.com",this.icon="src/en/mylasted/icon.png",this.version="1.0.2"}return i.prototype.request=function(n){return e(this,void 0,void 0,(function(){var e;return t(this,(function(t){switch(t.label){case 0:return[4,(0,r.fetchApi)(n)];case 1:if(!(e=t.sent()).ok)throw Object.assign(new Error("Machine Editing: HTTP ".concat(e.status,".")),{status:e.status});return[2,e]}}))}))},i.prototype.feed=function(r){return e(this,arguments,void 0,(function(e,r,n){var i,o,a,s;return void 0===r&&(r=1),void 0===n&&(n=!1),t(this,(function(t){switch(t.label){case 0:return i="".concat(this.site,"/feeds/posts/").concat(n?"summary":"default","/-/").concat(encodeURIComponent(e),"?alt=json&max-results=150&start-index=").concat(r),[4,this.request(i)];case 1:return[4,t.sent().json()];case 2:if(o=t.sent(),!(a=o.feed)||!Number.isInteger(Number(null===(s=a.openSearch$totalResults)||void 0===s?void 0:s.$t)))throw new Error("Machine Editing: the public feed could not be read.");return[2,a]}}))}))},i.prototype.project=function(e){var t,r,i=null===(t=e.link.find((function(e){return"alternate"===e.rel})))||void 0===t?void 0:t.href;if(!i)throw new Error("Machine Editing: a series address is missing.");var o=(0,n.load)((null===(r=e.content)||void 0===r?void 0:r.$t)||"");return{name:e.title.$t,path:new URL(this.resolveUrl(i)).pathname,cover:o("img").first().attr("src")}},i.prototype.popularNovels=function(r){return e(this,void 0,void 0,(function(){var e,n,i=this;return t(this,(function(t){switch(t.label){case 0:return 1!==r?[2,[]]:[4,this.feed("Series")];case 1:if(e=t.sent(),(n=e.entry||[]).length!==Number(e.openSearch$totalResults.$t))throw new Error("Machine Editing: the series list is incomplete.");return[2,n.map((function(e){return i.project(e)}))]}}))}))},i.prototype.parseNovel=function(r){return e(this,void 0,void 0,(function(){var e,i,o,a,s,c,l,u,h,p,d,f,v,m,b,g,w,y,E,x,M;return t(this,(function(t){switch(t.label){case 0:return i=n.load,[4,this.request(this.resolveUrl(r))];case 1:return[4,t.sent().text()];case 2:if(e=i.apply(void 0,[t.sent()]),!(o=null===(x=/clwd\.run\(\s*['"]([^'"]+)['"]\s*\)/.exec(e("#clwd").html()||""))||void 0===x?void 0:x[1]))throw new Error("Machine Editing: the novel chapter label could not be read.");return[4,this.feed(o,1,!0)];case 3:if(a=t.sent(),(s=Number(a.openSearch$totalResults.$t))<1||s>15e3)throw new Error("Machine Editing: invalid chapter count.");c=1,l=[],u={},t.label=4;case 4:return c<=s?1!==c?[3,5]:(p=a,[3,7]):[3,8];case 5:return[4,this.feed(o,c,!0)];case 6:p=t.sent(),t.label=7;case 7:if(d=(h=p).entry||[],Number(h.openSearch$totalResults.$t)!==s||!d.length)throw new Error("Machine Editing: the chapter feed changed. Refresh to retry.");for(f=0,v=d;f<v.length;f++){if(m=v[f],!(b=null===(M=m.link.find((function(e){return"alternate"===e.rel})))||void 0===M?void 0:M.href))throw new Error("Machine Editing: a chapter address is missing.");if(g=new URL(this.resolveUrl(b)).pathname,u[g])throw new Error("Machine Editing: repeated feed page.");u[g]=!0,((w=/(?:chapter|episode)\s+(\d+(?:\.\d+)?)/i.exec(m.title.$t))||/prologue|epilogue|side story/i.test(m.title.$t))&&l.push({name:m.title.$t,path:g,chapterNumber:w?Number(w[1]):void 0,releaseTime:m.published.$t})}return c+=d.length,[3,4];case 8:if(!l.length)throw new Error("Machine Editing: no chapter entries were found.");return y=function(e){return void 0!==e.chapterNumber?1:/prologue/i.test(e.name)?0:/epilogue/i.test(e.name)?3:2},l.sort((function(e,t){var r,n;return y(e)-y(t)||(null!==(r=e.chapterNumber)&&void 0!==r?r:0)-(null!==(n=t.chapterNumber)&&void 0!==n?n:0)||(e.releaseTime||"").localeCompare(t.releaseTime||"")||e.path.localeCompare(t.path)})),E=function(t){return e("#extra-info dt").filter((function(r,n){return e(n).text().trim()===t})).first().next("dd").text().trim()||void 0},[2,{name:e('meta[property="og:title"]').attr("content")||e("h1").first().text().trim(),path:r,cover:e("article img").first().attr("src"),summary:e("#synopsis").text().trim(),author:E("Author"),genres:E("Tags"),status:E("Chapter"),chapters:l}]}}))}))},i.prototype.parseChapter=function(r){return e(this,void 0,void 0,(function(){var e,i,o,a;return t(this,(function(t){switch(t.label){case 0:return i=n.load,[4,this.request(this.resolveUrl(r))];case 1:return[4,t.sent().text()];case 2:if(e=i.apply(void 0,[t.sent()]),o=e("article.txt").first(),e("#clwd",o).length)throw new Error("Machine Editing: this is a series page, not a chapter.");if(o.find("script,style,iframe,form,.adsbygoogle,.separator").remove(),o.find("[style]").removeAttr("style"),o.find("div,p").each((function(t,r){/^Consider supporting me by subscribing/i.test(e(r).text().trim())&&e(r).remove()})),a=function(e,t){var r=(0,n.load)(e,null,!1);r("script,style,iframe,object,embed,svg,math,form,template,noscript").remove();var i="p,div,span,h1,h2,h3,h4,h5,h6,br,hr,strong,em,b,i,u,s,del,small,sub,sup,blockquote,pre,code,ul,ol,li,table,thead,tbody,tfoot,tr,th,td,a,img,ruby,rt,rp".split(",");return r("*").each((function(e,n){var o,a=r(n),s=(null===(o=a.prop("tagName"))||void 0===o?void 0:o.toLowerCase())||"";if(i.includes(s)){var c=["title"];"a"===s&&c.push("href"),"img"===s&&c.push("src","alt");for(var l=0,u=Object.keys(a.attr()||{});l<u.length;l++){var h=u[l];c.includes(h)||a.removeAttr(h)}var p="a"===s?"href":"img"===s?"src":void 0;if(p&&a.attr(p))try{var d=new URL(a.attr(p),t);"https:"!==d.protocol&&"http:"!==d.protocol?a.removeAttr(p):a.attr(p,d.href)}catch(e){a.removeAttr(p)}}else a.replaceWith(a.contents())})),r.root().html()||""}(o.html()||"",this.resolveUrl(r)),(0,n.load)(a).text().trim().length<200)throw new Error("Machine Editing: no readable public chapter was found.");return[2,a]}}))}))},i.prototype.searchNovels=function(r,n){return e(this,void 0,void 0,(function(){var e;return t(this,(function(t){switch(t.label){case 0:return e=r.trim().toLowerCase(),[4,this.popularNovels(n)];case 1:return[2,t.sent().filter((function(t){return t.name.toLowerCase().includes(e)}))]}}))}))},i.prototype.resolveUrl=function(e){var t=new URL(e,this.site);if(t.origin!==this.site)throw new Error("Machine Editing: invalid page address.");return t.href},i}();exports.default=new i;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+function sanitizeChapter(html, base) {
+    var $ = (0, cheerio_1.load)(html, null, false);
+    $('script,style,iframe,object,embed,svg,math,form,template,noscript').remove();
+    var tags = 'p,div,span,h1,h2,h3,h4,h5,h6,br,hr,strong,em,b,i,u,s,del,small,sub,sup,blockquote,pre,code,ul,ol,li,table,thead,tbody,tfoot,tr,th,td,a,img,ruby,rt,rp'.split(',');
+    $('*').each(function (_, element) {
+        var _a;
+        var node = $(element);
+        var tag = ((_a = node.prop('tagName')) === null || _a === void 0 ? void 0 : _a.toLowerCase()) || '';
+        if (!tags.includes(tag)) {
+            node.replaceWith(node.contents());
+            return;
+        }
+        var allowed = ['title'];
+        if (tag === 'a')
+            allowed.push('href');
+        if (tag === 'img')
+            allowed.push('src', 'alt');
+        for (var _i = 0, _b = Object.keys(node.attr() || {}); _i < _b.length; _i++) {
+            var attribute_1 = _b[_i];
+            if (!allowed.includes(attribute_1))
+                node.removeAttr(attribute_1);
+        }
+        var attribute = tag === 'a' ? 'href' : tag === 'img' ? 'src' : undefined;
+        if (attribute && node.attr(attribute)) {
+            try {
+                var url = new URL(node.attr(attribute), base);
+                if (url.protocol !== 'https:' && url.protocol !== 'http:')
+                    node.removeAttr(attribute);
+                else
+                    node.attr(attribute, url.href);
+            }
+            catch (_c) {
+                node.removeAttr(attribute);
+            }
+        }
+    });
+    return $.root().html() || '';
+}
+var MachineEditing = /** @class */ (function () {
+    function MachineEditing() {
+        this.id = 'mylasted';
+        this.name = 'Machine Editing (MyLasted)';
+        this.site = 'https://mylasted.blogspot.com';
+        this.icon = 'src/en/mylasted/icon.png';
+        this.version = '1.0.2';
+    }
+    MachineEditing.prototype.request = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _a.sent();
+                        if (!response.ok)
+                            throw Object.assign(new Error("Machine Editing: HTTP ".concat(response.status, ".")), {
+                                status: response.status,
+                            });
+                        return [2 /*return*/, response];
+                }
+            });
+        });
+    };
+    MachineEditing.prototype.feed = function (label_1) {
+        return __awaiter(this, arguments, void 0, function (label, start, summary) {
+            var url, data, feed;
+            var _a;
+            if (start === void 0) { start = 1; }
+            if (summary === void 0) { summary = false; }
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        url = "".concat(this.site, "/feeds/posts/").concat(summary ? 'summary' : 'default', "/-/").concat(encodeURIComponent(label), "?alt=json&max-results=150&start-index=").concat(start);
+                        return [4 /*yield*/, this.request(url)];
+                    case 1: return [4 /*yield*/, (_b.sent()).json()];
+                    case 2:
+                        data = _b.sent();
+                        feed = data.feed;
+                        if (!feed || !Number.isInteger(Number((_a = feed.openSearch$totalResults) === null || _a === void 0 ? void 0 : _a.$t)))
+                            throw new Error('Machine Editing: the public feed could not be read.');
+                        return [2 /*return*/, feed];
+                }
+            });
+        });
+    };
+    MachineEditing.prototype.project = function (entry) {
+        var _a, _b;
+        var href = (_a = entry.link.find(function (link) { return link.rel === 'alternate'; })) === null || _a === void 0 ? void 0 : _a.href;
+        if (!href)
+            throw new Error('Machine Editing: a series address is missing.');
+        var $ = (0, cheerio_1.load)(((_b = entry.content) === null || _b === void 0 ? void 0 : _b.$t) || '');
+        return {
+            name: entry.title.$t,
+            path: new URL(this.resolveUrl(href)).pathname,
+            cover: $('img').first().attr('src'),
+        };
+    };
+    MachineEditing.prototype.popularNovels = function (page) {
+        return __awaiter(this, void 0, void 0, function () {
+            var feed, entries;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (page !== 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.feed('Series')];
+                    case 1:
+                        feed = _a.sent();
+                        entries = feed.entry || [];
+                        if (entries.length !== Number(feed.openSearch$totalResults.$t))
+                            throw new Error('Machine Editing: the series list is incomplete.');
+                        return [2 /*return*/, entries.map(function (entry) { return _this.project(entry); })];
+                }
+            });
+        });
+    };
+    MachineEditing.prototype.parseNovel = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, label, first, total, start, chapters, seen, feed, _b, entries, _i, entries_1, entry, href, chapterPath, number, section, field, name;
+            var _c, _d;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.request(this.resolveUrl(path))];
+                    case 1: return [4 /*yield*/, (_e.sent()).text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_e.sent()]);
+                        label = (_c = /clwd\.run\(\s*['"]([^'"]+)['"]\s*\)/.exec($('#clwd').html() || '')) === null || _c === void 0 ? void 0 : _c[1];
+                        if (!label)
+                            throw new Error('Machine Editing: the novel chapter label could not be read.');
+                        return [4 /*yield*/, this.feed(label, 1, true)];
+                    case 3:
+                        first = _e.sent();
+                        total = Number(first.openSearch$totalResults.$t);
+                        if (total < 1 || total > 15000)
+                            throw new Error('Machine Editing: invalid chapter count.');
+                        start = 1;
+                        chapters = [];
+                        seen = {};
+                        _e.label = 4;
+                    case 4:
+                        if (!(start <= total)) return [3 /*break*/, 8];
+                        if (!(start === 1)) return [3 /*break*/, 5];
+                        _b = first;
+                        return [3 /*break*/, 7];
+                    case 5: return [4 /*yield*/, this.feed(label, start, true)];
+                    case 6:
+                        _b = _e.sent();
+                        _e.label = 7;
+                    case 7:
+                        feed = _b;
+                        entries = feed.entry || [];
+                        if (Number(feed.openSearch$totalResults.$t) !== total || !entries.length)
+                            throw new Error('Machine Editing: the chapter feed changed. Refresh to retry.');
+                        for (_i = 0, entries_1 = entries; _i < entries_1.length; _i++) {
+                            entry = entries_1[_i];
+                            href = (_d = entry.link.find(function (link) { return link.rel === 'alternate'; })) === null || _d === void 0 ? void 0 : _d.href;
+                            if (!href)
+                                throw new Error('Machine Editing: a chapter address is missing.');
+                            chapterPath = new URL(this.resolveUrl(href)).pathname;
+                            if (seen[chapterPath])
+                                throw new Error('Machine Editing: repeated feed page.');
+                            seen[chapterPath] = true;
+                            number = /(?:chapter|episode)\s+(\d+(?:\.\d+)?)/i.exec(entry.title.$t);
+                            if (!number && !/prologue|epilogue|side story/i.test(entry.title.$t))
+                                continue;
+                            chapters.push({
+                                name: entry.title.$t,
+                                path: chapterPath,
+                                chapterNumber: number ? Number(number[1]) : undefined,
+                                releaseTime: entry.published.$t,
+                            });
+                        }
+                        start += entries.length;
+                        return [3 /*break*/, 4];
+                    case 8:
+                        if (!chapters.length)
+                            throw new Error('Machine Editing: no chapter entries were found.');
+                        section = function (chapter) {
+                            if (chapter.chapterNumber !== undefined)
+                                return 1;
+                            if (/prologue/i.test(chapter.name))
+                                return 0;
+                            if (/epilogue/i.test(chapter.name))
+                                return 3;
+                            return 2;
+                        };
+                        chapters.sort(function (a, b) {
+                            var _a, _b;
+                            return section(a) - section(b) ||
+                                ((_a = a.chapterNumber) !== null && _a !== void 0 ? _a : 0) - ((_b = b.chapterNumber) !== null && _b !== void 0 ? _b : 0) ||
+                                (a.releaseTime || '').localeCompare(b.releaseTime || '') ||
+                                a.path.localeCompare(b.path);
+                        });
+                        field = function (label) {
+                            return $('#extra-info dt')
+                                .filter(function (_, element) { return $(element).text().trim() === label; })
+                                .first()
+                                .next('dd')
+                                .text()
+                                .trim() || undefined;
+                        };
+                        name = $('meta[property="og:title"]').attr('content') ||
+                            $('h1').first().text().trim();
+                        return [2 /*return*/, {
+                                name: name,
+                                path: path,
+                                cover: $('article img').first().attr('src'),
+                                summary: $('#synopsis').text().trim(),
+                                author: field('Author'),
+                                genres: field('Tags'),
+                                status: field('Chapter'),
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    MachineEditing.prototype.parseChapter = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, body, chapter;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.request(this.resolveUrl(path))];
+                    case 1: return [4 /*yield*/, (_b.sent()).text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        body = $('article.txt').first();
+                        if ($('#clwd', body).length)
+                            throw new Error('Machine Editing: this is a series page, not a chapter.');
+                        body.find('script,style,iframe,form,.adsbygoogle,.separator').remove();
+                        body.find('[style]').removeAttr('style');
+                        body.find('div,p').each(function (_, element) {
+                            if (/^Consider supporting me by subscribing/i.test($(element).text().trim()))
+                                $(element).remove();
+                        });
+                        chapter = sanitizeChapter(body.html() || '', this.resolveUrl(path));
+                        if ((0, cheerio_1.load)(chapter).text().trim().length < 200)
+                            throw new Error('Machine Editing: no readable public chapter was found.');
+                        return [2 /*return*/, chapter];
+                }
+            });
+        });
+    };
+    MachineEditing.prototype.searchNovels = function (term, page) {
+        return __awaiter(this, void 0, void 0, function () {
+            var query;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        query = term.trim().toLowerCase();
+                        return [4 /*yield*/, this.popularNovels(page)];
+                    case 1: return [2 /*return*/, (_a.sent()).filter(function (novel) {
+                            return novel.name.toLowerCase().includes(query);
+                        })];
+                }
+            });
+        });
+    };
+    MachineEditing.prototype.resolveUrl = function (path) {
+        var url = new URL(path, this.site);
+        if (url.origin !== this.site)
+            throw new Error('Machine Editing: invalid page address.');
+        return url.href;
+    };
+    return MachineEditing;
+}());
+exports.default = new MachineEditing();

@@ -1,1 +1,613 @@
-var e=this&&this.__assign||function(){return e=Object.assign||function(e){for(var t,a=1,r=arguments.length;a<r;a++)for(var n in t=arguments[a])Object.prototype.hasOwnProperty.call(t,n)&&(e[n]=t[n]);return e},e.apply(this,arguments)},t=this&&this.__awaiter||function(e,t,a,r){return new(a||(a=Promise))((function(n,l){function o(e){try{i(r.next(e))}catch(e){l(e)}}function s(e){try{i(r.throw(e))}catch(e){l(e)}}function i(e){var t;e.done?n(e.value):(t=e.value,t instanceof a?t:new a((function(e){e(t)}))).then(o,s)}i((r=r.apply(e,t||[])).next())}))},a=this&&this.__generator||function(e,t){var a,r,n,l={label:0,sent:function(){if(1&n[0])throw n[1];return n[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=s(0),o.throw=s(1),o.return=s(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function s(s){return function(i){return function(s){if(a)throw new TypeError("Generator is already executing.");for(;o&&(o=0,s[0]&&(l=0)),l;)try{if(a=1,r&&(n=2&s[0]?r.return:s[0]?r.throw||((n=r.return)&&n.call(r),0):r.next)&&!(n=n.call(r,s[1])).done)return n;switch(r=0,n&&(s=[2&s[0],n.value]),s[0]){case 0:case 1:n=s;break;case 4:return l.label++,{value:s[1],done:!1};case 5:l.label++,r=s[1],s=[0];continue;case 7:s=l.ops.pop(),l.trys.pop();continue;default:if(!(n=l.trys,(n=n.length>0&&n[n.length-1])||6!==s[0]&&2!==s[0])){l=0;continue}if(3===s[0]&&(!n||s[1]>n[0]&&s[1]<n[3])){l.label=s[1];break}if(6===s[0]&&l.label<n[1]){l.label=n[1],n=s;break}if(n&&l.label<n[2]){l.label=n[2],l.ops.push(s);break}n[2]&&l.ops.pop(),l.trys.pop();continue}s=t.call(e,l)}catch(e){s=[6,e],r=0}finally{a=n=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,i])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),n=require("@libs/novelStatus"),l=require("@libs/filterInputs"),o="https://api.lncrawler.monster";function s(e,n){return t(this,void 0,void 0,(function(){var t,l,o;return a(this,(function(a){switch(a.label){case 0:return[4,(0,r.fetchApi)(e)];case 1:if(!(t=a.sent()).ok)throw s="".concat(n,": HTTP ").concat(t.status),i=t.status,(u=new Error(s)).status=i,u;return[4,t.text()];case 2:if((l=a.sent()).length>2e6)throw new Error("".concat(n,": response too large (").concat(l.length," chars)"));try{o=JSON.parse(l)}catch(e){throw new Error("".concat(n,": response was not valid JSON"))}if(!o||"object"!=typeof o)throw new Error("".concat(n,": response had an unexpected shape"));return[2,o]}var s,i,u}))}))}function i(e){var t,a,r,n=e;if(!Array.isArray(n.results))throw new Error("Novel list response had an unexpected shape");for(var l=[],o=0,s=n.results;o<s.length;o++){var i=s[o];if(i&&"string"==typeof i.slug&&i.slug){var u=(null===(t=i.suggested_source)||void 0===t?void 0:t.cover_min_url)||(null===(a=i.prefered_source)||void 0===a?void 0:a.cover_min_url);l.push({name:String(i.title||(null===(r=i.suggested_source)||void 0===r?void 0:r.title)||i.slug),path:i.slug,cover:"string"==typeof u&&u?u:void 0})}}return{cards:l,totalPages:"number"==typeof n.total_pages?n.total_pages:1}}function u(e){var t,a,r,n=e;if(!Array.isArray(n.sources))throw new Error("Novel response had an unexpected shape");for(var l=[],o=0,s=n.sources;o<s.length;o++){var i=s[o];i&&"string"==typeof i.source_slug&&i.source_slug&&l.push({slug:i.source_slug,language:"string"==typeof i.language?i.language:"",available:"number"==typeof i.available_chapters_count?i.available_chapters_count:0})}return{name:String(n.title||(null===(t=n.suggested_source)||void 0===t?void 0:t.title)||""),sources:l,preferredSlug:(null===(a=n.suggested_source)||void 0===a?void 0:a.source_slug)||(null===(r=n.prefered_source)||void 0===r?void 0:r.source_slug)}}function c(e){var t,a=e,r=a.synopsis?(t=String(a.synopsis),String(t||"").replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/&nbsp;/g," ").replace(/[ \t]+/g," ").replace(/\n\s*\n+/g,"\n").trim()):"",n=Array.isArray(a.authors)?a.authors.filter((function(e){return"string"==typeof e&&e})):[],l=Array.isArray(a.tags)?a.tags.filter((function(e){return"string"==typeof e&&e})):[];return{summary:r||void 0,author:n.length?n.join(", "):void 0,genres:l.length?l.join(", "):void 0,statusRaw:"string"==typeof a.status?a.status:"",cover:"string"==typeof a.cover_url&&a.cover_url?a.cover_url:void 0}}function p(e){var t=e;if(!Array.isArray(t.chapters))throw new Error("Chapter list response had an unexpected shape");for(var a=[],r=0,n=t.chapters;r<n.length;r++){var l=n[r];l&&!0===l.has_content&&("number"==typeof l.chapter_id&&a.push({id:l.chapter_id,title:String(l.title||"Chapter "+l.chapter_id)}))}return{totalPages:"number"==typeof t.total_pages?t.total_pages:1,entries:a}}function v(e){var t=e;if("string"!=typeof t.body)throw new Error("Chapter response had an unexpected shape");return t.body.trim().replace(/<(script|style|iframe|object|embed|form)\b[\s\S]*?<\/\1\s*>/gi,"").replace(/<(script|style|iframe|object|embed|form|link|meta|base)\b[^>]*>/gi,"").replace(/\son\w+\s*=\s*"[^"]*"/gi,"").replace(/\son\w+\s*=\s*'[^']*'/gi,"").replace(/\son\w+\s*=\s*[^\s>]+/gi,"").replace(/\s(?:href|src)\s*=\s*"\s*(?:javascript|vbscript)\s*:[^"]*"/gi,"").replace(/\s(?:href|src)\s*=\s*'\s*(?:javascript|vbscript)\s*:[^']*'/gi,"").replace(/\s(?:href|src)\s*=\s*"\s*data\s*:\s*text\/html[^"]*"/gi,"").replace(/\s(?:href|src)\s*=\s*'\s*data\s*:\s*text\/html[^']*'/gi,"")}var d=[{label:"English",value:"en"},{label:"French",value:"fr"},{label:"Spanish",value:"es"},{label:"German",value:"de"},{label:"Italian",value:"it"},{label:"Japanese",value:"ja"},{label:"Korean",value:"ko"},{label:"Chinese",value:"zh"},{label:"Portuguese",value:"pt"},{label:"Russian",value:"ru"},{label:"Arabic",value:"ar"},{label:"Hindi",value:"hi"},{label:"Thai",value:"th"},{label:"Vietnamese",value:"vi"},{label:"Indonesian",value:"id"},{label:"Turkish",value:"tr"},{label:"Polish",value:"pl"},{label:"Dutch",value:"nl"},{label:"Swedish",value:"sv"},{label:"Danish",value:"da"}],h=[{label:"Default",value:""},{label:"Title",value:"title"},{label:"Rating",value:"rating"},{label:"Date added",value:"date_added"},{label:"All-time views",value:"popularity"},{label:"Trending",value:"trending"},{label:"Last updated",value:"last_updated"}],g=[{label:"All",value:""},{label:"Ongoing",value:"Ongoing"},{label:"Completed",value:"Completed"},{label:"On Hiatus",value:"On Hiatus"},{label:"Cancelled",value:"Cancelled"},{label:"Unknown",value:"Unknown"}],f=[{label:"Default",value:""},{label:"Hide adult content",value:"hide"},{label:"Show everything",value:"show"},{label:"Adult content only",value:"only"}],b=function(){function r(){var e=this;this.id="lncrawler",this.name="LNCrawler",this.icon="src/en/lncrawler/icon.png",this.site="https://lncrawler.monster",this.version="1.1.2",this.filters={languages:{type:l.FilterTypes.CheckboxGroup,label:"Languages",value:["en"],options:d},status:{type:l.FilterTypes.Picker,label:"Status",value:"",options:g},sort_by:{type:l.FilterTypes.Picker,label:"Sort by",value:"",options:h},sort_order:{type:l.FilterTypes.Picker,label:"Order",value:"",options:[{label:"Default",value:""},{label:"Ascending",value:"asc"},{label:"Descending",value:"desc"}]},adult:{type:l.FilterTypes.Picker,label:"Adult content",value:"",options:f}},this.resolveUrl=function(t){return/^https?:\/\//i.test(t)?t:0===t.indexOf("//")?"https:"+t:"".concat(e.site,"/novels/").concat(t)}}return r.prototype.buildSearchQuery=function(e,t,a){var r,n,l,o,s,i=new URLSearchParams({page:String(t),page_size:String(20)});a&&i.set("query",a);var u=e||{showLatestNovels:!1,filters:void 0},c=u.filters;if(c||e)for(var p=0,v=(null===(r=null==c?void 0:c.languages)||void 0===r?void 0:r.value)||[];p<v.length;p++){var d=v[p];d&&i.append("languages",d)}else i.append("languages","en");return(null===(n=null==c?void 0:c.status)||void 0===n?void 0:n.value)&&i.set("status",c.status.value),(null===(l=null==c?void 0:c.sort_by)||void 0===l?void 0:l.value)?i.set("sort_by",c.sort_by.value):i.set("sort_by",u.showLatestNovels?"last_updated":"popularity"),(null===(o=null==c?void 0:c.sort_order)||void 0===o?void 0:o.value)?i.set("sort_order",c.sort_order.value):i.set("sort_order","desc"),(null===(s=null==c?void 0:c.adult)||void 0===s?void 0:s.value)&&i.set("adult",c.adult.value),i},r.prototype.popularNovels=function(e,r){return t(this,void 0,void 0,(function(){var t,n;return a(this,(function(a){switch(a.label){case 0:return[4,s("".concat(o,"/novels/search/?").concat(this.buildSearchQuery(r,e)),"Failed to load popular novels")];case 1:return t=a.sent(),n=i(t),[2,this.tagWithLanguages(n,e,r)]}}))}))},r.prototype.langsFromPath=function(e){return(new URL(e,this.site).searchParams.get("lang")||"").split(",").filter(Boolean)},r.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,r,l,i,v,d,h,g,f,b,y,w,m,_,S,C,x,O,P;return a(this,(function(a){switch(a.label){case 0:return t=new URL(e,this.site).pathname.split("/").filter(Boolean).pop()||"",l=u,[4,s("".concat(o,"/novels/").concat(encodeURIComponent(t),"/"),"Failed to load novel")];case 1:if(!(r=l.apply(void 0,[a.sent()])).name)throw new Error("Could not load the novel "+e);return i=function(e,t){var a,r;void 0===t&&(t=[]);for(var n=0,l=t;n<l.length;n++){for(var o=l[n],s=void 0,i=0,u=e.sources;i<u.length;i++)if(!((v=u[i]).available<=0||v.language!==o)){if(v.slug===e.preferredSlug)return v;(!s||v.available>s.available)&&(s=v)}if(s)return s}for(var c=0,p=e.sources;c<p.length;c++){var v;if(!((v=p[c]).available<=0)&&((!r||v.available>r.available)&&(r=v),"en"===v.language)){if(v.slug===e.preferredSlug)return v;(!a||v.available>a.available)&&(a=v)}}var d=a||r;if(!d)throw new Error("This novel has no readable source on LNCrawler");return d}(r,this.langsFromPath(e)),v="".concat(o,"/novels/").concat(encodeURIComponent(t))+"/".concat(encodeURIComponent(i.slug)),h=c,[4,s(v+"/","Failed to load novel details")];case 2:return d=h.apply(void 0,[a.sent()]),f=p,[4,s(v+"/chapters/","Failed to load chapter list")];case 3:g=f.apply(void 0,[a.sent()]),b=g.entries.slice(),y=Math.min(g.totalPages,500),w=2,a.label=4;case 4:return w<=y?(_=p,[4,s("".concat(v,"/chapters/?page=").concat(w),"Failed to load chapter list")]):[3,7];case 5:for(m=_.apply(void 0,[a.sent()]),S=0,C=m.entries;S<C.length;S++)x=C[S],b.push(x);a.label=6;case 6:return w++,[3,4];case 7:return b.sort((function(e,t){return e.id-t.id})),O=b.map((function(e){return{name:e.title,path:"".concat(t,"/").concat(i.slug,"/").concat(e.id),chapterNumber:e.id}})),P="Completed"===d.statusRaw?n.NovelStatus.Completed:"Ongoing"===d.statusRaw?n.NovelStatus.Ongoing:"On Hiatus"===d.statusRaw?n.NovelStatus.OnHiatus:"Cancelled"===d.statusRaw?n.NovelStatus.Cancelled:n.NovelStatus.Unknown,[2,{path:e,name:r.name,cover:d.cover,summary:d.summary,author:d.author,genres:d.genres,status:P,chapters:O}]}}))}))},r.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,r,n,l;return a(this,(function(a){switch(a.label){case 0:if(3!==(t=e.replace(/^\/+|\/+$/g,"").split("/")).length)throw new Error("Unexpected chapter path: "+e);return r="".concat(o,"/novels/").concat(encodeURIComponent(t[0]))+"/".concat(encodeURIComponent(t[1]),"/chapter/").concat(encodeURIComponent(t[2]),"/"),l=v,[4,s(r,"Failed to load chapter")];case 1:if(!(n=l.apply(void 0,[a.sent()])))throw new Error("Chapter content not found");return[2,n]}}))}))},r.prototype.searchNovels=function(e,r,n){return t(this,void 0,void 0,(function(){var t,l;return a(this,(function(a){switch(a.label){case 0:return[4,s("".concat(o,"/novels/search/?").concat(this.buildSearchQuery(n,r,e)),"Failed to search novels")];case 1:return t=a.sent(),l=i(t),[2,this.tagWithLanguages(l,r,n)]}}))}))},r.prototype.tagWithLanguages=function(t,a,r){var n,l;if(a>t.totalPages)return[];var o=((null===(l=null===(n=null==r?void 0:r.filters)||void 0===n?void 0:n.languages)||void 0===l?void 0:l.value)||[]).filter(Boolean).join(",");if(!o)return t.cards;var s="?lang=".concat(encodeURIComponent(o));return t.cards.map((function(t){return e(e({},t),{path:t.path+s})}))},r}();exports.default=new b;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var filterInputs_1 = require("@libs/filterInputs");
+// LNCrawler — https://lncrawler.monster
+// The web frontend is a React SPA; all data comes from its public JSON
+// API at https://api.lncrawler.monster:
+//   GET /novels/search/?query=&language=en&page=N&page_size=20
+//   GET /novels/<slug>/                  novel + all of its sources
+//   GET /novels/<slug>/<source>/         per-source details
+//   GET /novels/<slug>/<source>/chapters/?page=N   paginated, 100/page
+//   GET /novels/<slug>/<source>/chapter/<id>/       chapter body HTML
+// A novel aggregates several source sites and languages (5,993 novels,
+// ~4,907 with English sources). This plugin reads each novel through the
+// English source with the most available chapters.
+var API = 'https://api.lncrawler.monster';
+var PAGE_SIZE = 20;
+// Safety bound for the chapter-list page loop (100 chapters per page).
+var MAX_CHAPTER_PAGES = 500;
+/**
+ * Upper bound on a response this plugin will parse. API responses are
+ * orders of magnitude smaller; anything bigger is a broken or hostile
+ * payload, and parsing it would bill the reader's phone, not the site.
+ */
+var MAX_RESPONSE_CHARS = 2000000;
+/**
+ * Error with the HTTP status attached. Tooling (e.g. the repo's live
+ * check) reads `error.status` to tell a site block or outage (403/503)
+ * apart from a plugin bug, so always throw fetch failures this way.
+ */
+function httpError(message, status) {
+    var err = new Error(message);
+    err.status = status;
+    return err;
+}
+function fetchJson(url, what) {
+    return __awaiter(this, void 0, void 0, function () {
+        var res, text, data;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                case 1:
+                    res = _a.sent();
+                    if (!res.ok) {
+                        throw httpError("".concat(what, ": HTTP ").concat(res.status), res.status);
+                    }
+                    return [4 /*yield*/, res.text()];
+                case 2:
+                    text = _a.sent();
+                    if (text.length > MAX_RESPONSE_CHARS) {
+                        throw new Error("".concat(what, ": response too large (").concat(text.length, " chars)"));
+                    }
+                    try {
+                        data = JSON.parse(text);
+                    }
+                    catch (_b) {
+                        throw new Error("".concat(what, ": response was not valid JSON"));
+                    }
+                    if (!data || typeof data !== 'object') {
+                        throw new Error("".concat(what, ": response had an unexpected shape"));
+                    }
+                    return [2 /*return*/, data];
+            }
+        });
+    });
+}
+/** Strip tags and collapse whitespace (for the HTML synopsis). */
+function stripHtml(html) {
+    return String(html || '')
+        .replace(/<br\s*\/?>/gi, '\n')
+        .replace(/<\/p>/gi, '\n')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#0?39;|&apos;/g, "'")
+        .replace(/&nbsp;/g, ' ')
+        .replace(/[ \t]+/g, ' ')
+        .replace(/\n\s*\n+/g, '\n')
+        .trim();
+}
+/**
+ * Strip executable content from chapter HTML. The chapter body is
+ * HTML the API assembled from upstream source sites, i.e. untrusted
+ * markup: scripts, frames, form elements, inline event handlers and
+ * javascript:/vbscript: URLs must not reach the reader. Everything
+ * else (paragraphs, images, links, tables) is kept as-is.
+ */
+function sanitizeChapterHtml(html) {
+    return html
+        .replace(/<(script|style|iframe|object|embed|form)\b[\s\S]*?<\/\1\s*>/gi, '')
+        .replace(/<(script|style|iframe|object|embed|form|link|meta|base)\b[^>]*>/gi, '')
+        .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
+        .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
+        .replace(/\son\w+\s*=\s*[^\s>]+/gi, '')
+        .replace(/\s(?:href|src)\s*=\s*"\s*(?:javascript|vbscript)\s*:[^"]*"/gi, '')
+        .replace(/\s(?:href|src)\s*=\s*'\s*(?:javascript|vbscript)\s*:[^']*'/gi, '')
+        .replace(/\s(?:href|src)\s*=\s*"\s*data\s*:\s*text\/html[^"]*"/gi, '')
+        .replace(/\s(?:href|src)\s*=\s*'\s*data\s*:\s*text\/html[^']*'/gi, '');
+}
+/**
+ * One page of /novels/search/. The API CLAMPS an out-of-range page to
+ * the last page instead of returning an empty one, so callers compare
+ * the requested page against totalPages — otherwise the app would
+ * re-show the last page forever.
+ */
+function parseNovelListPage(data) {
+    var _a, _b, _c;
+    var res = data;
+    if (!Array.isArray(res.results)) {
+        // An error payload or a changed shape must surface as a failure,
+        // not as an empty catalog page.
+        throw new Error('Novel list response had an unexpected shape');
+    }
+    var cards = [];
+    for (var _i = 0, _d = res.results; _i < _d.length; _i++) {
+        var entry = _d[_i];
+        if (!entry || typeof entry.slug !== 'string' || !entry.slug)
+            continue;
+        var cover = ((_a = entry.suggested_source) === null || _a === void 0 ? void 0 : _a.cover_min_url) ||
+            ((_b = entry.prefered_source) === null || _b === void 0 ? void 0 : _b.cover_min_url);
+        cards.push({
+            name: String(entry.title || ((_c = entry.suggested_source) === null || _c === void 0 ? void 0 : _c.title) || entry.slug),
+            path: entry.slug,
+            cover: typeof cover === 'string' && cover ? cover : undefined,
+        });
+    }
+    return {
+        cards: cards,
+        totalPages: typeof res.total_pages === 'number' ? res.total_pages : 1,
+    };
+}
+function parseNovelSources(data) {
+    var _a, _b, _c;
+    var res = data;
+    if (!Array.isArray(res.sources)) {
+        throw new Error('Novel response had an unexpected shape');
+    }
+    var sources = [];
+    for (var _i = 0, _d = res.sources; _i < _d.length; _i++) {
+        var s = _d[_i];
+        if (!s || typeof s.source_slug !== 'string' || !s.source_slug)
+            continue;
+        sources.push({
+            slug: s.source_slug,
+            language: typeof s.language === 'string' ? s.language : '',
+            available: typeof s.available_chapters_count === 'number'
+                ? s.available_chapters_count
+                : 0,
+        });
+    }
+    return {
+        name: String(res.title || ((_a = res.suggested_source) === null || _a === void 0 ? void 0 : _a.title) || ''),
+        sources: sources,
+        preferredSlug: ((_b = res.suggested_source) === null || _b === void 0 ? void 0 : _b.source_slug) || ((_c = res.prefered_source) === null || _c === void 0 ? void 0 : _c.source_slug),
+    };
+}
+/**
+ * Pick the source the plugin reads through. When the catalog was
+ * filtered to languages, those are carried in the novel path
+ * (`slug?lang=a,b`) and a source in one of them wins — first listed
+ * language first. Within a language the site's suggested source wins
+ * when it is available, otherwise the source with the most chapters.
+ * Without a language filter the same rule applies to English, falling
+ * back to the largest source overall when the novel has no English
+ * source, so the novel still opens.
+ */
+function chooseSource(detail, preferLangs) {
+    if (preferLangs === void 0) { preferLangs = []; }
+    var bestEn;
+    var bestAny;
+    for (var _i = 0, preferLangs_1 = preferLangs; _i < preferLangs_1.length; _i++) {
+        var lang = preferLangs_1[_i];
+        var bestInLang = void 0;
+        for (var _a = 0, _b = detail.sources; _a < _b.length; _a++) {
+            var s = _b[_a];
+            if (s.available <= 0 || s.language !== lang)
+                continue;
+            if (s.slug === detail.preferredSlug)
+                return s;
+            if (!bestInLang || s.available > bestInLang.available) {
+                bestInLang = s;
+            }
+        }
+        if (bestInLang)
+            return bestInLang;
+    }
+    for (var _c = 0, _d = detail.sources; _c < _d.length; _c++) {
+        var s = _d[_c];
+        if (s.available <= 0)
+            continue;
+        if (!bestAny || s.available > bestAny.available)
+            bestAny = s;
+        if (s.language !== 'en')
+            continue;
+        if (s.slug === detail.preferredSlug)
+            return s;
+        if (!bestEn || s.available > bestEn.available) {
+            bestEn = s;
+        }
+    }
+    var chosen = bestEn || bestAny;
+    if (!chosen) {
+        throw new Error('This novel has no readable source on LNCrawler');
+    }
+    return chosen;
+}
+function parseSourceDetails(data) {
+    var res = data;
+    var summary = res.synopsis ? stripHtml(String(res.synopsis)) : '';
+    var authors = Array.isArray(res.authors)
+        ? res.authors.filter(function (a) { return typeof a === 'string' && a; })
+        : [];
+    var tags = Array.isArray(res.tags)
+        ? res.tags.filter(function (t) { return typeof t === 'string' && t; })
+        : [];
+    return {
+        summary: summary || undefined,
+        author: authors.length ? authors.join(', ') : undefined,
+        genres: tags.length ? tags.join(', ') : undefined,
+        statusRaw: typeof res.status === 'string' ? res.status : '',
+        cover: typeof res.cover_url === 'string' && res.cover_url
+            ? res.cover_url
+            : undefined,
+    };
+}
+/** One page of the chapters endpoint — only chapters carrying content. */
+function parseChaptersPage(data) {
+    var res = data;
+    if (!Array.isArray(res.chapters)) {
+        throw new Error('Chapter list response had an unexpected shape');
+    }
+    var entries = [];
+    for (var _i = 0, _a = res.chapters; _i < _a.length; _i++) {
+        var c = _a[_i];
+        if (!c || c.has_content !== true)
+            continue;
+        if (typeof c.chapter_id !== 'number')
+            continue;
+        entries.push({
+            id: c.chapter_id,
+            title: String(c.title || 'Chapter ' + c.chapter_id),
+        });
+    }
+    return {
+        totalPages: typeof res.total_pages === 'number' ? res.total_pages : 1,
+        entries: entries,
+    };
+}
+/**
+ * Chapter body HTML. The API prefixes the body with an <h1> of the
+ * chapter title — which includes the chapter number on LNCrawler.
+ * Keeping it gives in-page headings showing title and number, so it
+ * is left in place (only executable content is stripped below).
+ */
+function parseChapterBody(data) {
+    var res = data;
+    if (typeof res.body !== 'string') {
+        throw new Error('Chapter response had an unexpected shape');
+    }
+    return sanitizeChapterHtml(res.body.trim());
+}
+/**
+ * Languages the LNCrawler search API understands (from the site's own
+ * frontend), used for the Languages filter. Responses repeat the
+ * `languages` param, which the API aliases to `language`.
+ */
+var LANGUAGES = [
+    { label: 'English', value: 'en' },
+    { label: 'French', value: 'fr' },
+    { label: 'Spanish', value: 'es' },
+    { label: 'German', value: 'de' },
+    { label: 'Italian', value: 'it' },
+    { label: 'Japanese', value: 'ja' },
+    { label: 'Korean', value: 'ko' },
+    { label: 'Chinese', value: 'zh' },
+    { label: 'Portuguese', value: 'pt' },
+    { label: 'Russian', value: 'ru' },
+    { label: 'Arabic', value: 'ar' },
+    { label: 'Hindi', value: 'hi' },
+    { label: 'Thai', value: 'th' },
+    { label: 'Vietnamese', value: 'vi' },
+    { label: 'Indonesian', value: 'id' },
+    { label: 'Turkish', value: 'tr' },
+    { label: 'Polish', value: 'pl' },
+    { label: 'Dutch', value: 'nl' },
+    { label: 'Swedish', value: 'sv' },
+    { label: 'Danish', value: 'da' },
+];
+var SORT_OPTIONS = [
+    { label: 'Default', value: '' },
+    { label: 'Title', value: 'title' },
+    { label: 'Rating', value: 'rating' },
+    { label: 'Date added', value: 'date_added' },
+    { label: 'All-time views', value: 'popularity' },
+    { label: 'Trending', value: 'trending' },
+    { label: 'Last updated', value: 'last_updated' },
+];
+var STATUS_OPTIONS = [
+    { label: 'All', value: '' },
+    { label: 'Ongoing', value: 'Ongoing' },
+    { label: 'Completed', value: 'Completed' },
+    { label: 'On Hiatus', value: 'On Hiatus' },
+    { label: 'Cancelled', value: 'Cancelled' },
+    { label: 'Unknown', value: 'Unknown' },
+];
+var ADULT_OPTIONS = [
+    { label: 'Default', value: '' },
+    { label: 'Hide adult content', value: 'hide' },
+    { label: 'Show everything', value: 'show' },
+    { label: 'Adult content only', value: 'only' },
+];
+var LNCrawler = /** @class */ (function () {
+    function LNCrawler() {
+        var _this = this;
+        this.id = 'lncrawler';
+        this.name = 'LNCrawler';
+        this.icon = 'src/en/lncrawler/icon.png';
+        this.site = 'https://lncrawler.monster';
+        this.version = '1.1.2';
+        this.filters = {
+            languages: {
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+                label: 'Languages',
+                value: ['en'],
+                options: LANGUAGES,
+            },
+            status: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Status',
+                value: '',
+                options: STATUS_OPTIONS,
+            },
+            sort_by: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort by',
+                value: '',
+                options: SORT_OPTIONS,
+            },
+            sort_order: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Order',
+                value: '',
+                options: [
+                    { label: 'Default', value: '' },
+                    { label: 'Ascending', value: 'asc' },
+                    { label: 'Descending', value: 'desc' },
+                ],
+            },
+            adult: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Adult content',
+                value: '',
+                options: ADULT_OPTIONS,
+            },
+        };
+        this.resolveUrl = function (path) {
+            if (/^https?:\/\//i.test(path))
+                return path;
+            if (path.indexOf('//') === 0)
+                return 'https:' + path;
+            return "".concat(_this.site, "/novels/").concat(path);
+        };
+    }
+    /**
+     * Build the /novels/search/ query from filters. Catalog defaults:
+     * popular = all-time views descending; the Latest toggle switches to
+     * last-updated descending. An empty filter value means "server
+     * default" and is simply omitted.
+     */
+    LNCrawler.prototype.buildSearchQuery = function (options, pageNo, query) {
+        var _a, _b, _c, _d, _e;
+        var params = new URLSearchParams({
+            page: String(pageNo),
+            page_size: String(PAGE_SIZE),
+        });
+        if (query)
+            params.set('query', query);
+        var opts = options || {
+            showLatestNovels: false,
+            filters: undefined,
+        };
+        var filters = opts.filters;
+        if (!filters && !options) {
+            // Interface callers pass no options: catalog default = English.
+            params.append('languages', 'en');
+        }
+        else {
+            for (var _i = 0, _f = ((_a = filters === null || filters === void 0 ? void 0 : filters.languages) === null || _a === void 0 ? void 0 : _a.value) || []; _i < _f.length; _i++) {
+                var language = _f[_i];
+                if (language)
+                    params.append('languages', language);
+            }
+        }
+        if ((_b = filters === null || filters === void 0 ? void 0 : filters.status) === null || _b === void 0 ? void 0 : _b.value)
+            params.set('status', filters.status.value);
+        if ((_c = filters === null || filters === void 0 ? void 0 : filters.sort_by) === null || _c === void 0 ? void 0 : _c.value) {
+            params.set('sort_by', filters.sort_by.value);
+        }
+        else {
+            params.set('sort_by', opts.showLatestNovels ? 'last_updated' : 'popularity');
+        }
+        if ((_d = filters === null || filters === void 0 ? void 0 : filters.sort_order) === null || _d === void 0 ? void 0 : _d.value) {
+            params.set('sort_order', filters.sort_order.value);
+        }
+        else {
+            params.set('sort_order', 'desc');
+        }
+        if ((_e = filters === null || filters === void 0 ? void 0 : filters.adult) === null || _e === void 0 ? void 0 : _e.value)
+            params.set('adult', filters.adult.value);
+        return params;
+    };
+    LNCrawler.prototype.popularNovels = function (pageNo, options) {
+        return __awaiter(this, void 0, void 0, function () {
+            var data, page;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, fetchJson("".concat(API, "/novels/search/?").concat(this.buildSearchQuery(options, pageNo)), 'Failed to load popular novels')];
+                    case 1:
+                        data = _a.sent();
+                        page = parseNovelListPage(data);
+                        return [2 /*return*/, this.tagWithLanguages(page, pageNo, options)];
+                }
+            });
+        });
+    };
+    /** Selected languages carried in the novel path, if any (`slug?lang=a,b`). */
+    LNCrawler.prototype.langsFromPath = function (novelPath) {
+        var url = new URL(novelPath, this.site);
+        var raw = url.searchParams.get('lang') || '';
+        return raw.split(',').filter(Boolean);
+    };
+    LNCrawler.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var slug, detail, _a, source, base, details, _b, first, _c, entries, pages, page, next, _d, _i, _e, e, chapters, status;
+            return __generator(this, function (_f) {
+                switch (_f.label) {
+                    case 0:
+                        slug = new URL(novelPath, this.site).pathname.split('/').filter(Boolean).pop() ||
+                            '';
+                        _a = parseNovelSources;
+                        return [4 /*yield*/, fetchJson("".concat(API, "/novels/").concat(encodeURIComponent(slug), "/"), 'Failed to load novel')];
+                    case 1:
+                        detail = _a.apply(void 0, [_f.sent()]);
+                        if (!detail.name) {
+                            throw new Error('Could not load the novel ' + novelPath);
+                        }
+                        source = chooseSource(detail, this.langsFromPath(novelPath));
+                        base = "".concat(API, "/novels/").concat(encodeURIComponent(slug)) +
+                            "/".concat(encodeURIComponent(source.slug));
+                        _b = parseSourceDetails;
+                        return [4 /*yield*/, fetchJson(base + '/', 'Failed to load novel details')];
+                    case 2:
+                        details = _b.apply(void 0, [_f.sent()]);
+                        _c = parseChaptersPage;
+                        return [4 /*yield*/, fetchJson(base + '/chapters/', 'Failed to load chapter list')];
+                    case 3:
+                        first = _c.apply(void 0, [_f.sent()]);
+                        entries = first.entries.slice();
+                        pages = Math.min(first.totalPages, MAX_CHAPTER_PAGES);
+                        page = 2;
+                        _f.label = 4;
+                    case 4:
+                        if (!(page <= pages)) return [3 /*break*/, 7];
+                        _d = parseChaptersPage;
+                        return [4 /*yield*/, fetchJson("".concat(base, "/chapters/?page=").concat(page), 'Failed to load chapter list')];
+                    case 5:
+                        next = _d.apply(void 0, [_f.sent()]);
+                        for (_i = 0, _e = next.entries; _i < _e.length; _i++) {
+                            e = _e[_i];
+                            entries.push(e);
+                        }
+                        _f.label = 6;
+                    case 6:
+                        page++;
+                        return [3 /*break*/, 4];
+                    case 7:
+                        entries.sort(function (a, b) { return a.id - b.id; });
+                        chapters = entries.map(function (e) { return ({
+                            name: e.title,
+                            path: "".concat(slug, "/").concat(source.slug, "/").concat(e.id),
+                            chapterNumber: e.id,
+                        }); });
+                        status = details.statusRaw === 'Completed'
+                            ? novelStatus_1.NovelStatus.Completed
+                            : details.statusRaw === 'Ongoing'
+                                ? novelStatus_1.NovelStatus.Ongoing
+                                : details.statusRaw === 'On Hiatus'
+                                    ? novelStatus_1.NovelStatus.OnHiatus
+                                    : details.statusRaw === 'Cancelled'
+                                        ? novelStatus_1.NovelStatus.Cancelled
+                                        : novelStatus_1.NovelStatus.Unknown;
+                        return [2 /*return*/, {
+                                path: novelPath,
+                                name: detail.name,
+                                cover: details.cover,
+                                summary: details.summary,
+                                author: details.author,
+                                genres: details.genres,
+                                status: status,
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    LNCrawler.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var parts, url, content, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        parts = chapterPath.replace(/^\/+|\/+$/g, '').split('/');
+                        if (parts.length !== 3) {
+                            throw new Error('Unexpected chapter path: ' + chapterPath);
+                        }
+                        url = "".concat(API, "/novels/").concat(encodeURIComponent(parts[0])) +
+                            "/".concat(encodeURIComponent(parts[1]), "/chapter/").concat(encodeURIComponent(parts[2]), "/");
+                        _a = parseChapterBody;
+                        return [4 /*yield*/, fetchJson(url, 'Failed to load chapter')];
+                    case 1:
+                        content = _a.apply(void 0, [_b.sent()]);
+                        if (!content) {
+                            throw new Error('Chapter content not found');
+                        }
+                        return [2 /*return*/, content];
+                }
+            });
+        });
+    };
+    LNCrawler.prototype.searchNovels = function (searchTerm, pageNo, options) {
+        return __awaiter(this, void 0, void 0, function () {
+            var data, page;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, fetchJson("".concat(API, "/novels/search/?").concat(this.buildSearchQuery(options, pageNo, searchTerm)), 'Failed to search novels')];
+                    case 1:
+                        data = _a.sent();
+                        page = parseNovelListPage(data);
+                        return [2 /*return*/, this.tagWithLanguages(page, pageNo, options)];
+                }
+            });
+        });
+    };
+    /**
+     * Catalog cards carry the chosen languages in their path
+     * (`slug?lang=a,b`) so parseNovel can pick a chapter source that
+     * matches them; used only when a language filter is actually set.
+     */
+    LNCrawler.prototype.tagWithLanguages = function (page, pageNo, options) {
+        var _a, _b;
+        if (pageNo > page.totalPages)
+            return [];
+        var langs = (((_b = (_a = options === null || options === void 0 ? void 0 : options.filters) === null || _a === void 0 ? void 0 : _a.languages) === null || _b === void 0 ? void 0 : _b.value) || [])
+            .filter(Boolean)
+            .join(',');
+        if (!langs)
+            return page.cards;
+        var suffix = "?lang=".concat(encodeURIComponent(langs));
+        return page.cards.map(function (card) { return (__assign(__assign({}, card), { path: card.path + suffix })); });
+    };
+    return LNCrawler;
+}());
+exports.default = new LNCrawler();

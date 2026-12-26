@@ -1,1 +1,269 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(o,a){function i(t){try{c(n.next(t))}catch(t){a(t)}}function s(t){try{c(n.throw(t))}catch(t){a(t)}}function c(t){var e;t.done?o(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(i,s)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,o,a={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=s(0),i.throw=s(1),i.return=s(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function s(s){return function(c){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;i&&(i=0,s[0]&&(a=0)),a;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return a.label++,{value:s[1],done:!1};case 5:a.label++,n=s[1],s=[0];continue;case 7:s=a.ops.pop(),a.trys.pop();continue;default:if(!(o=a.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){a=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){a.label=s[1];break}if(6===s[0]&&a.label<o[1]){a.label=o[1],o=s;break}if(o&&a.label<o[2]){a.label=o[2],a.ops.push(s);break}o[2]&&a.ops.pop(),a.trys.pop();continue}s=e.call(t,a)}catch(t){s=[6,t],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("cheerio"),n=require("@libs/fetch"),o=require("@libs/novelStatus"),a=function(){function a(){var t=this;this.id="hexnovels",this.name="HexNovels",this.icon="src/ru/hexnovels/icon.png",this.site="https://hexnovels.me",this.version="1.0.3",this.resolveUrl=function(e){return t.site+t.normalizePath(e)}}return a.prototype.normalizePath=function(t){return"/"+t.replace(this.site,"").replace(/^\/+/,"")},a.prototype.fetchHtml=function(r){return t(this,void 0,void 0,(function(){var t,o,a;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(r)];case 1:if(!(t=e.sent()).ok)throw new Error("Could not reach site (".concat(t.status,")"));return a=Uint8Array.bind,[4,t.arrayBuffer()];case 2:return o=new(a.apply(Uint8Array,[void 0,e.sent()])),[2,this.decodeUtf8(o)]}}))}))},a.prototype.decodeUtf8=function(t){for(var e=[],r=[],n=0;n<t.length;){var o=t[n];if(0!==o){if(o<128)r.push(o),n++;else if(o<224)r.push((31&o)<<6|63&t[n+1]),n+=2;else if(o<240)r.push((15&o)<<12|(63&t[n+1])<<6|63&t[n+2]),n+=3;else{var a=((7&o)<<18|(63&t[n+1])<<12|(63&t[n+2])<<6|63&t[n+3])-65536;r.push(55296+(a>>10),56320+(1023&a)),n+=4}r.length>=1024&&(e.push(String.fromCharCode.apply(void 0,r)),r=[])}else n++}return r.length&&e.push(String.fromCharCode.apply(void 0,r)),e.join("")},a.prototype.parseNovels=function(t){var e=(0,r.load)(t),n=[],o=new Set;return e('a[href^="/content/"]').each((function(t,r){var a=e(r),i=a.attr("href"),s=a.find("p.line-clamp-2").text().trim(),c=a.find("img").attr("src");i&&s&&c&&3===i.split("/").length&&(o.has(i)||(o.add(i),n.push({name:s,path:i,cover:c})))})),n},a.prototype.popularNovels=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return t=this.parseNovels,[4,this.fetchHtml("".concat(this.site,"/content?page=").concat(r-1))];case 1:return[2,t.apply(this,[e.sent()])]}}))}))},a.prototype.searchNovels=function(r,n){return t(this,void 0,void 0,(function(){var t,o;return e(this,(function(e){switch(e.label){case 0:return t=new URLSearchParams({search:r,page:(n-1).toString()}),o=this.parseNovels,[4,this.fetchHtml("".concat(this.site,"/content?").concat(t.toString()))];case 1:return[2,o.apply(this,[e.sent()])]}}))}))},a.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,a,i,s,c,u,l,h,p,f,v,d,m,y,b,g,w,N,x,S,O,U;return e(this,(function(e){switch(e.label){case 0:return t=this.normalizePath(n),[4,this.fetchHtml(this.resolveUrl(t))];case 1:return a=e.sent(),i=(0,r.load)(a),s=t.split("/")[2],c={path:t,name:i("h1").first().text().trim(),cover:i('meta[property="og:image"]').attr("content"),summary:null===(O=i('meta[name="description"]').attr("content"))||void 0===O?void 0:O.trim(),status:o.NovelStatus.Unknown,chapters:[]},-1!==(u=a.indexOf('slug:"'.concat(s,'",type:')))&&(l=null===(U=a.substring(u,u+4e3).match(/status:"(\w+)"/))||void 0===U?void 0:U[1],c.status="ONGOING"===l?o.NovelStatus.Ongoing:"DONE"===l?o.NovelStatus.Completed:"FROZEN"===l?o.NovelStatus.OnHiatus:o.NovelStatus.Unknown),[4,this.fetchHtml("".concat(this.resolveUrl(t),"/chapters"))];case 2:for(h=e.sent(),p=function(t){return JSON.parse('"'.concat(t,'"'))},f=/\{id:"([0-9a-f-]{36})",name:(?:null|"(?:[^"\\]|\\.)*"),title:"((?:[^"\\]|\\.)*)",number:([0-9.]+),volume:(\d+)[^}]*?branchId:"([0-9a-f-]{36})"[^}]*?createdAt:"([^"]+)"/g,v=new Map,d=0,m=Array.from(h.matchAll(f));d<m.length;d++)y=m[d],v.set(y[1],{id:y[1],title:p(y[2]),number:parseFloat(y[3]),volume:parseInt(y[4],10),branchId:y[5],createdAt:y[6]});for(b=new Map,g=0,w=Array.from(v.values());g<w.length;g++)N=w[g],(x=b.get(N.branchId)||[]).push(N),b.set(N.branchId,x);return S=Array.from(b.values()).sort((function(t,e){return e.length-t.length}))[0],c.chapters=(S||[]).sort((function(t,e){return t.volume-e.volume||t.number-e.number})).map((function(e,r){return{name:"Том ".concat(e.volume,". ").concat(e.title),path:"".concat(t,"/").concat(e.id),releaseTime:e.createdAt,chapterNumber:r+1}})),[2,c]}}))}))},a.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,o,a;return e(this,(function(e){switch(e.label){case 0:return o=r.load,[4,this.fetchHtml(this.resolveUrl(n))];case 1:if(t=o.apply(void 0,[e.sent()]),!(a=t(".typeset-content").first()).length)throw new Error("Chapter content not found");return a.text().trim()||a.find("img").length?[2,a.html()||""]:[2,"<p>Эта глава содержит только иллюстрации. Сайт загружает и расшифровывает изображения на стороне клиента, поэтому LNReader не может их показать. Откройте главу через WebView, чтобы увидеть изображения.</p>"]}}))}))},a}();exports.default=new a;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var HexNovels = /** @class */ (function () {
+    function HexNovels() {
+        var _this = this;
+        this.id = 'hexnovels';
+        this.name = 'HexNovels';
+        this.icon = 'src/ru/hexnovels/icon.png';
+        this.site = 'https://hexnovels.me';
+        this.version = '1.0.3';
+        this.resolveUrl = function (path) { return _this.site + _this.normalizePath(path); };
+    }
+    // Paths are site-relative with a leading slash. Library entries saved by
+    // 1.0.0 lack it, so accept both forms.
+    HexNovels.prototype.normalizePath = function (path) {
+        return '/' + path.replace(this.site, '').replace(/^\/+/, '');
+    };
+    HexNovels.prototype.fetchHtml = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res, bytes, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        res = _b.sent();
+                        if (!res.ok)
+                            throw new Error("Could not reach site (".concat(res.status, ")"));
+                        _a = Uint8Array.bind;
+                        return [4 /*yield*/, res.arrayBuffer()];
+                    case 2:
+                        bytes = new (_a.apply(Uint8Array, [void 0, _b.sent()]))();
+                        return [2 /*return*/, this.decodeUtf8(bytes)];
+                }
+            });
+        });
+    };
+    HexNovels.prototype.decodeUtf8 = function (bytes) {
+        var parts = [];
+        var codes = [];
+        var i = 0;
+        while (i < bytes.length) {
+            var b = bytes[i];
+            // NUL bytes only appear inside the serialized router state; dropping
+            // them keeps the surrounding HTML and JSON intact.
+            if (b === 0) {
+                i++;
+                continue;
+            }
+            if (b < 0x80) {
+                codes.push(b);
+                i++;
+            }
+            else if (b < 0xe0) {
+                codes.push(((b & 0x1f) << 6) | (bytes[i + 1] & 0x3f));
+                i += 2;
+            }
+            else if (b < 0xf0) {
+                codes.push(((b & 0x0f) << 12) |
+                    ((bytes[i + 1] & 0x3f) << 6) |
+                    (bytes[i + 2] & 0x3f));
+                i += 3;
+            }
+            else {
+                var code = ((b & 0x07) << 18) |
+                    ((bytes[i + 1] & 0x3f) << 12) |
+                    ((bytes[i + 2] & 0x3f) << 6) |
+                    (bytes[i + 3] & 0x3f);
+                var surrogate = code - 0x10000;
+                codes.push(0xd800 + (surrogate >> 10), 0xdc00 + (surrogate & 0x3ff));
+                i += 4;
+            }
+            if (codes.length >= 1024) {
+                parts.push(String.fromCharCode.apply(undefined, codes));
+                codes = [];
+            }
+        }
+        if (codes.length) {
+            parts.push(String.fromCharCode.apply(undefined, codes));
+        }
+        return parts.join('');
+    };
+    HexNovels.prototype.parseNovels = function (html) {
+        var $ = (0, cheerio_1.load)(html);
+        var novels = [];
+        var seen = new Set();
+        $('a[href^="/content/"]').each(function (_, el) {
+            var a = $(el);
+            var path = a.attr('href');
+            var name = a.find('p.line-clamp-2').text().trim();
+            var cover = a.find('img').attr('src');
+            if (!path || !name || !cover || path.split('/').length !== 3)
+                return;
+            if (seen.has(path))
+                return;
+            seen.add(path);
+            novels.push({ name: name, path: path, cover: cover });
+        });
+        return novels;
+    };
+    HexNovels.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = this.parseNovels;
+                        // The site's pages are 0-based
+                        return [4 /*yield*/, this.fetchHtml("".concat(this.site, "/content?page=").concat(pageNo - 1))];
+                    case 1: return [2 /*return*/, _a.apply(this, [
+                            // The site's pages are 0-based
+                            _b.sent()])];
+                }
+            });
+        });
+    };
+    HexNovels.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var params, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        params = new URLSearchParams({
+                            search: searchTerm,
+                            page: (pageNo - 1).toString(),
+                        });
+                        _a = this.parseNovels;
+                        return [4 /*yield*/, this.fetchHtml("".concat(this.site, "/content?").concat(params.toString()))];
+                    case 1: return [2 /*return*/, _a.apply(this, [_b.sent()])];
+                }
+            });
+        });
+    };
+    HexNovels.prototype.parseNovel = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novelPath, html, $, slug, novel, bookStart, status_1, chaptersHtml, unescape, re, byId, _i, _a, m, branches, _b, _c, ch, list, chapters;
+            var _d, _e;
+            return __generator(this, function (_f) {
+                switch (_f.label) {
+                    case 0:
+                        novelPath = this.normalizePath(path);
+                        return [4 /*yield*/, this.fetchHtml(this.resolveUrl(novelPath))];
+                    case 1:
+                        html = _f.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        slug = novelPath.split('/')[2];
+                        novel = {
+                            path: novelPath,
+                            name: $('h1').first().text().trim(),
+                            cover: $('meta[property="og:image"]').attr('content'),
+                            summary: (_d = $('meta[name="description"]').attr('content')) === null || _d === void 0 ? void 0 : _d.trim(),
+                            status: novelStatus_1.NovelStatus.Unknown,
+                            chapters: [],
+                        };
+                        bookStart = html.indexOf("slug:\"".concat(slug, "\",type:"));
+                        if (bookStart !== -1) {
+                            status_1 = (_e = html
+                                .substring(bookStart, bookStart + 4000)
+                                .match(/status:"(\w+)"/)) === null || _e === void 0 ? void 0 : _e[1];
+                            novel.status =
+                                status_1 === 'ONGOING'
+                                    ? novelStatus_1.NovelStatus.Ongoing
+                                    : status_1 === 'DONE'
+                                        ? novelStatus_1.NovelStatus.Completed
+                                        : status_1 === 'FROZEN'
+                                            ? novelStatus_1.NovelStatus.OnHiatus
+                                            : novelStatus_1.NovelStatus.Unknown;
+                        }
+                        return [4 /*yield*/, this.fetchHtml("".concat(this.resolveUrl(novelPath), "/chapters"))];
+                    case 2:
+                        chaptersHtml = _f.sent();
+                        unescape = function (s) { return JSON.parse("\"".concat(s, "\"")); };
+                        re = /\{id:"([0-9a-f-]{36})",name:(?:null|"(?:[^"\\]|\\.)*"),title:"((?:[^"\\]|\\.)*)",number:([0-9.]+),volume:(\d+)[^}]*?branchId:"([0-9a-f-]{36})"[^}]*?createdAt:"([^"]+)"/g;
+                        byId = new Map();
+                        for (_i = 0, _a = Array.from(chaptersHtml.matchAll(re)); _i < _a.length; _i++) {
+                            m = _a[_i];
+                            byId.set(m[1], {
+                                id: m[1],
+                                title: unescape(m[2]),
+                                number: parseFloat(m[3]),
+                                volume: parseInt(m[4], 10),
+                                branchId: m[5],
+                                createdAt: m[6],
+                            });
+                        }
+                        branches = new Map();
+                        for (_b = 0, _c = Array.from(byId.values()); _b < _c.length; _b++) {
+                            ch = _c[_b];
+                            list = branches.get(ch.branchId) || [];
+                            list.push(ch);
+                            branches.set(ch.branchId, list);
+                        }
+                        chapters = Array.from(branches.values()).sort(function (a, b) { return b.length - a.length; })[0];
+                        novel.chapters = (chapters || [])
+                            .sort(function (a, b) { return a.volume - b.volume || a.number - b.number; })
+                            .map(function (ch, i) { return ({
+                            name: "\u0422\u043E\u043C ".concat(ch.volume, ". ").concat(ch.title),
+                            path: "".concat(novelPath, "/").concat(ch.id),
+                            releaseTime: ch.createdAt,
+                            chapterNumber: i + 1,
+                        }); });
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    HexNovels.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, content;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(this.resolveUrl(chapterPath))];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        content = $('.typeset-content').first();
+                        if (!content.length)
+                            throw new Error('Chapter content not found');
+                        // Illustration-only chapters load their (encrypted) images client-side
+                        if (!content.text().trim() && !content.find('img').length) {
+                            return [2 /*return*/, '<p>Эта глава содержит только иллюстрации. Сайт загружает и расшифровывает изображения на стороне клиента, поэтому LNReader не может их показать. Откройте главу через WebView, чтобы увидеть изображения.</p>'];
+                        }
+                        return [2 /*return*/, content.html() || ''];
+                }
+            });
+        });
+    };
+    return HexNovels;
+}());
+exports.default = new HexNovels();

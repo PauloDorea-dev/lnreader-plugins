@@ -1,1 +1,396 @@
-var t=this&&this.__awaiter||function(t,e,n,r){return new(n||(n=Promise))((function(i,o){function a(t){try{l(r.next(t))}catch(t){o(t)}}function s(t){try{l(r.throw(t))}catch(t){o(t)}}function l(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(a,s)}l((r=r.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var n,r,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(l){return function(s){if(n)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(o=0)),o;)try{if(n=1,r&&(i=2&s[0]?r.return:s[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,s[1])).done)return i;switch(r=0,i&&(s=[2&s[0],i.value]),s[0]){case 0:case 1:i=s;break;case 4:return o.label++,{value:s[1],done:!1};case 5:o.label++,r=s[1],s=[0];continue;case 7:s=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==s[0]&&2!==s[0])){o=0;continue}if(3===s[0]&&(!i||s[1]>i[0]&&s[1]<i[3])){o.label=s[1];break}if(6===s[0]&&o.label<i[1]){o.label=i[1],i=s;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(s);break}i[2]&&o.ops.pop(),o.trys.pop();continue}s=e.call(t,o)}catch(t){s=[6,t],r=0}finally{n=i=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,l])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),r=require("@libs/filterInputs"),i=require("cheerio"),o=require("@libs/novelStatus"),a="capitulo-online",s=/\s*[-–—]?\s*Novela(?:\s+(?:ligera|web))?(?:\s*\+\s*18)?\s+en\s+espa[ñn]ol\s*$/i,l=/\s*[-–—|]\s*MiraiK\s*$/i,c=function(){function c(){var t=this;this.id="miraiknovels",this.name="MiraiK Novels",this.icon="src/es/miraiknovels/icon.png",this.site="https://miraik.nextnovels.com",this.version="1.0.1",this.filters={type:{label:"Tipo",value:"all",options:[{label:"Todas",value:"all"},{label:"Novela ligera",value:String(28)},{label:"Novela web",value:String(13)}],type:r.FilterTypes.Picker},order:{label:"Ordenar por",value:"modified",options:[{label:"Última actualización",value:"modified"},{label:"Más recientes",value:"date"},{label:"A-Z",value:"title"}],type:r.FilterTypes.Picker}},this.resolveUrl=function(e){return new URL(e,t.site).href}}return c.prototype.request=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(r)];case 1:if(!(t=e.sent()).ok)throw Object.assign(new Error("MiraiK Novels: HTTP ".concat(t.status,".")),{status:t.status});return[2,t]}}))}))},c.prototype.cleanText=function(t){return t.replace(/\s+/g," ").trim()},c.prototype.decode=function(t){return this.cleanText((0,i.load)("<p>".concat(t,"</p>")).text())},c.prototype.cleanTitle=function(t){return this.decode(t).replace(l,"").replace(s,"").trim()||t},c.prototype.toPath=function(t){return new URL(t,this.site).pathname},c.prototype.chapterPath=function(t){if(t){var e;try{e=new URL(t,this.site)}catch(t){return}if(e.origin===this.site){var n=e.pathname.split("/").filter(Boolean);return n.length>1&&n[0].startsWith("capitulo")?"/".concat(a,"/").concat(n[n.length-1],"/"):void 0}}},c.prototype.toNovelItems=function(t){var e=this;return t.map((function(t){var n,r,i,o,a,s=null===(r=null===(n=t._embedded)||void 0===n?void 0:n["wp:featuredmedia"])||void 0===r?void 0:r[0];return{name:e.cleanTitle(t.title.rendered),path:e.toPath(t.link),cover:(null===(a=null===(o=null===(i=null==s?void 0:s.media_details)||void 0===i?void 0:i.sizes)||void 0===o?void 0:o.medium)||void 0===a?void 0:a.source_url)||(null==s?void 0:s.source_url)}}))},c.prototype.listNovels=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)("".concat(this.site,"/wp-json/wp/v2/posts?").concat(r,"&_embed=wp:featuredmedia&_fields=id,link,title,_links,_embedded"))];case 1:if(400===(t=e.sent()).status)return[2,[]];if(!t.ok)throw new Error("MiraiK Novels: HTTP ".concat(t.status,"."));return[2,t.json()]}}))}))},c.prototype.popularNovels=function(n,r){return t(this,arguments,void 0,(function(t,n){var r,i,o,s,l,c,u,p,d=n.showLatestNovels,f=n.filters;return e(this,(function(e){switch(e.label){case 0:return r=null===(u=null==f?void 0:f.type)||void 0===u?void 0:u.value,i=d?"modified":null===(p=null==f?void 0:f.order)||void 0===p?void 0:p.value,o=r&&"all"!==r?r:"".concat(28,",").concat(13),l="title"===(s=i||"modified")?"asc":"desc",[4,this.listNovels("categories=".concat(o,"&search=").concat(a,"&per_page=").concat(20,"&page=").concat(t,"&orderby=").concat(s,"&order=").concat(l))];case 1:return c=e.sent(),[2,this.toNovelItems(c)]}}))}))},c.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,r,a,s,l,c,u,p,d,f,v,h,m,b,y,g,_,w,x,N,T,k,S=this;return e(this,(function(e){switch(e.label){case 0:return r=i.load,[4,this.request(this.resolveUrl(n))];case 1:return[4,e.sent().text()];case 2:if(t=r.apply(void 0,[e.sent()]),a=t("article .entry-content").first(),s=this.cleanTitle(t('meta[property="og:title"]').attr("content")||t("title").text())||"Sin título",l=t('meta[property="og:image"]').attr("content")||a.find(".et_pb_image_0 img").first().attr("data-src"),c=a.find(".et_pb_text_inner").toArray(),u=function(e){var n=c.findIndex((function(n){return e.test(S.cleanText(t(n).text()))}));return n>=0?t(c[n+1]):void 0},p=this.cleanText((null===(T=u(/^Estado\s*:?\s*$/i))||void 0===T?void 0:T.text())||""),d=o.NovelStatus.Unknown,/abandon|cancel|dropped/i.test(p)?d=o.NovelStatus.Cancelled:/paus|hiato|hiatus/i.test(p)?d=o.NovelStatus.OnHiatus:/finaliz|complet|terminad/i.test(p)?d=o.NovelStatus.Completed:/progreso|curso/i.test(p)&&(d=o.NovelStatus.Ongoing),f=null===(k=u(/^G[ée]neros\s*:?\s*$/i))||void 0===k?void 0:k.find("a").map((function(e,n){return S.cleanText(t(n).text())})).get().filter(Boolean).join(", "),v=u(/^Sin[óo]psis$/i),h=v?v.find("p, li").map((function(e,n){return S.cleanText(t(n).text())})).get().filter(Boolean).join("\n\n")||this.cleanText(v.text()):void 0,m=a.find(".et_pb_tab_content").toArray().map((function(e){return(t(e).html()||"").replace(/<\/p>|<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"")})).join("\n"),b=function(t){var e;return S.decode((null===(e=t.exec(m))||void 0===e?void 0:e[1])||"")||void 0},y=b(/^\s*Autor(?:es)?\s*:\s*(.+)$/im),g=b(/^\s*Ilustrador(?:es)?\s*:\s*(.+)$/im),_=[],w=new Set,x=a.find(".et_pb_tabs").filter((function(e,n){return t(n).find('a[href*="/capitulo"]').length>0})).first(),N=x.find(".et_pb_tabs_controls li").map((function(e,n){return S.cleanText(t(n).text())})).get(),x.find(".et_pb_all_tabs > .et_pb_tab").each((function(e,n){t(n).find('a[href*="/capitulo"]').each((function(n,r){var i=S.chapterPath(t(r).attr("href"));if(i&&!w.has(i)){w.add(i);var o=S.cleanText(t(r).text())||decodeURIComponent(i.split("/").filter(Boolean).pop()||""),a=N.length>1?N[e]:"";_.push({name:a?"".concat(a," - ").concat(o):o,path:i})}}))})),!_.length)throw new Error("MiraiK Novels: esta novela no tiene capítulos para leer en línea (el sitio solo ofrece descargas o enlaces externos).");return[2,{path:n,name:s,cover:l,author:y,artist:g,genres:f||void 0,status:d,summary:h,chapters:_}]}}))}))},c.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,r,o,a,s,l,c,u,p,d,f,v,h=this;return e(this,(function(e){switch(e.label){case 0:return r=i.load,[4,this.request(this.resolveUrl(n))];case 1:return[4,e.sent().text()];case 2:for(t=r.apply(void 0,[e.sent()]),o=t("article .entry-content .et_pb_section").first(),a=o.find(".et_pb_text_inner").toArray(),s=a.length>1?a.slice(1):a,l=(0,i.load)("<div></div>"),c=l("div"),u=0,p=s;u<p.length;u++)d=p[u],c.append(t(d).clone());if(c.find("script, style, noscript, iframe, form").remove(),c.find("img").each((function(t,e){var n=l(e),r=n.attr("data-src");r&&n.attr("src",r);var i=n.attr("src");i&&/^https?:/.test(i)&&n.attr("src",i.replace(/-\d+x\d+(\.\w+)$/,"$1"))})),c.find("a").each((function(t,e){l(e).replaceWith(l(e).contents())})),c.find("*").each((function(t,e){for(var n=l(e),r=n.is("img")?["src","alt"]:[],i=0,o=Object.keys(e.attribs||{});i<o.length;i++){var a=o[i];r.includes(a)||n.removeAttr(a)}})),c.find("p").each((function(t,e){var n=l(e);h.cleanText(n.text())||n.find("img").length||n.remove()})),f=(null===(v=c.html())||void 0===v?void 0:v.trim())||"",this.cleanText((0,i.load)(f).text()).length<100)throw new Error("MiraiK Novels: no se encontró el texto del capítulo.");return[2,f]}}))}))},c.prototype.searchNovels=function(n,r){return t(this,void 0,void 0,(function(){var t,i,o,s,l;return e(this,(function(e){switch(e.label){case 0:return(t=n.trim())?(i="".concat(28,",").concat(13),[4,this.listNovels("categories=".concat(i,"&search=").concat(encodeURIComponent(t),"&per_page=").concat(100,"&page=").concat(r))]):[2,[]];case 1:o=e.sent(),e.label=2;case 2:return e.trys.push([2,4,,5]),[4,this.listNovels("categories=".concat(i,"&search=").concat(a,"&per_page=").concat(100))];case 3:return l=e.sent(),s=new Set(l.map((function(t){return t.link}))),[3,5];case 4:return e.sent(),s=void 0,[3,5];case 5:return[2,this.toNovelItems(s?o.filter((function(t){return s.has(t.link)})):o)]}}))}))},c}();exports.default=new c;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var cheerio_1 = require("cheerio");
+var novelStatus_1 = require("@libs/novelStatus");
+var PAGE_SIZE = 20;
+var SEARCH_PAGE_SIZE = 100;
+// WordPress categories used by the site.
+var CATEGORY_LIGHT_NOVEL = 28;
+var CATEGORY_WEB_NOVEL = 13;
+// Only some novels can be read on the site; the others are PDF/EPUB downloads.
+// Searching the post content for the chapter URLs finds the readable ones.
+var READABLE_MARKER = 'capitulo-online';
+// "Atelier Tanaka Novela ligera en Español", "Arioto - Novela Ligera +18 en Español"
+var TITLE_SUFFIX = /\s*[-–—]?\s*Novela(?:\s+(?:ligera|web))?(?:\s*\+\s*18)?\s+en\s+espa[ñn]ol\s*$/i;
+var SITE_NAME_SUFFIX = /\s*[-–—|]\s*MiraiK\s*$/i;
+var MiraiKNovelsPlugin = /** @class */ (function () {
+    function MiraiKNovelsPlugin() {
+        var _this = this;
+        this.id = 'miraiknovels';
+        this.name = 'MiraiK Novels';
+        this.icon = 'src/es/miraiknovels/icon.png';
+        this.site = 'https://miraik.nextnovels.com';
+        this.version = '1.0.1';
+        this.filters = {
+            type: {
+                label: 'Tipo',
+                value: 'all',
+                options: [
+                    { label: 'Todas', value: 'all' },
+                    { label: 'Novela ligera', value: String(CATEGORY_LIGHT_NOVEL) },
+                    { label: 'Novela web', value: String(CATEGORY_WEB_NOVEL) },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            order: {
+                label: 'Ordenar por',
+                value: 'modified',
+                options: [
+                    { label: 'Última actualización', value: 'modified' },
+                    { label: 'Más recientes', value: 'date' },
+                    { label: 'A-Z', value: 'title' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+        };
+        this.resolveUrl = function (path) { return new URL(path, _this.site).href; };
+    }
+    MiraiKNovelsPlugin.prototype.request = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _a.sent();
+                        if (!response.ok) {
+                            throw Object.assign(new Error("MiraiK Novels: HTTP ".concat(response.status, ".")), {
+                                status: response.status,
+                            });
+                        }
+                        return [2 /*return*/, response];
+                }
+            });
+        });
+    };
+    MiraiKNovelsPlugin.prototype.cleanText = function (text) {
+        return text.replace(/\s+/g, ' ').trim();
+    };
+    MiraiKNovelsPlugin.prototype.decode = function (html) {
+        return this.cleanText((0, cheerio_1.load)("<p>".concat(html, "</p>")).text());
+    };
+    MiraiKNovelsPlugin.prototype.cleanTitle = function (title) {
+        return (this.decode(title)
+            .replace(SITE_NAME_SUFFIX, '')
+            .replace(TITLE_SUFFIX, '')
+            .trim() || title);
+    };
+    MiraiKNovelsPlugin.prototype.toPath = function (url) {
+        return new URL(url, this.site).pathname;
+    };
+    /**
+     * Chapter links are normalised to `/capitulo-online/<slug>/`: some lists
+     * carry tracking parameters, a missing or doubled trailing slash or a
+     * mistyped folder ("/capitulo.../slug").
+     */
+    MiraiKNovelsPlugin.prototype.chapterPath = function (href) {
+        if (!href)
+            return undefined;
+        var url;
+        try {
+            url = new URL(href, this.site);
+        }
+        catch (_a) {
+            return undefined;
+        }
+        if (url.origin !== this.site)
+            return undefined;
+        var segments = url.pathname.split('/').filter(Boolean);
+        return segments.length > 1 && segments[0].startsWith('capitulo')
+            ? "/".concat(READABLE_MARKER, "/").concat(segments[segments.length - 1], "/")
+            : undefined;
+    };
+    MiraiKNovelsPlugin.prototype.toNovelItems = function (posts) {
+        var _this = this;
+        return posts.map(function (post) {
+            var _a, _b, _c, _d, _e;
+            var media = (_b = (_a = post._embedded) === null || _a === void 0 ? void 0 : _a['wp:featuredmedia']) === null || _b === void 0 ? void 0 : _b[0];
+            return {
+                name: _this.cleanTitle(post.title.rendered),
+                path: _this.toPath(post.link),
+                cover: ((_e = (_d = (_c = media === null || media === void 0 ? void 0 : media.media_details) === null || _c === void 0 ? void 0 : _c.sizes) === null || _d === void 0 ? void 0 : _d.medium) === null || _e === void 0 ? void 0 : _e.source_url) || (media === null || media === void 0 ? void 0 : media.source_url),
+            };
+        });
+    };
+    /** Lists novel posts that have chapters on the site (WordPress REST API). */
+    MiraiKNovelsPlugin.prototype.listNovels = function (query) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site, "/wp-json/wp/v2/posts?").concat(query, "&_embed=wp:featuredmedia&_fields=id,link,title,_links,_embedded"))];
+                    case 1:
+                        response = _a.sent();
+                        // WordPress answers 400 for a page number past the last one.
+                        if (response.status === 400)
+                            return [2 /*return*/, []];
+                        if (!response.ok) {
+                            throw new Error("MiraiK Novels: HTTP ".concat(response.status, "."));
+                        }
+                        return [2 /*return*/, response.json()];
+                }
+            });
+        });
+    };
+    MiraiKNovelsPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var type, order, categories, orderby, direction, posts;
+            var _c, _d;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0:
+                        type = (_c = filters === null || filters === void 0 ? void 0 : filters.type) === null || _c === void 0 ? void 0 : _c.value;
+                        order = showLatestNovels ? 'modified' : (_d = filters === null || filters === void 0 ? void 0 : filters.order) === null || _d === void 0 ? void 0 : _d.value;
+                        categories = type && type !== 'all'
+                            ? type
+                            : "".concat(CATEGORY_LIGHT_NOVEL, ",").concat(CATEGORY_WEB_NOVEL);
+                        orderby = order || 'modified';
+                        direction = orderby === 'title' ? 'asc' : 'desc';
+                        return [4 /*yield*/, this.listNovels("categories=".concat(categories, "&search=").concat(READABLE_MARKER, "&per_page=").concat(PAGE_SIZE, "&page=").concat(pageNo, "&orderby=").concat(orderby, "&order=").concat(direction))];
+                    case 1:
+                        posts = _e.sent();
+                        return [2 /*return*/, this.toNovelItems(posts)];
+                }
+            });
+        });
+    };
+    MiraiKNovelsPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, content, name, cover, modules, afterLabel, statusText, status, genres, synopsis, summary, details, detail, author, artist, chapters, seen, readingTabs, volumes;
+            var _this = this;
+            var _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.request(this.resolveUrl(novelPath))];
+                    case 1: return [4 /*yield*/, (_d.sent()).text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_d.sent()]);
+                        content = $('article .entry-content').first();
+                        name = this.cleanTitle($('meta[property="og:title"]').attr('content') || $('title').text()) || 'Sin título';
+                        cover = $('meta[property="og:image"]').attr('content') ||
+                            content.find('.et_pb_image_0 img').first().attr('data-src');
+                        modules = content.find('.et_pb_text_inner').toArray();
+                        afterLabel = function (label) {
+                            var index = modules.findIndex(function (el) {
+                                return label.test(_this.cleanText($(el).text()));
+                            });
+                            return index >= 0 ? $(modules[index + 1]) : undefined;
+                        };
+                        statusText = this.cleanText(((_b = afterLabel(/^Estado\s*:?\s*$/i)) === null || _b === void 0 ? void 0 : _b.text()) || '');
+                        status = novelStatus_1.NovelStatus.Unknown;
+                        if (/abandon|cancel|dropped/i.test(statusText)) {
+                            status = novelStatus_1.NovelStatus.Cancelled;
+                        }
+                        else if (/paus|hiato|hiatus/i.test(statusText)) {
+                            status = novelStatus_1.NovelStatus.OnHiatus;
+                        }
+                        else if (/finaliz|complet|terminad/i.test(statusText)) {
+                            status = novelStatus_1.NovelStatus.Completed;
+                        }
+                        else if (/progreso|curso/i.test(statusText)) {
+                            status = novelStatus_1.NovelStatus.Ongoing;
+                        }
+                        genres = (_c = afterLabel(/^G[ée]neros\s*:?\s*$/i)) === null || _c === void 0 ? void 0 : _c.find('a').map(function (_, a) { return _this.cleanText($(a).text()); }).get().filter(Boolean).join(', ');
+                        synopsis = afterLabel(/^Sin[óo]psis$/i);
+                        summary = synopsis
+                            ? synopsis
+                                .find('p, li')
+                                .map(function (_, el) { return _this.cleanText($(el).text()); })
+                                .get()
+                                .filter(Boolean)
+                                .join('\n\n') || this.cleanText(synopsis.text())
+                            : undefined;
+                        details = content
+                            .find('.et_pb_tab_content')
+                            .toArray()
+                            .map(function (el) {
+                            return ($(el).html() || '')
+                                .replace(/<\/p>|<br\s*\/?>/gi, '\n')
+                                .replace(/<[^>]+>/g, '');
+                        })
+                            .join('\n');
+                        detail = function (label) { var _a; return _this.decode(((_a = label.exec(details)) === null || _a === void 0 ? void 0 : _a[1]) || '') || undefined; };
+                        author = detail(/^\s*Autor(?:es)?\s*:\s*(.+)$/im);
+                        artist = detail(/^\s*Ilustrador(?:es)?\s*:\s*(.+)$/im);
+                        chapters = [];
+                        seen = new Set();
+                        readingTabs = content
+                            .find('.et_pb_tabs')
+                            .filter(function (_, el) { return $(el).find('a[href*="/capitulo"]').length > 0; })
+                            .first();
+                        volumes = readingTabs
+                            .find('.et_pb_tabs_controls li')
+                            .map(function (_, li) { return _this.cleanText($(li).text()); })
+                            .get();
+                        readingTabs.find('.et_pb_all_tabs > .et_pb_tab').each(function (index, pane) {
+                            $(pane)
+                                .find('a[href*="/capitulo"]')
+                                .each(function (_, link) {
+                                var path = _this.chapterPath($(link).attr('href'));
+                                if (!path || seen.has(path))
+                                    return;
+                                seen.add(path);
+                                var title = _this.cleanText($(link).text()) ||
+                                    decodeURIComponent(path.split('/').filter(Boolean).pop() || '');
+                                var volume = volumes.length > 1 ? volumes[index] : '';
+                                chapters.push({
+                                    name: volume ? "".concat(volume, " - ").concat(title) : title,
+                                    path: path,
+                                });
+                            });
+                        });
+                        if (!chapters.length) {
+                            throw new Error('MiraiK Novels: esta novela no tiene capítulos para leer en línea (el sitio solo ofrece descargas o enlaces externos).');
+                        }
+                        return [2 /*return*/, {
+                                path: novelPath,
+                                name: name,
+                                cover: cover,
+                                author: author,
+                                artist: artist,
+                                genres: genres || undefined,
+                                status: status,
+                                summary: summary,
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    MiraiKNovelsPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, section, modules, body, chapter, root, _i, body_1, el, html;
+            var _this = this;
+            var _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.request(this.resolveUrl(chapterPath))];
+                    case 1: return [4 /*yield*/, (_c.sent()).text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_c.sent()]);
+                        section = $('article .entry-content .et_pb_section').first();
+                        modules = section.find('.et_pb_text_inner').toArray();
+                        body = modules.length > 1 ? modules.slice(1) : modules;
+                        chapter = (0, cheerio_1.load)('<div></div>');
+                        root = chapter('div');
+                        for (_i = 0, body_1 = body; _i < body_1.length; _i++) {
+                            el = body_1[_i];
+                            root.append($(el).clone());
+                        }
+                        root.find('script, style, noscript, iframe, form').remove();
+                        root.find('img').each(function (_, img) {
+                            var image = chapter(img);
+                            var lazy = image.attr('data-src');
+                            if (lazy)
+                                image.attr('src', lazy);
+                            // Use the original upload instead of the generated "-201x300" thumbnail.
+                            var src = image.attr('src');
+                            if (src && /^https?:/.test(src)) {
+                                image.attr('src', src.replace(/-\d+x\d+(\.\w+)$/, '$1'));
+                            }
+                        });
+                        // Footnote markers link to anchors that do not exist in the app: unwrap
+                        // the links but keep their contents (text, formatting and linked images).
+                        root.find('a').each(function (_, link) {
+                            chapter(link).replaceWith(chapter(link).contents());
+                        });
+                        root.find('*').each(function (_, el) {
+                            var element = chapter(el);
+                            var keep = element.is('img') ? ['src', 'alt'] : [];
+                            for (var _i = 0, _a = Object.keys(el.attribs || {}); _i < _a.length; _i++) {
+                                var attr = _a[_i];
+                                if (!keep.includes(attr))
+                                    element.removeAttr(attr);
+                            }
+                        });
+                        root.find('p').each(function (_, p) {
+                            var paragraph = chapter(p);
+                            if (!_this.cleanText(paragraph.text()) && !paragraph.find('img').length) {
+                                paragraph.remove();
+                            }
+                        });
+                        html = ((_b = root.html()) === null || _b === void 0 ? void 0 : _b.trim()) || '';
+                        if (this.cleanText((0, cheerio_1.load)(html).text()).length < 100) {
+                            throw new Error('MiraiK Novels: no se encontró el texto del capítulo.');
+                        }
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    MiraiKNovelsPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var term, categories, found, readable, posts, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        term = searchTerm.trim();
+                        if (!term)
+                            return [2 /*return*/, []];
+                        categories = "".concat(CATEGORY_LIGHT_NOVEL, ",").concat(CATEGORY_WEB_NOVEL);
+                        return [4 /*yield*/, this.listNovels("categories=".concat(categories, "&search=").concat(encodeURIComponent(term), "&per_page=").concat(SEARCH_PAGE_SIZE, "&page=").concat(pageNo))];
+                    case 1:
+                        found = _b.sent();
+                        _b.label = 2;
+                    case 2:
+                        _b.trys.push([2, 4, , 5]);
+                        return [4 /*yield*/, this.listNovels("categories=".concat(categories, "&search=").concat(READABLE_MARKER, "&per_page=").concat(SEARCH_PAGE_SIZE))];
+                    case 3:
+                        posts = _b.sent();
+                        readable = new Set(posts.map(function (post) { return post.link; }));
+                        return [3 /*break*/, 5];
+                    case 4:
+                        _a = _b.sent();
+                        readable = undefined;
+                        return [3 /*break*/, 5];
+                    case 5: return [2 /*return*/, this.toNovelItems(readable ? found.filter(function (post) { return readable.has(post.link); }) : found)];
+                }
+            });
+        });
+    };
+    return MiraiKNovelsPlugin;
+}());
+exports.default = new MiraiKNovelsPlugin();

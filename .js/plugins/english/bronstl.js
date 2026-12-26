@@ -1,1 +1,220 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(o,i){function s(t){try{c(n.next(t))}catch(t){i(t)}}function a(t){try{c(n.throw(t))}catch(t){i(t)}}function c(t){var e;t.done?o(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(s,a)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},s=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return s.next=a(0),s.throw=a(1),s.return=a(2),"function"==typeof Symbol&&(s[Symbol.iterator]=function(){return this}),s;function a(a){return function(c){return function(a){if(r)throw new TypeError("Generator is already executing.");for(;s&&(s=0,a[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&a[0]?n.return:a[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,a[1])).done)return o;switch(n=0,o&&(a=[2&a[0],o.value]),a[0]){case 0:case 1:o=a;break;case 4:return i.label++,{value:a[1],done:!1};case 5:i.label++,n=a[1],a=[0];continue;case 7:a=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==a[0]&&2!==a[0])){i=0;continue}if(3===a[0]&&(!o||a[1]>o[0]&&a[1]<o[3])){i.label=a[1];break}if(6===a[0]&&i.label<o[1]){i.label=o[1],o=a;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(a);break}o[2]&&i.ops.pop(),i.trys.pop();continue}a=e.call(t,i)}catch(t){a=[6,t],n=0}finally{r=o=0}if(5&a[0])throw a[1];return{value:a[0]?a[1]:void 0,done:!0}}([a,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),n=require("cheerio"),o=require("@libs/novelStatus"),i=function(){function i(){this.id="bronstl",this.name="BronsTL",this.icon="src/en/bronstl/icon.png",this.site="https://bronstl.com",this.version="1.0.1",this.headers={Accept:"application/json",Referer:"https://bronstl.com/","X-Requested-With":"XMLHttpRequest"}}return i.prototype.api=function(n){return t(this,void 0,void 0,(function(){var t,o;return e(this,(function(e){switch(e.label){case 0:return t=n.startsWith("http")?n:this.site+"/api/"+n,[4,(0,r.fetchApi)(t,{headers:this.headers})];case 1:if(!(o=e.sent()).ok)throw new Error("Could not reach site ("+o.status+") try to open in webview.");return[4,o.json()];case 2:return[2,e.sent()]}}))}))},i.prototype.fetchAll=function(r){return t(this,void 0,void 0,(function(){var t,n,o,i;return e(this,(function(e){switch(e.label){case 0:t=[],n=r,o=0,e.label=1;case 1:return n&&o++<100?[4,this.api(n)]:[3,3];case 2:return i=e.sent(),t.push.apply(t,i.data),n=i.next_page_url,[3,1];case 3:return[2,t]}}))}))},i.prototype.toItem=function(t){return{name:t.title,path:"books/"+t.slug,cover:t.cover_image}},i.prototype.popularNovels=function(r){return t(this,void 0,void 0,(function(){var t=this;return e(this,(function(e){switch(e.label){case 0:return r>1?[2,[]]:[4,this.fetchAll("books")];case 1:return[2,e.sent().map((function(e){return t.toItem(e)}))]}}))}))},i.prototype.searchNovels=function(r,n){return t(this,void 0,void 0,(function(){var t,o=this;return e(this,(function(e){switch(e.label){case 0:return n>1?[2,[]]:(t=r.toLowerCase().trim(),[4,this.fetchAll("books")]);case 1:return[2,e.sent().filter((function(e){return e.title.toLowerCase().includes(t)||(e.author||"").toLowerCase().includes(t)})).map((function(t){return o.toItem(t)}))]}}))}))},i.prototype.parseNovel=function(r){return t(this,void 0,void 0,(function(){var t,n,i,s,a;return e(this,(function(e){switch(e.label){case 0:return t=r.replace(/^\/?books\//,""),[4,this.api("books/"+t)];case 1:switch(n=e.sent(),i=o.NovelStatus.Unknown,null===(a=n.status)||void 0===a?void 0:a.name){case"ongoing":i=o.NovelStatus.Ongoing;break;case"finished":i=o.NovelStatus.Completed;break;case"dropped":i=o.NovelStatus.Cancelled}return[4,this.fetchAll("books/"+t+"/chapters")];case 2:return s=e.sent().sort((function(t,e){return t.chapter_weight-e.chapter_weight})).map((function(e,r){return{name:e.chapter_title,path:"books/"+t+"/chapters/"+e.chapter_slug,releaseTime:e.created_at,chapterNumber:r+1}})),[2,{path:r,name:n.title,cover:n.cover_image,author:n.author||void 0,artist:n.illustrator||void 0,summary:n.description||void 0,genres:(n.tags||[]).map((function(t){return t.name})).filter(Boolean).join(", "),status:i,chapters:s}]}}))}))},i.prototype.parseChapter=function(r){return t(this,void 0,void 0,(function(){var t,o,i=this;return e(this,(function(e){switch(e.label){case 0:return[4,this.api(r.replace(/^\//,""))];case 1:return t=e.sent(),(o=(0,n.load)(t.body||""))("img").each((function(t,e){var r=o(e).attr("src");r&&r.startsWith("/")&&o(e).attr("src",i.site+r)})),[2,o("body").html()||""]}}))}))},i.prototype.resolveUrl=function(t){return this.site+"/"+t.replace(/^\//,"")},i}();exports.default=new i;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+var novelStatus_1 = require("@libs/novelStatus");
+var BronsTLPlugin = /** @class */ (function () {
+    function BronsTLPlugin() {
+        this.id = 'bronstl';
+        this.name = 'BronsTL';
+        this.icon = 'src/en/bronstl/icon.png';
+        this.site = 'https://bronstl.com';
+        this.version = '1.0.1';
+        this.headers = {
+            'Accept': 'application/json',
+            'Referer': 'https://bronstl.com/',
+            'X-Requested-With': 'XMLHttpRequest',
+        };
+    }
+    BronsTLPlugin.prototype.api = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, r;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        url = path.startsWith('http') ? path : this.site + '/api/' + path;
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url, { headers: this.headers })];
+                    case 1:
+                        r = _a.sent();
+                        if (!r.ok) {
+                            throw new Error('Could not reach site (' + r.status + ') try to open in webview.');
+                        }
+                        return [4 /*yield*/, r.json()];
+                    case 2: return [2 /*return*/, (_a.sent())];
+                }
+            });
+        });
+    };
+    BronsTLPlugin.prototype.fetchAll = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var items, next, guard, page;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        items = [];
+                        next = path;
+                        guard = 0;
+                        _a.label = 1;
+                    case 1:
+                        if (!(next && guard++ < 100)) return [3 /*break*/, 3];
+                        return [4 /*yield*/, this.api(next)];
+                    case 2:
+                        page = _a.sent();
+                        items.push.apply(items, page.data);
+                        next = page.next_page_url;
+                        return [3 /*break*/, 1];
+                    case 3: return [2 /*return*/, items];
+                }
+            });
+        });
+    };
+    BronsTLPlugin.prototype.toItem = function (book) {
+        return {
+            name: book.title,
+            path: 'books/' + book.slug,
+            cover: book.cover_image,
+        };
+    };
+    BronsTLPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var books;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.fetchAll('books')];
+                    case 1:
+                        books = _a.sent();
+                        return [2 /*return*/, books.map(function (b) { return _this.toItem(b); })];
+                }
+            });
+        });
+    };
+    BronsTLPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var term, books;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        term = searchTerm.toLowerCase().trim();
+                        return [4 /*yield*/, this.fetchAll('books')];
+                    case 1:
+                        books = _a.sent();
+                        return [2 /*return*/, books
+                                .filter(function (b) {
+                                return b.title.toLowerCase().includes(term) ||
+                                    (b.author || '').toLowerCase().includes(term);
+                            })
+                                .map(function (b) { return _this.toItem(b); })];
+                }
+            });
+        });
+    };
+    BronsTLPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var slug, book, status, chapters;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        slug = novelPath.replace(/^\/?books\//, '');
+                        return [4 /*yield*/, this.api('books/' + slug)];
+                    case 1:
+                        book = _b.sent();
+                        status = novelStatus_1.NovelStatus.Unknown;
+                        switch ((_a = book.status) === null || _a === void 0 ? void 0 : _a.name) {
+                            case 'ongoing':
+                                status = novelStatus_1.NovelStatus.Ongoing;
+                                break;
+                            case 'finished':
+                                status = novelStatus_1.NovelStatus.Completed;
+                                break;
+                            case 'dropped':
+                                status = novelStatus_1.NovelStatus.Cancelled;
+                                break;
+                        }
+                        return [4 /*yield*/, this.fetchAll('books/' + slug + '/chapters')];
+                    case 2:
+                        chapters = (_b.sent())
+                            .sort(function (a, b) { return a.chapter_weight - b.chapter_weight; })
+                            .map(function (c, i) { return ({
+                            name: c.chapter_title,
+                            path: 'books/' + slug + '/chapters/' + c.chapter_slug,
+                            releaseTime: c.created_at,
+                            chapterNumber: i + 1,
+                        }); });
+                        return [2 /*return*/, {
+                                path: novelPath,
+                                name: book.title,
+                                cover: book.cover_image,
+                                author: book.author || undefined,
+                                artist: book.illustrator || undefined,
+                                summary: book.description || undefined,
+                                genres: (book.tags || [])
+                                    .map(function (t) { return t.name; })
+                                    .filter(Boolean)
+                                    .join(', '),
+                                status: status,
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    BronsTLPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var chapter, $;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.api(chapterPath.replace(/^\//, ''))];
+                    case 1:
+                        chapter = _a.sent();
+                        $ = (0, cheerio_1.load)(chapter.body || '');
+                        $('img').each(function (_, el) {
+                            var src = $(el).attr('src');
+                            if (src && src.startsWith('/'))
+                                $(el).attr('src', _this.site + src);
+                        });
+                        return [2 /*return*/, $('body').html() || ''];
+                }
+            });
+        });
+    };
+    BronsTLPlugin.prototype.resolveUrl = function (path) {
+        return this.site + '/' + path.replace(/^\//, '');
+    };
+    return BronsTLPlugin;
+}());
+exports.default = new BronsTLPlugin();

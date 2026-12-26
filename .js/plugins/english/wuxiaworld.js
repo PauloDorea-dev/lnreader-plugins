@@ -1,1 +1,644 @@
-var e=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(i,o){function f(e){try{a(n.next(e))}catch(e){o(e)}}function s(e){try{a(n.throw(e))}catch(e){o(e)}}function a(e){var t;e.done?i(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(f,s)}a((n=n.apply(e,t||[])).next())}))},t=this&&this.__generator||function(e,t){var r,n,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},f=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return f.next=s(0),f.throw=s(1),f.return=s(2),"function"==typeof Symbol&&(f[Symbol.iterator]=function(){return this}),f;function s(s){return function(a){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;f&&(f=0,s[0]&&(o=0)),o;)try{if(r=1,n&&(i=2&s[0]?n.return:s[0]?n.throw||((i=n.return)&&i.call(n),0):n.next)&&!(i=i.call(n,s[1])).done)return i;switch(n=0,i&&(s=[2&s[0],i.value]),s[0]){case 0:case 1:i=s;break;case 4:return o.label++,{value:s[1],done:!1};case 5:o.label++,n=s[1],s=[0];continue;case 7:s=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==s[0]&&2!==s[0])){o=0;continue}if(3===s[0]&&(!i||s[1]>i[0]&&s[1]<i[3])){o.label=s[1];break}if(6===s[0]&&o.label<i[1]){o.label=i[1],i=s;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(s);break}i[2]&&o.ops.pop(),o.trys.pop();continue}s=t.call(e,o)}catch(e){s=[6,e],n=0}finally{r=i=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,a])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r,n=require("cheerio"),i=require("@libs/fetch"),o=require("@libs/novelStatus");!function(e){e[e.Finished=0]="Finished",e[e.Active=1]="Active",e[e.Hiatus=2]="Hiatus",e[e.All=-1]="All"}(r||(r={}));var f=function(e){for(var t=0,r=1;e.offset<e.buffer.length;){var n=e.buffer[e.offset++];if(t+=(127&n)*r,n<128)return t;if((r*=128)>9007199254740992)return-1}return t},s=function(e){var t=f(e);return{field:Math.floor(t/8),wireType:t%8}},a=function(e,t){var r=e.buffer.subarray(e.offset,e.offset+t);return e.offset+=t,r},u=function(e){return{buffer:a(e,f(e)),offset:0}},l=function(e){var t=e.buffer[e.offset]|e.buffer[e.offset+1]<<8|e.buffer[e.offset+2]<<16|e.buffer[e.offset+3]<<24;return e.offset+=4,t},c=function(e,t){switch(t){case 0:return f(e),!0;case 1:return e.offset+=8,!0;case 2:return a(e,f(e)),!0;case 5:return e.offset+=4,!0;default:return!1}},h=function(e){for(var t="",r=0;r<e.length;){var n=e[r++];if(n<128)t+=String.fromCharCode(n);else if(n<224)t+=String.fromCharCode((31&n)<<6|63&e[r++]);else if(n<240){var i=e[r++],o=e[r++];t+=String.fromCharCode((15&n)<<12|(63&i)<<6|63&o)}else{var f=((7&n)<<18|(63&(i=e[r++]))<<12|(63&(o=e[r++]))<<6|63&e[r++])-65536;t+=String.fromCharCode(55296+(f>>10),56320+(1023&f))}}return t},p=function(e,t){for(var r=t;r>=128;)e.push(127&r|128),r=Math.floor(r/128);e.push(r)},v=function(e,t,r){return p(e,8*t+r)},d=function(e,t){for(var r=0,n=t;r<n.length;r++){var i=n[r];e.push(i)}},b=function(e,t,r){var n=function(e){for(var t=[],r=0;r<e.length;r++){var n=e.charCodeAt(r);if(n<128)t.push(n);else if(n<2048)t.push(192|n>>6,128|63&n);else if(n>=55296&&n<=56319){var i=e.charCodeAt(r+1);r++;var o=65536+(n-55296<<10)+(i-56320)&262143;t.push(240|o>>18,128|o>>12&63,128|o>>6&63,128|63&o)}else t.push(224|n>>12,128|n>>6&63,128|63&n)}return t}(r);v(e,t,2),p(e,n.length),d(e,n)},w=function(e,t,r){v(e,t,2),p(e,r.length),d(e,r)},y=function(e){var t=[];return b(t,2,e),t},g=function(e,t){var r=[];b(r,1,e),b(r,2,t);var n=[];w(n,2,r);var i=[];return w(i,1,n),i},m=function(e){for(var t="";e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(1===n&&2===i)t=h(a(e,f(e)));else if(!c(e,i))break}return t},C=function(e){for(var t={units:0,nanos:0};e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(1===n&&0===i)t.units=f(e);else if(2===n&&5===i)t.nanos=l(e);else if(!c(e,i))break}return t},k=function(e){for(var t={seconds:0,nanos:0};e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(1===n&&0===i)t.seconds=f(e);else if(2===n&&0===i)t.nanos=f(e);else if(!c(e,i))break}return t},x=function(e){for(var t=!1;e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(1===n&&0===i)t=0!==f(e);else if(!c(e,i))break}return t},S=function(e){for(var t={};e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(1===n&&2===i)t.isChapterUnlocked=x(u(e));else if(1===n&&0===i)t.isChapterUnlocked=0!==f(e);else if(!c(e,i))break}return t},A=function(e){for(var t={name:"",slug:"",offset:0};e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(2===n&&2===i)t.name=h(a(e,f(e)));else if(3===n&&2===i)t.slug=h(a(e,f(e)));else if(4===n&&2===i)t.number=C(u(e));else if(5===n&&2===i)t.content=m(u(e));else if(16===n&&2===i)t.relatedUserInfo=S(u(e));else if(17===n&&0===i)t.offset=f(e);else if(18===n&&2===i)t.publishedAt=k(u(e));else if(!c(e,i))break}return t},T=function(e){for(var t={title:"",chapterList:[]};e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(2===n&&2===i)t.title=h(a(e,f(e)));else if(6===n&&2===i)t.chapterList.push(A(u(e)));else if(!c(e,i))break}return t},N=function(e){for(var t;e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(3===n&&2===i)t=C(u(e));else if(!c(e,i))break}return t},U=function(e){for(var t={genres:[]};e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(1===n&&0===i)t.id=f(e);else if(2===n&&2===i)t.name=h(a(e,f(e)));else if(3===n&&2===i)t.slug=h(a(e,f(e)));else if(4===n&&0===i)t.status=f(e);else if(8===n&&2===i)t.description=m(u(e));else if(9===n&&2===i)t.synopsis=m(u(e));else if(10===n&&2===i)t.coverUrl=m(u(e));else if(13===n&&2===i)t.authorName=m(u(e));else if(14===n&&2===i)t.maxFreeChapter=N(u(e));else if(16===n&&2===i)t.genres.push(h(a(e,f(e))));else if(!c(e,i))break}return t},F=function(){function f(){this.id="wuxiaworld",this.name="Wuxia World",this.icon="src/en/wuxiaworld/icon.png",this.site="https://www.wuxiaworld.com/",this.apiSite="https://api2.wuxiaworld.com/wuxiaworld.api.v2.",this.version="0.6.0"}return f.prototype.parseNovels=function(e){var t=[];return e.items.map((function(e){var r=e.name,n=e.coverUrl,i="novel/".concat(e.slug,"/");t.push({name:r,cover:n,path:i})})),t},f.prototype.popularNovels=function(){return e(this,void 0,void 0,(function(){var e,r;return t(this,(function(t){switch(t.label){case 0:return e="".concat(this.site,"api/novels"),[4,(0,i.fetchApi)(e)];case 1:return[4,t.sent().json()];case 2:return r=t.sent(),[2,this.parseNovels(r)]}}))}))},f.prototype.searchNovels=function(r){return e(this,void 0,void 0,(function(){var e,n;return t(this,(function(t){switch(t.label){case 0:return e=this.site+"api/novels/search?query="+encodeURIComponent(r),[4,(0,i.fetchApi)(e)];case 1:return[4,t.sent().json()];case 2:return n=t.sent(),[2,this.parseNovels(n)]}}))}))},f.prototype.fetchProtoFrame=function(r,n){return e(this,void 0,void 0,(function(){var e,o,f,s,a,u;return t(this,(function(t){switch(t.label){case 0:return e=new Uint8Array(5+r.length),o=r.length,e[1]=255&Math.floor(o/16777216),e[2]=255&Math.floor(o/65536),e[3]=255&Math.floor(o/256),e[4]=255&o,e.set(r,5),[4,(0,i.fetchApi)(n,{method:"POST",headers:{"Content-Type":"application/grpc-web+proto"},body:e})];case 1:return(f=t.sent()).ok?(a=Uint8Array.bind,[4,f.arrayBuffer()]):[2,null];case 2:return(s=new(a.apply(Uint8Array,[void 0,t.sent()]))).length<5?[2,null]:(u=16777216*s[1]+65536*s[2]+256*s[3]+s[4],0!==s[0]||u+5>s.length?[2,null]:[2,{buffer:s.subarray(5,5+u),offset:0}])}}))}))},f.prototype.parseNovel=function(i){return e(this,void 0,void 0,(function(){var e,f,a,l,h,d,b,w,g;return t(this,(function(t){switch(t.label){case 0:return e=i.split("/")[1],[4,this.fetchProtoFrame(y(e),this.apiSite+"Novels/GetNovel")];case 1:switch(f=t.sent(),a=f?function(e){for(var t=null;e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(1===n&&2===i)t=U(u(e));else if(!c(e,i))break}return t}(f):null,l={path:i,name:(null==a?void 0:a.name)||"Untitled",cover:null==a?void 0:a.coverUrl,summary:(0,n.load)(((null==a?void 0:a.description)||"")+"\n\n"+((null==a?void 0:a.synopsis)||"")).text(),author:null==a?void 0:a.authorName,genres:null==a?void 0:a.genres.join(","),chapters:[]},null==a?void 0:a.status){case r.Active:l.status=o.NovelStatus.Ongoing;break;case r.Hiatus:l.status=o.NovelStatus.OnHiatus;break;case r.All:l.status=o.NovelStatus.Unknown;break;default:l.status=o.NovelStatus.Completed}return void 0!==(null==a?void 0:a.id)?[3,2]:(d=null,[3,4]);case 2:return[4,this.fetchProtoFrame((m=a.id,C=[],v(C,1,0),p(C,m),C),this.apiSite+"Chapters/GetChapterList")];case 3:d=t.sent(),t.label=4;case 4:return b=(h=d)?function(e){for(var t=[];e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(1===n&&2===i)t.push(T(u(e)));else if(!c(e,i))break}return t}(h):[],w=((null==a?void 0:a.maxFreeChapter)?a.maxFreeChapter.units+a.maxFreeChapter.nanos/1e9:0)||50,g=b.flatMap((function(e){return e.chapterList.map((function(t){var r,n,o;return{page:e.title,name:t.name+(!1===(null===(r=t.relatedUserInfo)||void 0===r?void 0:r.isChapterUnlocked)||!t.relatedUserInfo&&t.number&&t.number.units+t.number.nanos/1e9>w?" 🔒":""),path:i+t.slug,chapterNumber:t.offset,releaseTime:new Date(1e3*((null===(n=t.publishedAt)||void 0===n?void 0:n.seconds)||0)+((null===(o=t.publishedAt)||void 0===o?void 0:o.nanos)||0)/1e6).toISOString()}}))})),l.chapters=g,[2,l]}var m,C}))}))},f.prototype.parseChapter=function(r){return e(this,void 0,void 0,(function(){var e,n,i;return t(this,(function(t){switch(t.label){case 0:return e=r.split("/"),[4,this.fetchProtoFrame(g(e[1],e[2]),this.apiSite+"Chapters/GetChapter")];case 1:return n=t.sent(),i=n?function(e){for(var t=null;e.offset<e.buffer.length;){var r=s(e),n=r.field,i=r.wireType;if(1===n&&2===i)t=A(u(e));else if(!c(e,i))break}return t}(n):null,[2,(null==i?void 0:i.content)||""]}}))}))},f}();exports.default=new F;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var NovelItem_Status;
+(function (NovelItem_Status) {
+    NovelItem_Status[NovelItem_Status["Finished"] = 0] = "Finished";
+    NovelItem_Status[NovelItem_Status["Active"] = 1] = "Active";
+    NovelItem_Status[NovelItem_Status["Hiatus"] = 2] = "Hiatus";
+    NovelItem_Status[NovelItem_Status["All"] = -1] = "All";
+})(NovelItem_Status || (NovelItem_Status = {}));
+/**
+ * WuxiaWorld only speaks gRPC-web (`api2.wuxiaworld.com`), so requests and
+ * responses are protobuf-encoded here instead of via `@libs/fetch`'s
+ * `fetchProto`. The app implementation of `fetchProto` reads the response with
+ * `FileReader.readAsDataURL` and cuts a fixed
+ * `data:application/octet-stream;base64,` prefix off the result, while React
+ * Native builds that prefix from the blob's own MIME type, which the app's
+ * fetch implementation takes from the response headers. WuxiaWorld answers
+ * with `application/grpc-web`, whose prefix is shorter, so the fixed slice
+ * swallows the first bytes of the message frame and protobufjs rejects the
+ * request with `illegal tag: field number 0` - the app then never resolves
+ * `parseNovel` and the novel screen loads forever. `Response.arrayBuffer()`
+ * returns the raw bytes and does not have that problem.
+ */
+var readVarint = function (reader) {
+    var value = 0;
+    var multiplier = 1;
+    while (reader.offset < reader.buffer.length) {
+        var byte = reader.buffer[reader.offset++];
+        value += (byte & 0x7f) * multiplier;
+        if (byte < 0x80)
+            return value;
+        multiplier *= 128;
+        // Wider varints (protobuf encodes negative values as uint64) exceed Number
+        // precision; -1 is the only negative value this API defines.
+        if (multiplier > 9007199254740992)
+            return -1;
+    }
+    return value;
+};
+var readFieldHeader = function (reader) {
+    var header = readVarint(reader);
+    return { field: Math.floor(header / 8), wireType: header % 8 };
+};
+var readBytes = function (reader, length) {
+    var bytes = reader.buffer.subarray(reader.offset, reader.offset + length);
+    reader.offset += length;
+    return bytes;
+};
+var readNested = function (reader) { return ({
+    buffer: readBytes(reader, readVarint(reader)),
+    offset: 0,
+}); };
+var readSfixed32 = function (reader) {
+    var value = reader.buffer[reader.offset] |
+        (reader.buffer[reader.offset + 1] << 8) |
+        (reader.buffer[reader.offset + 2] << 16) |
+        (reader.buffer[reader.offset + 3] << 24);
+    reader.offset += 4;
+    return value;
+};
+var skipField = function (reader, wireType) {
+    switch (wireType) {
+        case 0:
+            readVarint(reader);
+            return true;
+        case 1:
+            reader.offset += 8;
+            return true;
+        case 2:
+            readBytes(reader, readVarint(reader));
+            return true;
+        case 5:
+            reader.offset += 4;
+            return true;
+        default:
+            return false;
+    }
+};
+var decodeUtf8 = function (bytes) {
+    var text = '';
+    var index = 0;
+    while (index < bytes.length) {
+        var first = bytes[index++];
+        if (first < 0x80) {
+            text += String.fromCharCode(first);
+        }
+        else if (first < 0xe0) {
+            text += String.fromCharCode(((first & 0x1f) << 6) | (bytes[index++] & 0x3f));
+        }
+        else if (first < 0xf0) {
+            var second = bytes[index++];
+            var third = bytes[index++];
+            text += String.fromCharCode(((first & 0x0f) << 12) | ((second & 0x3f) << 6) | (third & 0x3f));
+        }
+        else {
+            var second = bytes[index++];
+            var third = bytes[index++];
+            var fourth = bytes[index++];
+            var surrogate = (((first & 0x07) << 18) |
+                ((second & 0x3f) << 12) |
+                ((third & 0x3f) << 6) |
+                (fourth & 0x3f)) -
+                0x10000;
+            text += String.fromCharCode(0xd800 + (surrogate >> 10), 0xdc00 + (surrogate & 0x3ff));
+        }
+    }
+    return text;
+};
+var encodeUtf8 = function (text) {
+    var bytes = [];
+    for (var index = 0; index < text.length; index++) {
+        var code = text.charCodeAt(index);
+        if (code < 0x80) {
+            bytes.push(code);
+        }
+        else if (code < 0x800) {
+            bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+        }
+        else if (code >= 0xd800 && code <= 0xdbff) {
+            var pair = text.charCodeAt(index + 1);
+            index++;
+            var codePoint = (0x10000 + ((code - 0xd800) << 10) + (pair - 0xdc00)) & 0x3ffff;
+            bytes.push(0xf0 | (codePoint >> 18), 0x80 | ((codePoint >> 12) & 0x3f), 0x80 | ((codePoint >> 6) & 0x3f), 0x80 | (codePoint & 0x3f));
+        }
+        else {
+            bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+        }
+    }
+    return bytes;
+};
+var writeVarint = function (bytes, value) {
+    var remaining = value;
+    while (remaining >= 128) {
+        bytes.push((remaining & 0x7f) | 0x80);
+        remaining = Math.floor(remaining / 128);
+    }
+    bytes.push(remaining);
+};
+var writeTag = function (bytes, field, wireType) {
+    return writeVarint(bytes, field * 8 + wireType);
+};
+var writeBytes = function (bytes, payload) {
+    for (var _i = 0, payload_1 = payload; _i < payload_1.length; _i++) {
+        var byte = payload_1[_i];
+        bytes.push(byte);
+    }
+};
+var writeStringField = function (bytes, field, text) {
+    var payload = encodeUtf8(text);
+    writeTag(bytes, field, 2);
+    writeVarint(bytes, payload.length);
+    writeBytes(bytes, payload);
+};
+var writeMessageField = function (bytes, field, payload) {
+    writeTag(bytes, field, 2);
+    writeVarint(bytes, payload.length);
+    writeBytes(bytes, payload);
+};
+/**
+ * `GetNovelRequest` selects a novel by slug (field 2 of its `selector` oneof).
+ */
+var encodeGetNovelRequest = function (slug) {
+    var request = [];
+    writeStringField(request, 2, slug);
+    return request;
+};
+/**
+ * `GetChapterListRequest.novelId` is field 1.
+ */
+var encodeGetChapterListRequest = function (novelId) {
+    var request = [];
+    writeTag(request, 1, 0);
+    writeVarint(request, novelId);
+    return request;
+};
+/**
+ * `GetChapterRequest.chapterProperty` (field 1) holds a
+ * `GetChapterByProperty.slugs` (field 2) of `{ novelSlug, chapterSlug }`.
+ */
+var encodeGetChapterRequest = function (novelSlug, chapterSlug) {
+    var slugs = [];
+    writeStringField(slugs, 1, novelSlug);
+    writeStringField(slugs, 2, chapterSlug);
+    var property = [];
+    writeMessageField(property, 2, slugs);
+    var request = [];
+    writeMessageField(request, 1, property);
+    return request;
+};
+var decodeStringValue = function (reader) {
+    var text = '';
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 1 && wireType === 2) {
+            text = decodeUtf8(readBytes(reader, readVarint(reader)));
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return text;
+};
+var decodeDecimalValue = function (reader) {
+    var value = { units: 0, nanos: 0 };
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 1 && wireType === 0) {
+            value.units = readVarint(reader);
+        }
+        else if (field === 2 && wireType === 5) {
+            value.nanos = readSfixed32(reader);
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return value;
+};
+var decodeTimestamp = function (reader) {
+    var value = { seconds: 0, nanos: 0 };
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 1 && wireType === 0) {
+            value.seconds = readVarint(reader);
+        }
+        else if (field === 2 && wireType === 0) {
+            value.nanos = readVarint(reader);
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return value;
+};
+/**
+ * `google.protobuf.BoolValue` is a nested message, not a bare varint: an
+ * absent wrapper and a wrapper holding `false` both decode to `false`, which
+ * is what keeps the locked-chapter warning for explicitly locked chapters.
+ */
+var decodeBoolValue = function (reader) {
+    var value = false;
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 1 && wireType === 0) {
+            value = readVarint(reader) !== 0;
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return value;
+};
+var decodeRelatedChapterUserInfo = function (reader) {
+    var info = {};
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 1 && wireType === 2) {
+            info.isChapterUnlocked = decodeBoolValue(readNested(reader));
+        }
+        else if (field === 1 && wireType === 0) {
+            info.isChapterUnlocked = readVarint(reader) !== 0;
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return info;
+};
+var decodeChapterItem = function (reader) {
+    var item = { name: '', slug: '', offset: 0 };
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 2 && wireType === 2) {
+            item.name = decodeUtf8(readBytes(reader, readVarint(reader)));
+        }
+        else if (field === 3 && wireType === 2) {
+            item.slug = decodeUtf8(readBytes(reader, readVarint(reader)));
+        }
+        else if (field === 4 && wireType === 2) {
+            item.number = decodeDecimalValue(readNested(reader));
+        }
+        else if (field === 5 && wireType === 2) {
+            item.content = decodeStringValue(readNested(reader));
+        }
+        else if (field === 16 && wireType === 2) {
+            item.relatedUserInfo = decodeRelatedChapterUserInfo(readNested(reader));
+        }
+        else if (field === 17 && wireType === 0) {
+            item.offset = readVarint(reader);
+        }
+        else if (field === 18 && wireType === 2) {
+            item.publishedAt = decodeTimestamp(readNested(reader));
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return item;
+};
+var decodeChapterGroupItem = function (reader) {
+    var group = { title: '', chapterList: [] };
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 2 && wireType === 2) {
+            group.title = decodeUtf8(readBytes(reader, readVarint(reader)));
+        }
+        else if (field === 6 && wireType === 2) {
+            group.chapterList.push(decodeChapterItem(readNested(reader)));
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return group;
+};
+var decodeChapterListResponse = function (reader) {
+    var groups = [];
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 1 && wireType === 2) {
+            groups.push(decodeChapterGroupItem(readNested(reader)));
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return groups;
+};
+var readNovelKarmaInfo = function (reader) {
+    var maxFreeChapter;
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 3 && wireType === 2) {
+            maxFreeChapter = decodeDecimalValue(readNested(reader));
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return maxFreeChapter;
+};
+var decodeNovelItem = function (reader) {
+    var item = { genres: [] };
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 1 && wireType === 0) {
+            item.id = readVarint(reader);
+        }
+        else if (field === 2 && wireType === 2) {
+            item.name = decodeUtf8(readBytes(reader, readVarint(reader)));
+        }
+        else if (field === 3 && wireType === 2) {
+            item.slug = decodeUtf8(readBytes(reader, readVarint(reader)));
+        }
+        else if (field === 4 && wireType === 0) {
+            item.status = readVarint(reader);
+        }
+        else if (field === 8 && wireType === 2) {
+            item.description = decodeStringValue(readNested(reader));
+        }
+        else if (field === 9 && wireType === 2) {
+            item.synopsis = decodeStringValue(readNested(reader));
+        }
+        else if (field === 10 && wireType === 2) {
+            item.coverUrl = decodeStringValue(readNested(reader));
+        }
+        else if (field === 13 && wireType === 2) {
+            item.authorName = decodeStringValue(readNested(reader));
+        }
+        else if (field === 14 && wireType === 2) {
+            item.maxFreeChapter = readNovelKarmaInfo(readNested(reader));
+        }
+        else if (field === 16 && wireType === 2) {
+            item.genres.push(decodeUtf8(readBytes(reader, readVarint(reader))));
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return item;
+};
+var decodeNovelResponse = function (reader) {
+    var item = null;
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 1 && wireType === 2) {
+            item = decodeNovelItem(readNested(reader));
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return item;
+};
+var decodeChapterResponse = function (reader) {
+    var item = null;
+    while (reader.offset < reader.buffer.length) {
+        var _a = readFieldHeader(reader), field = _a.field, wireType = _a.wireType;
+        if (field === 1 && wireType === 2) {
+            item = decodeChapterItem(readNested(reader));
+        }
+        else if (!skipField(reader, wireType)) {
+            break;
+        }
+    }
+    return item;
+};
+var WuxiaWorld = /** @class */ (function () {
+    function WuxiaWorld() {
+        this.id = 'wuxiaworld';
+        this.name = 'Wuxia World';
+        this.icon = 'src/en/wuxiaworld/icon.png';
+        this.site = 'https://www.wuxiaworld.com/';
+        this.apiSite = 'https://api2.wuxiaworld.com/wuxiaworld.api.v2.';
+        this.version = '0.6.0';
+    }
+    WuxiaWorld.prototype.parseNovels = function (data) {
+        var novels = [];
+        data.items.map(function (novel) {
+            var name = novel.name;
+            var cover = novel.coverUrl;
+            var path = "novel/".concat(novel.slug, "/");
+            novels.push({
+                name: name,
+                cover: cover,
+                path: path,
+            });
+        });
+        return novels;
+    };
+    WuxiaWorld.prototype.popularNovels = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var link, result, data;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        link = "".concat(this.site, "api/novels");
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(link)];
+                    case 1:
+                        result = _a.sent();
+                        return [4 /*yield*/, result.json()];
+                    case 2:
+                        data = _a.sent();
+                        return [2 /*return*/, this.parseNovels(data)];
+                }
+            });
+        });
+    };
+    WuxiaWorld.prototype.searchNovels = function (searchTerm) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, result, data;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        url = this.site + 'api/novels/search?query=' + encodeURIComponent(searchTerm);
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        result = _a.sent();
+                        return [4 /*yield*/, result.json()];
+                    case 2:
+                        data = _a.sent();
+                        return [2 /*return*/, this.parseNovels(data)];
+                }
+            });
+        });
+    };
+    /**
+     * Sends a gRPC-web request frame and returns the message frame's bytes.
+     * Returns null for empty or malformed responses instead of throwing, so the
+     * app can show "no chapters" rather than loading forever.
+     */
+    WuxiaWorld.prototype.fetchProtoFrame = function (request, url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var frame, length, response, payload, _a, messageLength;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        frame = new Uint8Array(5 + request.length);
+                        length = request.length;
+                        frame[1] = Math.floor(length / 16777216) & 0xff;
+                        frame[2] = Math.floor(length / 65536) & 0xff;
+                        frame[3] = Math.floor(length / 256) & 0xff;
+                        frame[4] = length & 0xff;
+                        frame.set(request, 5);
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/grpc-web+proto',
+                                },
+                                // React Native's fetch sends typed-array bodies as binary; FetchInit only
+                                // declares FormData/string bodies.
+                                body: frame,
+                            })];
+                    case 1:
+                        response = _b.sent();
+                        if (!response.ok)
+                            return [2 /*return*/, null];
+                        _a = Uint8Array.bind;
+                        return [4 /*yield*/, response.arrayBuffer()];
+                    case 2:
+                        payload = new (_a.apply(Uint8Array, [void 0, _b.sent()]))();
+                        if (payload.length < 5)
+                            return [2 /*return*/, null];
+                        messageLength = payload[1] * 16777216 +
+                            payload[2] * 65536 +
+                            payload[3] * 256 +
+                            payload[4];
+                        if (payload[0] !== 0 || messageLength + 5 > payload.length)
+                            return [2 /*return*/, null];
+                        return [2 /*return*/, { buffer: payload.subarray(5, 5 + messageLength), offset: 0 }];
+                }
+            });
+        });
+    };
+    WuxiaWorld.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var slug, novelReader, item, novel, listReader, _a, groups, freeChapter, chapter;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        slug = novelPath.split('/')[1];
+                        return [4 /*yield*/, this.fetchProtoFrame(encodeGetNovelRequest(slug), this.apiSite + 'Novels/GetNovel')];
+                    case 1:
+                        novelReader = _b.sent();
+                        item = novelReader ? decodeNovelResponse(novelReader) : null;
+                        novel = {
+                            path: novelPath,
+                            name: (item === null || item === void 0 ? void 0 : item.name) || 'Untitled',
+                            cover: item === null || item === void 0 ? void 0 : item.coverUrl,
+                            summary: (0, cheerio_1.load)(((item === null || item === void 0 ? void 0 : item.description) || '') + '\n\n' + ((item === null || item === void 0 ? void 0 : item.synopsis) || '')).text(),
+                            author: item === null || item === void 0 ? void 0 : item.authorName,
+                            genres: item === null || item === void 0 ? void 0 : item.genres.join(','),
+                            chapters: [],
+                        };
+                        switch (item === null || item === void 0 ? void 0 : item.status) {
+                            case NovelItem_Status.Active:
+                                novel.status = novelStatus_1.NovelStatus.Ongoing;
+                                break;
+                            case NovelItem_Status.Hiatus:
+                                novel.status = novelStatus_1.NovelStatus.OnHiatus;
+                                break;
+                            case NovelItem_Status.All:
+                                novel.status = novelStatus_1.NovelStatus.Unknown;
+                                break;
+                            default:
+                                novel.status = novelStatus_1.NovelStatus.Completed;
+                        }
+                        if (!((item === null || item === void 0 ? void 0 : item.id) === undefined)) return [3 /*break*/, 2];
+                        _a = null;
+                        return [3 /*break*/, 4];
+                    case 2: return [4 /*yield*/, this.fetchProtoFrame(encodeGetChapterListRequest(item.id), this.apiSite + 'Chapters/GetChapterList')];
+                    case 3:
+                        _a = _b.sent();
+                        _b.label = 4;
+                    case 4:
+                        listReader = _a;
+                        groups = listReader ? decodeChapterListResponse(listReader) : [];
+                        freeChapter = ((item === null || item === void 0 ? void 0 : item.maxFreeChapter)
+                            ? item.maxFreeChapter.units + item.maxFreeChapter.nanos / 1000000000
+                            : 0) || 50;
+                        chapter = groups.flatMap(function (group) {
+                            return group.chapterList.map(function (chapterItem) {
+                                var _a, _b, _c;
+                                return ({
+                                    page: group.title,
+                                    name: chapterItem.name +
+                                        (((_a = chapterItem.relatedUserInfo) === null || _a === void 0 ? void 0 : _a.isChapterUnlocked) === false ||
+                                            (!chapterItem.relatedUserInfo &&
+                                                chapterItem.number &&
+                                                chapterItem.number.units + chapterItem.number.nanos / 1000000000 >
+                                                    freeChapter)
+                                            ? ' 🔒'
+                                            : ''),
+                                    path: novelPath + chapterItem.slug,
+                                    chapterNumber: chapterItem.offset,
+                                    releaseTime: new Date((((_b = chapterItem.publishedAt) === null || _b === void 0 ? void 0 : _b.seconds) || 0) * 1000 +
+                                        (((_c = chapterItem.publishedAt) === null || _c === void 0 ? void 0 : _c.nanos) || 0) / 1000000).toISOString(),
+                                });
+                            });
+                        });
+                        novel.chapters = chapter;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    WuxiaWorld.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var paths, reader, item;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        paths = chapterPath.split('/');
+                        return [4 /*yield*/, this.fetchProtoFrame(encodeGetChapterRequest(paths[1], paths[2]), this.apiSite + 'Chapters/GetChapter')];
+                    case 1:
+                        reader = _a.sent();
+                        item = reader ? decodeChapterResponse(reader) : null;
+                        return [2 /*return*/, (item === null || item === void 0 ? void 0 : item.content) || ''];
+                }
+            });
+        });
+    };
+    return WuxiaWorld;
+}());
+exports.default = new WuxiaWorld();

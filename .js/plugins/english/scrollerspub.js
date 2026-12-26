@@ -1,1 +1,333 @@
-var e=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=s,e.httpError=l,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw s(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw l(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=u,e.assertNoChallenge=function(t,r,n,o){if(i(n))throw s(e.PluginError.InvalidResponse,{message:o||"Site redirected to an app store; content is unavailable on the web.",url:n});if(u(t,r,n))throw s(e.PluginError.Captcha,{status:403,message:o,url:n||r})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var r=e.code;return"string"==typeof r&&-1!==t.indexOf(r)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),r={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},n=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],o=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function i(e){return Boolean(e&&o.test(e))}function a(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),r=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var n=r.split(".");return n.length>1&&n.pop(),n.join(".")}function s(e,t){var r=(null==t?void 0:t.message)||e,n=new Error(r);return n.name="PluginError",n.code=e,void 0!==(null==t?void 0:t.status)&&(n.status=t.status),(null==t?void 0:t.url)&&(n.url=t.url),n}function l(t,n,o){var i,a=null!==(i=r[t])&&void 0!==i?i:e.PluginError.NetworkError,l=a===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):a;return s(a,{status:t,message:n||l,url:o})}function u(e,t,r){if(i(r))return!1;if(t&&r){var o=a(t),s=a(r);if(o&&s&&o!==s)return!0}var l=e.match(/<title[^>]*>([^<]*)<\/title>/i),u=l?l[1].trim().toLowerCase():"";return!!u&&(-1!==n.indexOf(u)||/\bcloudflare\b/i.test(u))}return e}(),t=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(o,i){function a(e){try{l(n.next(e))}catch(e){i(e)}}function s(e){try{l(n.throw(e))}catch(e){i(e)}}function l(e){var t;e.done?o(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(a,s)}l((n=n.apply(e,t||[])).next())}))},r=this&&this.__generator||function(e,t){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(l){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,n=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=t.call(e,i)}catch(e){s=[6,e],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,l])}}},n=this&&this.__spreadArray||function(e,t,r){if(r||2===arguments.length)for(var n,o=0,i=t.length;o<i;o++)!n&&o in t||(n||(n=Array.prototype.slice.call(t,0,o)),n[o]=t[o]);return e.concat(n||Array.prototype.slice.call(t))};Object.defineProperty(exports,"__esModule",{value:!0});var o=require("@libs/fetch"),i=require("@libs/filterInputs"),a=require("@libs/novelStatus"),s=require("@libs/pluginError")||e,l=require("cheerio"),u=500,c=["Academy","Action","Adventure","Comedy","Cultivation","Drama","Eastern","Fantasy","Harem","Historical","Magic","Martial Arts","Monsters","Mystery","Psychological","Reincarnation","Revenge","Romance","Sci-Fi","Slice Of Life","Superpowers","Supernatural","Survival","System","Transmigration"],p=function(){function e(){this.id="scrollerspub",this.name="Scrollers Pub",this.icon="src/en/scrollerspub/icon.png",this.site="https://www.scrollerspub.com/",this.version="1.0.0",this.filters={sort:{type:i.FilterTypes.Picker,label:"Sort",value:"views",options:[{label:"Most viewed",value:"views"},{label:"Latest update",value:"last_update_at"},{label:"Newest",value:"created_at"},{label:"Rating",value:"rating"}]},status:{type:i.FilterTypes.Picker,label:"Status",value:"",options:[{label:"All",value:""},{label:"Ongoing",value:"ongoing"},{label:"Completed",value:"completed"},{label:"Hiatus",value:"hiatus"}]},tag:{type:i.FilterTypes.Picker,label:"Tag",value:"",options:n([{label:"All",value:""}],c.map((function(e){return{label:e,value:e.toLowerCase().replace(/\s+/g,"-")}})),!0)}}}return e.prototype.api=function(e){return t(this,void 0,void 0,(function(){var t,n;return r(this,(function(r){switch(r.label){case 0:return t=this.site+"api/"+e,[4,(0,o.fetchApi)(t,{headers:{Accept:"application/json"}})];case 1:n=r.sent(),(0,s.checkResponse)(n),r.label=2;case 2:return r.trys.push([2,4,,5]),[4,n.json()];case 3:return[2,r.sent()];case 4:throw r.sent(),(0,s.createPluginError)(s.PluginError.InvalidResponse,{url:t});case 5:return[2]}}))}))},e.prototype.cover=function(e){return e.cover_url?e.cover_url:e.cover_file?this.site+"static/"+e.cover_file:void 0},e.prototype.list=function(e){return t(this,void 0,void 0,(function(){var t,n=this;return r(this,(function(r){switch(r.label){case 0:return[4,this.api("novels?"+e)];case 1:if(t=r.sent(),!Array.isArray(t.items))throw(0,s.createPluginError)(s.PluginError.InvalidResponse,{url:this.site+"api/novels"});return[2,t.items.map((function(e){return{name:e.title,path:"novel/"+e.slug,cover:n.cover(e)}}))]}}))}))},e.prototype.popularNovels=function(e,n){return t(this,arguments,void 0,(function(e,t){var n,o,i,a,s=t.showLatestNovels,l=t.filters;return r(this,(function(t){return n=new URLSearchParams({offset:String(20*(e-1)),limit:String(20),sort_by:s?"last_update_at":(null===(o=null==l?void 0:l.sort)||void 0===o?void 0:o.value)||"views"}),(null===(i=null==l?void 0:l.status)||void 0===i?void 0:i.value)&&n.set("status",l.status.value),(null===(a=null==l?void 0:l.tag)||void 0===a?void 0:a.value)&&n.set("tag",l.tag.value),[2,this.list(n)]}))}))},e.prototype.searchNovels=function(e,n){return t(this,void 0,void 0,(function(){return r(this,(function(t){return[2,this.list(new URLSearchParams({search:e.trim(),offset:String(20*(n-1)),limit:String(20),sort_by:"views"}))]}))}))},e.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,n,o,i,c,p,v,d,h,f,g;return r(this,(function(r){switch(r.label){case 0:return t=e.replace(/^\/+|\/+$/g,"").split("/").pop()||"",[4,this.api("novel/"+encodeURIComponent(t))];case 1:if(!(null==(n=r.sent())?void 0:n.id)||!n.title)throw(0,s.createPluginError)(s.PluginError.InvalidResponse,{url:this.site+"api/novel/"+t});o=[],i=0,r.label=2;case 2:return[4,this.api("novel/".concat(n.id,"/chapters?limit=").concat(u,"&offset=").concat(i))];case 3:if(c=r.sent(),!Array.isArray(c.items))throw(0,s.createPluginError)(s.PluginError.InvalidResponse,{url:this.site+"api/novel/".concat(n.id,"/chapters")});for(p=0,v=c.items;p<v.length;p++)!1!==(d=v[p]).is_available&&o.push({name:d.title||"Chapter ".concat(null!==(f=d.serial)&&void 0!==f?f:"").trim(),path:"read/"+d.id,chapterNumber:null!==(g=d.serial)&&void 0!==g?g:void 0,releaseTime:d.created_at?new Date(d.created_at).toISOString():void 0});if(c.items.length<u||i+u>=c.total)return[3,5];r.label=4;case 4:return i+=u,[3,2];case 5:return h=(n.status||"").toLowerCase(),[2,{path:"novel/"+n.slug,name:n.title,cover:this.cover(n),author:n.authors||void 0,genres:(n.tags||[]).join(", ")||void 0,status:"ongoing"===h?a.NovelStatus.Ongoing:"completed"===h?a.NovelStatus.Completed:"hiatus"===h?a.NovelStatus.OnHiatus:a.NovelStatus.Unknown,summary:n.synopsis?(0,l.load)(n.synopsis).root().text().trim():void 0,chapters:o}]}}))}))},e.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,n,o,i,a;return r(this,(function(r){switch(r.label){case 0:return t=e.split("/").pop()||"",[4,this.api("chapter/".concat(encodeURIComponent(t),"/read?mark=false"))];case 1:if(n=r.sent(),(o=(0,l.load)((null==n?void 0:n.content)||""))("script, style, iframe, object, embed").remove(),o("*").each((function(e,t){if("tag"===t.type)for(var r=0,n=Object.keys(t.attribs);r<n.length;r++){var i=n[r],a=t.attribs[i].split("").filter((function(e){return e>" "})).join("");(/^on/i.test(i)||/^(javascript|vbscript):/i.test(a))&&o(t).removeAttr(i)}})),!(i=null===(a=o("body").html())||void 0===a?void 0:a.trim())||!o("body").text().trim()&&!o("img").length)throw(0,s.createPluginError)(s.PluginError.EmptyContent,{url:this.site+e});return[2,i]}}))}))},e}();exports.default=new p;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var novelStatus_1 = require("@libs/novelStatus");
+var pluginError_1 = require("@libs/pluginError");
+var cheerio_1 = require("cheerio");
+var PAGE_SIZE = 20;
+var CHAPTER_PAGE_SIZE = 500;
+var TAGS = [
+    'Academy',
+    'Action',
+    'Adventure',
+    'Comedy',
+    'Cultivation',
+    'Drama',
+    'Eastern',
+    'Fantasy',
+    'Harem',
+    'Historical',
+    'Magic',
+    'Martial Arts',
+    'Monsters',
+    'Mystery',
+    'Psychological',
+    'Reincarnation',
+    'Revenge',
+    'Romance',
+    'Sci-Fi',
+    'Slice Of Life',
+    'Superpowers',
+    'Supernatural',
+    'Survival',
+    'System',
+    'Transmigration',
+];
+var ScrollersPubPlugin = /** @class */ (function () {
+    function ScrollersPubPlugin() {
+        this.id = 'scrollerspub';
+        this.name = 'Scrollers Pub';
+        this.icon = 'src/en/scrollerspub/icon.png';
+        this.site = 'https://www.scrollerspub.com/';
+        this.version = '1.0.0';
+        this.filters = {
+            sort: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort',
+                value: 'views',
+                options: [
+                    { label: 'Most viewed', value: 'views' },
+                    { label: 'Latest update', value: 'last_update_at' },
+                    { label: 'Newest', value: 'created_at' },
+                    { label: 'Rating', value: 'rating' },
+                ],
+            },
+            status: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Status',
+                value: '',
+                options: [
+                    { label: 'All', value: '' },
+                    { label: 'Ongoing', value: 'ongoing' },
+                    { label: 'Completed', value: 'completed' },
+                    { label: 'Hiatus', value: 'hiatus' },
+                ],
+            },
+            tag: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Tag',
+                value: '',
+                options: __spreadArray([
+                    { label: 'All', value: '' }
+                ], TAGS.map(function (label) { return ({
+                    label: label,
+                    value: label.toLowerCase().replace(/\s+/g, '-'),
+                }); }), true),
+            },
+        };
+    }
+    ScrollersPubPlugin.prototype.api = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, response, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        url = this.site + 'api/' + path;
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url, {
+                                headers: { Accept: 'application/json' },
+                            })];
+                    case 1:
+                        response = _b.sent();
+                        (0, pluginError_1.checkResponse)(response);
+                        _b.label = 2;
+                    case 2:
+                        _b.trys.push([2, 4, , 5]);
+                        return [4 /*yield*/, response.json()];
+                    case 3: return [2 /*return*/, (_b.sent())];
+                    case 4:
+                        _a = _b.sent();
+                        throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+                    case 5: return [2 /*return*/];
+                }
+            });
+        });
+    };
+    ScrollersPubPlugin.prototype.cover = function (novel) {
+        if (novel.cover_url)
+            return novel.cover_url;
+        if (novel.cover_file)
+            return this.site + 'static/' + novel.cover_file;
+        return undefined;
+    };
+    ScrollersPubPlugin.prototype.list = function (params) {
+        return __awaiter(this, void 0, void 0, function () {
+            var page;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.api('novels?' + params)];
+                    case 1:
+                        page = _a.sent();
+                        if (!Array.isArray(page.items)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                url: this.site + 'api/novels',
+                            });
+                        }
+                        return [2 /*return*/, page.items.map(function (novel) { return ({
+                                name: novel.title,
+                                path: 'novel/' + novel.slug,
+                                cover: _this.cover(novel),
+                            }); })];
+                }
+            });
+        });
+    };
+    ScrollersPubPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var params;
+            var _c, _d, _e;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_f) {
+                params = new URLSearchParams({
+                    offset: String((pageNo - 1) * PAGE_SIZE),
+                    limit: String(PAGE_SIZE),
+                    sort_by: showLatestNovels
+                        ? 'last_update_at'
+                        : ((_c = filters === null || filters === void 0 ? void 0 : filters.sort) === null || _c === void 0 ? void 0 : _c.value) || 'views',
+                });
+                if ((_d = filters === null || filters === void 0 ? void 0 : filters.status) === null || _d === void 0 ? void 0 : _d.value)
+                    params.set('status', filters.status.value);
+                if ((_e = filters === null || filters === void 0 ? void 0 : filters.tag) === null || _e === void 0 ? void 0 : _e.value)
+                    params.set('tag', filters.tag.value);
+                return [2 /*return*/, this.list(params)];
+            });
+        });
+    };
+    ScrollersPubPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                return [2 /*return*/, this.list(new URLSearchParams({
+                        search: searchTerm.trim(),
+                        offset: String((pageNo - 1) * PAGE_SIZE),
+                        limit: String(PAGE_SIZE),
+                        sort_by: 'views',
+                    }))];
+            });
+        });
+    };
+    ScrollersPubPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var slug, novel, chapters, offset, page, _i, _a, chapter, status;
+            var _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        slug = novelPath
+                            .replace(/^\/+|\/+$/g, '')
+                            .split('/')
+                            .pop() || '';
+                        return [4 /*yield*/, this.api('novel/' + encodeURIComponent(slug))];
+                    case 1:
+                        novel = _d.sent();
+                        if (!(novel === null || novel === void 0 ? void 0 : novel.id) || !novel.title) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                url: this.site + 'api/novel/' + slug,
+                            });
+                        }
+                        chapters = [];
+                        offset = 0;
+                        _d.label = 2;
+                    case 2: return [4 /*yield*/, this.api("novel/".concat(novel.id, "/chapters?limit=").concat(CHAPTER_PAGE_SIZE, "&offset=").concat(offset))];
+                    case 3:
+                        page = _d.sent();
+                        if (!Array.isArray(page.items)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                url: this.site + "api/novel/".concat(novel.id, "/chapters"),
+                            });
+                        }
+                        for (_i = 0, _a = page.items; _i < _a.length; _i++) {
+                            chapter = _a[_i];
+                            if (chapter.is_available === false)
+                                continue;
+                            chapters.push({
+                                name: chapter.title || "Chapter ".concat((_b = chapter.serial) !== null && _b !== void 0 ? _b : '').trim(),
+                                path: 'read/' + chapter.id,
+                                chapterNumber: (_c = chapter.serial) !== null && _c !== void 0 ? _c : undefined,
+                                releaseTime: chapter.created_at
+                                    ? new Date(chapter.created_at).toISOString()
+                                    : undefined,
+                            });
+                        }
+                        if (page.items.length < CHAPTER_PAGE_SIZE ||
+                            offset + CHAPTER_PAGE_SIZE >= page.total) {
+                            return [3 /*break*/, 5];
+                        }
+                        _d.label = 4;
+                    case 4:
+                        offset += CHAPTER_PAGE_SIZE;
+                        return [3 /*break*/, 2];
+                    case 5:
+                        status = (novel.status || '').toLowerCase();
+                        return [2 /*return*/, {
+                                path: 'novel/' + novel.slug,
+                                name: novel.title,
+                                cover: this.cover(novel),
+                                author: novel.authors || undefined,
+                                genres: (novel.tags || []).join(', ') || undefined,
+                                status: status === 'ongoing'
+                                    ? novelStatus_1.NovelStatus.Ongoing
+                                    : status === 'completed'
+                                        ? novelStatus_1.NovelStatus.Completed
+                                        : status === 'hiatus'
+                                            ? novelStatus_1.NovelStatus.OnHiatus
+                                            : novelStatus_1.NovelStatus.Unknown,
+                                summary: novel.synopsis
+                                    ? (0, cheerio_1.load)(novel.synopsis).root().text().trim()
+                                    : undefined,
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    ScrollersPubPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var id, data, $, html;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        id = chapterPath.split('/').pop() || '';
+                        return [4 /*yield*/, this.api("chapter/".concat(encodeURIComponent(id), "/read?mark=false"))];
+                    case 1:
+                        data = _b.sent();
+                        $ = (0, cheerio_1.load)((data === null || data === void 0 ? void 0 : data.content) || '');
+                        $('script, style, iframe, object, embed').remove();
+                        // The content is the author's own HTML: keep its markup, drop anything
+                        // that could run code where the chapter is shown.
+                        $('*').each(function (_, el) {
+                            if (el.type !== 'tag')
+                                return;
+                            for (var _i = 0, _a = Object.keys(el.attribs); _i < _a.length; _i++) {
+                                var name_1 = _a[_i];
+                                // Browsers skip whitespace and control characters in a URL scheme.
+                                // split(''), not a spread: the ES5 build cannot spread a string.
+                                var value = el.attribs[name_1]
+                                    .split('')
+                                    .filter(function (c) { return c > ' '; })
+                                    .join('');
+                                if (/^on/i.test(name_1) || /^(javascript|vbscript):/i.test(value)) {
+                                    $(el).removeAttr(name_1);
+                                }
+                            }
+                        });
+                        html = (_a = $('body').html()) === null || _a === void 0 ? void 0 : _a.trim();
+                        if (!html || (!$('body').text().trim() && !$('img').length)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, {
+                                url: this.site + chapterPath,
+                            });
+                        }
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    return ScrollersPubPlugin;
+}());
+exports.default = new ScrollersPubPlugin();

@@ -1,1 +1,303 @@
-var e=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=s,e.httpError=u,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw s(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw u(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=l,e.assertNoChallenge=function(t,r,n,o){if(i(n))throw s(e.PluginError.InvalidResponse,{message:o||"Site redirected to an app store; content is unavailable on the web.",url:n});if(l(t,r,n))throw s(e.PluginError.Captcha,{status:403,message:o,url:n||r})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var r=e.code;return"string"==typeof r&&-1!==t.indexOf(r)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),r={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},n=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],o=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function i(e){return Boolean(e&&o.test(e))}function a(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),r=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var n=r.split(".");return n.length>1&&n.pop(),n.join(".")}function s(e,t){var r=(null==t?void 0:t.message)||e,n=new Error(r);return n.name="PluginError",n.code=e,void 0!==(null==t?void 0:t.status)&&(n.status=t.status),(null==t?void 0:t.url)&&(n.url=t.url),n}function u(t,n,o){var i,a=null!==(i=r[t])&&void 0!==i?i:e.PluginError.NetworkError,u=a===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):a;return s(a,{status:t,message:n||u,url:o})}function l(e,t,r){if(i(r))return!1;if(t&&r){var o=a(t),s=a(r);if(o&&s&&o!==s)return!0}var u=e.match(/<title[^>]*>([^<]*)<\/title>/i),l=u?u[1].trim().toLowerCase():"";return!!l&&(-1!==n.indexOf(l)||/\bcloudflare\b/i.test(l))}return e}(),t=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(o,i){function a(e){try{u(n.next(e))}catch(e){i(e)}}function s(e){try{u(n.throw(e))}catch(e){i(e)}}function u(e){var t;e.done?o(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(a,s)}u((n=n.apply(e,t||[])).next())}))},r=this&&this.__generator||function(e,t){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(u){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,n=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=t.call(e,i)}catch(e){s=[6,e],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,u])}}},n=this&&this.__spreadArray||function(e,t,r){if(r||2===arguments.length)for(var n,o=0,i=t.length;o<i;o++)!n&&o in t||(n||(n=Array.prototype.slice.call(t,0,o)),n[o]=t[o]);return e.concat(n||Array.prototype.slice.call(t))};Object.defineProperty(exports,"__esModule",{value:!0});var o=require("@libs/fetch"),i=require("@libs/filterInputs"),a=require("@libs/novelStatus"),s=require("@libs/pluginError")||e,u=require("cheerio"),l=["Action","Adult","Adventure","Chaebol","Comedy","Drama","Fantasy","Genius","Growth","Harem","Historical","Horror","Isekai","Josei","Magic","Martial Arts","Mature","Mecha","Modern","Mystery","Possession","Progression","Psychological","Regression","Reincarnation","Revenge","Romance","Royalty","School Life","Sci-fi","Seinen","Shoujo","Shounen","Slice of Life","Sports","Supernatural","Tragedy","Warrior","Wuxia"],c=function(e){return e.toLowerCase().replace(/\s+/g,"-")},h=function(){function e(){this.id="lunoxscans",this.name="Lunox Scans",this.icon="src/en/lunoxscans/icon.png",this.site="https://lunoxscans.com/",this.version="1.0.0",this.filters={sort:{type:i.FilterTypes.Picker,label:"Sort",value:"",options:[{label:"Default",value:""},{label:"Latest update",value:"latest"},{label:"Newest",value:"new-manga"},{label:"Most views",value:"views"},{label:"Trending",value:"trending"},{label:"Rating",value:"rating"},{label:"A-Z",value:"alphabet"}]},genre:{type:i.FilterTypes.Picker,label:"Genre",value:"",options:n([{label:"All",value:""}],l.map((function(e){return{label:e,value:c(e)}})),!0)}}}return e.prototype.page=function(e){return t(this,void 0,void 0,(function(){var t,n;return r(this,(function(r){switch(r.label){case 0:return[4,(0,o.fetchApi)(e)];case 1:return t=r.sent(),(0,s.checkResponse)(t),[4,t.text()];case 2:return n=r.sent(),(0,s.assertNoChallenge)(n,e,t.url),[2,(0,u.load)(n)]}}))}))},e.prototype.toPath=function(e){if(e&&e.startsWith(this.site))return e.slice(this.site.length)},e.prototype.novelsFrom=function(e){var t=this,r=[];return e("div.page-item-detail, div.c-tabs-item__content").each((function(n,o){var i=e(o).find("h3 a, .post-title a").first(),a=t.toPath(i.attr("href")),s=i.text().trim();if(a&&s){var u=e(o).find("img").first();r.push({name:s,path:a,cover:u.attr("data-src")||u.attr("src")||u.attr("data-lazy-src")})}})),r},e.prototype.popularNovels=function(e,n){return t(this,arguments,void 0,(function(e,t){var n,o,i,a,s,u,l,c=t.showLatestNovels,h=t.filters;return r(this,(function(t){switch(t.label){case 0:return n=(null===(u=null==h?void 0:h.genre)||void 0===u?void 0:u.value)||"",o=c?"latest":(null===(l=null==h?void 0:h.sort)||void 0===l?void 0:l.value)||"",i=n?"series-genre/".concat(n,"/"):"all-series/",a=o?"?m_orderby=".concat(o):"",s=this.novelsFrom,[4,this.page("".concat(this.site).concat(i,"page/").concat(e,"/").concat(a))];case 1:return[2,s.apply(this,[t.sent()])]}}))}))},e.prototype.searchNovels=function(e,n){return t(this,void 0,void 0,(function(){var t,o;return r(this,(function(r){switch(r.label){case 0:return t=encodeURIComponent(e.trim()),o=this.novelsFrom,[4,this.page("".concat(this.site,"page/").concat(n,"/?s=").concat(t,"&post_type=wp-manga"))];case 1:return[2,o.apply(this,[r.sent()])]}}))}))},e.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,n,o,i,s,u,l=this;return r(this,(function(r){switch(r.label){case 0:return[4,this.page(this.site+e)];case 1:return t=r.sent(),n=function(e){return t(".post-content_item").filter((function(r,n){return t(n).find(".summary-heading").text().trim().toLowerCase()===e})).find(".summary-content").text().trim()}("status").toLowerCase(),(o=t(".summary__content").first()).find("script, style, .breadcrumb_nu").remove(),i=o.find("p").map((function(e,r){return t(r).text().replace(/\u00a0/g," ").trim()})).get().filter(Boolean).join("\n\n"),s=[],t("a.lunox-chapter-item").each((function(e,r){var n=l.toPath(t(r).attr("href"));n&&s.push({name:(t(r).attr("data-name")||t(r).text()).trim(),path:n})})),s.reverse(),s.forEach((function(e,t){return e.chapterNumber=t+1})),u=t(".summary_image img").first(),[2,{path:e,name:t(".post-title h1, h1").first().text().trim(),cover:u.attr("data-src")||u.attr("src"),author:t(".author-content a").map((function(e,r){return t(r).text().trim()})).get().join(", "),genres:t(".genres-content a").map((function(e,r){return t(r).text().trim()})).get().join(", "),status:n.includes("ongoing")?a.NovelStatus.Ongoing:n.includes("complete")?a.NovelStatus.Completed:n.includes("hiatus")?a.NovelStatus.OnHiatus:a.NovelStatus.Unknown,summary:i,chapters:s}]}}))}))},e.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,n,o,i;return r(this,(function(r){switch(r.label){case 0:return[4,this.page(this.site+e)];case 1:if(t=r.sent(),(n=t(".reading-content .text-left").first()).find("script, style, ins, iframe, noscript").remove(),!(o=null===(i=n.html())||void 0===i?void 0:i.trim())||!n.text().trim()&&!n.find("img").length)throw(0,s.createPluginError)(s.PluginError.EmptyContent,{url:this.site+e});return[2,o]}}))}))},e}();exports.default=new h;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var novelStatus_1 = require("@libs/novelStatus");
+var pluginError_1 = require("@libs/pluginError");
+var cheerio_1 = require("cheerio");
+/**
+ * lunoxscans.com runs the Madara theme, but lists chapters in its own
+ * `a.lunox-chapter-item` list instead of Madara's, so the madara template
+ * finds none. Paid chapters there link to `#` and are left out. Paths are the
+ * site's own: `series/<slug>/` and `series/<slug>/chapter-<n>/`.
+ */
+var GENRES = [
+    'Action',
+    'Adult',
+    'Adventure',
+    'Chaebol',
+    'Comedy',
+    'Drama',
+    'Fantasy',
+    'Genius',
+    'Growth',
+    'Harem',
+    'Historical',
+    'Horror',
+    'Isekai',
+    'Josei',
+    'Magic',
+    'Martial Arts',
+    'Mature',
+    'Mecha',
+    'Modern',
+    'Mystery',
+    'Possession',
+    'Progression',
+    'Psychological',
+    'Regression',
+    'Reincarnation',
+    'Revenge',
+    'Romance',
+    'Royalty',
+    'School Life',
+    'Sci-fi',
+    'Seinen',
+    'Shoujo',
+    'Shounen',
+    'Slice of Life',
+    'Sports',
+    'Supernatural',
+    'Tragedy',
+    'Warrior',
+    'Wuxia',
+];
+var slugOf = function (label) { return label.toLowerCase().replace(/\s+/g, '-'); };
+var LunoxScansPlugin = /** @class */ (function () {
+    function LunoxScansPlugin() {
+        this.id = 'lunoxscans';
+        this.name = 'Lunox Scans';
+        this.icon = 'src/en/lunoxscans/icon.png';
+        this.site = 'https://lunoxscans.com/';
+        this.version = '1.0.0';
+        this.filters = {
+            sort: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort',
+                value: '',
+                options: [
+                    { label: 'Default', value: '' },
+                    { label: 'Latest update', value: 'latest' },
+                    { label: 'Newest', value: 'new-manga' },
+                    { label: 'Most views', value: 'views' },
+                    { label: 'Trending', value: 'trending' },
+                    { label: 'Rating', value: 'rating' },
+                    { label: 'A-Z', value: 'alphabet' },
+                ],
+            },
+            genre: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Genre',
+                value: '',
+                options: __spreadArray([
+                    { label: 'All', value: '' }
+                ], GENRES.map(function (label) { return ({ label: label, value: slugOf(label) }); }), true),
+            },
+        };
+    }
+    LunoxScansPlugin.prototype.page = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, html;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _a.sent();
+                        (0, pluginError_1.checkResponse)(response);
+                        return [4 /*yield*/, response.text()];
+                    case 2:
+                        html = _a.sent();
+                        (0, pluginError_1.assertNoChallenge)(html, url, response.url);
+                        return [2 /*return*/, (0, cheerio_1.load)(html)];
+                }
+            });
+        });
+    };
+    LunoxScansPlugin.prototype.toPath = function (href) {
+        if (!href || !href.startsWith(this.site))
+            return undefined;
+        return href.slice(this.site.length);
+    };
+    LunoxScansPlugin.prototype.novelsFrom = function ($) {
+        var _this = this;
+        var novels = [];
+        $('div.page-item-detail, div.c-tabs-item__content').each(function (_, el) {
+            var link = $(el).find('h3 a, .post-title a').first();
+            var path = _this.toPath(link.attr('href'));
+            var name = link.text().trim();
+            if (!path || !name)
+                return;
+            var img = $(el).find('img').first();
+            novels.push({
+                name: name,
+                path: path,
+                cover: img.attr('data-src') || img.attr('src') || img.attr('data-lazy-src'),
+            });
+        });
+        return novels;
+    };
+    LunoxScansPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var genre, sort, base, query, _c;
+            var _d, _e;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_f) {
+                switch (_f.label) {
+                    case 0:
+                        genre = ((_d = filters === null || filters === void 0 ? void 0 : filters.genre) === null || _d === void 0 ? void 0 : _d.value) || '';
+                        sort = showLatestNovels ? 'latest' : ((_e = filters === null || filters === void 0 ? void 0 : filters.sort) === null || _e === void 0 ? void 0 : _e.value) || '';
+                        base = genre ? "series-genre/".concat(genre, "/") : 'all-series/';
+                        query = sort ? "?m_orderby=".concat(sort) : '';
+                        _c = this.novelsFrom;
+                        return [4 /*yield*/, this.page("".concat(this.site).concat(base, "page/").concat(pageNo, "/").concat(query))];
+                    case 1: return [2 /*return*/, _c.apply(this, [_f.sent()])];
+                }
+            });
+        });
+    };
+    LunoxScansPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var term, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        term = encodeURIComponent(searchTerm.trim());
+                        _a = this.novelsFrom;
+                        return [4 /*yield*/, this.page("".concat(this.site, "page/").concat(pageNo, "/?s=").concat(term, "&post_type=wp-manga"))];
+                    case 1: return [2 /*return*/, _a.apply(this, [_b.sent()])];
+                }
+            });
+        });
+    };
+    LunoxScansPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, field, status, summary, summaryText, chapters, img;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.page(this.site + novelPath)];
+                    case 1:
+                        $ = _a.sent();
+                        field = function (heading) {
+                            return $('.post-content_item')
+                                .filter(function (_, el) {
+                                return $(el).find('.summary-heading').text().trim().toLowerCase() ===
+                                    heading;
+                            })
+                                .find('.summary-content')
+                                .text()
+                                .trim();
+                        };
+                        status = field('status').toLowerCase();
+                        summary = $('.summary__content').first();
+                        summary.find('script, style, .breadcrumb_nu').remove();
+                        summaryText = summary
+                            .find('p')
+                            .map(function (_, p) {
+                            return $(p)
+                                .text()
+                                .replace(/\u00a0/g, ' ')
+                                .trim();
+                        })
+                            .get()
+                            .filter(Boolean)
+                            .join('\n\n');
+                        chapters = [];
+                        $('a.lunox-chapter-item').each(function (_, el) {
+                            var path = _this.toPath($(el).attr('href'));
+                            if (!path)
+                                return;
+                            chapters.push({
+                                name: ($(el).attr('data-name') || $(el).text()).trim(),
+                                path: path,
+                            });
+                        });
+                        chapters.reverse();
+                        chapters.forEach(function (chapter, i) { return (chapter.chapterNumber = i + 1); });
+                        img = $('.summary_image img').first();
+                        return [2 /*return*/, {
+                                path: novelPath,
+                                name: $('.post-title h1, h1').first().text().trim(),
+                                cover: img.attr('data-src') || img.attr('src'),
+                                author: $('.author-content a')
+                                    .map(function (_, a) { return $(a).text().trim(); })
+                                    .get()
+                                    .join(', '),
+                                genres: $('.genres-content a')
+                                    .map(function (_, a) { return $(a).text().trim(); })
+                                    .get()
+                                    .join(', '),
+                                status: status.includes('ongoing')
+                                    ? novelStatus_1.NovelStatus.Ongoing
+                                    : status.includes('complete')
+                                        ? novelStatus_1.NovelStatus.Completed
+                                        : status.includes('hiatus')
+                                            ? novelStatus_1.NovelStatus.OnHiatus
+                                            : novelStatus_1.NovelStatus.Unknown,
+                                summary: summaryText,
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    LunoxScansPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, body, html;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, this.page(this.site + chapterPath)];
+                    case 1:
+                        $ = _b.sent();
+                        body = $('.reading-content .text-left').first();
+                        body.find('script, style, ins, iframe, noscript').remove();
+                        html = (_a = body.html()) === null || _a === void 0 ? void 0 : _a.trim();
+                        if (!html || (!body.text().trim() && !body.find('img').length)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, {
+                                url: this.site + chapterPath,
+                            });
+                        }
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    return LunoxScansPlugin;
+}());
+exports.default = new LunoxScansPlugin();

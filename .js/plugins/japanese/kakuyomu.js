@@ -1,1 +1,269 @@
-var e=this&&this.__awaiter||function(e,t,n,i){return new(n||(n=Promise))((function(r,o){function a(e){try{u(i.next(e))}catch(e){o(e)}}function l(e){try{u(i.throw(e))}catch(e){o(e)}}function u(e){var t;e.done?r(e.value):(t=e.value,t instanceof n?t:new n((function(e){e(t)}))).then(a,l)}u((i=i.apply(e,t||[])).next())}))},t=this&&this.__generator||function(e,t){var n,i,r,o={label:0,sent:function(){if(1&r[0])throw r[1];return r[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=l(0),a.throw=l(1),a.return=l(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function l(l){return function(u){return function(l){if(n)throw new TypeError("Generator is already executing.");for(;a&&(a=0,l[0]&&(o=0)),o;)try{if(n=1,i&&(r=2&l[0]?i.return:l[0]?i.throw||((r=i.return)&&r.call(i),0):i.next)&&!(r=r.call(i,l[1])).done)return r;switch(i=0,r&&(l=[2&l[0],r.value]),l[0]){case 0:case 1:r=l;break;case 4:return o.label++,{value:l[1],done:!1};case 5:o.label++,i=l[1],l=[0];continue;case 7:l=o.ops.pop(),o.trys.pop();continue;default:if(!(r=o.trys,(r=r.length>0&&r[r.length-1])||6!==l[0]&&2!==l[0])){o=0;continue}if(3===l[0]&&(!r||l[1]>r[0]&&l[1]<r[3])){o.label=l[1];break}if(6===l[0]&&o.label<r[1]){o.label=r[1],r=l;break}if(r&&o.label<r[2]){o.label=r[2],o.ops.push(l);break}r[2]&&o.ops.pop(),o.trys.pop();continue}l=t.call(e,o)}catch(e){l=[6,e],i=0}finally{n=r=0}if(5&l[0])throw l[1];return{value:l[0]?l[1]:void 0,done:!0}}([l,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),i=require("@libs/filterInputs"),r=require("cheerio"),o=require("@libs/novelStatus"),a=function(){function a(){this.id="kakuyomu",this.name="kakuyomu",this.icon="src/jp/kakuyomu/icon.png",this.site="https://kakuyomu.jp",this.version="1.0.1",this.filters={genre:{type:i.FilterTypes.Picker,label:"Genre",options:[{label:"総合",value:"all"},{label:"異世界ファンタジー",value:"fantasy"},{label:"現代ファンタジー",value:"action"},{label:"SF",value:"sf"},{label:"恋愛",value:"love_story"},{label:"ラブコメ",value:"romance"},{label:"現代ドラマ",value:"drama"},{label:"ホラー",value:"horror"},{label:"ミステリー",value:"mystery"},{label:"エッセイ・ノンフィクション",value:"nonfiction"},{label:"歴史・時代・伝奇",value:"history"},{label:"創作論・評論",value:"criticism"},{label:"詩・童話・その他",value:"others"}],value:"all"},period:{type:i.FilterTypes.Picker,label:"Period",options:[{label:"累計",value:"entire"},{label:"日間",value:"daily"},{label:"週間",value:"weekly"},{label:"月間",value:"monthly"},{label:"年間",value:"yearly"}],value:"entire"}},this.imageRequestInit=void 0}return a.prototype.popularNovels=function(i,o){return e(this,arguments,void 0,(function(e,i){var o,a,l,u,c=i.filters;return t(this,(function(t){switch(t.label){case 0:return o=new URL("/rankings/".concat(c.genre.value,"/").concat(c.period.value),this.site),e>1&&o.searchParams.set("page",e.toString()),[4,(0,n.fetchText)(o.toString())];case 1:return a=t.sent(),l=(0,r.load)(a),u=[],l(".widget-media-genresWorkList-right > .widget-work").each((function(e,t){var n=l(t).find("a.widget-workCard-titleLabel"),i=n.attr("href");if(i){var r=n.text();u.push({name:r,path:i})}})),[2,u]}}))}))},a.prototype.parseNovel=function(i){return e(this,void 0,void 0,(function(){var e,a,l,u,c,s,p,v,d,f,h,b,y,_,m,g;return t(this,(function(t){switch(t.label){case 0:return e=new URL(i,this.site),[4,(0,n.fetchText)(e.toString())];case 1:return a=t.sent(),l=(0,r.load)(a),u=JSON.parse(l('script#__NEXT_DATA__[type="application/json"]').html()||"{}"),c=null!==(m=null===(_=null===(y=null==u?void 0:u.props)||void 0===y?void 0:y.pageProps)||void 0===_?void 0:_.__APOLLO_STATE__)&&void 0!==m?m:{},s=Object.values(c).find((function(e){return"object"==typeof e&&null!==e&&"__typename"in e&&"Work"===e.__typename&&"id"in e&&e.id===i.replace("/works/","")})),p=Object.values(c).find((function(e){return"object"==typeof e&&null!==e&&"__typename"in e&&"UserAccount"===e.__typename&&"id"in e&&e.id===s.author.__ref.replace("UserAccount:","")})),v=Object.values(c).filter((function(e){if("object"==typeof e&&null!==e&&"__typename"in e&&"Chapter"===e.__typename)return!0})),d=Object.values(c).filter((function(e){if("object"==typeof e&&null!==e&&"__typename"in e&&"TableOfContentsChapter"===e.__typename)return!0})),f=Object.values(c).filter((function(e){if("object"==typeof e&&null!==e&&"__typename"in e&&"Episode"===e.__typename)return!0})),h=f.map((function(e){var t,n=null===(t=d.find((function(t){return t.episodeUnions.some((function(t){return t.__ref==="Episode:".concat(e.id)}))})))||void 0===t?void 0:t.chapter;return{chapter:v.find((function(e){return e.id===(null==n?void 0:n.__ref.replace("Chapter:",""))})),episode:e}})),b={path:i,name:s.title,cover:s.adminCoverImageUrl,genres:(null!==(g=null==s?void 0:s.tagLabels)&&void 0!==g?g:[]).join(","),author:null==p?void 0:p.activityName,status:"COMPLETED"===s.serialStatus?o.NovelStatus.Completed:o.NovelStatus.Ongoing,summary:s.introduction,chapters:h.map((function(e){var t,n,r,o,a,l,u,c;return{name:(null===(t=e.chapter)||void 0===t?void 0:t.title)?"".concat(null===(n=e.chapter)||void 0===n?void 0:n.title," - ").concat(null===(r=e.episode)||void 0===r?void 0:r.title):null!==(a=null===(o=e.episode)||void 0===o?void 0:o.title)&&void 0!==a?a:"",path:"".concat(i,"/episodes/").concat(null===(l=e.episode)||void 0===l?void 0:l.id),releaseTime:new Date(null!==(c=null===(u=e.episode)||void 0===u?void 0:u.publishedAt)&&void 0!==c?c:0).toISOString()}}))},[2,b]}}))}))},a.prototype.parseChapter=function(i){return e(this,void 0,void 0,(function(){var e,o,a,l,u,c,s,p,v;return t(this,(function(t){switch(t.label){case 0:return e=new URL(i,this.site),[4,(0,n.fetchText)(e.toString())];case 1:return o=t.sent(),a=(0,r.load)(o),l=null!==(s=a(".chapterTitle").text())&&void 0!==s?s:"",u=null!==(p=a(".widget-episodeTitle").html())&&void 0!==p?p:"",c=null!==(v=a(".widget-episodeBody").html())&&void 0!==v?v:"",[2,"\n    <div>\n      ".concat(l?"<h1>".concat(l,"</h1>"):"","\n      <h2>").concat(u,"</h2>\n    </div>\n    <p><br><br></p>\n    ").concat(c)]}}))}))},a.prototype.searchNovels=function(i,o){return e(this,void 0,void 0,(function(){var e,a,l,u,c,s,p,v,d;return t(this,(function(t){switch(t.label){case 0:return(e=new URL("/search",this.site)).searchParams.set("q",i),o>1&&e.searchParams.set("page",o.toString()),[4,(0,n.fetchText)(e.toString())];case 1:return a=t.sent(),l=(0,r.load)(a),u=JSON.parse(l('script#__NEXT_DATA__[type="application/json"]').html()||"{}"),c=Object.values(null!==(d=null===(v=null===(p=null==u?void 0:u.props)||void 0===p?void 0:p.pageProps)||void 0===v?void 0:v.__APOLLO_STATE__)&&void 0!==d?d:{}).filter((function(e){if("object"==typeof e&&null!==e&&"__typename"in e&&"Work"===e.__typename)return!0})),s=c.map((function(e){var t;return{name:null!==(t=e.title)&&void 0!==t?t:"",path:"/works/".concat(e.id),cover:e.adminCoverImageUrl}})),[2,s]}}))}))},a}();exports.default=new a;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var cheerio_1 = require("cheerio");
+var novelStatus_1 = require("@libs/novelStatus");
+var KakuyomuPlugin = /** @class */ (function () {
+    function KakuyomuPlugin() {
+        this.id = 'kakuyomu';
+        this.name = 'kakuyomu';
+        this.icon = 'src/jp/kakuyomu/icon.png';
+        this.site = 'https://kakuyomu.jp';
+        this.version = '1.0.1';
+        this.filters = {
+            genre: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Genre',
+                options: [
+                    { label: '総合', value: 'all' },
+                    { label: '異世界ファンタジー', value: 'fantasy' },
+                    { label: '現代ファンタジー', value: 'action' },
+                    { label: 'SF', value: 'sf' },
+                    { label: '恋愛', value: 'love_story' },
+                    { label: 'ラブコメ', value: 'romance' },
+                    { label: '現代ドラマ', value: 'drama' },
+                    { label: 'ホラー', value: 'horror' },
+                    { label: 'ミステリー', value: 'mystery' },
+                    { label: 'エッセイ・ノンフィクション', value: 'nonfiction' },
+                    { label: '歴史・時代・伝奇', value: 'history' },
+                    { label: '創作論・評論', value: 'criticism' },
+                    { label: '詩・童話・その他', value: 'others' },
+                ],
+                value: 'all',
+            },
+            period: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Period',
+                options: [
+                    { label: '累計', value: 'entire' },
+                    { label: '日間', value: 'daily' },
+                    { label: '週間', value: 'weekly' },
+                    { label: '月間', value: 'monthly' },
+                    { label: '年間', value: 'yearly' },
+                ],
+                value: 'entire',
+            },
+        };
+        this.imageRequestInit = undefined;
+    }
+    KakuyomuPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var url, html, $, novels;
+            var filters = _b.filters;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        url = new URL("/rankings/".concat(filters.genre.value, "/").concat(filters.period.value), this.site);
+                        if (pageNo > 1) {
+                            url.searchParams.set('page', pageNo.toString());
+                        }
+                        return [4 /*yield*/, (0, fetch_1.fetchText)(url.toString())];
+                    case 1:
+                        html = _c.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        novels = [];
+                        $('.widget-media-genresWorkList-right > .widget-work').each(function (_, elem) {
+                            var anchor = $(elem).find('a.widget-workCard-titleLabel');
+                            var path = anchor.attr('href');
+                            if (!path)
+                                return;
+                            var name = anchor.text();
+                            novels.push({
+                                name: name,
+                                path: path,
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    KakuyomuPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, html, $, json, apolloState, work, author, chapters, tableOfContentsChapter, episodes, joinChapters, novel;
+            var _a, _b, _c, _d;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0:
+                        url = new URL(novelPath, this.site);
+                        return [4 /*yield*/, (0, fetch_1.fetchText)(url.toString())];
+                    case 1:
+                        html = _e.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        json = JSON.parse($('script#__NEXT_DATA__[type="application/json"]').html() || '{}');
+                        apolloState = (_c = (_b = (_a = json === null || json === void 0 ? void 0 : json.props) === null || _a === void 0 ? void 0 : _a.pageProps) === null || _b === void 0 ? void 0 : _b.__APOLLO_STATE__) !== null && _c !== void 0 ? _c : {};
+                        work = Object.values(apolloState).find(function (v) {
+                            return typeof v === 'object' &&
+                                v !== null &&
+                                '__typename' in v &&
+                                v.__typename === 'Work' &&
+                                'id' in v &&
+                                v.id === novelPath.replace('/works/', '');
+                        });
+                        author = Object.values(apolloState).find(function (v) {
+                            return typeof v === 'object' &&
+                                v !== null &&
+                                '__typename' in v &&
+                                v.__typename === 'UserAccount' &&
+                                'id' in v &&
+                                v.id === work.author.__ref.replace('UserAccount:', '');
+                        });
+                        chapters = Object.values(apolloState).filter(function (v) {
+                            if (typeof v === 'object' &&
+                                v !== null &&
+                                '__typename' in v &&
+                                v.__typename === 'Chapter') {
+                                return true;
+                            }
+                        });
+                        tableOfContentsChapter = Object.values(apolloState).filter(function (v) {
+                            if (typeof v === 'object' &&
+                                v !== null &&
+                                '__typename' in v &&
+                                v.__typename === 'TableOfContentsChapter') {
+                                return true;
+                            }
+                        });
+                        episodes = Object.values(apolloState).filter(function (v) {
+                            if (typeof v === 'object' &&
+                                v !== null &&
+                                '__typename' in v &&
+                                v.__typename === 'Episode') {
+                                return true;
+                            }
+                        });
+                        joinChapters = episodes.map(function (v) {
+                            var _a;
+                            var chapter = (_a = tableOfContentsChapter.find(function (c) {
+                                return c.episodeUnions.some(function (e) { return e.__ref === "Episode:".concat(v.id); });
+                            })) === null || _a === void 0 ? void 0 : _a.chapter;
+                            return {
+                                chapter: chapters.find(function (c) { return c.id === (chapter === null || chapter === void 0 ? void 0 : chapter.__ref.replace('Chapter:', '')); }),
+                                episode: v,
+                            };
+                        });
+                        novel = {
+                            path: novelPath,
+                            name: work.title,
+                            cover: work.adminCoverImageUrl,
+                            genres: ((_d = work === null || work === void 0 ? void 0 : work.tagLabels) !== null && _d !== void 0 ? _d : []).join(','),
+                            author: author === null || author === void 0 ? void 0 : author.activityName,
+                            status: work.serialStatus === 'COMPLETED'
+                                ? novelStatus_1.NovelStatus.Completed
+                                : novelStatus_1.NovelStatus.Ongoing,
+                            summary: work.introduction,
+                            chapters: joinChapters.map(function (v) {
+                                var _a, _b, _c, _d, _e, _f, _g, _h;
+                                return {
+                                    name: ((_a = v.chapter) === null || _a === void 0 ? void 0 : _a.title)
+                                        ? "".concat((_b = v.chapter) === null || _b === void 0 ? void 0 : _b.title, " - ").concat((_c = v.episode) === null || _c === void 0 ? void 0 : _c.title)
+                                        : (_e = (_d = v.episode) === null || _d === void 0 ? void 0 : _d.title) !== null && _e !== void 0 ? _e : '',
+                                    path: "".concat(novelPath, "/episodes/").concat((_f = v.episode) === null || _f === void 0 ? void 0 : _f.id),
+                                    releaseTime: new Date((_h = (_g = v.episode) === null || _g === void 0 ? void 0 : _g.publishedAt) !== null && _h !== void 0 ? _h : 0).toISOString(),
+                                };
+                            }),
+                        };
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    KakuyomuPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, html, $, chapterTitle, episodeTitle, episodeBody, chapterText;
+            var _a, _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        url = new URL(chapterPath, this.site);
+                        return [4 /*yield*/, (0, fetch_1.fetchText)(url.toString())];
+                    case 1:
+                        html = _d.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        chapterTitle = (_a = $('.chapterTitle').text()) !== null && _a !== void 0 ? _a : '';
+                        episodeTitle = (_b = $('.widget-episodeTitle').html()) !== null && _b !== void 0 ? _b : '';
+                        episodeBody = (_c = $('.widget-episodeBody').html()) !== null && _c !== void 0 ? _c : '';
+                        chapterText = "\n    <div>\n      ".concat(chapterTitle ? "<h1>".concat(chapterTitle, "</h1>") : '', "\n      <h2>").concat(episodeTitle, "</h2>\n    </div>\n    <p><br><br></p>\n    ").concat(episodeBody);
+                        return [2 /*return*/, chapterText];
+                }
+            });
+        });
+    };
+    KakuyomuPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, html, $, json, works, novels;
+            var _a, _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        url = new URL('/search', this.site);
+                        url.searchParams.set('q', searchTerm);
+                        if (pageNo > 1) {
+                            url.searchParams.set('page', pageNo.toString());
+                        }
+                        return [4 /*yield*/, (0, fetch_1.fetchText)(url.toString())];
+                    case 1:
+                        html = _d.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        json = JSON.parse($('script#__NEXT_DATA__[type="application/json"]').html() || '{}');
+                        works = Object.values((_c = (_b = (_a = json === null || json === void 0 ? void 0 : json.props) === null || _a === void 0 ? void 0 : _a.pageProps) === null || _b === void 0 ? void 0 : _b.__APOLLO_STATE__) !== null && _c !== void 0 ? _c : {}).filter(function (v) {
+                            if (typeof v === 'object' &&
+                                v !== null &&
+                                '__typename' in v &&
+                                v.__typename === 'Work') {
+                                return true;
+                            }
+                        });
+                        novels = works.map(function (v) {
+                            var _a;
+                            return ({
+                                name: (_a = v.title) !== null && _a !== void 0 ? _a : '',
+                                path: "/works/".concat(v.id),
+                                cover: v.adminCoverImageUrl,
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    return KakuyomuPlugin;
+}());
+exports.default = new KakuyomuPlugin();

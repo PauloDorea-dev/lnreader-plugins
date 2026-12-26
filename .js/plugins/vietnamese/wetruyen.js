@@ -1,1 +1,326 @@
-var e=this&&this.__awaiter||function(e,t,n,a){return new(n||(n=Promise))((function(r,l){function i(e){try{u(a.next(e))}catch(e){l(e)}}function o(e){try{u(a.throw(e))}catch(e){l(e)}}function u(e){var t;e.done?r(e.value):(t=e.value,t instanceof n?t:new n((function(e){e(t)}))).then(i,o)}u((a=a.apply(e,t||[])).next())}))},t=this&&this.__generator||function(e,t){var n,a,r,l={label:0,sent:function(){if(1&r[0])throw r[1];return r[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=o(0),i.throw=o(1),i.return=o(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function o(o){return function(u){return function(o){if(n)throw new TypeError("Generator is already executing.");for(;i&&(i=0,o[0]&&(l=0)),l;)try{if(n=1,a&&(r=2&o[0]?a.return:o[0]?a.throw||((r=a.return)&&r.call(a),0):a.next)&&!(r=r.call(a,o[1])).done)return r;switch(a=0,r&&(o=[2&o[0],r.value]),o[0]){case 0:case 1:r=o;break;case 4:return l.label++,{value:o[1],done:!1};case 5:l.label++,a=o[1],o=[0];continue;case 7:o=l.ops.pop(),l.trys.pop();continue;default:if(!(r=l.trys,(r=r.length>0&&r[r.length-1])||6!==o[0]&&2!==o[0])){l=0;continue}if(3===o[0]&&(!r||o[1]>r[0]&&o[1]<r[3])){l.label=o[1];break}if(6===o[0]&&l.label<r[1]){l.label=r[1],r=o;break}if(r&&l.label<r[2]){l.label=r[2],l.ops.push(o);break}r[2]&&l.ops.pop(),l.trys.pop();continue}o=t.call(e,l)}catch(e){o=[6,e],a=0}finally{n=r=0}if(5&o[0])throw o[1];return{value:o[0]?o[1]:void 0,done:!0}}([o,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("cheerio"),a=require("@libs/fetch"),r=require("@libs/filterInputs"),l=require("@libs/novelStatus"),i=function(){function i(){this.id="wetruyen",this.name="WeTruyen",this.icon="src/vi/wetruyen/icon.png",this.site="https://wetruyen.com",this.version="1.0.0",this.filters={list:{type:r.FilterTypes.Picker,label:"Danh sách",value:"truyen-hot",options:[{label:"Truyện hot",value:"truyen-hot"},{label:"Truyện mới cập nhật",value:"truyen-moi-cap-nhat"},{label:"Truyện mới đăng",value:"truyen-moi-dang"},{label:"Truyện full",value:"truyen-full"}]},genre:{type:r.FilterTypes.Picker,label:"Thể loại (chỉ truyện full, bỏ qua danh sách ở trên)",value:"",options:[{label:"Không chọn",value:""},{label:"Tiên Hiệp",value:"tien-hiep"},{label:"Kiếm Hiệp",value:"kiem-hiep"},{label:"Ngôn Tình",value:"ngon-tinh"},{label:"Quan Trường",value:"quan-truong"},{label:"Xuyên Không",value:"xuyen-khong"},{label:"Trinh Thám",value:"trinh-tham"},{label:"Thám Hiểm",value:"tham-hiem"},{label:"Linh Dị",value:"linh-di"},{label:"Ngược",value:"nguoc"},{label:"Sủng",value:"sung"},{label:"Cung Đấu",value:"cung-dau"},{label:"Nữ Cường",value:"nu-cuong"},{label:"Đông Phương",value:"dong-phuong"},{label:"Đam Mỹ",value:"dam-my"},{label:"Bách Hợp",value:"bach-hop"},{label:"Hài Hước",value:"hai-huoc"},{label:"Cổ Đại",value:"co-dai"},{label:"Mạt Thế",value:"mat-the"},{label:"Tiểu Thuyết",value:"tieu-thuyet"},{label:"Võng Du",value:"vong-du"},{label:"Khoa Huyễn",value:"khoa-huyen"},{label:"Dị Năng",value:"di-nang"},{label:"Huyền Huyễn",value:"huyen-huyen"},{label:"Trọng Sinh",value:"trong-sinh"},{label:"Đô Thị",value:"do-thi"},{label:"Dị Giới",value:"di-gioi"},{label:"Gia Đấu",value:"gia-dau"},{label:"Điền Văn",value:"dien-van"},{label:"Nữ Phụ",value:"nu-phu"},{label:"Quân Sự",value:"quan-su"},{label:"Lịch Sử",value:"lich-su"},{label:"Truyện Teen",value:"teen"},{label:"Light Novel",value:"light-novel"},{label:"Đoản Văn",value:"doan-van"},{label:"Việt Nam",value:"viet-nam"},{label:"Dã Sử",value:"da-su"},{label:"Phương Tây",value:"phuong-tay"},{label:"Hệ Thống",value:"he-thong"},{label:"Xuyên Nhanh",value:"xuyen-nhanh"},{label:"Hiện Đại",value:"hien-dai"},{label:"Tổng Tài",value:"tong-tai"},{label:"Khác",value:"khac"}]}}}return i.prototype.toPath=function(e){return e.replace(this.site,"")},i.prototype.parseNovelList=function(e){var t=this,n=[];return e(".list-truyen .row").each((function(a,r){var l=e(r),i=l.find("h3.truyen-title > a").first(),o=i.attr("href");if(o){var u=(i.attr("title")||i.text()).trim();if(u){var s=l.find('div[data-classname="cover"]').first();n.push({name:u,path:t.toPath(o),cover:s.attr("data-desk-image")||s.attr("data-image")})}}})),n},i.prototype.loadPage=function(r){return e(this,void 0,void 0,(function(){var e,l;return t(this,(function(t){switch(t.label){case 0:return[4,(0,a.fetchApi)(r)];case 1:if(!(e=t.sent()).ok)throw new Error("WeTruyen: HTTP ".concat(e.status," for ").concat(r));return l=n.load,[4,e.text()];case 2:return[2,l.apply(void 0,[t.sent()])]}}))}))},i.prototype.popularNovels=function(n,a){return e(this,arguments,void 0,(function(e,n){var a,r,l,i=n.showLatestNovels,o=n.filters;return t(this,(function(t){switch(t.label){case 0:return a="/truyen-hot/",i?a="/truyen-moi-cap-nhat/":(null==o?void 0:o.genre.value)?a="/truyen-".concat(o.genre.value,"/full/"):(null==o?void 0:o.list.value)&&(a="/".concat(o.list.value,"/")),r=e>1?"".concat(this.site).concat(a,"trang-").concat(e,"/"):"".concat(this.site).concat(a),l=this.parseNovelList,[4,this.loadPage(r)];case 1:return[2,l.apply(this,[t.sent()])]}}))}))},i.prototype.parseChapterList=function(e){var t=this,n=[];return e("#list-chapter ul.list-chapter > li > a").each((function(a,r){var l,i,o=e(r).attr("href");if(o){var u=t.toPath(o),s=parseFloat(null!==(i=null===(l=u.match(/\/chuong-(\d+(?:\.\d+)?)/))||void 0===l?void 0:l[1])&&void 0!==i?i:""),c=e(r).text().replace(/\s+/g," ").trim().replace(/\s*:$/,"");n.push({name:c,path:u,chapterNumber:Number.isFinite(s)?s:void 0})}})),n},i.prototype.novelUrl=function(e,t){var n=this.site+(e.endsWith("/")?e:"".concat(e,"/"));return t&&"1"!==t?"".concat(n,"trang-").concat(t,"/"):n},i.prototype.parseNovel=function(n){return e(this,void 0,void 0,(function(){var e,a,r,i,o,u,s,c,h;return t(this,(function(t){switch(t.label){case 0:return[4,this.loadPage(this.novelUrl(n))];case 1:if(e=t.sent(),a=1,e("ul.pagination a").each((function(t,n){var r,l,i=Number(null===(l=null===(r=e(n).attr("href"))||void 0===r?void 0:r.match(/\/trang-(\d+)\//))||void 0===l?void 0:l[1]);i>a&&(a=i)})),!(r=e(".col-info-desc h1.title").first().text().trim()))throw new Error("WeTruyen: novel page not found for ".concat(n));return i={path:n,name:r,cover:e(".col-info-desc .book img").first().attr("src"),chapters:this.parseChapterList(e),totalPages:a},(o=e('.info [itemprop="author"]').first().text().trim())&&(i.author=o),(u=e('.info a[itemprop="genre"]').map((function(t,n){return e(n).text().trim()})).get().filter(Boolean)).length&&(i.genres=u.join(", ")),"full"===(s=e('.info h3:contains("Trạng thái")').next().text().trim().toLowerCase())?i.status=l.NovelStatus.Completed:s.includes("đang ra")?i.status=l.NovelStatus.Ongoing:i.status=l.NovelStatus.Unknown,(c=e(".desc-text").first()).find("br").replaceWith("\n"),(h=c.text().split("\n").map((function(e){return e.replace(/\s+/g," ").trim()})).join("\n").replace(/\n{3,}/g,"\n\n").trim())&&(i.summary=h),[2,i]}}))}))},i.prototype.parsePage=function(n,a){return e(this,void 0,void 0,(function(){var e;return t(this,(function(t){switch(t.label){case 0:return[4,this.loadPage(this.novelUrl(n,a))];case 1:return e=t.sent(),[2,{chapters:this.parseChapterList(e)}]}}))}))},i.prototype.parseChapter=function(n){return e(this,void 0,void 0,(function(){var e,a,r,l;return t(this,(function(t){switch(t.label){case 0:return[4,this.loadPage(this.site+n)];case 1:if(e=t.sent(),(a=e("#chapter-c").first()).find(".ads, ins, script, style, iframe").remove(),!(r=null===(l=a.html())||void 0===l?void 0:l.trim()))throw new Error("WeTruyen: chapter content not found");return[2,r]}}))}))},i.prototype.searchNovels=function(n,a){return e(this,void 0,void 0,(function(){var e,r;return t(this,(function(t){switch(t.label){case 0:return e="".concat(this.site,"/tim-kiem/?tukhoa=").concat(encodeURIComponent(n),"&paged=").concat(a),r=this.parseNovelList,[4,this.loadPage(e)];case 1:return[2,r.apply(this,[t.sent()])]}}))}))},i}();exports.default=new i;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var novelStatus_1 = require("@libs/novelStatus");
+var WeTruyenPlugin = /** @class */ (function () {
+    function WeTruyenPlugin() {
+        this.id = 'wetruyen';
+        this.name = 'WeTruyen';
+        this.icon = 'src/vi/wetruyen/icon.png';
+        this.site = 'https://wetruyen.com';
+        this.version = '1.0.0';
+        this.filters = {
+            list: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Danh sách',
+                value: 'truyen-hot',
+                options: [
+                    { label: 'Truyện hot', value: 'truyen-hot' },
+                    { label: 'Truyện mới cập nhật', value: 'truyen-moi-cap-nhat' },
+                    { label: 'Truyện mới đăng', value: 'truyen-moi-dang' },
+                    { label: 'Truyện full', value: 'truyen-full' },
+                ],
+            },
+            genre: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Thể loại (chỉ truyện full, bỏ qua danh sách ở trên)',
+                value: '',
+                options: [
+                    { label: 'Không chọn', value: '' },
+                    { label: 'Tiên Hiệp', value: 'tien-hiep' },
+                    { label: 'Kiếm Hiệp', value: 'kiem-hiep' },
+                    { label: 'Ngôn Tình', value: 'ngon-tinh' },
+                    { label: 'Quan Trường', value: 'quan-truong' },
+                    { label: 'Xuyên Không', value: 'xuyen-khong' },
+                    { label: 'Trinh Thám', value: 'trinh-tham' },
+                    { label: 'Thám Hiểm', value: 'tham-hiem' },
+                    { label: 'Linh Dị', value: 'linh-di' },
+                    { label: 'Ngược', value: 'nguoc' },
+                    { label: 'Sủng', value: 'sung' },
+                    { label: 'Cung Đấu', value: 'cung-dau' },
+                    { label: 'Nữ Cường', value: 'nu-cuong' },
+                    { label: 'Đông Phương', value: 'dong-phuong' },
+                    { label: 'Đam Mỹ', value: 'dam-my' },
+                    { label: 'Bách Hợp', value: 'bach-hop' },
+                    { label: 'Hài Hước', value: 'hai-huoc' },
+                    { label: 'Cổ Đại', value: 'co-dai' },
+                    { label: 'Mạt Thế', value: 'mat-the' },
+                    { label: 'Tiểu Thuyết', value: 'tieu-thuyet' },
+                    { label: 'Võng Du', value: 'vong-du' },
+                    { label: 'Khoa Huyễn', value: 'khoa-huyen' },
+                    { label: 'Dị Năng', value: 'di-nang' },
+                    { label: 'Huyền Huyễn', value: 'huyen-huyen' },
+                    { label: 'Trọng Sinh', value: 'trong-sinh' },
+                    { label: 'Đô Thị', value: 'do-thi' },
+                    { label: 'Dị Giới', value: 'di-gioi' },
+                    { label: 'Gia Đấu', value: 'gia-dau' },
+                    { label: 'Điền Văn', value: 'dien-van' },
+                    { label: 'Nữ Phụ', value: 'nu-phu' },
+                    { label: 'Quân Sự', value: 'quan-su' },
+                    { label: 'Lịch Sử', value: 'lich-su' },
+                    { label: 'Truyện Teen', value: 'teen' },
+                    { label: 'Light Novel', value: 'light-novel' },
+                    { label: 'Đoản Văn', value: 'doan-van' },
+                    { label: 'Việt Nam', value: 'viet-nam' },
+                    { label: 'Dã Sử', value: 'da-su' },
+                    { label: 'Phương Tây', value: 'phuong-tay' },
+                    { label: 'Hệ Thống', value: 'he-thong' },
+                    { label: 'Xuyên Nhanh', value: 'xuyen-nhanh' },
+                    { label: 'Hiện Đại', value: 'hien-dai' },
+                    { label: 'Tổng Tài', value: 'tong-tai' },
+                    { label: 'Khác', value: 'khac' },
+                ],
+            },
+        };
+    }
+    WeTruyenPlugin.prototype.toPath = function (url) {
+        return url.replace(this.site, '');
+    };
+    WeTruyenPlugin.prototype.parseNovelList = function ($) {
+        var _this = this;
+        var novels = [];
+        $('.list-truyen .row').each(function (_, element) {
+            var row = $(element);
+            var link = row.find('h3.truyen-title > a').first();
+            var href = link.attr('href');
+            if (!href)
+                return;
+            var name = (link.attr('title') || link.text()).trim();
+            if (!name)
+                return;
+            var cover = row.find('div[data-classname="cover"]').first();
+            novels.push({
+                name: name,
+                path: _this.toPath(href),
+                cover: cover.attr('data-desk-image') || cover.attr('data-image'),
+            });
+        });
+        return novels;
+    };
+    WeTruyenPlugin.prototype.loadPage = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _b.sent();
+                        if (!response.ok) {
+                            throw new Error("WeTruyen: HTTP ".concat(response.status, " for ").concat(url));
+                        }
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, response.text()];
+                    case 2: return [2 /*return*/, _a.apply(void 0, [_b.sent()])];
+                }
+            });
+        });
+    };
+    WeTruyenPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var listPath, url, _c;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        listPath = '/truyen-hot/';
+                        if (showLatestNovels) {
+                            listPath = '/truyen-moi-cap-nhat/';
+                        }
+                        else if (filters === null || filters === void 0 ? void 0 : filters.genre.value) {
+                            listPath = "/truyen-".concat(filters.genre.value, "/full/");
+                        }
+                        else if (filters === null || filters === void 0 ? void 0 : filters.list.value) {
+                            listPath = "/".concat(filters.list.value, "/");
+                        }
+                        url = pageNo > 1
+                            ? "".concat(this.site).concat(listPath, "trang-").concat(pageNo, "/")
+                            : "".concat(this.site).concat(listPath);
+                        _c = this.parseNovelList;
+                        return [4 /*yield*/, this.loadPage(url)];
+                    case 1: return [2 /*return*/, _c.apply(this, [_d.sent()])];
+                }
+            });
+        });
+    };
+    WeTruyenPlugin.prototype.parseChapterList = function ($) {
+        var _this = this;
+        var chapters = [];
+        $('#list-chapter ul.list-chapter > li > a').each(function (_, element) {
+            var _a, _b;
+            var href = $(element).attr('href');
+            if (!href)
+                return;
+            var path = _this.toPath(href);
+            var chapterNumber = parseFloat((_b = (_a = path.match(/\/chuong-(\d+(?:\.\d+)?)/)) === null || _a === void 0 ? void 0 : _a[1]) !== null && _b !== void 0 ? _b : '');
+            var name = $(element)
+                .text()
+                .replace(/\s+/g, ' ')
+                .trim()
+                .replace(/\s*:$/, '');
+            chapters.push({
+                name: name,
+                path: path,
+                chapterNumber: Number.isFinite(chapterNumber)
+                    ? chapterNumber
+                    : undefined,
+            });
+        });
+        return chapters;
+    };
+    WeTruyenPlugin.prototype.novelUrl = function (novelPath, page) {
+        var base = this.site + (novelPath.endsWith('/') ? novelPath : "".concat(novelPath, "/"));
+        return page && page !== '1' ? "".concat(base, "trang-").concat(page, "/") : base;
+    };
+    WeTruyenPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, totalPages, name, novel, author, genres, status, description, summary;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(this.novelUrl(novelPath))];
+                    case 1:
+                        $ = _a.sent();
+                        totalPages = 1;
+                        $('ul.pagination a').each(function (_, element) {
+                            var _a, _b;
+                            var page = Number((_b = (_a = $(element)
+                                .attr('href')) === null || _a === void 0 ? void 0 : _a.match(/\/trang-(\d+)\//)) === null || _b === void 0 ? void 0 : _b[1]);
+                            if (page > totalPages)
+                                totalPages = page;
+                        });
+                        name = $('.col-info-desc h1.title').first().text().trim();
+                        if (!name) {
+                            throw new Error("WeTruyen: novel page not found for ".concat(novelPath));
+                        }
+                        novel = {
+                            path: novelPath,
+                            name: name,
+                            cover: $('.col-info-desc .book img').first().attr('src'),
+                            chapters: this.parseChapterList($),
+                            totalPages: totalPages,
+                        };
+                        author = $('.info [itemprop="author"]').first().text().trim();
+                        if (author)
+                            novel.author = author;
+                        genres = $('.info a[itemprop="genre"]')
+                            .map(function (_, element) { return $(element).text().trim(); })
+                            .get()
+                            .filter(Boolean);
+                        if (genres.length)
+                            novel.genres = genres.join(', ');
+                        status = $('.info h3:contains("Trạng thái")')
+                            .next()
+                            .text()
+                            .trim()
+                            .toLowerCase();
+                        if (status === 'full') {
+                            novel.status = novelStatus_1.NovelStatus.Completed;
+                        }
+                        else if (status.includes('đang ra')) {
+                            novel.status = novelStatus_1.NovelStatus.Ongoing;
+                        }
+                        else {
+                            novel.status = novelStatus_1.NovelStatus.Unknown;
+                        }
+                        description = $('.desc-text').first();
+                        description.find('br').replaceWith('\n');
+                        summary = description
+                            .text()
+                            .split('\n')
+                            .map(function (line) { return line.replace(/\s+/g, ' ').trim(); })
+                            .join('\n')
+                            .replace(/\n{3,}/g, '\n\n')
+                            .trim();
+                        if (summary)
+                            novel.summary = summary;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    WeTruyenPlugin.prototype.parsePage = function (novelPath, page) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(this.novelUrl(novelPath, page))];
+                    case 1:
+                        $ = _a.sent();
+                        return [2 /*return*/, { chapters: this.parseChapterList($) }];
+                }
+            });
+        });
+    };
+    WeTruyenPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, content, text;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(this.site + chapterPath)];
+                    case 1:
+                        $ = _b.sent();
+                        content = $('#chapter-c').first();
+                        content.find('.ads, ins, script, style, iframe').remove();
+                        text = (_a = content.html()) === null || _a === void 0 ? void 0 : _a.trim();
+                        if (!text)
+                            throw new Error('WeTruyen: chapter content not found');
+                        return [2 /*return*/, text];
+                }
+            });
+        });
+    };
+    WeTruyenPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        url = "".concat(this.site, "/tim-kiem/?tukhoa=").concat(encodeURIComponent(searchTerm), "&paged=").concat(pageNo);
+                        _a = this.parseNovelList;
+                        return [4 /*yield*/, this.loadPage(url)];
+                    case 1: return [2 /*return*/, _a.apply(this, [_b.sent()])];
+                }
+            });
+        });
+    };
+    return WeTruyenPlugin;
+}());
+exports.default = new WeTruyenPlugin();

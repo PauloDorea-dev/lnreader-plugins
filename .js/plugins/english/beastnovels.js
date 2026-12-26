@@ -1,1 +1,323 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(a,o){function i(t){try{l(n.next(t))}catch(t){o(t)}}function s(t){try{l(n.throw(t))}catch(t){o(t)}}function l(t){var e;t.done?a(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(i,s)}l((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,a,o={label:0,sent:function(){if(1&a[0])throw a[1];return a[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=s(0),i.throw=s(1),i.return=s(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function s(s){return function(l){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;i&&(i=0,s[0]&&(o=0)),o;)try{if(r=1,n&&(a=2&s[0]?n.return:s[0]?n.throw||((a=n.return)&&a.call(n),0):n.next)&&!(a=a.call(n,s[1])).done)return a;switch(n=0,a&&(s=[2&s[0],a.value]),s[0]){case 0:case 1:a=s;break;case 4:return o.label++,{value:s[1],done:!1};case 5:o.label++,n=s[1],s=[0];continue;case 7:s=o.ops.pop(),o.trys.pop();continue;default:if(!(a=o.trys,(a=a.length>0&&a[a.length-1])||6!==s[0]&&2!==s[0])){o=0;continue}if(3===s[0]&&(!a||s[1]>a[0]&&s[1]<a[3])){o.label=s[1];break}if(6===s[0]&&o.label<a[1]){o.label=a[1],a=s;break}if(a&&o.label<a[2]){o.label=a[2],o.ops.push(s);break}a[2]&&o.ops.pop(),o.trys.pop();continue}s=e.call(t,o)}catch(t){s=[6,t],n=0}finally{r=a=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,l])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("cheerio"),n=require("@libs/fetch"),a=require("@libs/filterInputs"),o=require("@libs/storage"),i=require("@libs/novelStatus"),s=function(){function s(){var t=this;this.id="beastnovels",this.name="Beast Novels",this.version="1.1.1",this.icon="src/en/beastnovels/icon.png",this.site="https://beastnovels.com/",this.pluginSettings={hideLocked:{value:"",label:"Hide locked chapters",type:"Switch"}},this.resolveUrl=function(e){return t.site+e},this.filters={sort:{label:"Sort By",value:"popular",options:[{label:"Popular",value:"popular"},{label:"Latest",value:"latest"},{label:"Updated",value:"updated"}],type:a.FilterTypes.Picker},status:{label:"Status",value:"all",options:[{label:"All",value:"all"},{label:"Ongoing",value:"ongoing"},{label:"Completed",value:"completed"},{label:"Hiatus",value:"hiatus"}],type:a.FilterTypes.Picker},genres:{label:"Genres",value:[],options:[{label:"Action",value:"3"},{label:"Adventure",value:"6"},{label:"Comedy",value:"8"},{label:"Fantasy",value:"5"},{label:"Shounen",value:"7"}],type:a.FilterTypes.CheckboxGroup}}}return s.prototype.fetchText=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(r)];case 1:if(!(t=e.sent()).ok)throw Object.assign(new Error("Request failed: "+t.status),{status:t.status});return[2,t.text()]}}))}))},s.prototype.fetchCatalog=function(){return t(this,void 0,void 0,(function(){var t,r,n,a,o,i,s;return e(this,(function(e){switch(e.label){case 0:return[4,this.fetchText(this.site+"novels")];case 1:if(t=e.sent(),-1===(r=t.search(/allBooks\s*:\s*\[/)))throw new Error("Could not find the novel catalog");for(n=t.indexOf("[",r),a=0,o=!1,i=n;i<t.length;i++)if(s=t[i],o)"\\"===s?i++:'"'===s&&(o=!1);else if('"'===s)o=!0;else if("["===s||"{"===s)a++;else if(("]"===s||"}"===s)&&0===--a)return[2,JSON.parse(t.slice(n,i+1))];throw new Error("Could not parse the novel catalog")}}))}))},s.prototype.toNovelItem=function(t){return{name:t.bookname,path:"series/"+t.bookslug,cover:t.image_url}},s.prototype.popularNovels=function(r,n){return t(this,arguments,void 0,(function(t,r){var n,a,o,i,s,l=this,u=r.showLatestNovels,c=r.filters;return e(this,(function(e){switch(e.label){case 0:return t>1?[2,[]]:(n=u?"updated":c.sort.value,a=c.status.value,o=c.genres.value,[4,this.fetchCatalog()]);case 1:return i=e.sent().filter((function(t){if("all"!==a&&t.novel_status!==a)return!1;var e=(t.genres||[]).map(String);return o.every((function(t){return e.includes(t)}))})),"popular"===n?i.sort((function(t,e){return(e.totalview||0)-(t.totalview||0)})):(s="updated"===n?"updated_at":"created_at",i.sort((function(t,e){return Date.parse(e[s])-Date.parse(t[s])}))),[2,i.map((function(t){return l.toNovelItem(t)}))]}}))}))},s.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,a,s,l,u,c,h,p,f,v=this;return e(this,(function(e){switch(e.label){case 0:return[4,Promise.all([this.fetchText(this.site+n),this.fetchCatalog().catch((function(){return[]}))])];case 1:switch(t=e.sent(),a=t[0],s=t[1],l=(0,r.load)(a),u={path:n,name:l("h1").first().text().trim()||"Untitled",cover:l("#heroImg").attr("src"),author:l("h1").first().next("p").find("span").text().trim(),summary:l('h2:contains("Synopsis")').next().find("p").text().trim(),genres:l('a[href*="/novels?genre="]').map((function(t,e){return l(e).text().trim()})).get().join(", ")},c=n.split("/").pop(),null==(h=s.find((function(t){return t.bookslug===c})))?void 0:h.novel_status){case"ongoing":u.status=i.NovelStatus.Ongoing;break;case"completed":u.status=i.NovelStatus.Completed;break;case"hiatus":u.status=i.NovelStatus.OnHiatus}return p=o.storage.get("hideLocked"),f=[],l("a.chapter-row").each((function(t,e){var r=l(e).attr("href");if(r){var n="1"===l(e).attr("data-premium");if(!n||!p){var a=l(e).find(".chapter-card__num").text().trim(),o=parseFloat(l(e).attr("data-chapter-number")||""),i=l(e).find(".chapter-card__title").text().trim()||a;f.push({name:n?"🔒 ".concat(i):i,path:r.replace(v.site,""),chapterNumber:isNaN(o)?void 0:o})}}})),u.chapters=f,[2,u]}}))}))},s.prototype.isUnsafeUrl=function(t){var e=t.replace(/[\u0000- \u007f]/g,"").toLowerCase();return e.startsWith("javascript:")||e.startsWith("vbscript:")||e.startsWith("data:")&&!e.startsWith("data:image/")},s.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,a,o,i=this;return e(this,(function(e){switch(e.label){case 0:return[4,this.fetchText(this.site+n)];case 1:if(t=e.sent(),a=(0,r.load)(t),!(o=a(".chapter-content")).length)throw new Error(a('input[type="password"]').length?"This chapter is locked. Unlock it on Beast Novels to read it.":"Could not find the chapter text.");return o.find("script, style, iframe").remove(),o.find("*").each((function(t,e){if("tag"===e.type)for(var r=0,n=Object.keys(e.attribs);r<n.length;r++){var o=n[r];(/^on/i.test(o)||i.isUnsafeUrl(e.attribs[o]))&&a(e).removeAttr(o)}})),[2,o.html()||""]}}))}))},s.prototype.searchNovels=function(r,n){return t(this,void 0,void 0,(function(){var t,a=this;return e(this,(function(e){switch(e.label){case 0:return n>1?[2,[]]:(t=r.trim().toLowerCase(),[4,this.fetchCatalog()]);case 1:return[2,e.sent().filter((function(e){return e.bookname.toLowerCase().includes(t)||(e.author||"").toLowerCase().includes(t)})).map((function(t){return a.toNovelItem(t)}))]}}))}))},s}();exports.default=new s;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var storage_1 = require("@libs/storage");
+var novelStatus_1 = require("@libs/novelStatus");
+var BeastNovels = /** @class */ (function () {
+    function BeastNovels() {
+        var _this = this;
+        this.id = 'beastnovels';
+        this.name = 'Beast Novels';
+        this.version = '1.1.1';
+        this.icon = 'src/en/beastnovels/icon.png';
+        this.site = 'https://beastnovels.com/';
+        this.pluginSettings = {
+            hideLocked: {
+                value: '',
+                label: 'Hide locked chapters',
+                type: 'Switch',
+            },
+        };
+        this.resolveUrl = function (path) { return _this.site + path; };
+        this.filters = {
+            sort: {
+                label: 'Sort By',
+                value: 'popular',
+                options: [
+                    { label: 'Popular', value: 'popular' },
+                    { label: 'Latest', value: 'latest' },
+                    { label: 'Updated', value: 'updated' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            status: {
+                label: 'Status',
+                value: 'all',
+                options: [
+                    { label: 'All', value: 'all' },
+                    { label: 'Ongoing', value: 'ongoing' },
+                    { label: 'Completed', value: 'completed' },
+                    { label: 'Hiatus', value: 'hiatus' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            genres: {
+                label: 'Genres',
+                value: [],
+                options: [
+                    { label: 'Action', value: '3' },
+                    { label: 'Adventure', value: '6' },
+                    { label: 'Comedy', value: '8' },
+                    { label: 'Fantasy', value: '5' },
+                    { label: 'Shounen', value: '7' },
+                ],
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+            },
+        };
+    }
+    BeastNovels.prototype.fetchText = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        res = _a.sent();
+                        // Throw (carrying the HTTP status) so a runner-side block is reported
+                        // INCONCLUSIVE per docs/testing.md instead of an empty-result FAIL.
+                        if (!res.ok) {
+                            throw Object.assign(new Error('Request failed: ' + res.status), {
+                                status: res.status,
+                            });
+                        }
+                        return [2 /*return*/, res.text()];
+                }
+            });
+        });
+    };
+    BeastNovels.prototype.fetchCatalog = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var html, marker, start, depth, inString, i, ch;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.fetchText(this.site + 'novels')];
+                    case 1:
+                        html = _a.sent();
+                        marker = html.search(/allBooks\s*:\s*\[/);
+                        if (marker === -1)
+                            throw new Error('Could not find the novel catalog');
+                        start = html.indexOf('[', marker);
+                        depth = 0;
+                        inString = false;
+                        for (i = start; i < html.length; i++) {
+                            ch = html[i];
+                            if (inString) {
+                                if (ch === '\\')
+                                    i++;
+                                else if (ch === '"')
+                                    inString = false;
+                            }
+                            else if (ch === '"') {
+                                inString = true;
+                            }
+                            else if (ch === '[' || ch === '{') {
+                                depth++;
+                            }
+                            else if (ch === ']' || ch === '}') {
+                                depth--;
+                                if (depth === 0)
+                                    return [2 /*return*/, JSON.parse(html.slice(start, i + 1))];
+                            }
+                        }
+                        throw new Error('Could not parse the novel catalog');
+                }
+            });
+        });
+    };
+    BeastNovels.prototype.toNovelItem = function (book) {
+        return {
+            name: book.bookname,
+            path: 'series/' + book.bookslug,
+            cover: book.image_url,
+        };
+    };
+    BeastNovels.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var sort, status, genres, books, key_1;
+            var _this = this;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        // The whole catalog is served on one page.
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        sort = showLatestNovels ? 'updated' : filters.sort.value;
+                        status = filters.status.value;
+                        genres = filters.genres.value;
+                        return [4 /*yield*/, this.fetchCatalog()];
+                    case 1:
+                        books = (_c.sent()).filter(function (book) {
+                            if (status !== 'all' && book.novel_status !== status)
+                                return false;
+                            var bookGenres = (book.genres || []).map(String);
+                            return genres.every(function (g) { return bookGenres.includes(g); });
+                        });
+                        if (sort === 'popular') {
+                            books.sort(function (a, b) { return (b.totalview || 0) - (a.totalview || 0); });
+                        }
+                        else {
+                            key_1 = sort === 'updated' ? 'updated_at' : 'created_at';
+                            books.sort(function (a, b) { return Date.parse(b[key_1]) - Date.parse(a[key_1]); });
+                        }
+                        return [2 /*return*/, books.map(function (book) { return _this.toNovelItem(book); })];
+                }
+            });
+        });
+    };
+    BeastNovels.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, html, catalog, $, novel, slug, book, hideLocked, chapters;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, Promise.all([
+                            this.fetchText(this.site + novelPath),
+                            this.fetchCatalog().catch(function () { return []; }),
+                        ])];
+                    case 1:
+                        _a = _b.sent(), html = _a[0], catalog = _a[1];
+                        $ = (0, cheerio_1.load)(html);
+                        novel = {
+                            path: novelPath,
+                            name: $('h1').first().text().trim() || 'Untitled',
+                            cover: $('#heroImg').attr('src'),
+                            author: $('h1').first().next('p').find('span').text().trim(),
+                            summary: $('h2:contains("Synopsis")').next().find('p').text().trim(),
+                            genres: $('a[href*="/novels?genre="]')
+                                .map(function (_, el) { return $(el).text().trim(); })
+                                .get()
+                                .join(', '),
+                        };
+                        slug = novelPath.split('/').pop();
+                        book = catalog.find(function (b) { return b.bookslug === slug; });
+                        switch (book === null || book === void 0 ? void 0 : book.novel_status) {
+                            case 'ongoing':
+                                novel.status = novelStatus_1.NovelStatus.Ongoing;
+                                break;
+                            case 'completed':
+                                novel.status = novelStatus_1.NovelStatus.Completed;
+                                break;
+                            case 'hiatus':
+                                novel.status = novelStatus_1.NovelStatus.OnHiatus;
+                                break;
+                        }
+                        hideLocked = storage_1.storage.get('hideLocked');
+                        chapters = [];
+                        $('a.chapter-row').each(function (_, el) {
+                            var href = $(el).attr('href');
+                            if (!href)
+                                return;
+                            var locked = $(el).attr('data-premium') === '1';
+                            if (locked && hideLocked)
+                                return;
+                            var num = $(el).find('.chapter-card__num').text().trim();
+                            var number = parseFloat($(el).attr('data-chapter-number') || '');
+                            var name = $(el).find('.chapter-card__title').text().trim() || num;
+                            chapters.push({
+                                name: locked ? "\uD83D\uDD12 ".concat(name) : name,
+                                path: href.replace(_this.site, ''),
+                                chapterNumber: isNaN(number) ? undefined : number,
+                            });
+                        });
+                        novel.chapters = chapters;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    // Browsers ignore ASCII control characters and whitespace inside a URL
+    // scheme (`java&#10;script:`), so drop them before checking the scheme.
+    // The parser has already decoded entities in attribute values.
+    BeastNovels.prototype.isUnsafeUrl = function (value) {
+        // eslint-disable-next-line no-control-regex
+        var url = value.replace(/[\u0000- \u007f]/g, '').toLowerCase();
+        return (url.startsWith('javascript:') ||
+            url.startsWith('vbscript:') ||
+            (url.startsWith('data:') && !url.startsWith('data:image/')));
+    };
+    BeastNovels.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var html, $, content;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.fetchText(this.site + chapterPath)];
+                    case 1:
+                        html = _a.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        content = $('.chapter-content');
+                        if (!content.length) {
+                            // Premium chapters redirect to the login page.
+                            throw new Error($('input[type="password"]').length
+                                ? 'This chapter is locked. Unlock it on Beast Novels to read it.'
+                                : 'Could not find the chapter text.');
+                        }
+                        content.find('script, style, iframe').remove();
+                        content.find('*').each(function (_, el) {
+                            if (el.type !== 'tag')
+                                return;
+                            for (var _i = 0, _a = Object.keys(el.attribs); _i < _a.length; _i++) {
+                                var attr = _a[_i];
+                                if (/^on/i.test(attr) || _this.isUnsafeUrl(el.attribs[attr])) {
+                                    $(el).removeAttr(attr);
+                                }
+                            }
+                        });
+                        return [2 /*return*/, content.html() || ''];
+                }
+            });
+        });
+    };
+    BeastNovels.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var term;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        term = searchTerm.trim().toLowerCase();
+                        return [4 /*yield*/, this.fetchCatalog()];
+                    case 1: return [2 /*return*/, (_a.sent())
+                            .filter(function (book) {
+                            return book.bookname.toLowerCase().includes(term) ||
+                                (book.author || '').toLowerCase().includes(term);
+                        })
+                            .map(function (book) { return _this.toNovelItem(book); })];
+                }
+            });
+        });
+    };
+    return BeastNovels;
+}());
+exports.default = new BeastNovels();

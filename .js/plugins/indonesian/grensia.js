@@ -1,1 +1,329 @@
-var e=this&&this.__awaiter||function(e,t,n,r){return new(n||(n=Promise))((function(i,o){function a(e){try{s(r.next(e))}catch(e){o(e)}}function c(e){try{s(r.throw(e))}catch(e){o(e)}}function s(e){var t;e.done?i(e.value):(t=e.value,t instanceof n?t:new n((function(e){e(t)}))).then(a,c)}s((r=r.apply(e,t||[])).next())}))},t=this&&this.__generator||function(e,t){var n,r,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=c(0),a.throw=c(1),a.return=c(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function c(c){return function(s){return function(c){if(n)throw new TypeError("Generator is already executing.");for(;a&&(a=0,c[0]&&(o=0)),o;)try{if(n=1,r&&(i=2&c[0]?r.return:c[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,c[1])).done)return i;switch(r=0,i&&(c=[2&c[0],i.value]),c[0]){case 0:case 1:i=c;break;case 4:return o.label++,{value:c[1],done:!1};case 5:o.label++,r=c[1],c=[0];continue;case 7:c=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==c[0]&&2!==c[0])){o=0;continue}if(3===c[0]&&(!i||c[1]>i[0]&&c[1]<i[3])){o.label=c[1];break}if(6===c[0]&&o.label<i[1]){o.label=i[1],i=c;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(c);break}i[2]&&o.ops.pop(),o.trys.pop();continue}c=t.call(e,o)}catch(e){c=[6,e],r=0}finally{n=i=0}if(5&c[0])throw c[1];return{value:c[0]?c[1]:void 0,done:!0}}([c,s])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("cheerio"),r=require("@libs/fetch"),i="https://grensia.blogspot.com",o="".concat(i,"/search/label/novel?max-results=").concat(150),a=function(e){return e.toLowerCase().replace(/[^a-z0-9]+/g,"")},c=function(e){var t,n,r,i=[(t=e.title,t.replace(/^Novel\s+/i,"").replace(/\s*\((LN|WN)\)/gi,"").replace(/\s+(Bahasa\s+)?Indonesia\b.*$/i,"").replace(/\s+(V\d+|Vol\.?\s*\d+|Volume\s*\d+|Chapter\b|Ch\.?\s*\d|Epilog|Epilogue|Prolog|Prologue|Kata Penutup|Part\s*\d|Side Story|Extra|Bonus|\d+(\.\d+)?$|-\s*\d).*$/i,"").replace(/[\s\-–:]+$/,"").trim())],o=(n=e.description,(r=/^Novel\s+(.+?)\s+Indonesia\b/i.exec(n||""))?r[1].trim():void 0);return o&&i.push(o),i},s=function(e){return e&&e.indexOf("U2hvZWJveA")<0?e:void 0},u=function(e){return(0,n.load)("<p>".concat(e,"</p>")).text()},l=function(e){var t=/Chapter\s*(\d+(?:\.\d+)?)/i.exec(e);return t?Number(t[1]):void 0};function p(i){return e(this,void 0,void 0,(function(){var e,o,a,c;return t(this,(function(t){switch(t.label){case 0:return[4,(0,r.fetchApi)(i)];case 1:return[4,t.sent().text()];case 2:return e=t.sent(),o=(0,n.load)(e),a=[],o("script[type='application/ld+json']").each((function(e,t){try{var n=JSON.parse(o(t).html()||"{}"),r=n.mainEntityOfPage&&n.mainEntityOfPage["@id"];if(!n.headline||!r)return;a.push({title:u(String(n.headline)).trim(),description:n.description&&String(n.description),url:r,published:n.datePublished,cover:s(n.image&&n.image.url)})}catch(e){}})),c=o("a.blog-pager-older-link").attr("href"),[2,{posts:a,next:c}]}}))}))}function h(n,r){return e(this,void 0,void 0,(function(){var e,i,o,a;return t(this,(function(t){switch(t.label){case 0:e=[],i=n,o=0,t.label=1;case 1:return i&&o<r?[4,p(i)]:[3,4];case 2:a=t.sent(),e.push.apply(e,a.posts),i=a.next,t.label=3;case 3:return o++,[3,1];case 4:return[2,e]}}))}))}var f=function(){function s(){this.id="grensia",this.name="Grensia",this.icon="src/id/grensia/icon.png",this.site="".concat(i,"/"),this.version="1.0.1",this.filters=void 0,this.resolveUrl=function(e,t){return t?"".concat(i,"/search?q=").concat(e):i+e}}return s.prototype.getLandings=function(){var e=this;return this.landingCache||(this.landingCache=h(o,3).then((function(e){var t=[];return e.forEach((function(e){if(!(e.url.indexOf("novel-translate-indonesia")>=0)){var n=e.title.replace(/^Novel\s+/i,"").replace(/\s*\((LN|WN)\)/gi,"").replace(/\s+(Bahasa\s+)?Indonesia\b.*$/i,"").replace(/\s+Bahasa.*$/i,"").trim();n&&t.push({name:n,url:e.url,cover:e.cover})}})),t})).catch((function(t){throw e.landingCache=void 0,t}))),this.landingCache},s.prototype.popularNovels=function(n){return e(this,void 0,void 0,(function(){var e,r,i;return t(this,(function(t){switch(t.label){case 0:return n>1?[2,[]]:[4,this.getLandings()];case 1:return e=t.sent(),r={},i=[],e.forEach((function(e){var t=a(e.name);r[t]||(r[t]=!0,i.push({name:e.name,path:encodeURIComponent(e.name),cover:e.cover}))})),[2,i]}}))}))},s.prototype.parseNovel=function(n){return e(this,void 0,void 0,(function(){var e,r,o,s,p,f,d,v,b;return t(this,(function(t){switch(t.label){case 0:return e=decodeURIComponent(n),[4,this.getLandings()];case 1:return r=t.sent(),o=r.find((function(t){return a(t.name)===a(e)})),s={path:n,name:e},[4,h("".concat(i,"/search?q=").concat(encodeURIComponent(e),"&max-results=").concat(150),30)];case 2:return p=t.sent(),f=a(e),d=r.map((function(e){return e.url})),v=p.filter((function(e){return d.indexOf(e.url)<0&&function(e,t){return!!c(e).some((function(e){return a(e)===t}))||0===a(u(e.description||"")).replace(/^novel/,"").indexOf(t)}(e,f)})),v.sort((function(e,t){return Date.parse(e.published)-Date.parse(t.published)||(l(e.title)||0)-(l(t.title)||0)})),b=v.find((function(e){return!!e.cover})),s.cover=o&&o.cover||b&&b.cover,s.chapters=v.map((function(e){return{name:e.title,path:e.url.replace(i,""),releaseTime:new Date(e.published).toISOString(),chapterNumber:l(e.title)}})),[2,s]}}))}))},s.prototype.parseChapter=function(o){return e(this,void 0,void 0,(function(){var e,a;return t(this,(function(t){switch(t.label){case 0:return[4,(0,r.fetchApi)(i+o)];case 1:return[4,t.sent().text()];case 2:return e=t.sent(),(a=(0,n.load)(e))('.post-body script, .post-body style, .post-body ins, .post-body iframe, .post-body a[name="more"]').remove(),[2,a(".post-body").first().html()||""]}}))}))},s.prototype.searchNovels=function(n,r){return e(this,void 0,void 0,(function(){var e,o,s,u,l,p;return t(this,(function(t){switch(t.label){case 0:return r>1?[2,[]]:[4,h("".concat(i,"/search?q=").concat(encodeURIComponent(n),"&max-results=").concat(150),1)];case 1:return e=t.sent(),[4,this.getLandings()];case 2:return o=t.sent(),s=a(n),u={},l=[],p=o.map((function(e){return e.url})),e.forEach((function(e){p.indexOf(e.url)>=0||c(e).forEach((function(t){var n=a(t);if(!(!n||u[n]||n.indexOf(s)<0)){u[n]=!0;var r=o.find((function(e){return a(e.name)===n}));l.push({name:t,path:encodeURIComponent(t),cover:r&&r.cover||e.cover})}}))})),[2,l]}}))}))},s}();exports.default=new f;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var BASE = 'https://grensia.blogspot.com';
+var SEARCH_PAGE_SIZE = 150;
+var LIST_LABEL = "".concat(BASE, "/search/label/novel?max-results=").concat(SEARCH_PAGE_SIZE);
+var MAX_PAGES = 30;
+var LIST_PAGES = 3;
+var normalize = function (text) {
+    return text.toLowerCase().replace(/[^a-z0-9]+/g, '');
+};
+// Blogger chapter titles look like "Series V4 Chapter 12 Part 3", so the series
+// name is everything before the volume, chapter, part, or epilogue marker.
+var seriesName = function (title) {
+    return title
+        .replace(/^Novel\s+/i, '')
+        .replace(/\s*\((LN|WN)\)/gi, '')
+        .replace(/\s+(Bahasa\s+)?Indonesia\b.*$/i, '')
+        .replace(/\s+(V\d+|Vol\.?\s*\d+|Volume\s*\d+|Chapter\b|Ch\.?\s*\d|Epilog|Epilogue|Prolog|Prologue|Kata Penutup|Part\s*\d|Side Story|Extra|Bonus|\d+(\.\d+)?$|-\s*\d).*$/i, '')
+        .replace(/[\s\-–:]+$/, '')
+        .trim();
+};
+// The "List Novel" index posts are titled "Novel <name> (LN) Indonesia" etc.
+var landingName = function (title) {
+    return title
+        .replace(/^Novel\s+/i, '')
+        .replace(/\s*\((LN|WN)\)/gi, '')
+        .replace(/\s+(Bahasa\s+)?Indonesia\b.*$/i, '')
+        .replace(/\s+Bahasa.*$/i, '')
+        .trim();
+};
+// Some series headlines use a romanized alias ("Isekai wa Heiwa deshita Chapter 1"),
+// but the structured description repeats the catalog title ("Novel <name> Indonesia").
+var descriptionSeries = function (description) {
+    var match = /^Novel\s+(.+?)\s+Indonesia\b/i.exec(description || '');
+    return match ? match[1].trim() : undefined;
+};
+// A post belongs to every series its headline or description names.
+var seriesNames = function (post) {
+    var names = [seriesName(post.title)];
+    var fromDescription = descriptionSeries(post.description);
+    if (fromDescription)
+        names.push(fromDescription);
+    return names;
+};
+// Some headlines drop words from the catalog title, but the description begins with it.
+var belongsTo = function (post, key) {
+    if (seriesNames(post).some(function (name) { return normalize(name) === key; }))
+        return true;
+    var description = normalize(decodeEntities(post.description || ''));
+    return description.replace(/^novel/, '').indexOf(key) === 0;
+};
+// Some posts point at Blogger's generic "Shoebox" logo (base64 "U2hvZWJveA")
+// instead of artwork, so those are treated as having no cover.
+var usableCover = function (url) {
+    return url && url.indexOf('U2hvZWJveA') < 0 ? url : undefined;
+};
+// Headlines in the structured data keep HTML entities such as &#9733; for ★.
+var decodeEntities = function (text) { return (0, cheerio_1.load)("<p>".concat(text, "</p>")).text(); };
+var chapterNumberOf = function (title) {
+    var match = /Chapter\s*(\d+(?:\.\d+)?)/i.exec(title);
+    return match ? Number(match[1]) : undefined;
+};
+/**
+ * Reads the post cards on a Blogger listing or search page. Each card carries a
+ * JSON-LD block with the headline, publish date, canonical URL and image.
+ * The "Older Posts" link is followed by the caller to reach every page.
+ */
+function readPage(url) {
+    return __awaiter(this, void 0, void 0, function () {
+        var body, $, posts, older;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                case 1: return [4 /*yield*/, (_a.sent()).text()];
+                case 2:
+                    body = _a.sent();
+                    $ = (0, cheerio_1.load)(body);
+                    posts = [];
+                    $("script[type='application/ld+json']").each(function (i, el) {
+                        try {
+                            var data = JSON.parse($(el).html() || '{}');
+                            var link = data.mainEntityOfPage && data.mainEntityOfPage['@id'];
+                            if (!data.headline || !link)
+                                return;
+                            posts.push({
+                                title: decodeEntities(String(data.headline)).trim(),
+                                description: data.description && String(data.description),
+                                url: link,
+                                published: data.datePublished,
+                                cover: usableCover(data.image && data.image.url),
+                            });
+                        }
+                        catch (error) {
+                            // Skip malformed structured data rather than failing the whole page.
+                        }
+                    });
+                    older = $('a.blog-pager-older-link').attr('href');
+                    return [2 /*return*/, { posts: posts, next: older }];
+            }
+        });
+    });
+}
+function readAll(startUrl, maxPages) {
+    return __awaiter(this, void 0, void 0, function () {
+        var posts, url, i, page;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    posts = [];
+                    url = startUrl;
+                    i = 0;
+                    _a.label = 1;
+                case 1:
+                    if (!(url && i < maxPages)) return [3 /*break*/, 4];
+                    return [4 /*yield*/, readPage(url)];
+                case 2:
+                    page = _a.sent();
+                    posts.push.apply(posts, page.posts);
+                    url = page.next;
+                    _a.label = 3;
+                case 3:
+                    i++;
+                    return [3 /*break*/, 1];
+                case 4: return [2 /*return*/, posts];
+            }
+        });
+    });
+}
+var GrensiaPlugin = /** @class */ (function () {
+    function GrensiaPlugin() {
+        this.id = 'grensia';
+        this.name = 'Grensia';
+        this.icon = 'src/id/grensia/icon.png';
+        this.site = "".concat(BASE, "/");
+        this.version = '1.0.1';
+        this.filters = undefined;
+        this.resolveUrl = function (path, isNovel) {
+            return isNovel ? "".concat(BASE, "/search?q=").concat(path) : BASE + path;
+        };
+    }
+    // The site's own "List Novel" index: one post per series.
+    GrensiaPlugin.prototype.getLandings = function () {
+        var _this = this;
+        if (!this.landingCache) {
+            this.landingCache = readAll(LIST_LABEL, LIST_PAGES)
+                .then(function (posts) {
+                var landings = [];
+                posts.forEach(function (post) {
+                    if (post.url.indexOf('novel-translate-indonesia') >= 0)
+                        return;
+                    var name = landingName(post.title);
+                    if (name)
+                        landings.push({ name: name, url: post.url, cover: post.cover });
+                });
+                return landings;
+            })
+                .catch(function (error) {
+                // Let the next call retry instead of caching a failed request.
+                _this.landingCache = undefined;
+                throw error;
+            });
+        }
+        return this.landingCache;
+    };
+    GrensiaPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var landings, seen, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.getLandings()];
+                    case 1:
+                        landings = _a.sent();
+                        seen = {};
+                        novels = [];
+                        landings.forEach(function (landing) {
+                            var key = normalize(landing.name);
+                            if (seen[key])
+                                return;
+                            seen[key] = true;
+                            novels.push({
+                                name: landing.name,
+                                path: encodeURIComponent(landing.name),
+                                cover: landing.cover,
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    GrensiaPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var name, landings, landing, novel, posts, key, indexUrls, matching, withCover;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        name = decodeURIComponent(novelPath);
+                        return [4 /*yield*/, this.getLandings()];
+                    case 1:
+                        landings = _a.sent();
+                        landing = landings.find(function (item) { return normalize(item.name) === normalize(name); });
+                        novel = {
+                            path: novelPath,
+                            name: name,
+                        };
+                        return [4 /*yield*/, readAll("".concat(BASE, "/search?q=").concat(encodeURIComponent(name), "&max-results=").concat(SEARCH_PAGE_SIZE), MAX_PAGES)];
+                    case 2:
+                        posts = _a.sent();
+                        key = normalize(name);
+                        indexUrls = landings.map(function (item) { return item.url; });
+                        matching = posts.filter(function (post) { return indexUrls.indexOf(post.url) < 0 && belongsTo(post, key); });
+                        // Oldest first; posts published in the same minute keep chapter order.
+                        matching.sort(function (a, b) {
+                            return Date.parse(a.published) - Date.parse(b.published) ||
+                                (chapterNumberOf(a.title) || 0) - (chapterNumberOf(b.title) || 0);
+                        });
+                        withCover = matching.find(function (post) { return !!post.cover; });
+                        novel.cover = (landing && landing.cover) || (withCover && withCover.cover);
+                        novel.chapters = matching.map(function (post) { return ({
+                            name: post.title,
+                            path: post.url.replace(BASE, ''),
+                            releaseTime: new Date(post.published).toISOString(),
+                            chapterNumber: chapterNumberOf(post.title),
+                        }); });
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    GrensiaPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var body, $;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(BASE + chapterPath)];
+                    case 1: return [4 /*yield*/, (_a.sent()).text()];
+                    case 2:
+                        body = _a.sent();
+                        $ = (0, cheerio_1.load)(body);
+                        $('.post-body script, .post-body style, .post-body ins, .post-body iframe, .post-body a[name="more"]').remove();
+                        return [2 /*return*/, $('.post-body').first().html() || ''];
+                }
+            });
+        });
+    };
+    GrensiaPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var posts, landings, term, seen, novels, indexUrls;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, readAll("".concat(BASE, "/search?q=").concat(encodeURIComponent(searchTerm), "&max-results=").concat(SEARCH_PAGE_SIZE), 1)];
+                    case 1:
+                        posts = _a.sent();
+                        return [4 /*yield*/, this.getLandings()];
+                    case 2:
+                        landings = _a.sent();
+                        term = normalize(searchTerm);
+                        seen = {};
+                        novels = [];
+                        indexUrls = landings.map(function (item) { return item.url; });
+                        posts.forEach(function (post) {
+                            if (indexUrls.indexOf(post.url) >= 0)
+                                return;
+                            seriesNames(post).forEach(function (name) {
+                                var key = normalize(name);
+                                if (!key || seen[key] || key.indexOf(term) < 0)
+                                    return;
+                                seen[key] = true;
+                                // Prefer the series' own index cover, then the first chapter's image.
+                                var landing = landings.find(function (item) { return normalize(item.name) === key; });
+                                novels.push({
+                                    name: name,
+                                    path: encodeURIComponent(name),
+                                    cover: (landing && landing.cover) || post.cover,
+                                });
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    return GrensiaPlugin;
+}());
+exports.default = new GrensiaPlugin();

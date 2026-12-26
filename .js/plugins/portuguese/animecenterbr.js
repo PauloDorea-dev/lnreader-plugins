@@ -1,1 +1,430 @@
-var t=this&&this.__awaiter||function(t,e,n,r){return new(n||(n=Promise))((function(i,o){function s(t){try{c(r.next(t))}catch(t){o(t)}}function a(t){try{c(r.throw(t))}catch(t){o(t)}}function c(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(s,a)}c((r=r.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var n,r,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},s=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return s.next=a(0),s.throw=a(1),s.return=a(2),"function"==typeof Symbol&&(s[Symbol.iterator]=function(){return this}),s;function a(a){return function(c){return function(a){if(n)throw new TypeError("Generator is already executing.");for(;s&&(s=0,a[0]&&(o=0)),o;)try{if(n=1,r&&(i=2&a[0]?r.return:a[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,a[1])).done)return i;switch(r=0,i&&(a=[2&a[0],i.value]),a[0]){case 0:case 1:i=a;break;case 4:return o.label++,{value:a[1],done:!1};case 5:o.label++,r=a[1],a=[0];continue;case 7:a=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==a[0]&&2!==a[0])){o=0;continue}if(3===a[0]&&(!i||a[1]>i[0]&&a[1]<i[3])){o.label=a[1];break}if(6===a[0]&&o.label<i[1]){o.label=i[1],i=a;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(a);break}i[2]&&o.ops.pop(),o.trys.pop();continue}a=e.call(t,o)}catch(t){a=[6,t],r=0}finally{n=i=0}if(5&a[0])throw a[1];return{value:a[0]?a[1]:void 0,done:!0}}([a,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),r=require("cheerio"),i=require("@libs/novelStatus"),o=/^(?:www\.)?animecenterbr\.com$/i,s=/\(\s*finalizado\s*\)/i,a=/\s+[–—-]\s+(?:(?:light |web )?novel\s+[–—-]\s+)?portugu[eê]s.*$/i,c=/^\s*(?:volume|vol\.?)\s*(\d+(?:[.,]\d+)?)/i,u=/^\s*cap[ií]tulos?\s+(\d+(?:[.,]\d+)?)/i,l=/(?:^|-)(?:portugues-pt-br|pt-br-portugues|light-novel-pt-br|light-novel-portugues)$/,h=/^\s*apoie o site/i,f=/^\s*(?:sinopse|sobre)\s*:\s*/i,p=function(){function p(){var t=this;this.id="animecenterbr",this.name="Anime Center BR",this.site="https://animecenterbr.com",this.icon="src/pt-br/animecenterbr/icon.png",this.version="1.0.1",this.resolveUrl=function(e){return new URL(e,t.site).href}}return p.prototype.request=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(r)];case 1:if(!(t=e.sent()).ok)throw Object.assign(new Error("Anime Center BR: HTTP ".concat(t.status,".")),{status:t.status});return[2,t]}}))}))},p.prototype.cleanText=function(t){return t.replace(/\s+/g," ").trim()},p.prototype.sitePath=function(t){if(t){var e;try{e=new URL(t,this.site)}catch(t){return}if(o.test(e.hostname)){var n=e.pathname.split("/").filter(Boolean);if(1===n.length&&!/^(?:category|tag|page|wp-)/.test(n[0]))return"/".concat(n[0],"/")}}},p.prototype.catalogue=function(){return t(this,void 0,void 0,(function(){var t,n,i,o,a=this;return e(this,(function(e){switch(e.label){case 0:return n=r.load,[4,this.request("".concat(this.site,"/light-novels-2/"))];case 1:return[4,e.sent().text()];case 2:return t=n.apply(void 0,[e.sent()]),i=[],o=new Set,t("h1").filter((function(e,n){return/^(?:0-9|[A-Z])$/i.test(t(n).text().trim())})).next("ul").children("li").each((function(e,n){var r=t(n).find("a[href]").first(),c=a.sitePath(r.attr("href")),u=a.cleanText(r.text());c&&u&&!o.has(c)&&(o.add(c),i.push({name:u,path:c,finished:s.test(t(n).text())}))})),[2,i]}}))}))},p.prototype.page=function(t,e){var n=24*(Math.max(e,1)-1);return t.slice(n,n+24).map((function(t){return{name:t.name,path:t.path,cover:t.cover}}))},p.prototype.latestNovels=function(i){return t(this,void 0,void 0,(function(){var t,o,s,c,u,l,h,f,p,d,v,m;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)("".concat(this.site).concat("/wp-json/wp/v2/posts?categories=26&orderby=date&order=desc&_embed=wp:featuredmedia&_fields=link,title,_embedded","&per_page=").concat(24,"&page=").concat(i))];case 1:if(400===(t=e.sent()).status||404===t.status)return[2,[]];if(!t.ok)throw new Error("Anime Center BR: HTTP ".concat(t.status,"."));return[4,t.json()];case 2:for(o=e.sent(),s=[],c=0,u=o;c<u.length;c++)l=u[c],h=this.sitePath(l.link),f=this.cleanText((0,r.load)((null===(p=l.title)||void 0===p?void 0:p.rendered)||"").text().replace(a,"")),h&&f&&s.push({name:f,path:h,cover:null===(m=null===(v=null===(d=l._embedded)||void 0===d?void 0:d["wp:featuredmedia"])||void 0===v?void 0:v[0])||void 0===m?void 0:m.source_url});return[2,s]}}))}))},p.prototype.popularNovels=function(n,r){return t(this,arguments,void 0,(function(t,n){var r,i=n.showLatestNovels;return e(this,(function(e){switch(e.label){case 0:return i?[2,this.latestNovels(t)]:(r=this.page,[4,this.catalogue()]);case 1:return[2,r.apply(this,[e.sent(),t])]}}))}))},p.prototype.searchNovels=function(n,r){return t(this,void 0,void 0,(function(){var t,i;return e(this,(function(e){switch(e.label){case 0:return(t=n.toLowerCase().split(/\s+/).filter(Boolean)).length?[4,this.catalogue()]:[2,[]];case 1:return i=e.sent(),[2,this.page(i.filter((function(e){var n=e.name.toLowerCase();return t.every((function(t){return n.includes(t)}))})),r)]}}))}))},p.prototype.postBody=function(t){var e=t("article.single").first(),n=e.length?e:t("article").first(),r=n.find(".post-share").first();return r.nextAll().remove(),r.remove(),n.find("script, style, noscript, iframe, ins, form").remove(),n},p.prototype.coverIfReachable=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:if(!r||r.startsWith("data:"))return[2,void 0];e.label=1;case 1:return e.trys.push([1,3,,4]),t=new URL(r,this.site).href,[4,(0,n.fetchApi)(t,{method:"HEAD"})];case 2:return[2,e.sent().ok?t:void 0];case 3:return e.sent(),[2,void 0];case 4:return[2]}}))}))},p.prototype.status=function(t,e){var n=(t||"").toLowerCase();return/finaliz|complet/.test(n)?i.NovelStatus.Completed:/andamento|lançamento|ativo/.test(n)?i.NovelStatus.Ongoing:/hiato|pausad/.test(n)?i.NovelStatus.OnHiatus:/cancel|abandon|dropad/.test(n)?i.NovelStatus.Cancelled:e?i.NovelStatus.Completed:i.NovelStatus.Unknown},p.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,i,o,s,p,d,v,m,g,b,w,y,x,T,N,k,C,A,S,_,B,R,P=this;return e(this,(function(e){switch(e.label){case 0:return i=r.load,[4,this.request(this.resolveUrl(n))];case 1:return[4,e.sent().text()];case 2:return t=i.apply(void 0,[e.sent()]),o=this.postBody(t),s=this.sitePath(n)||n,p=this.cleanText(t("h1.title").first().text()).replace(a,"")||this.cleanText(o.find("h2, h3").first().text())||"Untitled",[4,this.catalogue().catch((function(){return[]}))];case 3:if(d=e.sent(),v=d.find((function(t){return t.path===s})),m=new Set(d.map((function(t){return t.path}))),g={},o.find("li").each((function(e,n){var r=P.cleanText(t(n).children("strong").first().text());if(r&&r.endsWith(":")){var i=P.cleanText(t(n).text().replace(t(n).children("strong").first().text(),""));i&&(g[r.slice(0,-1).toLowerCase()]=i)}})),b=(g["gêneros"]||g["gênero"]||"").replace(/\.$/,"").trim(),w=[],y=new Set([s]),x="",T=!1,o.children().each((function(e,n){var r=t(n),i=r.is("a")?r:r.find("a[href]");if(i.length)i.each((function(e,n){var r,i=P.sitePath(t(n).attr("href")),o=P.cleanText(t(n).text());if(i&&o&&!y.has(i)&&!m.has(i)&&!l.test(i.slice(1,-1))){y.add(i);var s=null===(r=u.exec(o))||void 0===r?void 0:r[1];w.push({name:x&&!c.test(o)?"".concat(x," – ").concat(o):o,path:i,chapterNumber:s?Number(s.replace(",",".")):void 0})}}));else{var o=P.cleanText(r.text()),s=o.length<250?c.exec(o):null;s&&(x="Volume ".concat(s[1]),T=!0)}})),T&&w.forEach((function(t){return delete t.chapterNumber})),!w.length)throw new Error("Anime Center BR: no chapters are hosted on the site for this novel (it only links to downloads).");for(N=[],k=!1,C=0,A=o.children().toArray();C<A.length;C++)if(S=A[C],_=t(S),B=this.cleanText(_.text()),k){if(!_.is("p")||!B||h.test(B)||_.find("a[href], img").length)break;N.push(B)}else _.is("p")&&f.test(B)&&(k=!0,N.push(B.replace(f,"")));return R={path:n,name:p},[4,this.coverIfReachable(o.find("img[src]").attr("src"))];case 4:return[2,(R.cover=e.sent(),R.author=g.autor,R.genres=b||void 0,R.status=this.status(g.status,null==v?void 0:v.finished),R.summary=N.filter(Boolean).join("\n\n")||void 0,R.chapters=w,R)]}}))}))},p.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,i,o,s,a;return e(this,(function(e){switch(e.label){case 0:return i=r.load,[4,this.request(this.resolveUrl(n))];case 1:return[4,e.sent().text()];case 2:if(t=i.apply(void 0,[e.sent()]),(o=this.postBody(t)).find('.adsbygoogle, [id^="denakop-ad"], nav, .post-navigation').remove(),o.find("div").each((function(e,n){t(n).text().trim()||t(n).find("img").length||t(n).remove()})),s=(null===(a=o.html())||void 0===a?void 0:a.trim())||"",this.cleanText(o.text()).length<100&&!o.find("img").length)throw new Error("Anime Center BR: no readable chapter text found.");return[2,s]}}))}))},p}();exports.default=new p;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+var novelStatus_1 = require("@libs/novelStatus");
+var SITE_HOST = /^(?:www\.)?animecenterbr\.com$/i;
+// The A-Z index is one long page: it is split into pages of this size.
+var PAGE_SIZE = 24;
+// Index entries are followed by "(Finalizado)" when the translation is over.
+var FINISHED = /\(\s*finalizado\s*\)/i;
+// "Light Novel – Português (PT-BR)" and similar suffixes of the post titles.
+var TITLE_SUFFIX = /\s+[–—-]\s+(?:(?:light |web )?novel\s+[–—-]\s+)?portugu[eê]s.*$/i;
+var VOLUME = /^\s*(?:volume|vol\.?)\s*(\d+(?:[.,]\d+)?)/i;
+var CHAPTER_NUMBER = /^\s*cap[ií]tulos?\s+(\d+(?:[.,]\d+)?)/i;
+// Slugs of novel pages (the chapter lists link to other novels as well).
+var NOVEL_PAGE_SLUG = /(?:^|-)(?:portugues-pt-br|pt-br-portugues|light-novel-pt-br|light-novel-portugues)$/;
+var SUPPORT_NOTICE = /^\s*apoie o site/i;
+var SINOPSE = /^\s*(?:sinopse|sobre)\s*:\s*/i;
+var REST_LATEST = '/wp-json/wp/v2/posts?categories=26&orderby=date&order=desc&_embed=wp:featuredmedia&_fields=link,title,_embedded';
+var AnimeCenterBR = /** @class */ (function () {
+    function AnimeCenterBR() {
+        var _this = this;
+        this.id = 'animecenterbr';
+        this.name = 'Anime Center BR';
+        this.site = 'https://animecenterbr.com';
+        this.icon = 'src/pt-br/animecenterbr/icon.png';
+        this.version = '1.0.1';
+        this.resolveUrl = function (path) { return new URL(path, _this.site).href; };
+    }
+    AnimeCenterBR.prototype.request = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _a.sent();
+                        if (!response.ok) {
+                            throw Object.assign(new Error("Anime Center BR: HTTP ".concat(response.status, ".")), { status: response.status });
+                        }
+                        return [2 /*return*/, response];
+                }
+            });
+        });
+    };
+    AnimeCenterBR.prototype.cleanText = function (text) {
+        return text.replace(/\s+/g, ' ').trim();
+    };
+    /**
+     * Converts a link into a site-relative path (`/slug/`). Returns undefined for
+     * other sites, the home page, anchors and non-content areas of the site.
+     */
+    AnimeCenterBR.prototype.sitePath = function (href) {
+        if (!href)
+            return undefined;
+        var url;
+        try {
+            url = new URL(href, this.site);
+        }
+        catch (_a) {
+            return undefined;
+        }
+        if (!SITE_HOST.test(url.hostname))
+            return undefined;
+        var segments = url.pathname.split('/').filter(Boolean);
+        if (segments.length !== 1 ||
+            /^(?:category|tag|page|wp-)/.test(segments[0])) {
+            return undefined;
+        }
+        return "/".concat(segments[0], "/");
+    };
+    /**
+     * The "LIGHT NOVELS" page is the site's catalogue: an A-Z index with one
+     * list per initial letter.
+     */
+    AnimeCenterBR.prototype.catalogue = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, novels, seen;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.request("".concat(this.site, "/light-novels-2/"))];
+                    case 1: return [4 /*yield*/, (_b.sent()).text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        novels = [];
+                        seen = new Set();
+                        $('h1')
+                            .filter(function (_, el) { return /^(?:0-9|[A-Z])$/i.test($(el).text().trim()); })
+                            .next('ul')
+                            .children('li')
+                            .each(function (_, item) {
+                            var link = $(item).find('a[href]').first();
+                            var path = _this.sitePath(link.attr('href'));
+                            var name = _this.cleanText(link.text());
+                            if (!path || !name || seen.has(path))
+                                return;
+                            seen.add(path);
+                            novels.push({
+                                name: name,
+                                path: path,
+                                finished: FINISHED.test($(item).text()),
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    AnimeCenterBR.prototype.page = function (novels, pageNo) {
+        var from = (Math.max(pageNo, 1) - 1) * PAGE_SIZE;
+        return novels
+            .slice(from, from + PAGE_SIZE)
+            .map(function (_a) {
+            var name = _a.name, path = _a.path, cover = _a.cover;
+            return ({ name: name, path: path, cover: cover });
+        });
+    };
+    /** Novels in the "Light Novels" category, most recently added first. */
+    AnimeCenterBR.prototype.latestNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, posts, novels, _i, posts_1, post, path, name_1;
+            var _a, _b, _c, _d;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site).concat(REST_LATEST, "&per_page=").concat(PAGE_SIZE, "&page=").concat(pageNo))];
+                    case 1:
+                        response = _e.sent();
+                        // WordPress answers a page past the last one with HTTP 400.
+                        if (response.status === 400 || response.status === 404)
+                            return [2 /*return*/, []];
+                        if (!response.ok) {
+                            throw new Error("Anime Center BR: HTTP ".concat(response.status, "."));
+                        }
+                        return [4 /*yield*/, response.json()];
+                    case 2:
+                        posts = _e.sent();
+                        novels = [];
+                        for (_i = 0, posts_1 = posts; _i < posts_1.length; _i++) {
+                            post = posts_1[_i];
+                            path = this.sitePath(post.link);
+                            name_1 = this.cleanText((0, cheerio_1.load)(((_a = post.title) === null || _a === void 0 ? void 0 : _a.rendered) || '')
+                                .text()
+                                .replace(TITLE_SUFFIX, ''));
+                            if (!path || !name_1)
+                                continue;
+                            novels.push({
+                                name: name_1,
+                                path: path,
+                                cover: (_d = (_c = (_b = post._embedded) === null || _b === void 0 ? void 0 : _b['wp:featuredmedia']) === null || _c === void 0 ? void 0 : _c[0]) === null || _d === void 0 ? void 0 : _d.source_url,
+                            });
+                        }
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    AnimeCenterBR.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var _c;
+            var showLatestNovels = _b.showLatestNovels;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        // The site has no popularity ranking: browsing is its A-Z catalogue.
+                        if (showLatestNovels)
+                            return [2 /*return*/, this.latestNovels(pageNo)];
+                        _c = this.page;
+                        return [4 /*yield*/, this.catalogue()];
+                    case 1: return [2 /*return*/, _c.apply(this, [_d.sent(), pageNo])];
+                }
+            });
+        });
+    };
+    AnimeCenterBR.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var tokens, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        tokens = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
+                        if (!tokens.length)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.catalogue()];
+                    case 1:
+                        novels = _a.sent();
+                        return [2 /*return*/, this.page(novels.filter(function (novel) {
+                                var name = novel.name.toLowerCase();
+                                return tokens.every(function (token) { return name.includes(token); });
+                            }), pageNo)];
+                }
+            });
+        });
+    };
+    /**
+     * Returns the part of the page that belongs to the post itself: everything
+     * before the share buttons (what follows is related posts and comments).
+     */
+    AnimeCenterBR.prototype.postBody = function ($) {
+        var article = $('article.single').first();
+        var body = article.length ? article : $('article').first();
+        var share = body.find('.post-share').first();
+        share.nextAll().remove();
+        share.remove();
+        body.find('script, style, noscript, iframe, ins, form').remove();
+        return body;
+    };
+    AnimeCenterBR.prototype.coverIfReachable = function (src) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, response, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        // Most of the older uploads of the site were deleted: only use the
+                        // picture when it can still be loaded.
+                        if (!src || src.startsWith('data:'))
+                            return [2 /*return*/, undefined];
+                        _b.label = 1;
+                    case 1:
+                        _b.trys.push([1, 3, , 4]);
+                        url = new URL(src, this.site).href;
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url, { method: 'HEAD' })];
+                    case 2:
+                        response = _b.sent();
+                        return [2 /*return*/, response.ok ? url : undefined];
+                    case 3:
+                        _a = _b.sent();
+                        return [2 /*return*/, undefined];
+                    case 4: return [2 /*return*/];
+                }
+            });
+        });
+    };
+    AnimeCenterBR.prototype.status = function (label, finished) {
+        var text = (label || '').toLowerCase();
+        if (/finaliz|complet/.test(text))
+            return novelStatus_1.NovelStatus.Completed;
+        if (/andamento|lançamento|ativo/.test(text))
+            return novelStatus_1.NovelStatus.Ongoing;
+        if (/hiato|pausad/.test(text))
+            return novelStatus_1.NovelStatus.OnHiatus;
+        if (/cancel|abandon|dropad/.test(text))
+            return novelStatus_1.NovelStatus.Cancelled;
+        return finished ? novelStatus_1.NovelStatus.Completed : novelStatus_1.NovelStatus.Unknown;
+    };
+    AnimeCenterBR.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, body, selfPath, name, catalogue, listed, otherNovels, details, genres, chapters, seen, volume, hasVolumes, paragraphs, inSynopsis, _i, _b, el, block, text;
+            var _c;
+            var _this = this;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.request(this.resolveUrl(novelPath))];
+                    case 1: return [4 /*yield*/, (_d.sent()).text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_d.sent()]);
+                        body = this.postBody($);
+                        selfPath = this.sitePath(novelPath) || novelPath;
+                        name = this.cleanText($('h1.title').first().text()).replace(TITLE_SUFFIX, '') ||
+                            this.cleanText(body.find('h2, h3').first().text()) ||
+                            'Untitled';
+                        return [4 /*yield*/, this.catalogue().catch(function () { return []; })];
+                    case 3:
+                        catalogue = _d.sent();
+                        listed = catalogue.find(function (novel) { return novel.path === selfPath; });
+                        otherNovels = new Set(catalogue.map(function (novel) { return novel.path; }));
+                        details = {};
+                        body.find('li').each(function (_, item) {
+                            var label = _this.cleanText($(item).children('strong').first().text());
+                            if (!label || !label.endsWith(':'))
+                                return;
+                            var value = _this.cleanText($(item).text().replace($(item).children('strong').first().text(), ''));
+                            if (value)
+                                details[label.slice(0, -1).toLowerCase()] = value;
+                        });
+                        genres = (details['gêneros'] || details['gênero'] || '')
+                            .replace(/\.$/, '')
+                            .trim();
+                        chapters = [];
+                        seen = new Set([selfPath]);
+                        volume = '';
+                        hasVolumes = false;
+                        body.children().each(function (_, el) {
+                            var block = $(el);
+                            var links = block.is('a') ? block : block.find('a[href]');
+                            if (!links.length) {
+                                var text = _this.cleanText(block.text());
+                                var match = text.length < 250 ? VOLUME.exec(text) : null;
+                                if (match) {
+                                    volume = "Volume ".concat(match[1]);
+                                    hasVolumes = true;
+                                }
+                                return;
+                            }
+                            links.each(function (_, link) {
+                                var _a;
+                                var path = _this.sitePath($(link).attr('href'));
+                                var text = _this.cleanText($(link).text());
+                                if (!path || !text || seen.has(path))
+                                    return;
+                                if (otherNovels.has(path) || NOVEL_PAGE_SLUG.test(path.slice(1, -1))) {
+                                    return;
+                                }
+                                seen.add(path);
+                                var number = (_a = CHAPTER_NUMBER.exec(text)) === null || _a === void 0 ? void 0 : _a[1];
+                                chapters.push({
+                                    name: volume && !VOLUME.test(text) ? "".concat(volume, " \u2013 ").concat(text) : text,
+                                    path: path,
+                                    chapterNumber: number ? Number(number.replace(',', '.')) : undefined,
+                                });
+                            });
+                        });
+                        if (hasVolumes) {
+                            // Chapter numbers restart in every volume: keep the site's order.
+                            chapters.forEach(function (chapter) { return delete chapter.chapterNumber; });
+                        }
+                        if (!chapters.length) {
+                            throw new Error('Anime Center BR: no chapters are hosted on the site for this novel (it only links to downloads).');
+                        }
+                        paragraphs = [];
+                        inSynopsis = false;
+                        for (_i = 0, _b = body.children().toArray(); _i < _b.length; _i++) {
+                            el = _b[_i];
+                            block = $(el);
+                            text = this.cleanText(block.text());
+                            if (!inSynopsis) {
+                                if (block.is('p') && SINOPSE.test(text)) {
+                                    inSynopsis = true;
+                                    paragraphs.push(text.replace(SINOPSE, ''));
+                                }
+                                continue;
+                            }
+                            if (!block.is('p') ||
+                                !text ||
+                                SUPPORT_NOTICE.test(text) ||
+                                block.find('a[href], img').length) {
+                                break;
+                            }
+                            paragraphs.push(text);
+                        }
+                        _c = {
+                            path: novelPath,
+                            name: name
+                        };
+                        return [4 /*yield*/, this.coverIfReachable(body.find('img[src]').attr('src'))];
+                    case 4: return [2 /*return*/, (_c.cover = _d.sent(),
+                            _c.author = details['autor'],
+                            _c.genres = genres || undefined,
+                            _c.status = this.status(details['status'], listed === null || listed === void 0 ? void 0 : listed.finished),
+                            _c.summary = paragraphs.filter(Boolean).join('\n\n') || undefined,
+                            _c.chapters = chapters,
+                            _c)];
+                }
+            });
+        });
+    };
+    AnimeCenterBR.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, body, chapter;
+            var _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.request(this.resolveUrl(chapterPath))];
+                    case 1: return [4 /*yield*/, (_c.sent()).text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_c.sent()]);
+                        body = this.postBody($);
+                        body
+                            .find('.adsbygoogle, [id^="denakop-ad"], nav, .post-navigation')
+                            .remove();
+                        // Ad slots leave empty wrappers behind.
+                        body.find('div').each(function (_, el) {
+                            if (!$(el).text().trim() && !$(el).find('img').length)
+                                $(el).remove();
+                        });
+                        chapter = ((_b = body.html()) === null || _b === void 0 ? void 0 : _b.trim()) || '';
+                        // The illustration pages of a volume have pictures and almost no text.
+                        if (this.cleanText(body.text()).length < 100 && !body.find('img').length) {
+                            throw new Error('Anime Center BR: no readable chapter text found.');
+                        }
+                        return [2 /*return*/, chapter];
+                }
+            });
+        });
+    };
+    return AnimeCenterBR;
+}());
+exports.default = new AnimeCenterBR();

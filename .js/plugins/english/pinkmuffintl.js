@@ -1,1 +1,373 @@
-var t=this&&this.__awaiter||function(t,e,n,r){return new(n||(n=Promise))((function(o,i){function a(t){try{c(r.next(t))}catch(t){i(t)}}function s(t){try{c(r.throw(t))}catch(t){i(t)}}function c(t){var e;t.done?o(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(a,s)}c((r=r.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var n,r,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(c){return function(s){if(n)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(n=1,r&&(o=2&s[0]?r.return:s[0]?r.throw||((o=r.return)&&o.call(r),0):r.next)&&!(o=o.call(r,s[1])).done)return o;switch(r=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,r=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=e.call(t,i)}catch(t){s=[6,t],r=0}finally{n=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}},n=this&&this.__spreadArray||function(t,e,n){if(n||2===arguments.length)for(var r,o=0,i=e.length;o<i;o++)!r&&o in e||(r||(r=Array.prototype.slice.call(e,0,o)),r[o]=e[o]);return t.concat(r||Array.prototype.slice.call(e))};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),o=require("cheerio"),i=require("@libs/novelStatus"),a=new Set(["all","announcements","random","uncategorized"]),s=/\b(?:chapter|episode|prologue|epilogue|side\s*story|extra|special|interlude|afterword)\b/i,c=/\b(?:chapter|episode)\s*(\d+(?:\.\d+)?)/i,u=/\b(?:chapter|episode|prologue|epilogue|side\s*story|extra|special|interlude|afterword)\b.*$/i,l={completed:i.NovelStatus.Completed,complete:i.NovelStatus.Completed,ongoing:i.NovelStatus.Ongoing,hiatus:i.NovelStatus.OnHiatus,"on hiatus":i.NovelStatus.OnHiatus,dropped:i.NovelStatus.Cancelled},p=function(){function i(){var t=this;this.id="pinkmuffintl",this.name="Pink Muffin TL",this.icon="src/en/pinkmuffintl/icon.png",this.site="https://pinkmuffinyum.wordpress.com",this.version="1.0.1",this.resolveUrl=function(e){return new URL(e,t.site).href}}return i.prototype.api=function(n){return t(this,void 0,void 0,(function(){var t,o;return e(this,(function(e){switch(e.label){case 0:return[4,(0,r.fetchApi)("".concat("https://public-api.wordpress.com/wp/v2/sites/pinkmuffinyum.wordpress.com").concat(n))];case 1:if(!(t=e.sent()).ok)throw new Error("Pink Muffin TL: HTTP ".concat(t.status,"."));return o={},[4,t.json()];case 2:return[2,(o.data=e.sent(),o.pages=Number(t.headers.get("x-wp-totalpages"))||1,o)]}}))}))},i.prototype.allPages=function(r){return t(this,void 0,void 0,(function(){var t,o,i,a,s,c;return e(this,(function(e){switch(e.label){case 0:return[4,this.api("".concat(r,"&page=1"))];case 1:if((t=e.sent()).pages>20)throw new Error("Pink Muffin TL: the list is too long to load.");o=n([],t.data,!0),i=2,e.label=2;case 2:return i<=t.pages?(s=(a=o.push).apply,c=[o],[4,this.api("".concat(r,"&page=").concat(i))]):[3,5];case 3:s.apply(a,c.concat([e.sent().data])),e.label=4;case 4:return i++,[3,2];case 5:return[2,o]}}))}))},i.prototype.decode=function(t){return(0,o.load)("<p>".concat(t,"</p>"))("p").text().replace(/\uFFFC/g,"").replace(/\s+/g," ").trim()},i.prototype.toNovel=function(t){return{name:this.decode(t.name),path:"/category/".concat(t.slug,"/")}},i.prototype.categories=function(n){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return t="/categories?orderby=count&order=desc&_fields=id,name,slug,count,description"+"&per_page=".concat(100)+(n?"&search=".concat(encodeURIComponent(n)):""),[4,this.allPages(t)];case 1:return[2,e.sent().filter((function(t){return t.count>0&&!a.has(t.slug)}))]}}))}))},i.prototype.popularNovels=function(n,r){return t(this,arguments,void 0,(function(t,n){var r,o,i,a,s,c,u,l,p,d,f,h,v,m=this,g=n.showLatestNovels;return e(this,(function(e){switch(e.label){case 0:return t>1?[2,[]]:[4,this.categories()];case 1:if(r=e.sent(),!g)return[3,6];o=new Set(r.map((function(t){return t.id}))),i=new Map,a=1,e.label=2;case 2:return a<=20&&i.size<o.size?[4,this.api("/posts?per_page=".concat(100,"&orderby=date&order=desc&_fields=categories&page=").concat(a))]:[3,5];case 3:for(s=e.sent(),c=s.data,u=s.pages,l=0,p=c;l<p.length;l++)for(d=p[l],f=0,h=d.categories;f<h.length;f++)v=h[f],o.has(v)&&!i.has(v)&&i.set(v,i.size);if(a>=u)return[3,5];e.label=4;case 4:return a++,[3,2];case 5:r.sort((function(t,e){var n,r;return(null!==(n=i.get(t.id))&&void 0!==n?n:1/0)-(null!==(r=i.get(e.id))&&void 0!==r?r:1/0)||e.count-t.count})),e.label=6;case 6:return[2,r.map((function(t){return m.toNovel(t)}))]}}))}))},i.prototype.searchNovels=function(n,r){return t(this,void 0,void 0,(function(){var t,o=this;return e(this,(function(e){switch(e.label){case 0:return!(t=n.trim())||r>1?[2,[]]:[4,this.categories(t)];case 1:return[2,e.sent().map((function(t){return o.toNovel(t)}))]}}))}))},i.prototype.allPosts=function(n){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){return t="/posts?categories=".concat(n,"&orderby=date&order=asc&per_page=").concat(100)+"&_fields=id,date_gmt,link,title",[2,this.allPages(t)]}))}))},i.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,r,i,a,p,d,f,h,v,m,g,b,w,y,x,k,_=this;return e(this,(function(e){switch(e.label){case 0:return t=n.split("/").filter(Boolean).pop()||"",[4,this.api("/categories?slug=".concat(encodeURIComponent(t),"&_fields=id,name,slug,count,description"))];case 1:if(r=e.sent().data,!(i=r[0]))throw new Error("Pink Muffin TL: novel not found.");return[4,this.allPosts(i.id)];case 2:return a=e.sent(),p=a.map((function(t){return{post:t,title:_.decode(t.title.rendered)}})),d=p.filter((function(t){return s.test(t.title)})).map((function(t,e){var n,r,o=null===(n=c.exec(t.title))||void 0===n?void 0:n[1],i=new URL(t.post.link).pathname,a=(null===(r=u.exec(t.title))||void 0===r?void 0:r[0].replace(/^\w/,(function(t){return t.toUpperCase()})))||t.title;return{index:e,order:o?Number(o):/prologue/i.test(t.title)?-1:1/0,chapter:{name:a,path:i,releaseTime:new Date(t.post.date_gmt+"Z").toISOString(),chapterNumber:o?Number(o):void 0}}})).sort((function(t,e){return t.order===e.order?t.index-e.index:t.order<e.order?-1:1})).map((function(t){return t.chapter})),f=p.find((function(t){return!s.test(t.title)})),v=i.description.trim()||void 0,f?[4,this.api("/posts/".concat(f.post.id,"?_fields=content"))]:[3,4];case 3:g=e.sent().data,b=(0,o.load)(g.content.rendered),(w=b("img[src]").first().attr("src"))&&(h=w.split("?")[0]),b("script, style, img, figure").remove(),b("br").replaceWith("\n"),y=b("p").toArray().flatMap((function(t){return b(t).text().split("\n")})).map((function(t){return t.replace(/\s+/g," ").trim()})).filter(Boolean),x=y.map((function(t){var e;return null===(e=/^status\s*:\s*(.+)$/i.exec(t))||void 0===e?void 0:e[1]})).find(Boolean),m=x?l[x.toLowerCase()]:void 0,k=y.filter((function(t){return!/^(?:status|main story|side stories?)\s*:/i.test(t)})).join("\n"),v=k||v,e.label=4;case 4:return[2,{path:n,name:this.decode(i.name),cover:h,summary:v,status:m,chapters:d}]}}))}))},i.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,r,i,a,s,c,u;return e(this,(function(e){switch(e.label){case 0:return t=n.split("/").filter(Boolean).pop()||"",[4,this.api("/posts?slug=".concat(encodeURIComponent(t),"&_fields=link,content"))];case 1:if(r=e.sent().data,!(i=r.find((function(t){return new URL(t.link).pathname===n}))||r[0]))throw new Error("Pink Muffin TL: chapter not found.");if(a=(0,o.load)('<div id="chapter">'.concat(i.content.rendered,"</div>")),(s=a("#chapter")).find("script, style, iframe, .wp-block-spacer").remove(),s.find("p").each((function(t,e){var n=a(e).text().replace(/\s+/g," ").trim();/^(?:(?:last|prev(?:ious)?|toc|next)\s*\|?\s*)+$/i.test(n)?(a(e).prev("hr").remove(),a(e).remove()):n||a(e).find("img").length||a(e).remove()})),c=(null===(u=s.html())||void 0===u?void 0:u.trim())||"",(0,o.load)(c).text().trim().length<50&&!/<img/.test(c))throw new Error("Pink Muffin TL: no readable chapter text found.");return[2,c]}}))}))},i}();exports.default=new p;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+var novelStatus_1 = require("@libs/novelStatus");
+// The blog is hosted on WordPress.com: every novel is a category and every
+// chapter is a post of that category, so the public REST API lists them all.
+var API = 'https://public-api.wordpress.com/wp/v2/sites/pinkmuffinyum.wordpress.com';
+// Categories that hold announcements and random posts, not novels.
+var NOT_NOVEL = new Set(['all', 'announcements', 'random', 'uncategorized']);
+// Posts with one of these words in the title are chapters. The one post of a
+// category without such a word is the novel's introduction page.
+var CHAPTER_TITLE = /\b(?:chapter|episode|prologue|epilogue|side\s*story|extra|special|interlude|afterword)\b/i;
+var CHAPTER_NUMBER = /\b(?:chapter|episode)\s*(\d+(?:\.\d+)?)/i;
+var CHAPTER_START = /\b(?:chapter|episode|prologue|epilogue|side\s*story|extra|special|interlude|afterword)\b.*$/i;
+var STATUS = {
+    completed: novelStatus_1.NovelStatus.Completed,
+    complete: novelStatus_1.NovelStatus.Completed,
+    ongoing: novelStatus_1.NovelStatus.Ongoing,
+    hiatus: novelStatus_1.NovelStatus.OnHiatus,
+    'on hiatus': novelStatus_1.NovelStatus.OnHiatus,
+    dropped: novelStatus_1.NovelStatus.Cancelled,
+};
+var PAGE_SIZE = 100;
+var MAX_PAGES = 20;
+var PinkMuffinTLPlugin = /** @class */ (function () {
+    function PinkMuffinTLPlugin() {
+        var _this = this;
+        this.id = 'pinkmuffintl';
+        this.name = 'Pink Muffin TL';
+        this.icon = 'src/en/pinkmuffintl/icon.png';
+        this.site = 'https://pinkmuffinyum.wordpress.com';
+        this.version = '1.0.1';
+        this.resolveUrl = function (path) { return new URL(path, _this.site).href; };
+    }
+    PinkMuffinTLPlugin.prototype.api = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(API).concat(path))];
+                    case 1:
+                        response = _b.sent();
+                        if (!response.ok) {
+                            throw new Error("Pink Muffin TL: HTTP ".concat(response.status, "."));
+                        }
+                        _a = {};
+                        return [4 /*yield*/, response.json()];
+                    case 2: return [2 /*return*/, (_a.data = (_b.sent()),
+                            _a.pages = Number(response.headers.get('x-wp-totalpages')) || 1,
+                            _a)];
+                }
+            });
+        });
+    };
+    /**
+     * Reads every page of a list endpoint. A list longer than MAX_PAGES pages is
+     * refused instead of being returned truncated.
+     */
+    PinkMuffinTLPlugin.prototype.allPages = function (query) {
+        return __awaiter(this, void 0, void 0, function () {
+            var first, items, page, _a, _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0: return [4 /*yield*/, this.api("".concat(query, "&page=1"))];
+                    case 1:
+                        first = _d.sent();
+                        if (first.pages > MAX_PAGES) {
+                            throw new Error('Pink Muffin TL: the list is too long to load.');
+                        }
+                        items = __spreadArray([], first.data, true);
+                        page = 2;
+                        _d.label = 2;
+                    case 2:
+                        if (!(page <= first.pages)) return [3 /*break*/, 5];
+                        _b = (_a = items.push).apply;
+                        _c = [items];
+                        return [4 /*yield*/, this.api("".concat(query, "&page=").concat(page))];
+                    case 3:
+                        _b.apply(_a, _c.concat([(_d.sent()).data]));
+                        _d.label = 4;
+                    case 4:
+                        page++;
+                        return [3 /*break*/, 2];
+                    case 5: return [2 /*return*/, items];
+                }
+            });
+        });
+    };
+    PinkMuffinTLPlugin.prototype.decode = function (text) {
+        return (0, cheerio_1.load)("<p>".concat(text, "</p>"))('p')
+            .text()
+            .replace(/\uFFFC/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    };
+    PinkMuffinTLPlugin.prototype.toNovel = function (category) {
+        return {
+            name: this.decode(category.name),
+            path: "/category/".concat(category.slug, "/"),
+        };
+    };
+    PinkMuffinTLPlugin.prototype.categories = function (search) {
+        return __awaiter(this, void 0, void 0, function () {
+            var query, found;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        query = '/categories?orderby=count&order=desc&_fields=id,name,slug,count,description' +
+                            "&per_page=".concat(PAGE_SIZE) +
+                            (search ? "&search=".concat(encodeURIComponent(search)) : '');
+                        return [4 /*yield*/, this.allPages(query)];
+                    case 1:
+                        found = _a.sent();
+                        return [2 /*return*/, found.filter(function (category) { return category.count > 0 && !NOT_NOVEL.has(category.slug); })];
+                }
+            });
+        });
+    };
+    PinkMuffinTLPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var categories, listed, rank_1, page, _c, data, pages, _i, data_1, post, _d, _e, id;
+            var _this = this;
+            var showLatestNovels = _b.showLatestNovels;
+            return __generator(this, function (_f) {
+                switch (_f.label) {
+                    case 0:
+                        // Every novel of the blog fits in one request.
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.categories()];
+                    case 1:
+                        categories = _f.sent();
+                        if (!showLatestNovels) return [3 /*break*/, 6];
+                        listed = new Set(categories.map(function (category) { return category.id; }));
+                        rank_1 = new Map();
+                        page = 1;
+                        _f.label = 2;
+                    case 2:
+                        if (!(page <= MAX_PAGES && rank_1.size < listed.size)) return [3 /*break*/, 5];
+                        return [4 /*yield*/, this.api("/posts?per_page=".concat(PAGE_SIZE, "&orderby=date&order=desc&_fields=categories&page=").concat(page))];
+                    case 3:
+                        _c = _f.sent(), data = _c.data, pages = _c.pages;
+                        for (_i = 0, data_1 = data; _i < data_1.length; _i++) {
+                            post = data_1[_i];
+                            for (_d = 0, _e = post.categories; _d < _e.length; _d++) {
+                                id = _e[_d];
+                                if (listed.has(id) && !rank_1.has(id))
+                                    rank_1.set(id, rank_1.size);
+                            }
+                        }
+                        if (page >= pages)
+                            return [3 /*break*/, 5];
+                        _f.label = 4;
+                    case 4:
+                        page++;
+                        return [3 /*break*/, 2];
+                    case 5:
+                        categories.sort(function (a, b) {
+                            var _a, _b;
+                            return ((_a = rank_1.get(a.id)) !== null && _a !== void 0 ? _a : Infinity) - ((_b = rank_1.get(b.id)) !== null && _b !== void 0 ? _b : Infinity) ||
+                                b.count - a.count;
+                        });
+                        _f.label = 6;
+                    case 6: return [2 /*return*/, categories.map(function (category) { return _this.toNovel(category); })];
+                }
+            });
+        });
+    };
+    PinkMuffinTLPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var term;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        term = searchTerm.trim();
+                        if (!term || pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.categories(term)];
+                    case 1: return [2 /*return*/, (_a.sent()).map(function (category) {
+                            return _this.toNovel(category);
+                        })];
+                }
+            });
+        });
+    };
+    PinkMuffinTLPlugin.prototype.allPosts = function (categoryId) {
+        return __awaiter(this, void 0, void 0, function () {
+            var query;
+            return __generator(this, function (_a) {
+                query = "/posts?categories=".concat(categoryId, "&orderby=date&order=asc&per_page=").concat(PAGE_SIZE) +
+                    '&_fields=id,date_gmt,link,title';
+                return [2 /*return*/, this.allPages(query)];
+            });
+        });
+    };
+    PinkMuffinTLPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var slug, categories, category, posts, entries, chapters, intro, cover, summary, status, data, $_1, image, lines, statusText, text;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        slug = novelPath.split('/').filter(Boolean).pop() || '';
+                        return [4 /*yield*/, this.api("/categories?slug=".concat(encodeURIComponent(slug), "&_fields=id,name,slug,count,description"))];
+                    case 1:
+                        categories = (_a.sent()).data;
+                        category = categories[0];
+                        if (!category)
+                            throw new Error('Pink Muffin TL: novel not found.');
+                        return [4 /*yield*/, this.allPosts(category.id)];
+                    case 2:
+                        posts = _a.sent();
+                        entries = posts.map(function (post) { return ({
+                            post: post,
+                            title: _this.decode(post.title.rendered),
+                        }); });
+                        chapters = entries
+                            .filter(function (entry) { return CHAPTER_TITLE.test(entry.title); })
+                            .map(function (entry, index) {
+                            var _a, _b;
+                            var number = (_a = CHAPTER_NUMBER.exec(entry.title)) === null || _a === void 0 ? void 0 : _a[1];
+                            var path = new URL(entry.post.link).pathname;
+                            // "Reason Chapter 1" -> "Chapter 1": drop the novel's abbreviation.
+                            var name = ((_b = CHAPTER_START.exec(entry.title)) === null || _b === void 0 ? void 0 : _b[0].replace(/^\w/, function (c) {
+                                return c.toUpperCase();
+                            })) || entry.title;
+                            return {
+                                index: index,
+                                // Prologues come first and side stories last; numbered chapters are
+                                // ordered by number because some were posted out of order.
+                                order: number
+                                    ? Number(number)
+                                    : /prologue/i.test(entry.title)
+                                        ? -1
+                                        : Infinity,
+                                chapter: {
+                                    name: name,
+                                    path: path,
+                                    releaseTime: new Date(entry.post.date_gmt + 'Z').toISOString(),
+                                    chapterNumber: number ? Number(number) : undefined,
+                                },
+                            };
+                        })
+                            .sort(function (a, b) {
+                            return a.order === b.order ? a.index - b.index : a.order < b.order ? -1 : 1;
+                        })
+                            .map(function (item) { return item.chapter; });
+                        intro = entries.find(function (entry) { return !CHAPTER_TITLE.test(entry.title); });
+                        summary = category.description.trim() || undefined;
+                        if (!intro) return [3 /*break*/, 4];
+                        return [4 /*yield*/, this.api("/posts/".concat(intro.post.id, "?_fields=content"))];
+                    case 3:
+                        data = (_a.sent()).data;
+                        $_1 = (0, cheerio_1.load)(data.content.rendered);
+                        image = $_1('img[src]').first().attr('src');
+                        if (image)
+                            cover = image.split('?')[0];
+                        $_1('script, style, img, figure').remove();
+                        $_1('br').replaceWith('\n');
+                        lines = $_1('p')
+                            .toArray()
+                            .flatMap(function (p) { return $_1(p).text().split('\n'); })
+                            .map(function (line) { return line.replace(/\s+/g, ' ').trim(); })
+                            .filter(Boolean);
+                        statusText = lines
+                            .map(function (line) { var _a; return (_a = /^status\s*:\s*(.+)$/i.exec(line)) === null || _a === void 0 ? void 0 : _a[1]; })
+                            .find(Boolean);
+                        status = statusText ? STATUS[statusText.toLowerCase()] : undefined;
+                        text = lines
+                            .filter(function (line) { return !/^(?:status|main story|side stories?)\s*:/i.test(line); })
+                            .join('\n');
+                        summary = text || summary;
+                        _a.label = 4;
+                    case 4: return [2 /*return*/, {
+                            path: novelPath,
+                            name: this.decode(category.name),
+                            cover: cover,
+                            summary: summary,
+                            status: status,
+                            chapters: chapters,
+                        }];
+                }
+            });
+        });
+    };
+    PinkMuffinTLPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var slug, data, post, $, content, html;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        slug = chapterPath.split('/').filter(Boolean).pop() || '';
+                        return [4 /*yield*/, this.api("/posts?slug=".concat(encodeURIComponent(slug), "&_fields=link,content"))];
+                    case 1:
+                        data = (_b.sent()).data;
+                        post = data.find(function (item) { return new URL(item.link).pathname === chapterPath; }) || data[0];
+                        if (!post)
+                            throw new Error('Pink Muffin TL: chapter not found.');
+                        $ = (0, cheerio_1.load)("<div id=\"chapter\">".concat(post.content.rendered, "</div>"));
+                        content = $('#chapter');
+                        content.find('script, style, iframe, .wp-block-spacer').remove();
+                        // "Last | TOC | Next" navigation line and the separator above it.
+                        content.find('p').each(function (_, el) {
+                            var text = $(el).text().replace(/\s+/g, ' ').trim();
+                            if (/^(?:(?:last|prev(?:ious)?|toc|next)\s*\|?\s*)+$/i.test(text)) {
+                                $(el).prev('hr').remove();
+                                $(el).remove();
+                            }
+                            else if (!text && !$(el).find('img').length) {
+                                $(el).remove();
+                            }
+                        });
+                        html = ((_a = content.html()) === null || _a === void 0 ? void 0 : _a.trim()) || '';
+                        if ((0, cheerio_1.load)(html).text().trim().length < 50 && !/<img/.test(html)) {
+                            throw new Error('Pink Muffin TL: no readable chapter text found.');
+                        }
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    return PinkMuffinTLPlugin;
+}());
+exports.default = new PinkMuffinTLPlugin();

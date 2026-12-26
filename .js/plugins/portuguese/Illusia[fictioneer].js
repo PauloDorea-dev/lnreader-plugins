@@ -1,1 +1,332 @@
-var t=this&&this.__assign||function(){return t=Object.assign||function(t){for(var e,r=1,s=arguments.length;r<s;r++)for(var i in e=arguments[r])Object.prototype.hasOwnProperty.call(e,i)&&(t[i]=e[i]);return t},t.apply(this,arguments)},e=this&&this.__awaiter||function(t,e,r,s){return new(r||(r=Promise))((function(i,o){function a(t){try{l(s.next(t))}catch(t){o(t)}}function n(t){try{l(s.throw(t))}catch(t){o(t)}}function l(t){var e;t.done?i(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(a,n)}l((s=s.apply(t,e||[])).next())}))},r=this&&this.__generator||function(t,e){var r,s,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=n(0),a.throw=n(1),a.return=n(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function n(n){return function(l){return function(n){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,n[0]&&(o=0)),o;)try{if(r=1,s&&(i=2&n[0]?s.return:n[0]?s.throw||((i=s.return)&&i.call(s),0):s.next)&&!(i=i.call(s,n[1])).done)return i;switch(s=0,i&&(n=[2&n[0],i.value]),n[0]){case 0:case 1:i=n;break;case 4:return o.label++,{value:n[1],done:!1};case 5:o.label++,s=n[1],n=[0];continue;case 7:n=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==n[0]&&2!==n[0])){o=0;continue}if(3===n[0]&&(!i||n[1]>i[0]&&n[1]<i[3])){o.label=n[1];break}if(6===n[0]&&o.label<i[1]){o.label=i[1],i=n;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(n);break}i[2]&&o.ops.pop(),o.trys.pop();continue}n=e.call(t,o)}catch(t){n=[6,t],s=0}finally{r=i=0}if(5&n[0])throw n[1];return{value:n[0]?n[1]:void 0,done:!0}}([n,l])}}};Object.defineProperty(exports,"__esModule",{value:!0}),exports.FictioneerPlugin=void 0;var s=require("cheerio"),i=require("@libs/fetch"),o=require("@libs/novelStatus"),a={browseCard:"#featured-list > li > div > div, #list-of-stories > li > div > div",searchCard:"#search-result-list > li > div > div",cardTitle:"h3 > a",cardCover:"a.cell-img:has(img)",novelTitle:"h1.story__identity-title, h1.story__title",novelAuthor:"div.story__identity-meta, .story__author, .chapter__author",novelCover:"figure.story__thumbnail > a",novelSummary:"section.story__summary"},n=function(){function n(e){var r,s,i=this;this.filters=void 0,this.resolveUrl=function(t){var e=t.split("?"),r=e[0],s=e[1],o=r?r.replace(/^\/+|\/+$/g,"")+"/":"";return i.site.replace(/\/+$/,"")+"/"+o+(s?"?"+s:"")},this.id=e.id,this.name=e.sourceName,this.icon="multisrc/fictioneer/".concat(e.id.toLowerCase(),"/icon.png"),this.site=e.sourceSite;var o=(null===(r=e.options)||void 0===r?void 0:r.versionIncrements)||0;this.version="1.3.".concat(0+o),this.options=e.options,this.selectors=t(t({},a),null===(s=e.options)||void 0===s?void 0:s.selectors)}return n.prototype.toPath=function(t){var e=(t.startsWith(this.site)?t.slice(this.site.length):new URL(t,this.site).pathname).replace(/^\/+|\/+$/g,"");return this.options.trimTrailingSlash?e:e+"/"},n.prototype.parseNovels=function(t,e){var r=this;return t(e).map((function(e,s){var i=t(s),o=i.find(r.selectors.cardTitle),a=o.text().trim(),n=i.find(r.selectors.cardCover),l=n.attr("data-src")||n.attr("src")||n.attr("href"),c=o.attr("href");if(c)return{name:a,cover:l,path:r.toPath(c)}})).toArray()},n.prototype.popularNovels=function(t,o){return e(this,arguments,void 0,(function(t,e){var o,a,n,l,c=e.showLatestNovels;return r(this,(function(e){switch(e.label){case 0:return c?[4,(0,i.fetchApi)(this.resolveUrl("".concat(1===t?"":"page/"+t+"/","?s=&post_type=fcn_story&orderby=modified&order=desc")))]:[3,3];case 1:return[4,e.sent().text()];case 2:return o=e.sent(),a=(0,s.load)(o),[2,this.parseNovels(a,this.selectors.searchCard)];case 3:return[4,(0,i.fetchApi)(this.resolveUrl("".concat(this.options.browsePage,"/").concat(1===t?"":"page/"+t+"/")))];case 4:return[4,e.sent().text()];case 5:return n=e.sent(),l=(0,s.load)(n),[2,this.parseNovels(l,this.selectors.browseCard)]}}))}))},n.prototype.parseNovel=function(t){return e(this,void 0,void 0,(function(){var e,a,n,l,c,u,h,p,d,f,v,m,g,_,y,b,w,C,x,N,S=this;return r(this,(function(r){switch(r.label){case 0:return[4,(0,i.fetchApi)(this.resolveUrl(t))];case 1:return[4,r.sent().text()];case 2:e=r.sent(),a=(0,s.load)(e),n={path:t,name:a(this.selectors.novelTitle).first().text().trim()},l=a(this.selectors.novelAuthor).first().text().trim(),(null===(N=this.options.selectors)||void 0===N?void 0:N.novelAuthor)?n.author=l:l&&(n.author=l.split("|")[0].replace(/author:\s*/i,"").replace(/by\s+/i,"").trim()),c=a(this.selectors.novelCover),n.cover=c.attr("data-src")||c.attr("src")||c.attr("href"),n.genres=a("div.tag-group > a, section.tag-group > a").map((function(t,e){return a(e).text().trim()})).toArray().join(","),(u=a(this.selectors.novelSummary)).find(".related-stories-block, section.small-card-block").remove(),u.find("p").after("\n\n"),u.find("br").after("\n"),n.summary=u.text().trim().replace(/\n{3,}/g,"\n\n"),h=a("button.chapter-group__folding-toggle[data-illusia-lista]").toArray(),console.log("[Illusia] Botões encontrados:",h.length),p=0,d=h,r.label=3;case 3:if(!(p<d.length))return[3,9];if(f=d[p],v=a(f),!(m=v.attr("data-illusia-lista")))return[3,8];g=m.startsWith("http")?m:"".concat(this.site.replace(/\/+$/,"")).concat(m.startsWith("/")?"":"/").concat(m),console.log("[Illusia] Buscando:",g),r.label=4;case 4:return r.trys.push([4,7,,8]),[4,(0,i.fetchApi)(g)];case 5:return _=r.sent(),console.log("[Illusia] Status:",_.status),[4,_.text()];case 6:return y=r.sent(),console.log("[Illusia] Tamanho HTML:",y.length),y&&((b=v.closest("li.chapter-group__list-item")).length?b.replaceWith(y):v.replaceWith(y)),[3,8];case 7:return w=r.sent(),console.error("[Illusia] Erro ao buscar capítulos ocultos:",w),[3,8];case 8:return p++,[3,3];case 9:return n.chapters=a("li.chapter-group__list-item._publish").filter((function(t,e){return!e.attribs.class.includes("_password")})).filter((function(t,e){return!(a(e).find("i").first().attr("class")||"").includes("fa-lock")})).map((function(t,e){var r=a(e).find("a").first(),s=r.text().trim(),i=r.attr("href");if(i){var o={name:s,path:S.toPath(i)},n=s.match(/(?:^|\b)(?:cap[íi]tulo|chapter|ch\.?|ep\.?|episode)\s*(\d+(?:\.\d+)?)/i);n&&(o.chapterNumber=Number(n[1]));var l=a(e).find("time.chapter-group__list-item-date, time").first().attr("datetime");if(l){var c=Number(l);if(!isNaN(c)&&c>0){var u=c<1e11?1e3*c:c;o.releaseTime=new Date(u).toISOString()}else{var h=new Date(l);isNaN(h.getTime())||(o.releaseTime=h.toISOString())}}return o}})).toArray(),C=a("span.story__status"),x=C.text().trim().toLowerCase(),C.hasClass("_ongoing")||"ongoing"===x?n.status=o.NovelStatus.Ongoing:C.hasClass("_completed")||C.hasClass("_oneshot")||"completed"===x||"complete"===x?n.status=o.NovelStatus.Completed:C.hasClass("_canceled")||"canceled"===x||"cancelled"===x?n.status=o.NovelStatus.Cancelled:(C.hasClass("_hiatus")||"hiatus"===x)&&(n.status=o.NovelStatus.OnHiatus),[2,n]}}))}))},n.prototype.parseChapter=function(t){return e(this,void 0,void 0,(function(){var e,o,a;return r(this,(function(r){switch(r.label){case 0:return[4,(0,i.fetchApi)(this.resolveUrl(t))];case 1:return[4,r.sent().text()];case 2:return e=r.sent(),o=(0,s.load)(e),(a=o("section#chapter-content, .chapter__content")).find("script, style, iframe, .chapter__actions, .chapter__support, .chapter__footer, .chapter-index, .fictioneer-comments, .comment-section").remove(),[2,a.find("> div").html()||a.html()||""]}}))}))},n.prototype.searchNovels=function(t,o){return e(this,void 0,void 0,(function(){var e,a;return r(this,(function(r){switch(r.label){case 0:return[4,(0,i.fetchApi)(this.resolveUrl("".concat(1===o?"":"page/"+o+"/","?s=").concat(encodeURIComponent(t),"&post_type=fcn_story")))];case 1:return[4,r.sent().text()];case 2:return e=r.sent(),a=(0,s.load)(e),[2,this.parseNovels(a,this.selectors.searchCard)]}}))}))},n}();exports.FictioneerPlugin=n;var l=new n({id:"illusia",sourceSite:"https://illusia.com.br",sourceName:"Illusia",options:{browsePage:"historias",lang:"Portuguese",trimTrailingSlash:!0,versionIncrements:1,selectors:{browseCard:"#list-of-stories > li.illusia-card",searchCard:"#search-result-list > li.illusia-card",cardTitle:"h2.illusia-card__title > a",cardCover:"img.illusia-card__cover-img",novelTitle:"h1.illusia-single-story__title",novelAuthor:"span.illusia-single-story__credits-primary a.author",novelCover:"img.illusia-single-story__cover-img",novelSummary:"div.illusia-single-story__description"}}});exports.default=l;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.FictioneerPlugin = void 0;
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var defaultSelectors = {
+    browseCard: '#featured-list > li > div > div, #list-of-stories > li > div > div',
+    searchCard: '#search-result-list > li > div > div',
+    cardTitle: 'h3 > a',
+    cardCover: 'a.cell-img:has(img)',
+    novelTitle: 'h1.story__identity-title, h1.story__title',
+    novelAuthor: 'div.story__identity-meta, .story__author, .chapter__author',
+    novelCover: 'figure.story__thumbnail > a',
+    novelSummary: 'section.story__summary',
+};
+var FictioneerPlugin = /** @class */ (function () {
+    function FictioneerPlugin(metadata) {
+        var _this = this;
+        var _a, _b;
+        this.filters = undefined;
+        this.resolveUrl = function (path) {
+            var _a = path.split('?'), pathname = _a[0], query = _a[1];
+            var cleanPath = pathname ? pathname.replace(/^\/+|\/+$/g, '') + '/' : '';
+            return (_this.site.replace(/\/+$/, '') +
+                '/' +
+                cleanPath +
+                (query ? '?' + query : ''));
+        };
+        this.id = metadata.id;
+        this.name = metadata.sourceName;
+        this.icon = "multisrc/fictioneer/".concat(metadata.id.toLowerCase(), "/icon.png");
+        this.site = metadata.sourceSite;
+        var versionIncrements = ((_a = metadata.options) === null || _a === void 0 ? void 0 : _a.versionIncrements) || 0;
+        this.version = "1.3.".concat(0 + versionIncrements);
+        this.options = metadata.options;
+        this.selectors = __assign(__assign({}, defaultSelectors), (_b = metadata.options) === null || _b === void 0 ? void 0 : _b.selectors);
+    }
+    FictioneerPlugin.prototype.toPath = function (url) {
+        var path = url.startsWith(this.site)
+            ? url.slice(this.site.length)
+            : new URL(url, this.site).pathname;
+        var clean = path.replace(/^\/+|\/+$/g, '');
+        return this.options.trimTrailingSlash ? clean : clean + '/';
+    };
+    FictioneerPlugin.prototype.parseNovels = function (loadedCheerio, selector) {
+        var _this = this;
+        return loadedCheerio(selector)
+            .map(function (i, el) {
+            var element = loadedCheerio(el);
+            var title = element.find(_this.selectors.cardTitle);
+            var novelName = title.text().trim();
+            var cover = element.find(_this.selectors.cardCover);
+            var novelCover = cover.attr('data-src') || cover.attr('src') || cover.attr('href');
+            var novelUrl = title.attr('href');
+            if (!novelUrl)
+                return;
+            return {
+                name: novelName,
+                cover: novelCover,
+                path: _this.toPath(novelUrl),
+            };
+        })
+            .toArray();
+    };
+    FictioneerPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var req_1, body_1, loadedCheerio_1, req, body, loadedCheerio;
+            var showLatestNovels = _b.showLatestNovels;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        if (!showLatestNovels) return [3 /*break*/, 3];
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl("".concat(pageNo === 1 ? '' : 'page/' + pageNo + '/', "?s=&post_type=fcn_story&orderby=modified&order=desc")))];
+                    case 1:
+                        req_1 = _c.sent();
+                        return [4 /*yield*/, req_1.text()];
+                    case 2:
+                        body_1 = _c.sent();
+                        loadedCheerio_1 = (0, cheerio_1.load)(body_1);
+                        return [2 /*return*/, this.parseNovels(loadedCheerio_1, this.selectors.searchCard)];
+                    case 3: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl("".concat(this.options.browsePage, "/").concat(pageNo === 1 ? '' : 'page/' + pageNo + '/')))];
+                    case 4:
+                        req = _c.sent();
+                        return [4 /*yield*/, req.text()];
+                    case 5:
+                        body = _c.sent();
+                        loadedCheerio = (0, cheerio_1.load)(body);
+                        return [2 /*return*/, this.parseNovels(loadedCheerio, this.selectors.browseCard)];
+                }
+            });
+        });
+    };
+    FictioneerPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var req, body, loadedCheerio, novel, author, cover, summary, foldingButtons, _i, foldingButtons_1, btn, btnEl, listUrl, fullUrl, ajaxReq, ajaxHtml, toggleLi, err_1, statusElement, status;
+            var _this = this;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl(novelPath))];
+                    case 1:
+                        req = _b.sent();
+                        return [4 /*yield*/, req.text()];
+                    case 2:
+                        body = _b.sent();
+                        loadedCheerio = (0, cheerio_1.load)(body);
+                        novel = {
+                            path: novelPath,
+                            name: loadedCheerio(this.selectors.novelTitle).first().text().trim(),
+                        };
+                        author = loadedCheerio(this.selectors.novelAuthor)
+                            .first()
+                            .text()
+                            .trim();
+                        if ((_a = this.options.selectors) === null || _a === void 0 ? void 0 : _a.novelAuthor) {
+                            novel.author = author;
+                        }
+                        else if (author) {
+                            novel.author = author
+                                .split('|')[0]
+                                .replace(/author:\s*/i, '')
+                                .replace(/by\s+/i, '')
+                                .trim();
+                        }
+                        cover = loadedCheerio(this.selectors.novelCover);
+                        novel.cover =
+                            cover.attr('data-src') || cover.attr('src') || cover.attr('href');
+                        novel.genres = loadedCheerio('div.tag-group > a, section.tag-group > a')
+                            .map(function (i, el) { return loadedCheerio(el).text().trim(); })
+                            .toArray()
+                            .join(',');
+                        summary = loadedCheerio(this.selectors.novelSummary);
+                        summary.find('.related-stories-block, section.small-card-block').remove();
+                        summary.find('p').after('\n\n');
+                        summary.find('br').after('\n');
+                        novel.summary = summary
+                            .text()
+                            .trim()
+                            .replace(/\n{3,}/g, '\n\n');
+                        foldingButtons = loadedCheerio('button.chapter-group__folding-toggle[data-illusia-lista]').toArray();
+                        console.log('[Illusia] Botões encontrados:', foldingButtons.length);
+                        _i = 0, foldingButtons_1 = foldingButtons;
+                        _b.label = 3;
+                    case 3:
+                        if (!(_i < foldingButtons_1.length)) return [3 /*break*/, 9];
+                        btn = foldingButtons_1[_i];
+                        btnEl = loadedCheerio(btn);
+                        listUrl = btnEl.attr('data-illusia-lista');
+                        if (!listUrl)
+                            return [3 /*break*/, 8];
+                        fullUrl = listUrl.startsWith('http')
+                            ? listUrl
+                            : "".concat(this.site.replace(/\/+$/, '')).concat(listUrl.startsWith('/') ? '' : '/').concat(listUrl);
+                        console.log('[Illusia] Buscando:', fullUrl);
+                        _b.label = 4;
+                    case 4:
+                        _b.trys.push([4, 7, , 8]);
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(fullUrl)];
+                    case 5:
+                        ajaxReq = _b.sent();
+                        console.log('[Illusia] Status:', ajaxReq.status);
+                        return [4 /*yield*/, ajaxReq.text()];
+                    case 6:
+                        ajaxHtml = _b.sent();
+                        console.log('[Illusia] Tamanho HTML:', ajaxHtml.length);
+                        if (ajaxHtml) {
+                            toggleLi = btnEl.closest('li.chapter-group__list-item');
+                            if (toggleLi.length) {
+                                toggleLi.replaceWith(ajaxHtml);
+                            }
+                            else {
+                                btnEl.replaceWith(ajaxHtml);
+                            }
+                        }
+                        return [3 /*break*/, 8];
+                    case 7:
+                        err_1 = _b.sent();
+                        console.error('[Illusia] Erro ao buscar capítulos ocultos:', err_1);
+                        return [3 /*break*/, 8];
+                    case 8:
+                        _i++;
+                        return [3 /*break*/, 3];
+                    case 9:
+                        novel.chapters = loadedCheerio('li.chapter-group__list-item._publish')
+                            .filter(function (i, el) { return !el.attribs['class'].includes('_password'); })
+                            .filter(function (i, el) {
+                            return !(loadedCheerio(el).find('i').first().attr('class') || '').includes('fa-lock');
+                        })
+                            .map(function (i, el) {
+                            var link = loadedCheerio(el).find('a').first();
+                            var chapterName = link.text().trim();
+                            var chapterUrl = link.attr('href');
+                            if (!chapterUrl)
+                                return;
+                            var chapter = {
+                                name: chapterName,
+                                path: _this.toPath(chapterUrl),
+                            };
+                            var chapterNumber = chapterName.match(/(?:^|\b)(?:cap[íi]tulo|chapter|ch\.?|ep\.?|episode)\s*(\d+(?:\.\d+)?)/i);
+                            if (chapterNumber)
+                                chapter.chapterNumber = Number(chapterNumber[1]);
+                            var timeEl = loadedCheerio(el)
+                                .find('time.chapter-group__list-item-date, time')
+                                .first();
+                            var rawTime = timeEl.attr('datetime');
+                            if (rawTime) {
+                                var timestamp = Number(rawTime);
+                                if (!isNaN(timestamp) && timestamp > 0) {
+                                    var dateMs = timestamp < 1e11 ? timestamp * 1000 : timestamp;
+                                    chapter.releaseTime = new Date(dateMs).toISOString();
+                                }
+                                else {
+                                    var parsed = new Date(rawTime);
+                                    if (!isNaN(parsed.getTime())) {
+                                        chapter.releaseTime = parsed.toISOString();
+                                    }
+                                }
+                            }
+                            return chapter;
+                        })
+                            .toArray();
+                        statusElement = loadedCheerio('span.story__status');
+                        status = statusElement.text().trim().toLowerCase();
+                        if (statusElement.hasClass('_ongoing') || status === 'ongoing')
+                            novel.status = novelStatus_1.NovelStatus.Ongoing;
+                        else if (statusElement.hasClass('_completed') ||
+                            statusElement.hasClass('_oneshot') ||
+                            status === 'completed' ||
+                            status === 'complete')
+                            novel.status = novelStatus_1.NovelStatus.Completed;
+                        else if (statusElement.hasClass('_canceled') ||
+                            status === 'canceled' ||
+                            status === 'cancelled')
+                            novel.status = novelStatus_1.NovelStatus.Cancelled;
+                        else if (statusElement.hasClass('_hiatus') || status === 'hiatus')
+                            novel.status = novelStatus_1.NovelStatus.OnHiatus;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    FictioneerPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var req, body, loadedCheerio, chapterSection;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl(chapterPath))];
+                    case 1:
+                        req = _a.sent();
+                        return [4 /*yield*/, req.text()];
+                    case 2:
+                        body = _a.sent();
+                        loadedCheerio = (0, cheerio_1.load)(body);
+                        chapterSection = loadedCheerio('section#chapter-content, .chapter__content');
+                        chapterSection
+                            .find('script, style, iframe, .chapter__actions, .chapter__support, .chapter__footer, .chapter-index, .fictioneer-comments, .comment-section')
+                            .remove();
+                        return [2 /*return*/, chapterSection.find('> div').html() || chapterSection.html() || ''];
+                }
+            });
+        });
+    };
+    FictioneerPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var req, body, loadedCheerio;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl("".concat(pageNo === 1 ? '' : 'page/' + pageNo + '/', "?s=").concat(encodeURIComponent(searchTerm), "&post_type=fcn_story")))];
+                    case 1:
+                        req = _a.sent();
+                        return [4 /*yield*/, req.text()];
+                    case 2:
+                        body = _a.sent();
+                        loadedCheerio = (0, cheerio_1.load)(body);
+                        return [2 /*return*/, this.parseNovels(loadedCheerio, this.selectors.searchCard)];
+                }
+            });
+        });
+    };
+    return FictioneerPlugin;
+}());
+exports.FictioneerPlugin = FictioneerPlugin;
+var plugin = new FictioneerPlugin({ "id": "illusia", "sourceSite": "https://illusia.com.br", "sourceName": "Illusia", "options": { "browsePage": "historias", "lang": "Portuguese", "trimTrailingSlash": true, "versionIncrements": 1, "selectors": { "browseCard": "#list-of-stories > li.illusia-card", "searchCard": "#search-result-list > li.illusia-card", "cardTitle": "h2.illusia-card__title > a", "cardCover": "img.illusia-card__cover-img", "novelTitle": "h1.illusia-single-story__title", "novelAuthor": "span.illusia-single-story__credits-primary a.author", "novelCover": "img.illusia-single-story__cover-img", "novelSummary": "div.illusia-single-story__description" } } });
+exports.default = plugin;

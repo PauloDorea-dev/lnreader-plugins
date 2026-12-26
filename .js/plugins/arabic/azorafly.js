@@ -1,1 +1,341 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(a,o){function i(t){try{c(n.next(t))}catch(t){o(t)}}function s(t){try{c(n.throw(t))}catch(t){o(t)}}function c(t){var e;t.done?a(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(i,s)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,a,o={label:0,sent:function(){if(1&a[0])throw a[1];return a[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=s(0),i.throw=s(1),i.return=s(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function s(s){return function(c){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;i&&(i=0,s[0]&&(o=0)),o;)try{if(r=1,n&&(a=2&s[0]?n.return:s[0]?n.throw||((a=n.return)&&a.call(n),0):n.next)&&!(a=a.call(n,s[1])).done)return a;switch(n=0,a&&(s=[2&s[0],a.value]),s[0]){case 0:case 1:a=s;break;case 4:return o.label++,{value:s[1],done:!1};case 5:o.label++,n=s[1],s=[0];continue;case 7:s=o.ops.pop(),o.trys.pop();continue;default:if(!(a=o.trys,(a=a.length>0&&a[a.length-1])||6!==s[0]&&2!==s[0])){o=0;continue}if(3===s[0]&&(!a||s[1]>a[0]&&s[1]<a[3])){o.label=s[1];break}if(6===s[0]&&o.label<a[1]){o.label=a[1],a=s;break}if(a&&o.label<a[2]){o.label=a[2],o.ops.push(s);break}a[2]&&o.ops.pop(),o.trys.pop();continue}s=e.call(t,o)}catch(t){s=[6,t],n=0}finally{r=a=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}},r=this&&this.__spreadArray||function(t,e,r){if(r||2===arguments.length)for(var n,a=0,o=e.length;a<o;a++)!n&&a in e||(n||(n=Array.prototype.slice.call(e,0,a)),n[a]=e[a]);return t.concat(n||Array.prototype.slice.call(e))};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),a=require("@libs/novelStatus"),o=require("cheerio"),i=require("@libs/filterInputs");function s(t){return t.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi,"").replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi,"").replace(/<(\w+)([^>]*?)\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,"<$1$2").replace(/javascript\s*:/gi,"")}var c=function(){function c(){this.id="azorafly",this.name="Azora Manga",this.version="1.0.0",this.icon="src/ar/azorafly/icon.png",this.site="https://azorafly.com/",this.filters={sort:{label:"Sort By",value:"novels",options:[{label:"Novels",value:"novels"},{label:"Manga",value:"comics"}],type:i.FilterTypes.Picker}},this.baseUrl="https://azorafly.com",this.catalogs={novels:"/novels",manga:"/comics"}}return c.prototype.fetchHtml=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(r)];case 1:if(!(t=e.sent()).ok)throw new Error("Could not reach site (".concat(t.status,") try to open in webview."));return[2,t.text()]}}))}))},c.prototype.parseCards=function(t){var e=(0,o.load)(t),r=[],n=new Set;return e('a[href^="/series/"]').each((function(t,a){var o,i,s=e(a),c=(s.attr("href")||"").replace("/series/","").replace(/\/$/,"");if(c&&!c.includes("/")&&!n.has(c)){var l=(null===(o=s.attr("title"))||void 0===o?void 0:o.trim())||(null===(i=s.find("img").first().attr("alt"))||void 0===i?void 0:i.trim());l&&(n.add(c),r.push({name:l,path:"/series/".concat(c),cover:s.find("img").first().attr("src")||void 0}))}})),r},c.prototype.popularNovels=function(r,n){return t(this,arguments,void 0,(function(t,r){r.showLatestNovels;var n,a=r.filters;return e(this,(function(e){switch(e.label){case 0:return t>1?[2,[]]:[4,this.fetchHtml("".concat(this.baseUrl,"/").concat("manga"===a.sort.value?this.catalogs.manga:this.catalogs.novels))];case 1:return n=e.sent(),[2,this.parseCards(n)]}}))}))},c.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,i,s,c,l,u,h,p,f,v,d,m,y;return e(this,(function(e){switch(e.label){case 0:return[4,this.fetchHtml("".concat(this.baseUrl).concat(n))];case 1:return t=e.sent(),i=(0,o.load)(t),s=i("h1").toArray().map((function(t){return i(t).text().trim()})).filter(Boolean),c=s[s.length-1]||n,l=i('img[src*="/upload/series/"]').first().attr("src")||i('img[alt*="Cover"]').first().attr("src"),u=function(t){var e=i("h1").toArray().find((function(e){return i(e).text().trim()===t}));return e?i(e).closest("div").text().replace(/\s+/g," ").trim().slice(t.length).trim():""}("الحالة"),h={COMPLETED:a.NovelStatus.Completed,ONGOING:a.NovelStatus.Ongoing,HIATUS:a.NovelStatus.OnHiatus,CANCELLED:a.NovelStatus.Cancelled},p=Object.keys(h).find((function(t){return u.toUpperCase().includes(t)})),f=r([],new Set(i('a[href^="/series?genres="]').toArray().map((function(t){return i(t).text().replace(/\s+/g," ").trim()})).filter(Boolean)),!0),v=i('meta[property="og:description"]').attr("content")||i('meta[name="description"]').attr("content")||"",d=(0,o.load)("<div>".concat(v,"</div>"))("div").text().replace(/\s+/g," ").trim(),m=[],y=new Set,i('a[href^="'.concat(n,'/chapter-"]')).each((function(t,e){var r,n,a,o=i(e).attr("href")||"";if(!y.has(o)){y.add(o);var s=Number(null!==(n=null===(r=o.match(/chapter-(\d+)/))||void 0===r?void 0:r[1])&&void 0!==n?n:0);m.push({name:i(e).text().trim().replace(/\s+/g," ")||(null===(a=i(e).attr("title"))||void 0===a?void 0:a.trim())||"Chapter ".concat(s),path:o,chapterNumber:s})}})),m.sort((function(t,e){return t.chapterNumber-e.chapterNumber})),[2,{path:n,name:c,cover:l,author:"Unknown",genres:f.join(", "),summary:d,status:p?h[p]:a.NovelStatus.Unknown,chapters:m}]}}))}))},c.prototype.parseChapter=function(r){return t(this,void 0,void 0,(function(){var t,n,a,i,c;return e(this,(function(e){switch(e.label){case 0:return[4,this.fetchHtml("".concat(this.baseUrl).concat(r))];case 1:if(t=e.sent(),n=(0,o.load)(t),!(a=n(".novel-reader-content").first()).length)throw new Error("This chapter is not available on the site (locked). Open the chapter in the webview to read it.");return i=a.find("p").toArray().map((function(t){return n(t).html()||""})).map((function(t){return t.trim()})).filter((function(t){return t.length>0})),[2,s(i.join("\n")||(null===(c=a.html())||void 0===c?void 0:c.trim())||"")]}}))}))},c.prototype.searchNovels=function(r,n){return t(this,void 0,void 0,(function(){var t,a,o,i,s,c,l,u,h=this;return e(this,(function(e){switch(e.label){case 0:return n>1?[2,[]]:(t=r.toLowerCase(),i=a=function(e){return h.parseCards(e).filter((function(e){return e.name.toLowerCase().includes(t)}))},[4,this.fetchHtml("".concat(this.baseUrl).concat(this.catalogs.novels))]);case 1:return[4,i.apply(void 0,[e.sent()])];case 2:o=e.sent(),e.label=3;case 3:return e.trys.push([3,5,,6]),c=(s=o.push).apply,l=[o],u=a,[4,this.fetchHtml("".concat(this.baseUrl).concat(this.catalogs.manga))];case 4:return c.apply(s,l.concat([u.apply(void 0,[e.sent()])])),[3,6];case 5:return e.sent(),[3,6];case 6:return[2,o]}}))}))},c}();exports.default=new c;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var cheerio_1 = require("cheerio");
+var filterInputs_1 = require("@libs/filterInputs");
+/**
+ * Drop markup that would execute instead of display, keeping everything else
+ * as the site sent it. Mirrors the epub exporter (src/lib/epub.ts) so a
+ * chapter reads the same in the app as it does in an exported file.
+ */
+function sanitizeHtml(html) {
+    return html
+        .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+        .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
+        .replace(/<(\w+)([^>]*?)\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '<$1$2')
+        .replace(/javascript\s*:/gi, '');
+}
+/**
+ * Azora Manga.
+ *
+ * The site used to run Madara (WP Reader) at azoramoon.com, but it has since
+ * moved to azorafly.com and rebuilt on Astro. Listing, series detail and
+ * chapter text are all server-rendered, so they can be scraped directly.
+ *
+ * Two limits are worth knowing about:
+ *  - a series page lists the newest 20 chapters plus chapter 1 as a
+ *    "featured" link, so a long novel's middle chapters need a page the
+ *    plugin does not have;
+ *  - the listing pages carry no pagination, so both popularNovels and
+ *    searchNovels return the first page only.
+ */
+var AzoraFly = /** @class */ (function () {
+    function AzoraFly() {
+        this.id = 'azorafly';
+        this.name = 'Azora Manga';
+        this.version = '1.0.0';
+        this.icon = 'src/ar/azorafly/icon.png';
+        this.site = 'https://azorafly.com/';
+        this.filters = {
+            sort: {
+                label: 'Sort By',
+                value: 'novels',
+                options: [
+                    { label: 'Novels', value: 'novels' },
+                    { label: 'Manga', value: 'comics' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+        };
+        this.baseUrl = 'https://azorafly.com';
+        /**
+         * The two catalogues. They are separate routes — the comics listing is at
+         * /comics, not /mangas, which is a 404 that answers with a normal-looking
+         * page and so reads as "this site has no comics" rather than as an error.
+         */
+        this.catalogs = {
+            novels: '/novels',
+            manga: '/comics',
+        };
+    }
+    /**
+     * The site sits behind Cloudflare, which answers plain HTTP clients with a
+     * 403 challenge page. The shared multisrc templates point users at the
+     * app's webview in that case, because a real browser passes the challenge
+     * and the plugin's own request never will — so the message has to name the
+     * way out rather than dead-end on a bare status code.
+     */
+    AzoraFly.prototype.fetchHtml = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        res = _a.sent();
+                        if (!res.ok) {
+                            throw new Error("Could not reach site (".concat(res.status, ") try to open in webview."));
+                        }
+                        return [2 /*return*/, res.text()];
+                }
+            });
+        });
+    };
+    /**
+     * Every listing card links to /series/<slug> and carries the title in the
+     * anchor's title attribute; the cover is the first <img> inside it.
+     */
+    AzoraFly.prototype.parseCards = function (html) {
+        var $ = (0, cheerio_1.load)(html);
+        var novels = [];
+        var seen = new Set();
+        $('a[href^="/series/"]').each(function (_, el) {
+            var _a, _b;
+            var $el = $(el);
+            var href = $el.attr('href') || '';
+            var slug = href.replace('/series/', '').replace(/\/$/, '');
+            // Skip the deeper /series/<slug>/chapter-<n> links that share the prefix.
+            if (!slug || slug.includes('/'))
+                return;
+            if (seen.has(slug))
+                return;
+            var name = ((_a = $el.attr('title')) === null || _a === void 0 ? void 0 : _a.trim()) ||
+                ((_b = $el.find('img').first().attr('alt')) === null || _b === void 0 ? void 0 : _b.trim());
+            if (!name)
+                return;
+            seen.add(slug);
+            novels.push({
+                name: name,
+                path: "/series/".concat(slug),
+                cover: $el.find('img').first().attr('src') || undefined,
+            });
+        });
+        return novels;
+    };
+    AzoraFly.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var html;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        // `?page=` is accepted but ignored by the site, so there is only one page
+                        // of results to hand back. Returning [] past the first page is what tells
+                        // the browse list there is nothing more to load.
+                        if (pageNo > 1) {
+                            return [2 /*return*/, []];
+                        }
+                        void showLatestNovels;
+                        return [4 /*yield*/, this.fetchHtml("".concat(this.baseUrl, "/").concat(filters.sort.value === 'manga'
+                                ? this.catalogs.manga
+                                : this.catalogs.novels))];
+                    case 1:
+                        html = _c.sent();
+                        return [2 /*return*/, this.parseCards(html)];
+                }
+            });
+        });
+    };
+    AzoraFly.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var html, $, headings, name, cover, tileValue, statusValue, statusMap, statusKey, genres, description, summary, chapters, seen;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.fetchHtml("".concat(this.baseUrl).concat(novelPath))];
+                    case 1:
+                        html = _a.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        headings = $('h1')
+                            .toArray()
+                            .map(function (el) { return $(el).text().trim(); })
+                            .filter(Boolean);
+                        name = headings[headings.length - 1] || novelPath;
+                        cover = $('img[src*="/upload/series/"]').first().attr('src') ||
+                            $('img[alt*="Cover"]').first().attr('src');
+                        tileValue = function (label) {
+                            var heading = $('h1')
+                                .toArray()
+                                .find(function (el) { return $(el).text().trim() === label; });
+                            if (!heading)
+                                return '';
+                            var tile = $(heading).closest('div').text().replace(/\s+/g, ' ').trim();
+                            return tile.slice(label.length).trim();
+                        };
+                        statusValue = tileValue('الحالة');
+                        statusMap = {
+                            COMPLETED: novelStatus_1.NovelStatus.Completed,
+                            ONGOING: novelStatus_1.NovelStatus.Ongoing,
+                            HIATUS: novelStatus_1.NovelStatus.OnHiatus,
+                            CANCELLED: novelStatus_1.NovelStatus.Cancelled,
+                        };
+                        statusKey = Object.keys(statusMap).find(function (k) {
+                            return statusValue.toUpperCase().includes(k);
+                        });
+                        genres = __spreadArray([], new Set($('a[href^="/series?genres="]')
+                            .toArray()
+                            .map(function (el) { return $(el).text().replace(/\s+/g, ' ').trim(); })
+                            .filter(Boolean)), true);
+                        description = $('meta[property="og:description"]').attr('content') ||
+                            $('meta[name="description"]').attr('content') ||
+                            '';
+                        summary = (0, cheerio_1.load)("<div>".concat(description, "</div>"))('div')
+                            .text()
+                            .replace(/\s+/g, ' ')
+                            .trim();
+                        chapters = [];
+                        seen = new Set();
+                        $("a[href^=\"".concat(novelPath, "/chapter-\"]")).each(function (_, el) {
+                            var _a, _b, _c;
+                            var href = $(el).attr('href') || '';
+                            if (seen.has(href))
+                                return;
+                            seen.add(href);
+                            var number = Number((_b = (_a = href.match(/chapter-(\d+)/)) === null || _a === void 0 ? void 0 : _a[1]) !== null && _b !== void 0 ? _b : 0);
+                            chapters.push({
+                                name: $(el).text().trim().replace(/\s+/g, ' ') ||
+                                    ((_c = $(el).attr('title')) === null || _c === void 0 ? void 0 : _c.trim()) ||
+                                    "Chapter ".concat(number),
+                                path: href,
+                                chapterNumber: number,
+                            });
+                        });
+                        chapters.sort(function (a, b) { return a.chapterNumber - b.chapterNumber; });
+                        return [2 /*return*/, {
+                                path: novelPath,
+                                name: name,
+                                cover: cover,
+                                author: 'Unknown',
+                                genres: genres.join(', '),
+                                summary: summary,
+                                status: statusKey ? statusMap[statusKey] : novelStatus_1.NovelStatus.Unknown,
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    AzoraFly.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var html, $, content, paragraphs;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, this.fetchHtml("".concat(this.baseUrl).concat(chapterPath))];
+                    case 1:
+                        html = _b.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        content = $('.novel-reader-content').first();
+                        if (!content.length) {
+                            // The site answers a locked chapter with 200 and a page that has the
+                            // reader's chrome but no prose, so this is the paywall rather than a
+                            // broken selector. Locked chapters are rare — none of the first twelve
+                            // novels in /novels had one — but the reader should be told which it
+                            // is, and the page shows the paywall, not the text.
+                            throw new Error('This chapter is not available on the site (locked). Open the chapter in the webview to read it.');
+                        }
+                        paragraphs = content
+                            .find('p')
+                            .toArray()
+                            .map(function (el) { return $(el).html() || ''; })
+                            .map(function (html) { return html.trim(); })
+                            .filter(function (html) { return html.length > 0; });
+                        // The reader renders chapter text as HTML, so a response carrying a script
+                        // or style block inside a paragraph would execute rather than display.
+                        // Strip those before the text leaves the plugin, the same way the epub
+                        // exporter does (src/lib/epub.ts).
+                        return [2 /*return*/, sanitizeHtml(paragraphs.join('\n') || ((_a = content.html()) === null || _a === void 0 ? void 0 : _a.trim()) || '')];
+                }
+            });
+        });
+    };
+    AzoraFly.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var term, match, results, _a, _b, _c, _d, _e, _f;
+            var _this = this;
+            return __generator(this, function (_g) {
+                switch (_g.label) {
+                    case 0:
+                        // The site's ?s= is not wired to the series catalogue, so match against
+                        // the listing pages themselves. Manga are searchable too, otherwise a
+                        // title browsable under the Manga filter could never be found.
+                        if (pageNo > 1) {
+                            return [2 /*return*/, []];
+                        }
+                        term = searchTerm.toLowerCase();
+                        match = function (html) {
+                            return _this.parseCards(html).filter(function (novel) {
+                                return novel.name.toLowerCase().includes(term);
+                            });
+                        };
+                        _a = match;
+                        return [4 /*yield*/, this.fetchHtml("".concat(this.baseUrl).concat(this.catalogs.novels))];
+                    case 1: return [4 /*yield*/, _a.apply(void 0, [_g.sent()])];
+                    case 2:
+                        results = _g.sent();
+                        _g.label = 3;
+                    case 3:
+                        _g.trys.push([3, 5, , 6]);
+                        _c = (_b = results.push).apply;
+                        _d = [results];
+                        _e = match;
+                        return [4 /*yield*/, this.fetchHtml("".concat(this.baseUrl).concat(this.catalogs.manga))];
+                    case 4:
+                        _c.apply(_b, _d.concat([_e.apply(void 0, [_g.sent()])]));
+                        return [3 /*break*/, 6];
+                    case 5:
+                        _f = _g.sent();
+                        return [3 /*break*/, 6];
+                    case 6: return [2 /*return*/, results];
+                }
+            });
+        });
+    };
+    return AzoraFly;
+}());
+exports.default = new AzoraFly();

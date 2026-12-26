@@ -1,1 +1,401 @@
-var e=this&&this.__assign||function(){return e=Object.assign||function(e){for(var t,n=1,r=arguments.length;n<r;n++)for(var o in t=arguments[n])Object.prototype.hasOwnProperty.call(t,o)&&(e[o]=t[o]);return e},e.apply(this,arguments)},t=this&&this.__awaiter||function(e,t,n,r){return new(n||(n=Promise))((function(o,i){function a(e){try{u(r.next(e))}catch(e){i(e)}}function s(e){try{u(r.throw(e))}catch(e){i(e)}}function u(e){var t;e.done?o(e.value):(t=e.value,t instanceof n?t:new n((function(e){e(t)}))).then(a,s)}u((r=r.apply(e,t||[])).next())}))},n=this&&this.__generator||function(e,t){var n,r,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(u){return function(s){if(n)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(n=1,r&&(o=2&s[0]?r.return:s[0]?r.throw||((o=r.return)&&o.call(r),0):r.next)&&!(o=o.call(r,s[1])).done)return o;switch(r=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,r=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=t.call(e,i)}catch(e){s=[6,e],r=0}finally{n=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("cheerio"),o=require("@libs/fetch"),i=require("@libs/novelStatus"),a=/(?:chapitre|prologue|epilogue|interlude|bonus|postface|preface)/i,s=function(){function s(){this.id="jgarden",this.name="J-Garden",this.icon="src/fr/jgarden/icon.png",this.site="https://j-garden.fr/",this.version="1.0.6"}return s.prototype.resolveUrl=function(e){var t=new URL(e,this.site);if(t.origin!==new URL(this.site).origin)throw new Error("Cannot resolve a foreign origin");return t.toString()},s.prototype.slugFromLink=function(e){try{var t=new URL(e,this.site);if(t.origin!==new URL(this.site).origin)return;var n=t.pathname.split("/").filter(Boolean);return n[n.length-1]}catch(e){return}},s.prototype.getJson=function(e){return t(this,void 0,void 0,(function(){var t;return n(this,(function(n){switch(n.label){case 0:return[4,(0,o.fetchApi)(this.resolveUrl(e))];case 1:if(!(t=n.sent()).ok)throw new Error("Failed to load ".concat(e));if(!/[/+]json\b/i.test(t.headers.get("content-type")||""))throw new Error("Expected a JSON response for ".concat(e));return[2,t.json()]}}))}))},s.prototype.parseCatalogue=function(e){var t=this,n=(0,r.load)(e),o=new Map;return n("a[href]").each((function(e,r){var i,a=n(r).attr("href"),s=a?t.slugFromLink(a):void 0,u=n(r).find("img").first(),c=n(r).text().trim()||(null===(i=u.attr("alt"))||void 0===i?void 0:i.trim())||t.nameFromSlug(s||""),l=u.attr("src"),f=Number(u.attr("width")),h=Number(u.attr("height")),p=Number.isFinite(f)&&Number.isFinite(h)&&f>h,d=l&&!p?t.resolveUrl(l):void 0;s&&c&&o.set(s,{name:c,path:s,cover:d})})),Array.from(o.values())},s.prototype.fetchCover=function(e){return t(this,void 0,void 0,(function(){var t,o,i,a,s,u,c=this;return n(this,(function(n){switch(n.label){case 0:return n.trys.push([0,2,,3]),[4,this.getJson("/wp-json/wp/v2/pages?slug=".concat(encodeURIComponent(e),"&_fields=content"))];case 1:return t=n.sent(),(o=null===(u=null===(s=t[0])||void 0===s?void 0:s.content)||void 0===u?void 0:u.rendered)?(i=(0,r.load)(o),a="",i("img").each((function(e,t){if(!a){var n=i(t).attr("src");if(n){var r=Number(i(t).attr("width")),o=Number(i(t).attr("height"));(!Number.isFinite(r)||!Number.isFinite(o)||o>=r)&&(a=c.resolveUrl(n))}}})),[2,a]):[2,void 0];case 2:return n.sent(),[2,void 0];case 3:return[2]}}))}))},s.prototype.nameFromSlug=function(e){return e.split("-").filter(Boolean).map((function(e){return e.charAt(0).toUpperCase()+e.slice(1)})).join(" ")},s.prototype.chapterSequence=function(e,t){var n,r,o="".concat(e," ").concat(t),i=Number((null===(n=o.match(/(?:tome|volume|vol\.?|v|t)[\s_-]*(\d+)/i))||void 0===n?void 0:n[1])||0),a=[["preface",0],["prologue",1],["interlude",3],["bonus",4],["epilogue",5],["postface",6]].find((function(e){var t=e[0];return new RegExp("(?:^|[\\s_-])".concat(t,"(?:$|[\\s_-])"),"i").test(o)})),s=o.match(/(?:chapitre|chapter|ch\.?)[\s_-]*(\d+(?:[.,]\d+)?)/i);return{volume:i,kind:null!==(r=null==a?void 0:a[1])&&void 0!==r?r:s?2:7,chapter:Number((null==s?void 0:s[1].replace(",","."))||0)}},s.prototype.popularNovels=function(r){return t(this,void 0,void 0,(function(){var o,i,a,s,u,c,l,f,h,p,d,v=this;return n(this,(function(m){switch(m.label){case 0:return r>1?[2,[]]:[4,Promise.allSettled(["jg-ln","jg-web-novel"].map((function(e){return t(v,void 0,void 0,(function(){var t;return n(this,(function(n){switch(n.label){case 0:return[4,this.getJson("/wp-json/wp/v2/pages?slug=".concat(e,"&_fields=content"))];case 1:if(t=n.sent(),!Array.isArray(t)||!t.every((function(e){return null!==e&&"object"==typeof e&&null!==e.content&&"object"==typeof e.content&&"string"==typeof e.content.rendered})))throw new Error("Invalid catalogue section: ".concat(e));return[2,t]}}))}))})))];case 1:if(o=m.sent(),i=o.flatMap((function(e){return"fulfilled"===e.status?[e.value]:[]})),!i.length)throw new Error("Failed to load catalogue");for(a=new Map,s=0,u=i.flat();s<u.length;s++)for(c=u[s],l=0,f=this.parseCatalogue(c.content.rendered);l<f.length;l++)h=f[l],a.set(h.path,h);return p=Array.from(a.values()),[4,Promise.allSettled(p.map((function(e){return v.fetchCover(e.path)})))];case 2:return d=m.sent(),[2,p.map((function(t,n){var r;return e(e({},t),{cover:"fulfilled"===(null===(r=d[n])||void 0===r?void 0:r.status)?d[n].value:void 0})}))]}}))}))},s.prototype.parseNovel=function(o){return t(this,void 0,void 0,(function(){var t,s,u,c,l,f,h,p,d,v=this;return n(this,(function(n){switch(n.label){case 0:return t=this.resolveUrl(o),s=this.slugFromLink(t)||o,[4,this.getJson("/wp-json/wp/v2/pages?slug=".concat(encodeURIComponent(s),"&_fields=slug,link,title,content"))];case 1:if(u=n.sent(),!(c=u[0]))throw new Error("Novel not found");return l=(0,r.load)(c.content.rendered),f=new Map,h=l("a[href]").filter((function(e,t){var n=l(t).attr("href"),r=n?v.slugFromLink(n):void 0;return Boolean(r&&a.test(r))})).first(),l("a[href]").each((function(e,t){var n=l(t).attr("href"),r=n?v.slugFromLink(n):void 0,o=l(t).text().trim();r&&o&&a.test(r)&&!f.has(r)&&f.set(r,{chapter:{name:o,path:r},index:e})})),p=l("body *").map((function(e,t){return l(t).text().trim()})).get().filter(Boolean).join(" "),d=/\b(?:termin(?:é|ée|e)|completed|complete|fini)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9_])/i.test(p)?i.NovelStatus.Completed:/\b(?:hiatus|en pause|pause)\b/i.test(p)?i.NovelStatus.OnHiatus:/\b(?:en cours|ongoing|publication)\b/i.test(p)?i.NovelStatus.Ongoing:i.NovelStatus.Unknown,[2,{path:c.slug,name:(0,r.load)(c.title.rendered).text().trim(),cover:l("img").first().attr("src")?this.resolveUrl(l("img").first().attr("src")):void 0,summary:h.prevAll().text().trim(),status:d,chapters:(m=Array.from(f.values()).map((function(t){return e(e({},t),{sequence:v.chapterSequence(t.chapter.name,t.chapter.path)})})),g=m.some((function(e){return e.sequence.volume>0}))&&m.some((function(e){return 0===e.sequence.volume})),m.sort((function(e,t){return g?e.index-t.index:e.sequence.volume-t.sequence.volume||e.sequence.kind-t.sequence.kind||e.sequence.chapter-t.sequence.chapter||e.index-t.index})),m.map((function(t,n){var r=t.chapter;return e(e({},r),{chapterNumber:n+1})})))}]}var m,g}))}))},s.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,i,a,s,u,c,l,f,h,p,d;return n(this,(function(n){switch(n.label){case 0:return t=this.resolveUrl(e),i=this.slugFromLink(t)||e,[4,this.getJson("/wp-json/wp/v2/posts?slug=".concat(encodeURIComponent(i),"&_fields=content,title,link"))];case 1:return 0!==(a=n.sent()).length?[3,4]:[4,(0,o.fetchApi)(this.resolveUrl(e))];case 2:return s=n.sent(),(u=this.slugFromLink(s.url))&&u!==i?[4,this.getJson("/wp-json/wp/v2/posts?slug=".concat(encodeURIComponent(u),"&_fields=content,title,link"))]:[3,4];case 3:a=n.sent(),n.label=4;case 4:if(!(c=a[0]))throw new Error("Chapter not found");if(l=(0,r.load)(c.content.rendered),f=l(".elementor-widget-theme-post-content").first(),(h=f.length?f:l("body")).find('script, style, nav, .sharedaddy, .share, [class*="share"], [id*="share"]').remove(),h.find("*").filter((function(e,t){return!l(t).text().trim()})).remove(),p=(null===(d=h.html())||void 0===d?void 0:d.trim())||"",h.text().trim().length<200)throw new Error("No readable chapter content found");return[2,p]}}))}))},s.prototype.searchNovels=function(e,r){return t(this,void 0,void 0,(function(){var t,o;return n(this,(function(n){switch(n.label){case 0:return 1!==r?[2,[]]:(o=(t=function(e){return e.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()})(e),[4,this.popularNovels(1)]);case 1:return[2,n.sent().filter((function(e){return t(e.name).includes(o)}))]}}))}))},s}();exports.default=new s;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var chapterSlug = /(?:chapitre|prologue|epilogue|interlude|bonus|postface|preface)/i;
+var JGardenPlugin = /** @class */ (function () {
+    function JGardenPlugin() {
+        this.id = 'jgarden';
+        this.name = 'J-Garden';
+        this.icon = 'src/fr/jgarden/icon.png';
+        this.site = 'https://j-garden.fr/';
+        this.version = '1.0.6';
+    }
+    JGardenPlugin.prototype.resolveUrl = function (path) {
+        var url = new URL(path, this.site);
+        if (url.origin !== new URL(this.site).origin)
+            throw new Error('Cannot resolve a foreign origin');
+        return url.toString();
+    };
+    JGardenPlugin.prototype.slugFromLink = function (link) {
+        try {
+            var url = new URL(link, this.site);
+            if (url.origin !== new URL(this.site).origin)
+                return undefined;
+            var parts = url.pathname.split('/').filter(Boolean);
+            return parts[parts.length - 1];
+        }
+        catch (_a) {
+            return undefined;
+        }
+    };
+    JGardenPlugin.prototype.getJson = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl(path))];
+                    case 1:
+                        response = _a.sent();
+                        if (!response.ok)
+                            throw new Error("Failed to load ".concat(path));
+                        if (!/[/+]json\b/i.test(response.headers.get('content-type') || ''))
+                            throw new Error("Expected a JSON response for ".concat(path));
+                        return [2 /*return*/, response.json()];
+                }
+            });
+        });
+    };
+    JGardenPlugin.prototype.parseCatalogue = function (html) {
+        var _this = this;
+        var $ = (0, cheerio_1.load)(html);
+        var novels = new Map();
+        $('a[href]').each(function (_, element) {
+            var _a;
+            var href = $(element).attr('href');
+            var path = href ? _this.slugFromLink(href) : undefined;
+            var image = $(element).find('img').first();
+            var name = $(element).text().trim() ||
+                ((_a = image.attr('alt')) === null || _a === void 0 ? void 0 : _a.trim()) ||
+                _this.nameFromSlug(path || '');
+            var coverSrc = image.attr('src');
+            var width = Number(image.attr('width'));
+            var height = Number(image.attr('height'));
+            // The catalogue renders wide series banners (e.g. 2567×487), not the
+            // portrait book covers. A landscape image zoomed into a portrait card
+            // looks broken, so fall back to the default cover instead.
+            var isBanner = Number.isFinite(width) && Number.isFinite(height) && width > height;
+            var cover = coverSrc && !isBanner ? _this.resolveUrl(coverSrc) : undefined;
+            if (path && name)
+                novels.set(path, { name: name, path: path, cover: cover });
+        });
+        return Array.from(novels.values());
+    };
+    // The catalogue only carries wide series banners; the actual portrait book
+    // cover lives on each novel's own page. Fetch it there so the list shows a
+    // real cover instead of a zoomed banner or the fallback placeholder.
+    JGardenPlugin.prototype.fetchCover = function (slug) {
+        return __awaiter(this, void 0, void 0, function () {
+            var pages, content, $_1, cover_1, _a;
+            var _this = this;
+            var _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        _d.trys.push([0, 2, , 3]);
+                        return [4 /*yield*/, this.getJson("/wp-json/wp/v2/pages?slug=".concat(encodeURIComponent(slug), "&_fields=content"))];
+                    case 1:
+                        pages = _d.sent();
+                        content = (_c = (_b = pages[0]) === null || _b === void 0 ? void 0 : _b.content) === null || _c === void 0 ? void 0 : _c.rendered;
+                        if (!content)
+                            return [2 /*return*/, undefined];
+                        $_1 = (0, cheerio_1.load)(content);
+                        cover_1 = '';
+                        $_1('img').each(function (_, element) {
+                            if (cover_1)
+                                return;
+                            var src = $_1(element).attr('src');
+                            if (!src)
+                                return;
+                            var width = Number($_1(element).attr('width'));
+                            var height = Number($_1(element).attr('height'));
+                            var portrait = !Number.isFinite(width) ||
+                                !Number.isFinite(height) ||
+                                height >= width;
+                            if (portrait)
+                                cover_1 = _this.resolveUrl(src);
+                        });
+                        return [2 /*return*/, cover_1];
+                    case 2:
+                        _a = _d.sent();
+                        return [2 /*return*/, undefined];
+                    case 3: return [2 /*return*/];
+                }
+            });
+        });
+    };
+    JGardenPlugin.prototype.nameFromSlug = function (slug) {
+        return slug
+            .split('-')
+            .filter(Boolean)
+            .map(function (word) { return word.charAt(0).toUpperCase() + word.slice(1); })
+            .join(' ');
+    };
+    JGardenPlugin.prototype.chapterSequence = function (name, path) {
+        var _a, _b;
+        var source = "".concat(name, " ").concat(path);
+        var volume = Number(((_a = source.match(/(?:tome|volume|vol\.?|v|t)[\s_-]*(\d+)/i)) === null || _a === void 0 ? void 0 : _a[1]) || 0);
+        // Within each volume: preface, prologue, numbered chapters, interlude,
+        // bonus, epilogue, then postface. Unrecognised links retain DOM order.
+        var specialKinds = [
+            ['preface', 0],
+            ['prologue', 1],
+            ['interlude', 3],
+            ['bonus', 4],
+            ['epilogue', 5],
+            ['postface', 6],
+        ];
+        var special = specialKinds.find(function (_a) {
+            var label = _a[0];
+            return new RegExp("(?:^|[\\s_-])".concat(label, "(?:$|[\\s_-])"), 'i').test(source);
+        });
+        var chapter = source.match(/(?:chapitre|chapter|ch\.?)[\s_-]*(\d+(?:[.,]\d+)?)/i);
+        return {
+            volume: volume,
+            kind: (_b = special === null || special === void 0 ? void 0 : special[1]) !== null && _b !== void 0 ? _b : (chapter ? 2 : 7),
+            chapter: Number((chapter === null || chapter === void 0 ? void 0 : chapter[1].replace(',', '.')) || 0),
+        };
+    };
+    JGardenPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var sections, catalogues, novels, _i, _a, section, _b, _c, novel, list, covers;
+            var _this = this;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, Promise.allSettled(['jg-ln', 'jg-web-novel'].map(function (section) { return __awaiter(_this, void 0, void 0, function () {
+                                var pages;
+                                return __generator(this, function (_a) {
+                                    switch (_a.label) {
+                                        case 0: return [4 /*yield*/, this.getJson("/wp-json/wp/v2/pages?slug=".concat(section, "&_fields=content"))];
+                                        case 1:
+                                            pages = _a.sent();
+                                            if (!Array.isArray(pages) ||
+                                                !pages.every(function (page) {
+                                                    return page !== null &&
+                                                        typeof page === 'object' &&
+                                                        page.content !== null &&
+                                                        typeof page.content === 'object' &&
+                                                        typeof page.content
+                                                            .rendered === 'string';
+                                                }))
+                                                throw new Error("Invalid catalogue section: ".concat(section));
+                                            return [2 /*return*/, pages];
+                                    }
+                                });
+                            }); }))];
+                    case 1:
+                        sections = _d.sent();
+                        catalogues = sections.flatMap(function (section) {
+                            return section.status === 'fulfilled' ? [section.value] : [];
+                        });
+                        if (!catalogues.length)
+                            throw new Error('Failed to load catalogue');
+                        novels = new Map();
+                        for (_i = 0, _a = catalogues.flat(); _i < _a.length; _i++) {
+                            section = _a[_i];
+                            for (_b = 0, _c = this.parseCatalogue(section.content.rendered); _b < _c.length; _b++) {
+                                novel = _c[_b];
+                                novels.set(novel.path, novel);
+                            }
+                        }
+                        list = Array.from(novels.values());
+                        return [4 /*yield*/, Promise.allSettled(list.map(function (novel) { return _this.fetchCover(novel.path); }))];
+                    case 2:
+                        covers = _d.sent();
+                        return [2 /*return*/, list.map(function (novel, index) {
+                                var _a;
+                                return (__assign(__assign({}, novel), { cover: ((_a = covers[index]) === null || _a === void 0 ? void 0 : _a.status) === 'fulfilled' ? covers[index].value : undefined }));
+                            })];
+                }
+            });
+        });
+    };
+    JGardenPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novelUrl, slug, pages, page, $, chapters, firstChapter, details, status;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        novelUrl = this.resolveUrl(novelPath);
+                        slug = this.slugFromLink(novelUrl) || novelPath;
+                        return [4 /*yield*/, this.getJson("/wp-json/wp/v2/pages?slug=".concat(encodeURIComponent(slug), "&_fields=slug,link,title,content"))];
+                    case 1:
+                        pages = _a.sent();
+                        page = pages[0];
+                        if (!page)
+                            throw new Error('Novel not found');
+                        $ = (0, cheerio_1.load)(page.content.rendered);
+                        chapters = new Map();
+                        firstChapter = $('a[href]')
+                            .filter(function (_, element) {
+                            var href = $(element).attr('href');
+                            var chapterPath = href ? _this.slugFromLink(href) : undefined;
+                            return Boolean(chapterPath && chapterSlug.test(chapterPath));
+                        })
+                            .first();
+                        $('a[href]').each(function (index, element) {
+                            var href = $(element).attr('href');
+                            var path = href ? _this.slugFromLink(href) : undefined;
+                            var name = $(element).text().trim();
+                            if (path && name && chapterSlug.test(path) && !chapters.has(path)) {
+                                chapters.set(path, { chapter: { name: name, path: path }, index: index });
+                            }
+                        });
+                        details = $('body *')
+                            .map(function (_, element) { return $(element).text().trim(); })
+                            .get()
+                            .filter(Boolean)
+                            .join(' ');
+                        status = /\b(?:termin(?:é|ée|e)|completed|complete|fini)(?![A-Za-zÀ-ÖØ-öø-ÿ0-9_])/i.test(details)
+                            ? novelStatus_1.NovelStatus.Completed
+                            : /\b(?:hiatus|en pause|pause)\b/i.test(details)
+                                ? novelStatus_1.NovelStatus.OnHiatus
+                                : /\b(?:en cours|ongoing|publication)\b/i.test(details)
+                                    ? novelStatus_1.NovelStatus.Ongoing
+                                    : novelStatus_1.NovelStatus.Unknown;
+                        return [2 /*return*/, {
+                                path: page.slug,
+                                name: (0, cheerio_1.load)(page.title.rendered).text().trim(),
+                                cover: $('img').first().attr('src')
+                                    ? this.resolveUrl($('img').first().attr('src'))
+                                    : undefined,
+                                summary: firstChapter.prevAll().text().trim(),
+                                status: status,
+                                chapters: (function () {
+                                    var items = Array.from(chapters.values()).map(function (entry) { return (__assign(__assign({}, entry), { sequence: _this.chapterSequence(entry.chapter.name, entry.chapter.path) })); });
+                                    // When only some chapters carry a volume marker (e.g. v1/v2 books
+                                    // alongside untagged side stories), the site's DOM order is the
+                                    // reading order; keep it instead of interleaving by chapter number.
+                                    var mixedVolumes = items.some(function (item) { return item.sequence.volume > 0; }) &&
+                                        items.some(function (item) { return item.sequence.volume === 0; });
+                                    items.sort(function (left, right) {
+                                        if (mixedVolumes)
+                                            return left.index - right.index;
+                                        return (left.sequence.volume - right.sequence.volume ||
+                                            left.sequence.kind - right.sequence.kind ||
+                                            left.sequence.chapter - right.sequence.chapter ||
+                                            left.index - right.index);
+                                    });
+                                    return items.map(function (_a, index) {
+                                        var chapter = _a.chapter;
+                                        return (__assign(__assign({}, chapter), { chapterNumber: index + 1 }));
+                                    });
+                                })(),
+                            }];
+                }
+            });
+        });
+    };
+    JGardenPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var chapterUrl, slug, posts, resolved, canonicalSlug, post, $, content, chapter, html;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        chapterUrl = this.resolveUrl(chapterPath);
+                        slug = this.slugFromLink(chapterUrl) || chapterPath;
+                        return [4 /*yield*/, this.getJson("/wp-json/wp/v2/posts?slug=".concat(encodeURIComponent(slug), "&_fields=content,title,link"))];
+                    case 1:
+                        posts = _b.sent();
+                        if (!(posts.length === 0)) return [3 /*break*/, 4];
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl(chapterPath))];
+                    case 2:
+                        resolved = _b.sent();
+                        canonicalSlug = this.slugFromLink(resolved.url);
+                        if (!(canonicalSlug && canonicalSlug !== slug)) return [3 /*break*/, 4];
+                        return [4 /*yield*/, this.getJson("/wp-json/wp/v2/posts?slug=".concat(encodeURIComponent(canonicalSlug), "&_fields=content,title,link"))];
+                    case 3:
+                        posts = _b.sent();
+                        _b.label = 4;
+                    case 4:
+                        post = posts[0];
+                        if (!post)
+                            throw new Error('Chapter not found');
+                        $ = (0, cheerio_1.load)(post.content.rendered);
+                        content = $('.elementor-widget-theme-post-content').first();
+                        chapter = content.length ? content : $('body');
+                        chapter
+                            .find('script, style, nav, .sharedaddy, .share, [class*="share"], [id*="share"]')
+                            .remove();
+                        chapter
+                            .find('*')
+                            .filter(function (_, element) { return !$(element).text().trim(); })
+                            .remove();
+                        html = ((_a = chapter.html()) === null || _a === void 0 ? void 0 : _a.trim()) || '';
+                        if (chapter.text().trim().length < 200)
+                            throw new Error('No readable chapter content found');
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    JGardenPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var normalize, query;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo !== 1)
+                            return [2 /*return*/, []];
+                        normalize = function (value) {
+                            return value
+                                .normalize('NFD')
+                                .replace(/[\u0300-\u036f]/g, '')
+                                .toLowerCase()
+                                .trim();
+                        };
+                        query = normalize(searchTerm);
+                        return [4 /*yield*/, this.popularNovels(1)];
+                    case 1: return [2 /*return*/, (_a.sent()).filter(function (novel) {
+                            return normalize(novel.name).includes(query);
+                        })];
+                }
+            });
+        });
+    };
+    return JGardenPlugin;
+}());
+exports.default = new JGardenPlugin();

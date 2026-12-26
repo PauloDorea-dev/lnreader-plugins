@@ -1,1 +1,280 @@
-var e=this&&this.__awaiter||function(e,t,a,n){return new(a||(a=Promise))((function(r,l){function o(e){try{s(n.next(e))}catch(e){l(e)}}function i(e){try{s(n.throw(e))}catch(e){l(e)}}function s(e){var t;e.done?r(e.value):(t=e.value,t instanceof a?t:new a((function(e){e(t)}))).then(o,i)}s((n=n.apply(e,t||[])).next())}))},t=this&&this.__generator||function(e,t){var a,n,r,l={label:0,sent:function(){if(1&r[0])throw r[1];return r[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=i(0),o.throw=i(1),o.return=i(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function i(i){return function(s){return function(i){if(a)throw new TypeError("Generator is already executing.");for(;o&&(o=0,i[0]&&(l=0)),l;)try{if(a=1,n&&(r=2&i[0]?n.return:i[0]?n.throw||((r=n.return)&&r.call(n),0):n.next)&&!(r=r.call(n,i[1])).done)return r;switch(n=0,r&&(i=[2&i[0],r.value]),i[0]){case 0:case 1:r=i;break;case 4:return l.label++,{value:i[1],done:!1};case 5:l.label++,n=i[1],i=[0];continue;case 7:i=l.ops.pop(),l.trys.pop();continue;default:if(!(r=l.trys,(r=r.length>0&&r[r.length-1])||6!==i[0]&&2!==i[0])){l=0;continue}if(3===i[0]&&(!r||i[1]>r[0]&&i[1]<r[3])){l.label=i[1];break}if(6===i[0]&&l.label<r[1]){l.label=r[1],r=i;break}if(r&&l.label<r[2]){l.label=r[2],l.ops.push(i);break}r[2]&&l.ops.pop(),l.trys.pop();continue}i=t.call(e,l)}catch(e){i=[6,e],n=0}finally{a=r=0}if(5&i[0])throw i[1];return{value:i[0]?i[1]:void 0,done:!0}}([i,s])}}};Object.defineProperty(exports,"__esModule",{value:!0});var a=require("cheerio"),n=require("@libs/fetch"),r=require("@libs/filterInputs"),l=require("@libs/storage"),o=require("@libs/novelStatus"),i=function(){function i(){var e=this;this.id="asurascans",this.name="Asura Scans",this.icon="src/en/asurascans/icon.png",this.site="https://asurascans.com",this.apiUrl="https://api.asurascans.com/api",this.version="1.0.1",this.pluginSettings={hideLocked:{value:"",label:"Hide locked chapters",type:"Switch"}},this.resolveUrl=function(t){return/^https?:\/\//i.test(t)?t:"".concat(e.site,"/").concat(t.replace(/^\/+/,""))},this.filters={sort:{type:r.FilterTypes.Picker,label:"Sort by",value:"popular",options:[{label:"Popular",value:"popular"},{label:"Latest Update",value:"update"},{label:"Rating",value:"rating"},{label:"Newest",value:"newest"},{label:"Name",value:"name"}]},status:{type:r.FilterTypes.Picker,label:"Status",value:"",options:[{label:"All",value:""},{label:"Ongoing",value:"ongoing"},{label:"Completed",value:"complete"},{label:"Hiatus",value:"hiatus"}]},genres:{type:r.FilterTypes.CheckboxGroup,label:"Genres (all selected must match)",value:[],options:[{label:"Action",value:"action"},{label:"Adventure",value:"adventure"},{label:"Comedy",value:"comedy"},{label:"Dark Fantasy",value:"dark-fantasy"},{label:"Demon",value:"demon"},{label:"Drama",value:"drama"},{label:"Dungeons",value:"dungeons"},{label:"Fantasy",value:"fantasy"},{label:"Game",value:"game"},{label:"Genius MC",value:"genius-mc"},{label:"Isekai",value:"isekai"},{label:"Magic",value:"magic"},{label:"Martial Arts",value:"martial-arts"},{label:"Murim",value:"murim"},{label:"Mystery",value:"mystery"},{label:"Overpowered",value:"overpowered"},{label:"Psychological",value:"psychological"},{label:"Regression",value:"regression"},{label:"Reincarnation",value:"reincarnation"},{label:"Revenge",value:"revenge"},{label:"Romance",value:"romance"},{label:"School Life",value:"school-life"},{label:"Sci-fi",value:"sci-fi"},{label:"Shounen",value:"shounen"},{label:"Supernatural",value:"supernatural"},{label:"System",value:"system"},{label:"Tragedy",value:"tragedy"},{label:"Transmigration",value:"transmigration"},{label:"Villain",value:"villain"}]}}}return i.prototype.fetchJSON=function(a){return e(this,void 0,void 0,(function(){var e;return t(this,(function(t){switch(t.label){case 0:return[4,(0,n.fetchApi)(a)];case 1:if(!(e=t.sent()).ok)throw new Error("Asura Scans request failed: HTTP ".concat(e.status));return[2,e.json()]}}))}))},i.prototype.browse=function(a,n){return e(this,void 0,void 0,(function(){return t(this,(function(e){switch(e.label){case 0:return n.set("limit",20..toString()),n.set("offset",(20*(a-1)).toString()),[4,this.fetchJSON("".concat(this.apiUrl,"/novel-series?").concat(n.toString()))];case 1:return[2,(e.sent().data||[]).map((function(e){return{name:e.title,cover:e.cover_url,path:"novels/".concat(e.slug)}}))]}}))}))},i.prototype.popularNovels=function(a,n){return e(this,arguments,void 0,(function(e,a){var n,r=a.showLatestNovels,l=a.filters;return t(this,(function(t){return n=new URLSearchParams({sort:r?"update":l.sort.value}),l.status.value&&n.set("status",l.status.value),l.genres.value.length&&n.set("genres",l.genres.value.join(",")),[2,this.browse(e,n)]}))}))},i.prototype.searchNovels=function(a,n){return e(this,void 0,void 0,(function(){return t(this,(function(e){return[2,this.browse(n,new URLSearchParams({search:a}))]}))}))},i.prototype.parseNovel=function(n){return e(this,void 0,void 0,(function(){var e,r,i,s,u,c,p,h,v,f;return t(this,(function(t){switch(t.label){case 0:return e=n.split("/").pop()||"",[4,this.fetchJSON("".concat(this.apiUrl,"/novel-series/").concat(encodeURIComponent(e)))];case 1:return r=t.sent(),i=r.series,s=r.chapters,u=void 0===s?[]:s,c={ongoing:o.NovelStatus.Ongoing,complete:o.NovelStatus.Completed,completed:o.NovelStatus.Completed,hiatus:o.NovelStatus.OnHiatus,dropped:o.NovelStatus.Cancelled},p={path:n,name:i.title||"Untitled",cover:i.cover_url,author:i.author||void 0,genres:(i.genres||[]).join(","),status:null!==(f=c[(i.status||"").toLowerCase()])&&void 0!==f?f:o.NovelStatus.Unknown,chapters:[]},i.description&&(h=(0,a.load)(i.description),p.summary=h("p").map((function(e,t){return h(t).text().trim()})).toArray().filter((function(e){return e})).join("\n\n"),p.summary||(p.summary=h.root().text().trim())),v=l.storage.get("hideLocked"),p.chapters=u.filter((function(e){return!(e.is_locked&&v)})).map((function(t){var a,n=null===(a=t.title)||void 0===a?void 0:a.trim(),r="Chapter ".concat(t.number).concat(n?": ".concat(n):"");return{name:t.is_locked?"🔒 ".concat(r):r,path:"novels/".concat(e,"/chapter/").concat(t.number),releaseTime:t.published_at||null,chapterNumber:t.number}})),[2,p]}}))}))},i.prototype.parseChapter=function(a){return e(this,void 0,void 0,(function(){var e,n,r,l;return t(this,(function(t){switch(t.label){case 0:return e=a.split("/"),n=e[1],r=e[3],[4,this.fetchJSON("".concat(this.apiUrl,"/novel-series/").concat(encodeURIComponent(n),"/chapter/").concat(r))];case 1:if(!(l=t.sent()).content_html)throw new Error(l.is_locked?"This chapter is locked. Unlock it on Asura Scans to read it.":"This chapter has no content.");return[2,this.cleanChapter(l.content_html)]}}))}))},i.prototype.cleanChapter=function(e){for(var t=(0,a.load)(e),n=t("p").last();n.length&&n.text().includes("Back to homepage")&&n.text().includes("Reporting chapter:");)n.remove(),n=t("p").last();return t("script, style, iframe").remove(),t("body").html()||""},i}();exports.default=new i;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var storage_1 = require("@libs/storage");
+var novelStatus_1 = require("@libs/novelStatus");
+var PAGE_SIZE = 20;
+var AsuraScansPlugin = /** @class */ (function () {
+    function AsuraScansPlugin() {
+        var _this = this;
+        this.id = 'asurascans';
+        this.name = 'Asura Scans';
+        this.icon = 'src/en/asurascans/icon.png';
+        this.site = 'https://asurascans.com';
+        this.apiUrl = 'https://api.asurascans.com/api';
+        this.version = '1.0.1';
+        this.pluginSettings = {
+            hideLocked: {
+                value: '',
+                label: 'Hide locked chapters',
+                type: 'Switch',
+            },
+        };
+        this.resolveUrl = function (path) {
+            return /^https?:\/\//i.test(path)
+                ? path
+                : "".concat(_this.site, "/").concat(path.replace(/^\/+/, ''));
+        };
+        this.filters = {
+            sort: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort by',
+                value: 'popular',
+                options: [
+                    { label: 'Popular', value: 'popular' },
+                    { label: 'Latest Update', value: 'update' },
+                    { label: 'Rating', value: 'rating' },
+                    { label: 'Newest', value: 'newest' },
+                    { label: 'Name', value: 'name' },
+                ],
+            },
+            status: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Status',
+                value: '',
+                options: [
+                    { label: 'All', value: '' },
+                    { label: 'Ongoing', value: 'ongoing' },
+                    { label: 'Completed', value: 'complete' },
+                    { label: 'Hiatus', value: 'hiatus' },
+                ],
+            },
+            genres: {
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+                label: 'Genres (all selected must match)',
+                value: [],
+                options: [
+                    { label: 'Action', value: 'action' },
+                    { label: 'Adventure', value: 'adventure' },
+                    { label: 'Comedy', value: 'comedy' },
+                    { label: 'Dark Fantasy', value: 'dark-fantasy' },
+                    { label: 'Demon', value: 'demon' },
+                    { label: 'Drama', value: 'drama' },
+                    { label: 'Dungeons', value: 'dungeons' },
+                    { label: 'Fantasy', value: 'fantasy' },
+                    { label: 'Game', value: 'game' },
+                    { label: 'Genius MC', value: 'genius-mc' },
+                    { label: 'Isekai', value: 'isekai' },
+                    { label: 'Magic', value: 'magic' },
+                    { label: 'Martial Arts', value: 'martial-arts' },
+                    { label: 'Murim', value: 'murim' },
+                    { label: 'Mystery', value: 'mystery' },
+                    { label: 'Overpowered', value: 'overpowered' },
+                    { label: 'Psychological', value: 'psychological' },
+                    { label: 'Regression', value: 'regression' },
+                    { label: 'Reincarnation', value: 'reincarnation' },
+                    { label: 'Revenge', value: 'revenge' },
+                    { label: 'Romance', value: 'romance' },
+                    { label: 'School Life', value: 'school-life' },
+                    { label: 'Sci-fi', value: 'sci-fi' },
+                    { label: 'Shounen', value: 'shounen' },
+                    { label: 'Supernatural', value: 'supernatural' },
+                    { label: 'System', value: 'system' },
+                    { label: 'Tragedy', value: 'tragedy' },
+                    { label: 'Transmigration', value: 'transmigration' },
+                    { label: 'Villain', value: 'villain' },
+                ],
+            },
+        };
+    }
+    AsuraScansPlugin.prototype.fetchJSON = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        res = _a.sent();
+                        if (!res.ok) {
+                            throw new Error("Asura Scans request failed: HTTP ".concat(res.status));
+                        }
+                        return [2 /*return*/, res.json()];
+                }
+            });
+        });
+    };
+    AsuraScansPlugin.prototype.browse = function (page, params) {
+        return __awaiter(this, void 0, void 0, function () {
+            var data;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        params.set('limit', PAGE_SIZE.toString());
+                        params.set('offset', ((page - 1) * PAGE_SIZE).toString());
+                        return [4 /*yield*/, this.fetchJSON("".concat(this.apiUrl, "/novel-series?").concat(params.toString()))];
+                    case 1:
+                        data = _a.sent();
+                        return [2 /*return*/, (data.data || []).map(function (series) { return ({
+                                name: series.title,
+                                cover: series.cover_url,
+                                path: "novels/".concat(series.slug),
+                            }); })];
+                }
+            });
+        });
+    };
+    AsuraScansPlugin.prototype.popularNovels = function (page_1, _a) {
+        return __awaiter(this, arguments, void 0, function (page, _b) {
+            var params;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_c) {
+                params = new URLSearchParams({
+                    sort: showLatestNovels ? 'update' : filters.sort.value,
+                });
+                if (filters.status.value)
+                    params.set('status', filters.status.value);
+                if (filters.genres.value.length) {
+                    params.set('genres', filters.genres.value.join(','));
+                }
+                return [2 /*return*/, this.browse(page, params)];
+            });
+        });
+    };
+    AsuraScansPlugin.prototype.searchNovels = function (searchTerm, page) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                return [2 /*return*/, this.browse(page, new URLSearchParams({ search: searchTerm }))];
+            });
+        });
+    };
+    AsuraScansPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var slug, _a, series, _b, chapters, statusMap, novel, $_1, hideLocked;
+            var _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        slug = novelPath.split('/').pop() || '';
+                        return [4 /*yield*/, this.fetchJSON("".concat(this.apiUrl, "/novel-series/").concat(encodeURIComponent(slug)))];
+                    case 1:
+                        _a = _d.sent(), series = _a.series, _b = _a.chapters, chapters = _b === void 0 ? [] : _b;
+                        statusMap = {
+                            ongoing: novelStatus_1.NovelStatus.Ongoing,
+                            complete: novelStatus_1.NovelStatus.Completed,
+                            completed: novelStatus_1.NovelStatus.Completed,
+                            hiatus: novelStatus_1.NovelStatus.OnHiatus,
+                            dropped: novelStatus_1.NovelStatus.Cancelled,
+                        };
+                        novel = {
+                            path: novelPath,
+                            name: series.title || 'Untitled',
+                            cover: series.cover_url,
+                            author: series.author || undefined,
+                            genres: (series.genres || []).join(','),
+                            status: (_c = statusMap[(series.status || '').toLowerCase()]) !== null && _c !== void 0 ? _c : novelStatus_1.NovelStatus.Unknown,
+                            chapters: [],
+                        };
+                        if (series.description) {
+                            $_1 = (0, cheerio_1.load)(series.description);
+                            novel.summary = $_1('p')
+                                .map(function (_, el) { return $_1(el).text().trim(); })
+                                .toArray()
+                                .filter(function (text) { return text; })
+                                .join('\n\n');
+                            if (!novel.summary)
+                                novel.summary = $_1.root().text().trim();
+                        }
+                        hideLocked = storage_1.storage.get('hideLocked');
+                        novel.chapters = chapters
+                            .filter(function (chapter) { return !(chapter.is_locked && hideLocked); })
+                            .map(function (chapter) {
+                            var _a;
+                            var title = (_a = chapter.title) === null || _a === void 0 ? void 0 : _a.trim();
+                            var name = "Chapter ".concat(chapter.number).concat(title ? ": ".concat(title) : '');
+                            return {
+                                name: chapter.is_locked ? "\uD83D\uDD12 ".concat(name) : name,
+                                path: "novels/".concat(slug, "/chapter/").concat(chapter.number),
+                                releaseTime: chapter.published_at || null,
+                                chapterNumber: chapter.number,
+                            };
+                        });
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    AsuraScansPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, slug, number, chapter;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = chapterPath.split('/'), slug = _a[1], number = _a[3];
+                        return [4 /*yield*/, this.fetchJSON("".concat(this.apiUrl, "/novel-series/").concat(encodeURIComponent(slug), "/chapter/").concat(number))];
+                    case 1:
+                        chapter = _b.sent();
+                        if (!chapter.content_html) {
+                            throw new Error(chapter.is_locked
+                                ? 'This chapter is locked. Unlock it on Asura Scans to read it.'
+                                : 'This chapter has no content.');
+                        }
+                        return [2 /*return*/, this.cleanChapter(chapter.content_html)];
+                }
+            });
+        });
+    };
+    AsuraScansPlugin.prototype.cleanChapter = function (html) {
+        var $ = (0, cheerio_1.load)(html);
+        // Some chapters end with a paragraph of leaked site navigation and report
+        // dialog text. Only trailing paragraphs carrying both markers are dropped.
+        var last = $('p').last();
+        while (last.length &&
+            last.text().includes('Back to homepage') &&
+            last.text().includes('Reporting chapter:')) {
+            last.remove();
+            last = $('p').last();
+        }
+        $('script, style, iframe').remove();
+        return $('body').html() || '';
+    };
+    return AsuraScansPlugin;
+}());
+exports.default = new AsuraScansPlugin();

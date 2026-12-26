@@ -1,1 +1,283 @@
-var t=this&&this.__awaiter||function(t,e,n,r){return new(n||(n=Promise))((function(i,a){function o(t){try{c(r.next(t))}catch(t){a(t)}}function s(t){try{c(r.throw(t))}catch(t){a(t)}}function c(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(o,s)}c((r=r.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var n,r,i,a={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=s(0),o.throw=s(1),o.return=s(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function s(s){return function(c){return function(s){if(n)throw new TypeError("Generator is already executing.");for(;o&&(o=0,s[0]&&(a=0)),a;)try{if(n=1,r&&(i=2&s[0]?r.return:s[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,s[1])).done)return i;switch(r=0,i&&(s=[2&s[0],i.value]),s[0]){case 0:case 1:i=s;break;case 4:return a.label++,{value:s[1],done:!1};case 5:a.label++,r=s[1],s=[0];continue;case 7:s=a.ops.pop(),a.trys.pop();continue;default:if(!(i=a.trys,(i=i.length>0&&i[i.length-1])||6!==s[0]&&2!==s[0])){a=0;continue}if(3===s[0]&&(!i||s[1]>i[0]&&s[1]<i[3])){a.label=s[1];break}if(6===s[0]&&a.label<i[1]){a.label=i[1],i=s;break}if(i&&a.label<i[2]){a.label=i[2],a.ops.push(s);break}i[2]&&a.ops.pop(),a.trys.pop();continue}s=e.call(t,a)}catch(t){s=[6,t],r=0}finally{n=i=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),r=require("@libs/novelStatus"),i=require("cheerio"),a="maddertranslates.com",o=/^(?:作者|作家\(Author\)|Author)\s*[：:]\s*(.+)$/i,s=/^(?:<<\s*BACK|NEXT\s*>>|TOC|\s)+$/i,c=/^(?:原作|Original Work|Light Novel|Support the Author|Amazon$|Booklive$|Bookwalker$)/i,u=function(){function u(){this.id="maddertranslates",this.name="Madder Translates",this.icon="src/en/maddertranslates/icon.png",this.site="https://www.".concat(a),this.version="1.0.1",this.filters=void 0}return u.prototype.loadPage=function(r){return t(this,void 0,void 0,(function(){var t,a;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(this.resolveUrl(r))];case 1:if(!(t=e.sent()).ok)throw new Error("Madder Translates: HTTP ".concat(t.status,"."));return a=i.load,[4,t.text()];case 2:return[2,a.apply(void 0,[e.sent()])]}}))}))},u.prototype.pathOf=function(t){try{var e=new URL(t,this.site);if(e.hostname.replace(/^www\./,"")!==a)return;return e.pathname.replace(/\/+$/,"")||void 0}catch(t){return}},u.prototype.novelList=function(){return t(this,void 0,void 0,(function(){var t,n,i,a,o=this;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage("/wn")];case 1:return t=e.sent(),n=[],i=new Set,a=r.NovelStatus.Ongoing,t(".td-page-content").first().children().each((function(e,s){var c=t(s),u=c.children("strong").first().text();/hiatus/i.test(u)?a=r.NovelStatus.OnHiatus:/ongoing/i.test(u)?a=r.NovelStatus.Ongoing:/completed?/i.test(u)&&(a=r.NovelStatus.Completed),c.find("a[href]").each((function(e,r){var s=t(r),c=o.pathOf(s.attr("href")||"");if(c&&/^\/wn\d+$/i.test(c)&&!i.has(c)){var u=s.clone().find("br").replaceWith("\n").end().text().split("\n")[0].replace(/^[・\s]+/,"").trim();u&&(i.add(c),n.push({name:u,path:c,status:a}))}}))})),[2,n]}}))}))},u.prototype.toNovelItems=function(t){return t.map((function(t){return{name:t.name,path:t.path}}))},u.prototype.popularNovels=function(n){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return n>1?[2,[]]:(t=this.toNovelItems,[4,this.novelList()]);case 1:return[2,t.apply(this,[e.sent()])]}}))}))},u.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,i,a,s,u,l,h,f,p,d,v=this;return e(this,(function(e){switch(e.label){case 0:return[4,Promise.all([this.loadPage(n),this.novelList().catch((function(){return[]}))])];case 1:return t=e.sent(),i=t[0],a=t[1],s=a.find((function(t){return t.path===n})),(u=i(".td-page-content").first()).find("script,style,noscript,.code-block").remove(),l=[],h=new Set,f=new RegExp("^".concat(n,"/c[^/]+$"),"i"),u.find("a[href]").each((function(t,e){var n=i(e),r=v.pathOf(n.attr("href")||""),a=n.text().replace(/\s+/g," ").trim();r&&a&&!h.has(r)&&f.test(r)&&(h.add(r),l.push({name:a,path:r}))})),p={path:n,name:(null==s?void 0:s.name)||i("h1.entry-title").first().text().replace(/\s+/g," ").trim(),chapters:l,status:(null==s?void 0:s.status)||r.NovelStatus.Unknown},d=[],u.children().first().nextUntil("hr").addBack().each((function(t,e){var n=i(e);if(n.is("p")){n.find("br").replaceWith("\n");var r=n.text().split("\n").map((function(t){return t.replace(/\s+/g," ").trim()})).filter(Boolean).join("\n");if(r){var a=o.exec(r);a?p.author=a[1].trim():c.test(r)||d.push(r)}}})),p.summary=d.join("\n\n")||void 0,[2,p]}}))}))},u.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,r;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage(n)];case 1:if(t=e.sent(),(r=t(".td-page-content").first()).find("script,style,iframe,noscript,form,ins,.code-block,#disqus_thread,.td-post-sharing").remove(),r.find("p").each((function(e,n){var r=t(n),i=r.text().replace(/\s+/g," ").trim();(!i&&!r.find("img").length||s.test(i))&&r.remove()})),r.find("img[data-lazy-src]").each((function(e,n){t(n).attr("src",t(n).attr("data-lazy-src")||"")})),!r.find("img").length&&r.text().trim().length<200)throw new Error("Madder Translates: no readable chapter text found.");return[2,r.html()||""]}}))}))},u.prototype.searchNovels=function(n,r){return t(this,void 0,void 0,(function(){var t,i;return e(this,(function(e){switch(e.label){case 0:return!(t=n.toLowerCase().split(/\s+/).filter(Boolean)).length||r>1?[2,[]]:[4,this.novelList()];case 1:return i=e.sent().filter((function(e){return t.every((function(t){return e.name.toLowerCase().includes(t)}))})),[2,this.toNovelItems(i)]}}))}))},u.prototype.resolveUrl=function(t){var e=new URL(t,this.site);if(e.hostname.replace(/^www\./,"")!==a)throw new Error("Madder Translates: invalid page address.");return"".concat(this.site).concat(e.pathname).concat(e.search)},u}();exports.default=new u;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var cheerio_1 = require("cheerio");
+var HOST = 'maddertranslates.com';
+var SERIES_PATH = '/wn';
+var AUTHOR_LINE = /^(?:作者|作家\(Author\)|Author)\s*[：:]\s*(.+)$/i;
+var NAV_LINKS = /^(?:<<\s*BACK|NEXT\s*>>|TOC|\s)+$/i;
+var SKIP_SUMMARY_LINE = /^(?:原作|Original Work|Light Novel|Support the Author|Amazon$|Booklive$|Bookwalker$)/i;
+var MadderTranslates = /** @class */ (function () {
+    function MadderTranslates() {
+        this.id = 'maddertranslates';
+        this.name = 'Madder Translates';
+        this.icon = 'src/en/maddertranslates/icon.png';
+        this.site = "https://www.".concat(HOST);
+        this.version = '1.0.1';
+        this.filters = undefined;
+    }
+    MadderTranslates.prototype.loadPage = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl(path))];
+                    case 1:
+                        response = _b.sent();
+                        if (!response.ok) {
+                            throw new Error("Madder Translates: HTTP ".concat(response.status, "."));
+                        }
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, response.text()];
+                    case 2: return [2 /*return*/, _a.apply(void 0, [_b.sent()])];
+                }
+            });
+        });
+    };
+    /** Normalizes a link into a path without host or trailing slash. */
+    MadderTranslates.prototype.pathOf = function (href) {
+        try {
+            var url = new URL(href, this.site);
+            if (url.hostname.replace(/^www\./, '') !== HOST)
+                return undefined;
+            return url.pathname.replace(/\/+$/, '') || undefined;
+        }
+        catch (_a) {
+            return undefined;
+        }
+    };
+    /** The "Web Novel" page links every series under an Ongoing/Hiatus heading. */
+    MadderTranslates.prototype.novelList = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, novels, seen, status;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(SERIES_PATH)];
+                    case 1:
+                        $ = _a.sent();
+                        novels = [];
+                        seen = new Set();
+                        status = novelStatus_1.NovelStatus.Ongoing;
+                        $('.td-page-content')
+                            .first()
+                            .children()
+                            .each(function (_, el) {
+                            var block = $(el);
+                            var heading = block.children('strong').first().text();
+                            if (/hiatus/i.test(heading))
+                                status = novelStatus_1.NovelStatus.OnHiatus;
+                            else if (/ongoing/i.test(heading))
+                                status = novelStatus_1.NovelStatus.Ongoing;
+                            else if (/completed?/i.test(heading))
+                                status = novelStatus_1.NovelStatus.Completed;
+                            block.find('a[href]').each(function (__, a) {
+                                var anchor = $(a);
+                                var path = _this.pathOf(anchor.attr('href') || '');
+                                // Series pages sit at /wnNN; chapters are one level deeper.
+                                if (!path || !/^\/wn\d+$/i.test(path) || seen.has(path))
+                                    return;
+                                // The link text is "・English title<br>「romaji」<br>「Japanese」".
+                                var name = anchor
+                                    .clone()
+                                    .find('br')
+                                    .replaceWith('\n')
+                                    .end()
+                                    .text()
+                                    .split('\n')[0]
+                                    .replace(/^[・\s]+/, '')
+                                    .trim();
+                                if (!name)
+                                    return;
+                                seen.add(path);
+                                novels.push({ name: name, path: path, status: status });
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    MadderTranslates.prototype.toNovelItems = function (novels) {
+        // The site publishes no cover art for its series.
+        return novels.map(function (novel) { return ({
+            name: novel.name,
+            path: novel.path,
+        }); });
+    };
+    MadderTranslates.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        // The whole catalogue is a single short page.
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        _a = this.toNovelItems;
+                        return [4 /*yield*/, this.novelList()];
+                    case 1: return [2 /*return*/, _a.apply(this, [_b.sent()])];
+                }
+            });
+        });
+    };
+    MadderTranslates.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, $, entries, entry, content, chapters, seen, chapterPrefix, novel, summary, intro;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, Promise.all([
+                            this.loadPage(novelPath),
+                            // The catalogue only supplies the title and status, which have fallbacks.
+                            this.novelList().catch(function () { return []; }),
+                        ])];
+                    case 1:
+                        _a = _b.sent(), $ = _a[0], entries = _a[1];
+                        entry = entries.find(function (item) { return item.path === novelPath; });
+                        content = $('.td-page-content').first();
+                        content.find('script,style,noscript,.code-block').remove();
+                        chapters = [];
+                        seen = new Set();
+                        chapterPrefix = new RegExp("^".concat(novelPath, "/c[^/]+$"), 'i');
+                        content.find('a[href]').each(function (_, el) {
+                            var anchor = $(el);
+                            var path = _this.pathOf(anchor.attr('href') || '');
+                            var name = anchor.text().replace(/\s+/g, ' ').trim();
+                            if (!path || !name || seen.has(path) || !chapterPrefix.test(path))
+                                return;
+                            seen.add(path);
+                            chapters.push({ name: name, path: path });
+                        });
+                        novel = {
+                            path: novelPath,
+                            name: (entry === null || entry === void 0 ? void 0 : entry.name) ||
+                                $('h1.entry-title').first().text().replace(/\s+/g, ' ').trim(),
+                            chapters: chapters,
+                            status: (entry === null || entry === void 0 ? void 0 : entry.status) || novelStatus_1.NovelStatus.Unknown,
+                        };
+                        summary = [];
+                        intro = content.children().first().nextUntil('hr').addBack();
+                        intro.each(function (_, el) {
+                            var block = $(el);
+                            if (!block.is('p'))
+                                return;
+                            block.find('br').replaceWith('\n');
+                            var text = block
+                                .text()
+                                .split('\n')
+                                .map(function (line) { return line.replace(/\s+/g, ' ').trim(); })
+                                .filter(Boolean);
+                            var joined = text.join('\n');
+                            if (!joined)
+                                return;
+                            var author = AUTHOR_LINE.exec(joined);
+                            if (author) {
+                                novel.author = author[1].trim();
+                                return;
+                            }
+                            if (SKIP_SUMMARY_LINE.test(joined))
+                                return;
+                            summary.push(joined);
+                        });
+                        novel.summary = summary.join('\n\n') || undefined;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    MadderTranslates.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, content;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(chapterPath)];
+                    case 1:
+                        $ = _a.sent();
+                        content = $('.td-page-content').first();
+                        content
+                            .find('script,style,iframe,noscript,form,ins,.code-block,#disqus_thread,.td-post-sharing')
+                            .remove();
+                        content.find('p').each(function (_, el) {
+                            var paragraph = $(el);
+                            var text = paragraph.text().replace(/\s+/g, ' ').trim();
+                            // Drop empty paragraphs and the closing "<<BACK NEXT>> TOC" link row.
+                            if ((!text && !paragraph.find('img').length) || NAV_LINKS.test(text))
+                                paragraph.remove();
+                        });
+                        // Lazy-loaded images keep their real address in data-lazy-src.
+                        content.find('img[data-lazy-src]').each(function (_, el) {
+                            $(el).attr('src', $(el).attr('data-lazy-src') || '');
+                        });
+                        if (!content.find('img').length && content.text().trim().length < 200)
+                            throw new Error('Madder Translates: no readable chapter text found.');
+                        return [2 /*return*/, content.html() || ''];
+                }
+            });
+        });
+    };
+    MadderTranslates.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var terms, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        terms = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
+                        if (!terms.length || pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.novelList()];
+                    case 1:
+                        novels = (_a.sent()).filter(function (novel) {
+                            return terms.every(function (term) { return novel.name.toLowerCase().includes(term); });
+                        });
+                        return [2 /*return*/, this.toNovelItems(novels)];
+                }
+            });
+        });
+    };
+    MadderTranslates.prototype.resolveUrl = function (path) {
+        var url = new URL(path, this.site);
+        if (url.hostname.replace(/^www\./, '') !== HOST)
+            throw new Error('Madder Translates: invalid page address.');
+        return "".concat(this.site).concat(url.pathname).concat(url.search);
+    };
+    return MadderTranslates;
+}());
+exports.default = new MadderTranslates();

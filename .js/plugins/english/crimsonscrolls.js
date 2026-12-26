@@ -1,1 +1,372 @@
-var t=this&&this.__awaiter||function(t,e,r,a){return new(r||(r=Promise))((function(n,i){function s(t){try{l(a.next(t))}catch(t){i(t)}}function o(t){try{l(a.throw(t))}catch(t){i(t)}}function l(t){var e;t.done?n(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(s,o)}l((a=a.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,a,n,i={label:0,sent:function(){if(1&n[0])throw n[1];return n[1]},trys:[],ops:[]},s=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return s.next=o(0),s.throw=o(1),s.return=o(2),"function"==typeof Symbol&&(s[Symbol.iterator]=function(){return this}),s;function o(o){return function(l){return function(o){if(r)throw new TypeError("Generator is already executing.");for(;s&&(s=0,o[0]&&(i=0)),i;)try{if(r=1,a&&(n=2&o[0]?a.return:o[0]?a.throw||((n=a.return)&&n.call(a),0):a.next)&&!(n=n.call(a,o[1])).done)return n;switch(a=0,n&&(o=[2&o[0],n.value]),o[0]){case 0:case 1:n=o;break;case 4:return i.label++,{value:o[1],done:!1};case 5:i.label++,a=o[1],o=[0];continue;case 7:o=i.ops.pop(),i.trys.pop();continue;default:if(!(n=i.trys,(n=n.length>0&&n[n.length-1])||6!==o[0]&&2!==o[0])){i=0;continue}if(3===o[0]&&(!n||o[1]>n[0]&&o[1]<n[3])){i.label=o[1];break}if(6===o[0]&&i.label<n[1]){i.label=n[1],n=o;break}if(n&&i.label<n[2]){i.label=n[2],i.ops.push(o);break}n[2]&&i.ops.pop(),i.trys.pop();continue}o=e.call(t,i)}catch(t){o=[6,t],a=0}finally{r=n=0}if(5&o[0])throw o[1];return{value:o[0]?o[1]:void 0,done:!0}}([o,l])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("cheerio"),a=require("@libs/fetch"),n=require("@libs/filterInputs"),i=require("@libs/storage"),s=require("@libs/novelStatus"),o=function(){function o(){var t=this;this.id="crimsonscrolls",this.name="Crimson Scrolls",this.icon="src/en/crimsonscrolls/icon.png",this.site="https://crimsonscrolls.net",this.version="1.1.1",this.hideLocked=i.storage.get("hideLocked"),this.pluginSettings={hideLocked:{value:"",label:"Hide locked chapters",type:"Switch"}},this.resolveUrl=function(e,r){return/^https?:\/\//i.test(e)?e:e.startsWith("//")?"https:".concat(e):r||e.includes("/")?"".concat(t.site,"/").concat(e):"".concat(t.site,"/chapter/").concat(e,"/")},this.filters={sort:{type:n.FilterTypes.Picker,label:"Sort by",value:"latest-updated",options:[{label:"Latest Updated",value:"latest-updated"},{label:"Newest Added",value:"newest"},{label:"Highest Rated",value:"top-rated"}]},status:{type:n.FilterTypes.Picker,label:"Status",value:"",options:[{label:"Any status",value:""},{label:"Ongoing",value:"ongoing"},{label:"Completed",value:"completed"},{label:"On Hiatus",value:"on-hiatus"},{label:"Dropped",value:"dropped"}]},genres:{type:n.FilterTypes.CheckboxGroup,label:"Genres",value:[],options:[{label:"Abyssal Villain",value:"abyssal-villain"},{label:"Anti-Hero",value:"anti-hero"},{label:"Anti-Hero Villain",value:"anti-hero-villain"},{label:"Comedy",value:"comedy"},{label:"Cultivation",value:"cultivation"},{label:"Dark Villain",value:"dark-villain"},{label:"Emotional Story",value:"emotional-story"},{label:"Fantasy",value:"fantasy"},{label:"Harem",value:"harem"},{label:"Horror",value:"horror"},{label:"Mature",value:"mature"},{label:"Misunderstanding",value:"misunderstanding"},{label:"Romance",value:"romance"},{label:"Sci-Fi",value:"sci-fi"},{label:"Slice of Life",value:"slice-of-life"},{label:"Tragedy",value:"tragedy"},{label:"Urban",value:"urban"},{label:"Urban Fantasy",value:"urban-fantasy"},{label:"Yandere",value:"yandere"}]}}}return o.prototype.fetchPage=function(n){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,a.fetchApi)(n).then((function(t){return t.text()}))];case 1:return t=e.sent(),[2,(0,r.load)(t)]}}))}))},o.prototype.toPath=function(t){return new URL(t,this.site).pathname.substring(1)},o.prototype.parseNovels=function(t){var e=this,r=[];return t("article.cs-browse-card").each((function(a,n){var i=t(n),s=i.find("h2 a"),o=s.attr("href");if(o){var l=i.find(".cs-browse-card__cover img"),c=l.attr("data-src")||l.attr("src");r.push({name:(s.attr("title")||s.text()).trim(),cover:c&&!c.startsWith("data:")?c:void 0,path:e.toPath(o)})}})),r},o.prototype.browse=function(r,a){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return a.append("cs_page",r.toString()),[4,this.fetchPage("".concat(this.site,"/novels/?").concat(a.toString()))];case 1:return t=e.sent(),[2,this.parseNovels(t)]}}))}))},o.prototype.popularNovels=function(r,a){return t(this,arguments,void 0,(function(t,r){var a,n=r.showLatestNovels,i=r.filters;return e(this,(function(e){return a=new URLSearchParams({sort:n?"latest-updated":i.sort.value}),i.status.value&&a.append("status",i.status.value),i.genres.value.forEach((function(t){return a.append("genres[]",t)})),[2,this.browse(t,a)]}))}))},o.prototype.searchNovels=function(r,a){return t(this,void 0,void 0,(function(){return e(this,(function(t){return[2,this.browse(a,new URLSearchParams({s:r}))]}))}))},o.prototype.fetchChapters=function(r,n){return t(this,void 0,void 0,(function(){var t,i,s,o,l;return e(this,(function(e){switch(e.label){case 0:t=[],i=1,s=1,e.label=1;case 1:return o=new URLSearchParams({novel_id:r,tier:n,page:i.toString(),per_page:"100",order:"ASC"}),[4,(0,a.fetchApi)("".concat(this.site,"/wp-json/crimsonscrolls/v2/novel-chapters?").concat(o.toString())).then((function(t){return t.json()}))];case 2:l=e.sent(),t.push.apply(t,l.items||[]),s=Number(l.pages)||1,i++,e.label=3;case 3:if(i<=s)return[3,1];e.label=4;case 4:return[2,t]}}))}))},o.prototype.parseNovel=function(r){return t(this,void 0,void 0,(function(){var t,a,n,i,o,l,c,u,h,p,v,d,f,b,m,y,g,w=this;return e(this,(function(S){switch(S.label){case 0:return[4,this.fetchPage("".concat(this.site,"/").concat(r))];case 1:if(t=S.sent(),a=t(".cs-novel-info"),n=t(".cs-cover img"),i=n.attr("data-src")||n.attr("src"),o={path:r,name:a.find("h1").text().trim()||"Untitled",cover:i&&!i.startsWith("data:")?i:void 0,summary:t(".cs-synopsis-content p").map((function(e,r){return t(r).text().trim()})).toArray().filter((function(t){return t})).join("\n\n"),author:t(".cs-novel-creator-card--author strong").first().text().trim(),genres:t(".cs-detail-genres a").map((function(e,r){return t(r).text().trim()})).toArray().join(","),chapters:[]},l=t(".cs-cover-status").first().text().trim().toLowerCase(),c={ongoing:s.NovelStatus.Ongoing,completed:s.NovelStatus.Completed,"on hiatus":s.NovelStatus.OnHiatus,hiatus:s.NovelStatus.OnHiatus,dropped:s.NovelStatus.Cancelled,cancelled:s.NovelStatus.Cancelled},o.status=null!==(g=c[l])&&void 0!==g?g:s.NovelStatus.Unknown,u=t("[data-novel-chapters]"),!(h=u.attr("data-novel-chapters")||t("main.cs-novel-page").attr("data-view-id")))return[2,o];p=t("[data-chapter-access-tier]").map((function(e,r){return t(r).attr("data-chapter-access-tier")})).toArray().filter((function(t){return t})),p.length||p.push(u.attr("data-default-tier")||"free"),v=[],d=function(t){var r;return e(this,(function(e){switch(e.label){case 0:return(r="free"!==t)&&f.hideLocked?[2,"continue"]:[4,f.fetchChapters(h,t)];case 1:return e.sent().forEach((function(t){var e,a=null===(e=t.title)||void 0===e?void 0:e.trim(),n="Chapter ".concat(t.number).concat(a?": ".concat(a):"");v.push({name:r?"🔒 ".concat(n):n,path:w.toPath(t.url),releaseTime:t.date||null,chapterNumber:v.length+1})})),[2]}}))},f=this,b=0,m=p,S.label=2;case 2:return b<m.length?(y=m[b],[5,d(y)]):[3,5];case 3:S.sent(),S.label=4;case 4:return b++,[3,2];case 5:return o.chapters=v,[2,o]}}))}))},o.prototype.parseChapter=function(r){return t(this,void 0,void 0,(function(){var t,a;return e(this,(function(e){switch(e.label){case 0:return[4,this.fetchPage(this.resolveUrl(r,!1))];case 1:if(t=e.sent(),(a=t("article.cs-reader")).find(".cs-tier-gate").length)throw new Error("This chapter is locked. Unlock it on Crimson Scrolls to read it.");return a.find(["header.cs-reader-title",".cs-chapter-ad",".cs-copy-watermark","ins","script","style","noscript","iframe"].join(",")).remove(),a.find("*").each((function(e,r){if("attribs"in r)for(var a=0,n=Object.keys(r.attribs);a<n.length;a++){var i=n[a],s=r.attribs[i].trim().toLowerCase();(i.startsWith("on")||s.startsWith("javascript:"))&&t(r).removeAttr(i)}})),[2,a.html()||""]}}))}))},o}();exports.default=new o;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var storage_1 = require("@libs/storage");
+var novelStatus_1 = require("@libs/novelStatus");
+var CrimsonScrollsPlugin = /** @class */ (function () {
+    function CrimsonScrollsPlugin() {
+        var _this = this;
+        this.id = 'crimsonscrolls';
+        this.name = 'Crimson Scrolls';
+        this.icon = 'src/en/crimsonscrolls/icon.png';
+        this.site = 'https://crimsonscrolls.net';
+        this.version = '1.1.1';
+        this.hideLocked = storage_1.storage.get('hideLocked');
+        this.pluginSettings = {
+            hideLocked: {
+                value: '',
+                label: 'Hide locked chapters',
+                type: 'Switch',
+            },
+        };
+        this.resolveUrl = function (path, isNovel) {
+            if (/^https?:\/\//i.test(path))
+                return path;
+            if (path.startsWith('//'))
+                return "https:".concat(path);
+            // Chapters saved by versions before 1.1.0 store only the chapter slug;
+            // the site redirects /chapter/<slug>/ to the chapter's current URL.
+            return !isNovel && !path.includes('/')
+                ? "".concat(_this.site, "/chapter/").concat(path, "/")
+                : "".concat(_this.site, "/").concat(path);
+        };
+        this.filters = {
+            sort: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort by',
+                value: 'latest-updated',
+                options: [
+                    { label: 'Latest Updated', value: 'latest-updated' },
+                    { label: 'Newest Added', value: 'newest' },
+                    { label: 'Highest Rated', value: 'top-rated' },
+                ],
+            },
+            status: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Status',
+                value: '',
+                options: [
+                    { label: 'Any status', value: '' },
+                    { label: 'Ongoing', value: 'ongoing' },
+                    { label: 'Completed', value: 'completed' },
+                    { label: 'On Hiatus', value: 'on-hiatus' },
+                    { label: 'Dropped', value: 'dropped' },
+                ],
+            },
+            genres: {
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+                label: 'Genres',
+                value: [],
+                options: [
+                    { label: 'Abyssal Villain', value: 'abyssal-villain' },
+                    { label: 'Anti-Hero', value: 'anti-hero' },
+                    { label: 'Anti-Hero Villain', value: 'anti-hero-villain' },
+                    { label: 'Comedy', value: 'comedy' },
+                    { label: 'Cultivation', value: 'cultivation' },
+                    { label: 'Dark Villain', value: 'dark-villain' },
+                    { label: 'Emotional Story', value: 'emotional-story' },
+                    { label: 'Fantasy', value: 'fantasy' },
+                    { label: 'Harem', value: 'harem' },
+                    { label: 'Horror', value: 'horror' },
+                    { label: 'Mature', value: 'mature' },
+                    { label: 'Misunderstanding', value: 'misunderstanding' },
+                    { label: 'Romance', value: 'romance' },
+                    { label: 'Sci-Fi', value: 'sci-fi' },
+                    { label: 'Slice of Life', value: 'slice-of-life' },
+                    { label: 'Tragedy', value: 'tragedy' },
+                    { label: 'Urban', value: 'urban' },
+                    { label: 'Urban Fantasy', value: 'urban-fantasy' },
+                    { label: 'Yandere', value: 'yandere' },
+                ],
+            },
+        };
+    }
+    CrimsonScrollsPlugin.prototype.fetchPage = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var body;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url).then(function (r) { return r.text(); })];
+                    case 1:
+                        body = _a.sent();
+                        return [2 /*return*/, (0, cheerio_1.load)(body)];
+                }
+            });
+        });
+    };
+    CrimsonScrollsPlugin.prototype.toPath = function (url) {
+        return new URL(url, this.site).pathname.substring(1);
+    };
+    CrimsonScrollsPlugin.prototype.parseNovels = function (loadedCheerio) {
+        var _this = this;
+        var novels = [];
+        loadedCheerio('article.cs-browse-card').each(function (_, el) {
+            var card = loadedCheerio(el);
+            var link = card.find('h2 a');
+            var novelUrl = link.attr('href');
+            if (!novelUrl)
+                return;
+            var img = card.find('.cs-browse-card__cover img');
+            var src = img.attr('data-src') || img.attr('src');
+            novels.push({
+                name: (link.attr('title') || link.text()).trim(),
+                cover: src && !src.startsWith('data:') ? src : undefined,
+                path: _this.toPath(novelUrl),
+            });
+        });
+        return novels;
+    };
+    CrimsonScrollsPlugin.prototype.browse = function (page, params) {
+        return __awaiter(this, void 0, void 0, function () {
+            var loadedCheerio;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        params.append('cs_page', page.toString());
+                        return [4 /*yield*/, this.fetchPage("".concat(this.site, "/novels/?").concat(params.toString()))];
+                    case 1:
+                        loadedCheerio = _a.sent();
+                        return [2 /*return*/, this.parseNovels(loadedCheerio)];
+                }
+            });
+        });
+    };
+    CrimsonScrollsPlugin.prototype.popularNovels = function (page_1, _a) {
+        return __awaiter(this, arguments, void 0, function (page, _b) {
+            var params;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_c) {
+                params = new URLSearchParams({
+                    sort: showLatestNovels ? 'latest-updated' : filters.sort.value,
+                });
+                if (filters.status.value)
+                    params.append('status', filters.status.value);
+                filters.genres.value.forEach(function (g) { return params.append('genres[]', g); });
+                return [2 /*return*/, this.browse(page, params)];
+            });
+        });
+    };
+    CrimsonScrollsPlugin.prototype.searchNovels = function (searchTerm, page) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                return [2 /*return*/, this.browse(page, new URLSearchParams({ s: searchTerm }))];
+            });
+        });
+    };
+    CrimsonScrollsPlugin.prototype.fetchChapters = function (novelId, tier) {
+        return __awaiter(this, void 0, void 0, function () {
+            var chapters, page, pages, params, data;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        chapters = [];
+                        page = 1;
+                        pages = 1;
+                        _a.label = 1;
+                    case 1:
+                        params = new URLSearchParams({
+                            novel_id: novelId,
+                            tier: tier,
+                            page: page.toString(),
+                            per_page: '100',
+                            order: 'ASC',
+                        });
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site, "/wp-json/crimsonscrolls/v2/novel-chapters?").concat(params.toString())).then(function (r) { return r.json(); })];
+                    case 2:
+                        data = _a.sent();
+                        chapters.push.apply(chapters, (data.items || []));
+                        pages = Number(data.pages) || 1;
+                        page++;
+                        _a.label = 3;
+                    case 3:
+                        if (page <= pages) return [3 /*break*/, 1];
+                        _a.label = 4;
+                    case 4: return [2 /*return*/, chapters];
+                }
+            });
+        });
+    };
+    CrimsonScrollsPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var loadedCheerio, novelInfo, cover, coverSrc, novel, rawStatus, statusMap, chapterPanel, novelId, tiers, chapters, _loop_1, this_1, _i, tiers_1, tier;
+            var _this = this;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, this.fetchPage("".concat(this.site, "/").concat(novelPath))];
+                    case 1:
+                        loadedCheerio = _b.sent();
+                        novelInfo = loadedCheerio('.cs-novel-info');
+                        cover = loadedCheerio('.cs-cover img');
+                        coverSrc = cover.attr('data-src') || cover.attr('src');
+                        novel = {
+                            path: novelPath,
+                            name: novelInfo.find('h1').text().trim() || 'Untitled',
+                            cover: coverSrc && !coverSrc.startsWith('data:') ? coverSrc : undefined,
+                            summary: loadedCheerio('.cs-synopsis-content p')
+                                .map(function (_, el) { return loadedCheerio(el).text().trim(); })
+                                .toArray()
+                                .filter(function (text) { return text; })
+                                .join('\n\n'),
+                            author: loadedCheerio('.cs-novel-creator-card--author strong')
+                                .first()
+                                .text()
+                                .trim(),
+                            genres: loadedCheerio('.cs-detail-genres a')
+                                .map(function (_, el) { return loadedCheerio(el).text().trim(); })
+                                .toArray()
+                                .join(','),
+                            chapters: [],
+                        };
+                        rawStatus = loadedCheerio('.cs-cover-status')
+                            .first()
+                            .text()
+                            .trim()
+                            .toLowerCase();
+                        statusMap = {
+                            'ongoing': novelStatus_1.NovelStatus.Ongoing,
+                            'completed': novelStatus_1.NovelStatus.Completed,
+                            'on hiatus': novelStatus_1.NovelStatus.OnHiatus,
+                            'hiatus': novelStatus_1.NovelStatus.OnHiatus,
+                            'dropped': novelStatus_1.NovelStatus.Cancelled,
+                            'cancelled': novelStatus_1.NovelStatus.Cancelled,
+                        };
+                        novel.status = (_a = statusMap[rawStatus]) !== null && _a !== void 0 ? _a : novelStatus_1.NovelStatus.Unknown;
+                        chapterPanel = loadedCheerio('[data-novel-chapters]');
+                        novelId = chapterPanel.attr('data-novel-chapters') ||
+                            loadedCheerio('main.cs-novel-page').attr('data-view-id');
+                        if (!novelId)
+                            return [2 /*return*/, novel];
+                        tiers = loadedCheerio('[data-chapter-access-tier]')
+                            .map(function (_, el) { return loadedCheerio(el).attr('data-chapter-access-tier'); })
+                            .toArray()
+                            .filter(function (tier) { return tier; });
+                        if (!tiers.length)
+                            tiers.push(chapterPanel.attr('data-default-tier') || 'free');
+                        chapters = [];
+                        _loop_1 = function (tier) {
+                            var locked, items;
+                            return __generator(this, function (_c) {
+                                switch (_c.label) {
+                                    case 0:
+                                        locked = tier !== 'free';
+                                        if (locked && this_1.hideLocked)
+                                            return [2 /*return*/, "continue"];
+                                        return [4 /*yield*/, this_1.fetchChapters(novelId, tier)];
+                                    case 1:
+                                        items = _c.sent();
+                                        items.forEach(function (item) {
+                                            var _a;
+                                            var title = (_a = item.title) === null || _a === void 0 ? void 0 : _a.trim();
+                                            var name = "Chapter ".concat(item.number).concat(title ? ": ".concat(title) : '');
+                                            chapters.push({
+                                                name: locked ? "\uD83D\uDD12 ".concat(name) : name,
+                                                path: _this.toPath(item.url),
+                                                releaseTime: item.date || null,
+                                                chapterNumber: chapters.length + 1,
+                                            });
+                                        });
+                                        return [2 /*return*/];
+                                }
+                            });
+                        };
+                        this_1 = this;
+                        _i = 0, tiers_1 = tiers;
+                        _b.label = 2;
+                    case 2:
+                        if (!(_i < tiers_1.length)) return [3 /*break*/, 5];
+                        tier = tiers_1[_i];
+                        return [5 /*yield**/, _loop_1(tier)];
+                    case 3:
+                        _b.sent();
+                        _b.label = 4;
+                    case 4:
+                        _i++;
+                        return [3 /*break*/, 2];
+                    case 5:
+                        novel.chapters = chapters;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    CrimsonScrollsPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var loadedCheerio, content;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.fetchPage(this.resolveUrl(chapterPath, false))];
+                    case 1:
+                        loadedCheerio = _a.sent();
+                        content = loadedCheerio('article.cs-reader');
+                        if (content.find('.cs-tier-gate').length) {
+                            throw new Error('This chapter is locked. Unlock it on Crimson Scrolls to read it.');
+                        }
+                        content
+                            .find([
+                            'header.cs-reader-title',
+                            '.cs-chapter-ad',
+                            '.cs-copy-watermark',
+                            'ins',
+                            'script',
+                            'style',
+                            'noscript',
+                            'iframe',
+                        ].join(','))
+                            .remove();
+                        content.find('*').each(function (_, el) {
+                            if (!('attribs' in el))
+                                return;
+                            for (var _i = 0, _a = Object.keys(el.attribs); _i < _a.length; _i++) {
+                                var attr = _a[_i];
+                                var value = el.attribs[attr].trim().toLowerCase();
+                                if (attr.startsWith('on') || value.startsWith('javascript:'))
+                                    loadedCheerio(el).removeAttr(attr);
+                            }
+                        });
+                        return [2 /*return*/, content.html() || ''];
+                }
+            });
+        });
+    };
+    return CrimsonScrollsPlugin;
+}());
+exports.default = new CrimsonScrollsPlugin();

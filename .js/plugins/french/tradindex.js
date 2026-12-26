@@ -1,1 +1,376 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(a,o){function i(t){try{c(n.next(t))}catch(t){o(t)}}function s(t){try{c(n.throw(t))}catch(t){o(t)}}function c(t){var e;t.done?a(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(i,s)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,a,o={label:0,sent:function(){if(1&a[0])throw a[1];return a[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=s(0),i.throw=s(1),i.return=s(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function s(s){return function(c){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;i&&(i=0,s[0]&&(o=0)),o;)try{if(r=1,n&&(a=2&s[0]?n.return:s[0]?n.throw||((a=n.return)&&a.call(n),0):n.next)&&!(a=a.call(n,s[1])).done)return a;switch(n=0,a&&(s=[2&s[0],a.value]),s[0]){case 0:case 1:a=s;break;case 4:return o.label++,{value:s[1],done:!1};case 5:o.label++,n=s[1],s=[0];continue;case 7:s=o.ops.pop(),o.trys.pop();continue;default:if(!(a=o.trys,(a=a.length>0&&a[a.length-1])||6!==s[0]&&2!==s[0])){o=0;continue}if(3===s[0]&&(!a||s[1]>a[0]&&s[1]<a[3])){o.label=s[1];break}if(6===s[0]&&o.label<a[1]){o.label=a[1],a=s;break}if(a&&o.label<a[2]){o.label=a[2],o.ops.push(s);break}a[2]&&o.ops.pop(),o.trys.pop();continue}s=e.call(t,o)}catch(t){s=[6,t],n=0}finally{r=a=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}},r=this&&this.__spreadArray||function(t,e,r){if(r||2===arguments.length)for(var n,a=0,o=e.length;a<o;a++)!n&&a in e||(n||(n=Array.prototype.slice.call(e,0,a)),n[a]=e[a]);return t.concat(n||Array.prototype.slice.call(e))};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("cheerio"),a=require("@libs/fetch"),o=require("@libs/novelStatus"),i=["Web Novel","Light Novel","Manhwa"],s=/^(?:https?:\/\/trad-index\.com)?\/oeuvre\/([^/?#]+)\/chapitre\/(\d+(?:[.,]\d+)?)/,c=function(){function c(){this.id="tradindex",this.name="Trad-Index",this.icon="src/fr/tradindex/icon.png",this.site="https://trad-index.com/",this.version="1.0.9",this.browserHeaders={Accept:"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8","User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36"}}return c.prototype.resolveUrl=function(t,e){void 0===e&&(e=!1);var r=new URL(t,this.site);if(r.origin!==new URL(this.site).origin)throw new Error("Cannot resolve a foreign origin");var n=r.pathname.replace(/^\/+|\/+$/g,"").replace(/^oeuvre\//,"");if(e)return new URL("/oeuvre/".concat(n),this.site).href;var a=n.replace(/\/chapitre\//,"/").split("/"),o=a[0],i=a[1];return new URL("/oeuvre/".concat(o,"/chapitre/").concat(i),this.site).href},c.prototype.retryDelay=function(t,e){var r=t.headers.get("retry-after");if(r){var n=Number(r);if(Number.isFinite(n)&&n>=0)return 1e3*n;var a=Date.parse(r);if(!Number.isNaN(a))return Math.max(a-Date.now(),0)}return 100*(e+1)},c.prototype.fetchHtml=function(r){return t(this,arguments,void 0,(function(t,r){var n,o,i,s,c,u,l=this;return void 0===r&&(r=!1),e(this,(function(h){switch(h.label){case 0:n=r?4:1,o=new URL(t,this.site).href,i=function(i){var c;return e(this,(function(e){switch(e.label){case 0:return[4,(0,a.fetchApi)(o,{headers:s.browserHeaders})];case 1:if((c=e.sent()).ok)return[2,{value:c.text()}];if(!r||429!==c.status&&c.status<500||i===n-1)throw new Error("Failed to load ".concat(t));return[4,new Promise((function(t){return setTimeout(t,l.retryDelay(c,i))}))];case 2:return e.sent(),[2]}}))},s=this,c=0,h.label=1;case 1:return c<n?[5,i(c)]:[3,4];case 2:if("object"==typeof(u=h.sent()))return[2,u.value];h.label=3;case 3:return c+=1,[3,1];case 4:throw new Error("Failed to load ".concat(t))}}))}))},c.prototype.catalogueSections=function(r){return t(this,void 0,void 0,(function(){var t,n,a=this;return e(this,(function(e){switch(e.label){case 0:return[4,Promise.allSettled(r.map((function(t){return a.fetchHtml(t)})))];case 1:if(t=e.sent(),!(n=t.flatMap((function(t){return"fulfilled"===t.status?[t.value]:[]}))).length)throw new Error("Failed to load catalogue");return[2,n]}}))}))},c.prototype.parseCards=function(t){var e=this,r=(0,n.load)(t),a=new Map;return r("a[href]").each((function(t,n){var o=(r(n).attr("href")||"").match(/^(?:https?:\/\/trad-index\.com)?\/oeuvre\/([^/?#]+)\/?$/);if(o){var i=r(n).find('[class*="line-clamp"]').first().text().trim();if(i){var s=r(n).find("img").first().attr("src");a.set(o[1],{name:i,path:o[1],cover:s?new URL(s,e.site).href:void 0})}}})),Array.from(a.values())},c.prototype.cataloguePath=function(t,e,r){var n=r?"&q=".concat(encodeURIComponent(r)):"";return"/catalogue?type=".concat(encodeURIComponent(t)).concat(n,"&page=").concat(e)},c.prototype.chapterItems=function(t,e){var r=(0,n.load)(t),a=new Map;return r("a[href]").each((function(t,n){var o=(r(n).attr("href")||"").match(s);if(o&&o[1]===e){var i=Number(o[2].replace(",","."));if(Number.isFinite(i)){var c="".concat(e,"/").concat(o[2]);a.set(c,{name:r(n).text().trim()||"Chapitre ".concat(o[2]),path:c,chapterNumber:i})}}})),Array.from(a.values())},c.prototype.fetchChapterPages=function(a,o){return t(this,void 0,void 0,(function(){var t,i,s,c,u,l,h,f,p,v,d=this;return e(this,(function(e){switch(e.label){case 0:return t=(0,n.load)(a),i=1,t('a[href*="onglet=chapitres"]').each((function(e,r){var n=t(r).attr("href");if(n){var a=Number(new URL(n,d.resolveUrl(o,!0)).searchParams.get("page"));Number.isInteger(a)&&(i=Math.max(i,a))}})),[4,Promise.all(Array.from({length:i-1},(function(t,e){return d.fetchHtml("/oeuvre/".concat(o,"?onglet=chapitres&tri=desc&page=").concat(e+2),!0)})))];case 1:for(s=e.sent(),c=new Map,u=0,l=r([a],s,!0);u<l.length;u++)for(h=l[u],f=0,p=this.chapterItems(h,o);f<p.length;f++)v=p[f],c.set(v.path,v);return[2,Array.from(c.values()).sort((function(t,e){return(t.chapterNumber||0)-(e.chapterNumber||0)}))]}}))}))},c.prototype.popularNovels=function(r){return t(this,void 0,void 0,(function(){var t,n,a,o=this;return e(this,(function(e){switch(e.label){case 0:return t=Math.max(1,r),[4,this.catalogueSections(i.map((function(e){return o.cataloguePath(e,t)})))];case 1:if(n=e.sent(),a=Array.from(new Map(n.flat().flatMap((function(t){return o.parseCards(t)})).map((function(t){return[t.path,t]}))).values()),1===t&&!a.length)throw new Error("Trad-Index catalogue returned no work cards");return[2,a]}}))}))},c.prototype.searchNovels=function(r,n){return t(this,void 0,void 0,(function(){var t,a=this;return e(this,(function(e){switch(e.label){case 0:return[4,this.catalogueSections(i.map((function(t){return a.cataloguePath(t,n,r)})))];case 1:return t=e.sent(),[2,Array.from(new Map(t.flatMap((function(t){return a.parseCards(t)})).map((function(t){return[t.path,t]}))).values())]}}))}))},c.prototype.parseNovel=function(r){return t(this,void 0,void 0,(function(){var t,a,i,s,c,u,l,h,f;return e(this,(function(e){switch(e.label){case 0:return t=this.resolveUrl(r,!0),a=new URL(t).pathname.replace(/^\/oeuvre\//,""),[4,this.fetchHtml(t,!0)];case 1:return i=e.sent(),s=(0,n.load)(i),c=s("body").text().replace(/\s+/g," "),u=c.match(/(Web Novel|Light Novel|Manhwa)\s*·\s*([^\n]+)/i),l=function(t){var e;return s("*").each((function(r,n){var a=s(n).text().trim().match(new RegExp("^".concat(t,"\\s*:\\s*(.+)$"),"i"));if(a)return e=a[1].trim(),!1})),e},h=s("h1,h2,h3").filter((function(t,e){return"synopsis"===s(e).text().trim().toLowerCase()})).first(),f={path:a,name:s("h1").first().text().trim(),cover:s('img[alt^="Couverture de"]').first().attr("src")?new URL(s('img[alt^="Couverture de"]').first().attr("src"),this.site).href:void 0,summary:h.nextAll("p").first().text().trim()||void 0,author:l("Auteur"),artist:l("Traducteur"),genres:l("Genres"),status:/terminé/i.test((null==u?void 0:u[2])||"")?o.NovelStatus.Completed:/en cours/i.test((null==u?void 0:u[2])||"")?o.NovelStatus.Ongoing:o.NovelStatus.Unknown},[4,this.fetchChapterPages(i,a)];case 2:return[2,(f.chapters=e.sent(),f)]}}))}))},c.prototype.parseChapter=function(r){return t(this,void 0,void 0,(function(){var t,a,o,i,s,c,u;return e(this,(function(e){switch(e.label){case 0:return[4,this.fetchHtml(this.resolveUrl(r).replace(this.site.slice(0,-1),""))];case 1:if(t=e.sent(),a=(0,n.load)(t),o=a("main").first(),i=/traduit par|traducteur|navigation|partager|signaler|commentaires?/i,s=!1,c=[],o.find('h1, h2, h3, h4, h5, h6, p, nav, form, [class*="comment"], [class*="share"], [class*="report"], [class*="translator"]').each((function(t,e){var r=a(e);return!s&&(i.test(r.text())?(s=!0,!1):void("p"===e.tagName&&(r.hasClass("narration")||r.hasClass("dialogue"))&&c.push(a.html(e))))})),u=c.join(""),(0,n.load)(u).text().trim().length<200)throw new Error("No readable chapter content found");return[2,u]}}))}))},c}();exports.default=new c;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var catalogueTypes = ['Web Novel', 'Light Novel', 'Manhwa'];
+var chapterPathPattern = /^(?:https?:\/\/trad-index\.com)?\/oeuvre\/([^/?#]+)\/chapitre\/(\d+(?:[.,]\d+)?)/;
+var TradIndexPlugin = /** @class */ (function () {
+    function TradIndexPlugin() {
+        this.id = 'tradindex';
+        this.name = 'Trad-Index';
+        this.icon = 'src/fr/tradindex/icon.png';
+        this.site = 'https://trad-index.com/';
+        this.version = '1.0.9';
+        // The app injects its own device User-Agent; send a desktop one so the
+        // server-rendered catalogue/chapter pages stay identical on mobile.
+        this.browserHeaders = {
+            Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36',
+        };
+    }
+    TradIndexPlugin.prototype.resolveUrl = function (path, isNovel) {
+        if (isNovel === void 0) { isNovel = false; }
+        var url = new URL(path, this.site);
+        if (url.origin !== new URL(this.site).origin)
+            throw new Error('Cannot resolve a foreign origin');
+        var cleanPath = url.pathname
+            .replace(/^\/+|\/+$/g, '')
+            .replace(/^oeuvre\//, '');
+        if (isNovel)
+            return new URL("/oeuvre/".concat(cleanPath), this.site).href;
+        var _a = cleanPath
+            .replace(/\/chapitre\//, '/')
+            .split('/'), slug = _a[0], chapterNumber = _a[1];
+        return new URL("/oeuvre/".concat(slug, "/chapitre/").concat(chapterNumber), this.site).href;
+    };
+    TradIndexPlugin.prototype.retryDelay = function (response, attempt) {
+        var retryAfter = response.headers.get('retry-after');
+        if (retryAfter) {
+            var seconds = Number(retryAfter);
+            if (Number.isFinite(seconds) && seconds >= 0)
+                return seconds * 1000;
+            var date = Date.parse(retryAfter);
+            if (!Number.isNaN(date))
+                return Math.max(date - Date.now(), 0);
+        }
+        return 100 * (attempt + 1);
+    };
+    TradIndexPlugin.prototype.fetchHtml = function (path_1) {
+        return __awaiter(this, arguments, void 0, function (path, retry) {
+            var attempts, url, _loop_1, this_1, attempt, state_1;
+            var _this = this;
+            if (retry === void 0) { retry = false; }
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        attempts = retry ? 4 : 1;
+                        url = new URL(path, this.site).href;
+                        _loop_1 = function (attempt) {
+                            var response;
+                            return __generator(this, function (_b) {
+                                switch (_b.label) {
+                                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url, { headers: this_1.browserHeaders })];
+                                    case 1:
+                                        response = _b.sent();
+                                        if (response.ok)
+                                            return [2 /*return*/, { value: response.text() }];
+                                        if (!retry ||
+                                            (response.status !== 429 && response.status < 500) ||
+                                            attempt === attempts - 1)
+                                            throw new Error("Failed to load ".concat(path));
+                                        return [4 /*yield*/, new Promise(function (resolve) {
+                                                return setTimeout(resolve, _this.retryDelay(response, attempt));
+                                            })];
+                                    case 2:
+                                        _b.sent();
+                                        return [2 /*return*/];
+                                }
+                            });
+                        };
+                        this_1 = this;
+                        attempt = 0;
+                        _a.label = 1;
+                    case 1:
+                        if (!(attempt < attempts)) return [3 /*break*/, 4];
+                        return [5 /*yield**/, _loop_1(attempt)];
+                    case 2:
+                        state_1 = _a.sent();
+                        if (typeof state_1 === "object")
+                            return [2 /*return*/, state_1.value];
+                        _a.label = 3;
+                    case 3:
+                        attempt += 1;
+                        return [3 /*break*/, 1];
+                    case 4: throw new Error("Failed to load ".concat(path));
+                }
+            });
+        });
+    };
+    TradIndexPlugin.prototype.catalogueSections = function (paths) {
+        return __awaiter(this, void 0, void 0, function () {
+            var results, pages;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, Promise.allSettled(paths.map(function (path) { return _this.fetchHtml(path); }))];
+                    case 1:
+                        results = _a.sent();
+                        pages = results.flatMap(function (result) {
+                            return result.status === 'fulfilled' ? [result.value] : [];
+                        });
+                        if (!pages.length)
+                            throw new Error('Failed to load catalogue');
+                        return [2 /*return*/, pages];
+                }
+            });
+        });
+    };
+    TradIndexPlugin.prototype.parseCards = function (html) {
+        var _this = this;
+        var $ = (0, cheerio_1.load)(html);
+        var novels = new Map();
+        $('a[href]').each(function (_, element) {
+            var href = $(element).attr('href') || '';
+            var match = href.match(/^(?:https?:\/\/trad-index\.com)?\/oeuvre\/([^/?#]+)\/?$/);
+            if (!match)
+                return;
+            var name = $(element)
+                .find('[class*="line-clamp"]')
+                .first()
+                .text()
+                .trim();
+            if (!name)
+                return;
+            var cover = $(element).find('img').first().attr('src');
+            novels.set(match[1], {
+                name: name,
+                path: match[1],
+                cover: cover ? new URL(cover, _this.site).href : undefined,
+            });
+        });
+        return Array.from(novels.values());
+    };
+    TradIndexPlugin.prototype.cataloguePath = function (type, pageNo, searchTerm) {
+        var query = searchTerm ? "&q=".concat(encodeURIComponent(searchTerm)) : '';
+        return "/catalogue?type=".concat(encodeURIComponent(type)).concat(query, "&page=").concat(pageNo);
+    };
+    TradIndexPlugin.prototype.chapterItems = function (html, slug) {
+        var $ = (0, cheerio_1.load)(html);
+        var chapters = new Map();
+        $('a[href]').each(function (_, element) {
+            var href = $(element).attr('href') || '';
+            var match = href.match(chapterPathPattern);
+            if (!match || match[1] !== slug)
+                return;
+            var number = Number(match[2].replace(',', '.'));
+            if (!Number.isFinite(number))
+                return;
+            var path = "".concat(slug, "/").concat(match[2]);
+            chapters.set(path, {
+                name: $(element).text().trim() || "Chapitre ".concat(match[2]),
+                path: path,
+                chapterNumber: number,
+            });
+        });
+        return Array.from(chapters.values());
+    };
+    TradIndexPlugin.prototype.fetchChapterPages = function (html, slug) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, lastPage, pages, chapters, _i, _a, pageHtml, _b, _c, chapter;
+            var _this = this;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        $ = (0, cheerio_1.load)(html);
+                        lastPage = 1;
+                        $('a[href*="onglet=chapitres"]').each(function (_, element) {
+                            var href = $(element).attr('href');
+                            if (!href)
+                                return;
+                            var page = Number(new URL(href, _this.resolveUrl(slug, true)).searchParams.get('page'));
+                            if (Number.isInteger(page))
+                                lastPage = Math.max(lastPage, page);
+                        });
+                        return [4 /*yield*/, Promise.all(Array.from({ length: lastPage - 1 }, function (_, index) {
+                                return _this.fetchHtml("/oeuvre/".concat(slug, "?onglet=chapitres&tri=desc&page=").concat(index + 2), true);
+                            }))];
+                    case 1:
+                        pages = _d.sent();
+                        chapters = new Map();
+                        for (_i = 0, _a = __spreadArray([html], pages, true); _i < _a.length; _i++) {
+                            pageHtml = _a[_i];
+                            for (_b = 0, _c = this.chapterItems(pageHtml, slug); _b < _c.length; _b++) {
+                                chapter = _c[_b];
+                                chapters.set(chapter.path, chapter);
+                            }
+                        }
+                        return [2 /*return*/, Array.from(chapters.values()).sort(function (left, right) { return (left.chapterNumber || 0) - (right.chapterNumber || 0); })];
+                }
+            });
+        });
+    };
+    TradIndexPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var sitePage, pages, novels;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        sitePage = Math.max(1, pageNo);
+                        return [4 /*yield*/, this.catalogueSections(catalogueTypes.map(function (type) { return _this.cataloguePath(type, sitePage); }))];
+                    case 1:
+                        pages = _a.sent();
+                        novels = Array.from(new Map(pages
+                            .flat()
+                            .flatMap(function (html) { return _this.parseCards(html); })
+                            .map(function (novel) { return [novel.path, novel]; })).values());
+                        if (sitePage === 1 && !novels.length)
+                            throw new Error('Trad-Index catalogue returned no work cards');
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    TradIndexPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var pages;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.catalogueSections(catalogueTypes.map(function (type) { return _this.cataloguePath(type, pageNo, searchTerm); }))];
+                    case 1:
+                        pages = _a.sent();
+                        return [2 /*return*/, Array.from(new Map(pages
+                                .flatMap(function (html) { return _this.parseCards(html); })
+                                .map(function (novel) { return [novel.path, novel]; })).values())];
+                }
+            });
+        });
+    };
+    TradIndexPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novelUrl, slug, html, $, details, formatStatus, getDetail, synopsisHeading;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        novelUrl = this.resolveUrl(novelPath, true);
+                        slug = new URL(novelUrl).pathname.replace(/^\/oeuvre\//, '');
+                        return [4 /*yield*/, this.fetchHtml(novelUrl, true)];
+                    case 1:
+                        html = _b.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        details = $('body').text().replace(/\s+/g, ' ');
+                        formatStatus = details.match(/(Web Novel|Light Novel|Manhwa)\s*·\s*([^\n]+)/i);
+                        getDetail = function (label) {
+                            var value;
+                            $('*').each(function (_, element) {
+                                var text = $(element).text().trim();
+                                var match = text.match(new RegExp("^".concat(label, "\\s*:\\s*(.+)$"), 'i'));
+                                if (match) {
+                                    value = match[1].trim();
+                                    return false;
+                                }
+                            });
+                            return value;
+                        };
+                        synopsisHeading = $('h1,h2,h3')
+                            .filter(function (_, element) { return $(element).text().trim().toLowerCase() === 'synopsis'; })
+                            .first();
+                        _a = {
+                            path: slug,
+                            name: $('h1').first().text().trim(),
+                            cover: $('img[alt^="Couverture de"]').first().attr('src')
+                                ? new URL($('img[alt^="Couverture de"]').first().attr('src'), this.site).href
+                                : undefined,
+                            summary: synopsisHeading.nextAll('p').first().text().trim() || undefined,
+                            author: getDetail('Auteur'),
+                            artist: getDetail('Traducteur'),
+                            genres: getDetail('Genres'),
+                            status: /terminé/i.test((formatStatus === null || formatStatus === void 0 ? void 0 : formatStatus[2]) || '')
+                                ? novelStatus_1.NovelStatus.Completed
+                                : /en cours/i.test((formatStatus === null || formatStatus === void 0 ? void 0 : formatStatus[2]) || '')
+                                    ? novelStatus_1.NovelStatus.Ongoing
+                                    : novelStatus_1.NovelStatus.Unknown
+                        };
+                        return [4 /*yield*/, this.fetchChapterPages(html, slug)];
+                    case 2: return [2 /*return*/, (_a.chapters = _b.sent(),
+                            _a)];
+                }
+            });
+        });
+    };
+    TradIndexPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var html, $, main, stopPattern, stopped, prose, content;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.fetchHtml(this.resolveUrl(chapterPath).replace(this.site.slice(0, -1), ''))];
+                    case 1:
+                        html = _a.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        main = $('main').first();
+                        stopPattern = /traduit par|traducteur|navigation|partager|signaler|commentaires?/i;
+                        stopped = false;
+                        prose = [];
+                        main
+                            .find('h1, h2, h3, h4, h5, h6, p, nav, form, [class*="comment"], [class*="share"], [class*="report"], [class*="translator"]')
+                            .each(function (_, element) {
+                            var part = $(element);
+                            if (stopped)
+                                return false;
+                            if (stopPattern.test(part.text())) {
+                                stopped = true;
+                                return false;
+                            }
+                            if (element.tagName === 'p' &&
+                                (part.hasClass('narration') || part.hasClass('dialogue')))
+                                prose.push($.html(element));
+                        });
+                        content = prose.join('');
+                        if ((0, cheerio_1.load)(content).text().trim().length < 200)
+                            throw new Error('No readable chapter content found');
+                        return [2 /*return*/, content];
+                }
+            });
+        });
+    };
+    return TradIndexPlugin;
+}());
+exports.default = new TradIndexPlugin();

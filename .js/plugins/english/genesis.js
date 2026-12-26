@@ -1,1 +1,318 @@
-var e=this&&this.__awaiter||function(e,t,n,r){return new(n||(n=Promise))((function(i,a){function o(e){try{s(r.next(e))}catch(e){a(e)}}function l(e){try{s(r.throw(e))}catch(e){a(e)}}function s(e){var t;e.done?i(e.value):(t=e.value,t instanceof n?t:new n((function(e){e(t)}))).then(o,l)}s((r=r.apply(e,t||[])).next())}))},t=this&&this.__generator||function(e,t){var n,r,i,a={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=l(0),o.throw=l(1),o.return=l(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function l(l){return function(s){return function(l){if(n)throw new TypeError("Generator is already executing.");for(;o&&(o=0,l[0]&&(a=0)),a;)try{if(n=1,r&&(i=2&l[0]?r.return:l[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,l[1])).done)return i;switch(r=0,i&&(l=[2&l[0],i.value]),l[0]){case 0:case 1:i=l;break;case 4:return a.label++,{value:l[1],done:!1};case 5:a.label++,r=l[1],l=[0];continue;case 7:l=a.ops.pop(),a.trys.pop();continue;default:if(!(i=a.trys,(i=i.length>0&&i[i.length-1])||6!==l[0]&&2!==l[0])){a=0;continue}if(3===l[0]&&(!i||l[1]>i[0]&&l[1]<i[3])){a.label=l[1];break}if(6===l[0]&&a.label<i[1]){a.label=i[1],i=l;break}if(i&&a.label<i[2]){a.label=i[2],a.ops.push(l);break}i[2]&&a.ops.pop(),a.trys.pop();continue}l=t.call(e,a)}catch(e){l=[6,e],r=0}finally{n=i=0}if(5&l[0])throw l[1];return{value:l[0]?l[1]:void 0,done:!0}}([l,s])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),r=require("@libs/filterInputs"),i=require("@libs/novelStatus"),a=require("@libs/storage"),o=function(){function o(){this.id="genesistudio",this.name="Genesis",this.icon="src/en/genesis/icon.png",this.customCSS="src/en/genesis/customCSS.css",this.site="https://genesistudio.com",this.api="https://api.genesistudio.com",this.version="2.0.4",this.hideLocked=a.storage.get("hideLocked"),this.pluginSettings={hideLocked:{value:"",label:"Hide locked chapters",type:"Switch"}},this.imageRequestInit={headers:{referrer:this.site}},this.filters={sort:{label:"Sort Results By",value:"Date",options:[{label:"Date",value:"Date"},{label:"Views",value:"Views"}],type:r.FilterTypes.Picker},genres:{label:"Genres",value:[],options:[{label:"Academy",value:"21"},{label:"Action",value:"1"},{label:"Adventure",value:"15"},{label:"Calm Protagonist",value:"22"},{label:"Comedy",value:"2"},{label:"Cultivation",value:"25"},{label:"Drama",value:"3"},{label:"Fantasy",value:"5"},{label:"Harem",value:"11"},{label:"Idol",value:"20"},{label:"Martial Arts",value:"6"},{label:"Modern",value:"4"},{label:"Modern Fantasy",value:"27"},{label:"Mystery",value:"8"},{label:"Psychological",value:"10"},{label:"Romance",value:"9"},{label:"School Life",value:"13"},{label:"Sci-fi",value:"24"},{label:"Slice of Life",value:"7"},{label:"Supernatural",value:"14"},{label:"Tragedy",value:"12"},{label:"Transmigration",value:"23"},{label:"Yandere",value:"26"}],type:r.FilterTypes.CheckboxGroup}}}return o.prototype.parseNovelJSON=function(){return e(this,void 0,void 0,(function(){var e,r,i=this;return t(this,(function(t){switch(t.label){case 0:return e=new URLSearchParams({status:"published",fields:'["id","novel_title","cover","abbreviation"]',limit:"-1"}),r="".concat(this.site,"/api/directus/novels?").concat(e.toString()),[4,(0,n.fetchApi)(r).then((function(e){return e.json()}))];case 1:return[2,t.sent().map((function(e){return{name:e.novel_title,path:"/novels/".concat(e.abbreviation).trim(),cover:"".concat(i.api,"/storage/v1/object/public/directus/").concat(e.cover,".png")}}))]}}))}))},o.prototype.popularNovels=function(n){return e(this,void 0,void 0,(function(){return t(this,(function(e){return 1!==n?[2,[]]:[2,this.parseNovelJSON()]}))}))},o.prototype.getCoverUrl=function(r){return e(this,void 0,void 0,(function(){var e;return t(this,(function(t){switch(t.label){case 0:return[4,(0,n.fetchApi)("".concat(this.site,"/api/directus-file/").concat(r)).then((function(e){return e.json()})).then((function(e){return e.type?e.type.split("/")[1].replace("jpeg","jpg"):"png"})).catch((function(){return"png"}))];case 1:return e=t.sent(),[2,"".concat(this.api,"/storage/v1/object/public/directus/").concat(r,".").concat(e)]}}))}))},o.prototype.parseNovel=function(r){return e(this,void 0,void 0,(function(){var e,a,o,l,s,c,u,h,p,v,f;return t(this,(function(t){switch(t.label){case 0:return e=r.replace("/novels/",""),a="".concat(this.site,"/api/directus/novels/by-abbreviation/").concat(e),[4,(0,n.fetchApi)(a)];case 1:return[4,t.sent().json()];case 2:return o=t.sent(),h={name:o.novel_title,path:r,summary:o.synopsis,author:o.author},o.cover?[4,this.getCoverUrl(o.cover)]:[3,4];case 3:return s=t.sent(),[3,5];case 4:s=void 0,t.label=5;case 5:return h.cover=s,h.genres=null===(p=o.genres)||void 0===p?void 0:p.map((function(e){var t;return null===(t=e.genres_id)||void 0===t?void 0:t.label})).filter((function(e){return e})).join(","),l=h,c={ongoing:i.NovelStatus.Ongoing,hiatus:i.NovelStatus.OnHiatus,dropped:i.NovelStatus.Cancelled,cancelled:i.NovelStatus.Cancelled,completed:i.NovelStatus.Completed,unknown:i.NovelStatus.Unknown},l.status=null!==(f=c[(null===(v=o.serialization)||void 0===v?void 0:v.toLowerCase())||""])&&void 0!==f?f:i.NovelStatus.Unknown,u=l,[4,this.extractChapters(o.id)];case 6:return u.chapters=t.sent(),[2,l]}}))}))},o.prototype.extractChapters=function(r){return e(this,void 0,void 0,(function(){var e,i,a=this;return t(this,(function(t){switch(t.label){case 0:return e="".concat(this.site,"/api/novels-chapter/").concat(r),[4,(0,n.fetchApi)(e)];case 1:return[4,t.sent().json()];case 2:return i=t.sent(),[2,i.data.chapters.filter((function(e){return"released"===e.status})).map((function(e){var t=e.chapter_title,n=!e.isUnlocked,r=n?"/viewer/locked/".concat(e.id):"/viewer/".concat(e.id);if(a.hideLocked&&n)return null;var i=n?"🔒 "+t:t,o=e.chapter_number;return r?{name:i,path:r,chapterNumber:Number(o)}:null})).filter((function(e){return null!==e}))]}}))}))},o.prototype.parseChapter=function(r){return e(this,void 0,void 0,(function(){var e,i,a,o,l;return t(this,(function(t){switch(t.label){case 0:if(r.startsWith("/viewer/locked/"))throw new Error("This chapter is locked on the site");return e=r.replace("/viewer/",""),[4,(0,n.fetchApi)("".concat(this.site,"/api/chapters/").concat(e,"/content"))];case 1:return[4,(i=t.sent()).json()];case 2:if(a=t.sent(),o=null===(l=a.data)||void 0===l?void 0:l.chapter_content,!i.ok||a.error||!o||"None"===o)throw new Error("This chapter is locked on the site");return[2,o.replaceAll("\n","<br/>")]}}))}))},o.prototype.searchNovels=function(n,r){return e(this,void 0,void 0,(function(){var e,i,a=this;return t(this,(function(t){switch(t.label){case 0:return 1!==r?[2,[]]:[4,this.parseNovelJSON()];case 1:return e=t.sent(),i=this.normalize(n),[2,e.filter((function(e){return a.normalize(e.name).includes(i)}))]}}))}))},o.prototype.normalize=function(e){return e.toLowerCase().replace(/[^a-z0-9]/g,"")},o}();exports.default=new o;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var novelStatus_1 = require("@libs/novelStatus");
+var storage_1 = require("@libs/storage");
+var Genesis = /** @class */ (function () {
+    function Genesis() {
+        this.id = 'genesistudio';
+        this.name = 'Genesis';
+        this.icon = 'src/en/genesis/icon.png';
+        this.customCSS = 'src/en/genesis/customCSS.css';
+        this.site = 'https://genesistudio.com';
+        this.api = 'https://api.genesistudio.com';
+        this.version = '2.0.4';
+        this.hideLocked = storage_1.storage.get('hideLocked');
+        this.pluginSettings = {
+            hideLocked: {
+                value: '',
+                label: 'Hide locked chapters',
+                type: 'Switch',
+            },
+        };
+        this.imageRequestInit = {
+            headers: {
+                'referrer': this.site,
+            },
+        };
+        // due to the low amount of novels, using filters kinda overkill
+        // unless we apply filters to cached results
+        this.filters = {
+            sort: {
+                label: 'Sort Results By',
+                value: 'Date',
+                options: [
+                    { label: 'Date', value: 'Date' },
+                    { label: 'Views', value: 'Views' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            // storyStatus: {
+            //   label: 'Status',
+            //   value: 'All',
+            //   options: [
+            //     { label: 'All', value: 'All' },
+            //     { label: 'Ongoing', value: 'Ongoing' },
+            //     { label: 'Completed', value: 'Completed' },
+            //   ],
+            //   type: FilterTypes.Picker,
+            // },
+            genres: {
+                label: 'Genres',
+                value: [],
+                options: [
+                    { 'label': 'Academy', 'value': '21' },
+                    { 'label': 'Action', 'value': '1' },
+                    { 'label': 'Adventure', 'value': '15' },
+                    { 'label': 'Calm Protagonist', 'value': '22' },
+                    { 'label': 'Comedy', 'value': '2' },
+                    { 'label': 'Cultivation', 'value': '25' },
+                    { 'label': 'Drama', 'value': '3' },
+                    { 'label': 'Fantasy', 'value': '5' },
+                    { 'label': 'Harem', 'value': '11' },
+                    { 'label': 'Idol', 'value': '20' },
+                    { 'label': 'Martial Arts', 'value': '6' },
+                    { 'label': 'Modern', 'value': '4' },
+                    { 'label': 'Modern Fantasy', 'value': '27' },
+                    { 'label': 'Mystery', 'value': '8' },
+                    { 'label': 'Psychological', 'value': '10' },
+                    { 'label': 'Romance', 'value': '9' },
+                    { 'label': 'School Life', 'value': '13' },
+                    { 'label': 'Sci-fi', 'value': '24' },
+                    { 'label': 'Slice of Life', 'value': '7' },
+                    { 'label': 'Supernatural', 'value': '14' },
+                    { 'label': 'Tragedy', 'value': '12' },
+                    { 'label': 'Transmigration', 'value': '23' },
+                    { 'label': 'Yandere', 'value': '26' },
+                ],
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+            },
+        };
+    }
+    Genesis.prototype.parseNovelJSON = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var params, link, json;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        params = new URLSearchParams({
+                            status: 'published',
+                            fields: '["id","novel_title","cover","abbreviation"]',
+                            limit: '-1',
+                        });
+                        link = "".concat(this.site, "/api/directus/novels?").concat(params.toString());
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(link).then(function (r) { return r.json(); })];
+                    case 1:
+                        json = _a.sent();
+                        return [2 /*return*/, json.map(function (novel) { return ({
+                                name: novel.novel_title,
+                                path: "/novels/".concat(novel.abbreviation).trim(),
+                                cover: "".concat(_this.api, "/storage/v1/object/public/directus/").concat(novel.cover, ".png"),
+                            }); })];
+                }
+            });
+        });
+    };
+    Genesis.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                // There is only one page of results, and no known page function, so do not try
+                if (pageNo !== 1)
+                    return [2 /*return*/, []];
+                return [2 /*return*/, this.parseNovelJSON()];
+            });
+        });
+    };
+    Genesis.prototype.getCoverUrl = function (coverId) {
+        return __awaiter(this, void 0, void 0, function () {
+            var ext;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site, "/api/directus-file/").concat(coverId))
+                            .then(function (res) { return res.json(); })
+                            .then(function (data) {
+                            return data.type ? data.type.split('/')[1].replace('jpeg', 'jpg') : 'png';
+                        })
+                            .catch(function () { return 'png'; })];
+                    case 1:
+                        ext = _a.sent();
+                        return [2 /*return*/, "".concat(this.api, "/storage/v1/object/public/directus/").concat(coverId, ".").concat(ext)];
+                }
+            });
+        });
+    };
+    Genesis.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var abbreviation, url, raw, json, novel, _a, map, _b;
+            var _c;
+            var _d, _e, _f;
+            return __generator(this, function (_g) {
+                switch (_g.label) {
+                    case 0:
+                        abbreviation = novelPath.replace('/novels/', '');
+                        url = "".concat(this.site, "/api/directus/novels/by-abbreviation/").concat(abbreviation);
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        raw = _g.sent();
+                        return [4 /*yield*/, raw.json()];
+                    case 2:
+                        json = _g.sent();
+                        _c = {
+                            name: json.novel_title,
+                            path: novelPath,
+                            summary: json.synopsis,
+                            author: json.author
+                        };
+                        if (!json.cover) return [3 /*break*/, 4];
+                        return [4 /*yield*/, this.getCoverUrl(json.cover)];
+                    case 3:
+                        _a = _g.sent();
+                        return [3 /*break*/, 5];
+                    case 4:
+                        _a = undefined;
+                        _g.label = 5;
+                    case 5:
+                        novel = (_c.cover = _a,
+                            _c.genres = (_d = json.genres) === null || _d === void 0 ? void 0 : _d.map(function (g) { var _a; return (_a = g.genres_id) === null || _a === void 0 ? void 0 : _a.label; }).filter(function (l) { return l; }).join(','),
+                            _c);
+                        map = {
+                            ongoing: novelStatus_1.NovelStatus.Ongoing,
+                            hiatus: novelStatus_1.NovelStatus.OnHiatus,
+                            dropped: novelStatus_1.NovelStatus.Cancelled,
+                            cancelled: novelStatus_1.NovelStatus.Cancelled,
+                            completed: novelStatus_1.NovelStatus.Completed,
+                            unknown: novelStatus_1.NovelStatus.Unknown,
+                        };
+                        novel.status =
+                            (_f = map[((_e = json.serialization) === null || _e === void 0 ? void 0 : _e.toLowerCase()) || '']) !== null && _f !== void 0 ? _f : novelStatus_1.NovelStatus.Unknown;
+                        // Parse the chapters if available and assign them to the novel object
+                        _b = novel;
+                        return [4 /*yield*/, this.extractChapters(json.id)];
+                    case 6:
+                        // Parse the chapters if available and assign them to the novel object
+                        _b.chapters = _g.sent();
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    // Helper function to extract and format chapters
+    Genesis.prototype.extractChapters = function (id) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, raw, json, chapters;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        url = "".concat(this.site, "/api/novels-chapter/").concat(id);
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        raw = _a.sent();
+                        return [4 /*yield*/, raw.json()];
+                    case 2:
+                        json = _a.sent();
+                        chapters = json.data.chapters
+                            .filter(function (index) { return index.status === 'released'; })
+                            .map(function (index) {
+                            var title = index.chapter_title;
+                            var isLocked = !index.isUnlocked;
+                            var chapterPath = isLocked
+                                ? "/viewer/locked/".concat(index.id)
+                                : "/viewer/".concat(index.id);
+                            if (_this.hideLocked && isLocked)
+                                return null;
+                            var chapterName = isLocked ? '🔒 ' + title : title;
+                            var chapterNum = index.chapter_number;
+                            if (!chapterPath)
+                                return null;
+                            return {
+                                name: chapterName,
+                                path: chapterPath,
+                                chapterNumber: Number(chapterNum),
+                            };
+                        })
+                            .filter(function (chapter) { return chapter !== null; });
+                        return [2 /*return*/, chapters];
+                }
+            });
+        });
+    };
+    Genesis.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var id, res, json, content;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        if (chapterPath.startsWith('/viewer/locked/')) {
+                            throw new Error('This chapter is locked on the site');
+                        }
+                        id = chapterPath.replace('/viewer/', '');
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site, "/api/chapters/").concat(id, "/content"))];
+                    case 1:
+                        res = _b.sent();
+                        return [4 /*yield*/, res.json()];
+                    case 2:
+                        json = _b.sent();
+                        content = (_a = json.data) === null || _a === void 0 ? void 0 : _a.chapter_content;
+                        if (!res.ok || json.error || !content || content === 'None') {
+                            throw new Error('This chapter is locked on the site');
+                        }
+                        return [2 /*return*/, content.replaceAll('\n', '<br/>')];
+                }
+            });
+        });
+    };
+    Genesis.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novels, query;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo !== 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.parseNovelJSON()];
+                    case 1:
+                        novels = _a.sent();
+                        query = this.normalize(searchTerm);
+                        return [2 /*return*/, novels.filter(function (novel) { return _this.normalize(novel.name).includes(query); })];
+                }
+            });
+        });
+    };
+    // grabbed from Witch Cult Translations
+    Genesis.prototype.normalize = function (str) {
+        return str.toLowerCase().replace(/[^a-z0-9]/g, '');
+    };
+    return Genesis;
+}());
+exports.default = new Genesis();

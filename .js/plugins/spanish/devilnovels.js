@@ -1,1 +1,336 @@
-var e=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=s,e.httpError=u,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw s(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw u(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=l,e.assertNoChallenge=function(t,r,n,i){if(o(n))throw s(e.PluginError.InvalidResponse,{message:i||"Site redirected to an app store; content is unavailable on the web.",url:n});if(l(t,r,n))throw s(e.PluginError.Captcha,{status:403,message:i,url:n||r})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var r=e.code;return"string"==typeof r&&-1!==t.indexOf(r)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),r={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},n=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],i=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function o(e){return Boolean(e&&i.test(e))}function a(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),r=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var n=r.split(".");return n.length>1&&n.pop(),n.join(".")}function s(e,t){var r=(null==t?void 0:t.message)||e,n=new Error(r);return n.name="PluginError",n.code=e,void 0!==(null==t?void 0:t.status)&&(n.status=t.status),(null==t?void 0:t.url)&&(n.url=t.url),n}function u(t,n,i){var o,a=null!==(o=r[t])&&void 0!==o?o:e.PluginError.NetworkError,u=a===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):a;return s(a,{status:t,message:n||u,url:i})}function l(e,t,r){if(o(r))return!1;if(t&&r){var i=a(t),s=a(r);if(i&&s&&i!==s)return!0}var u=e.match(/<title[^>]*>([^<]*)<\/title>/i),l=u?u[1].trim().toLowerCase():"";return!!l&&(-1!==n.indexOf(l)||/\bcloudflare\b/i.test(l))}return e}(),t=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(i,o){function a(e){try{u(n.next(e))}catch(e){o(e)}}function s(e){try{u(n.throw(e))}catch(e){o(e)}}function u(e){var t;e.done?i(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(a,s)}u((n=n.apply(e,t||[])).next())}))},r=this&&this.__generator||function(e,t){var r,n,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(u){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(o=0)),o;)try{if(r=1,n&&(i=2&s[0]?n.return:s[0]?n.throw||((i=n.return)&&i.call(n),0):n.next)&&!(i=i.call(n,s[1])).done)return i;switch(n=0,i&&(s=[2&s[0],i.value]),s[0]){case 0:case 1:i=s;break;case 4:return o.label++,{value:s[1],done:!1};case 5:o.label++,n=s[1],s=[0];continue;case 7:s=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==s[0]&&2!==s[0])){o=0;continue}if(3===s[0]&&(!i||s[1]>i[0]&&s[1]<i[3])){o.label=s[1];break}if(6===s[0]&&o.label<i[1]){o.label=i[1],i=s;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(s);break}i[2]&&o.ops.pop(),o.trys.pop();continue}s=t.call(e,o)}catch(e){s=[6,e],n=0}finally{r=i=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),i=require("@libs/novelStatus"),o=require("@libs/pluginError")||e,a=require("cheerio"),s=function(){function e(){this.id="devilnovels",this.name="DevilNovels",this.icon="src/es/devilnovels/icon.png",this.site="https://devilnovels.com/",this.version="1.0.0",this.ajaxUrl=this.site+"wp-admin/admin-ajax.php"}return e.prototype.page=function(e){return t(this,void 0,void 0,(function(){var t,i;return r(this,(function(r){switch(r.label){case 0:return[4,(0,n.fetchApi)(e)];case 1:return t=r.sent(),(0,o.checkResponse)(t),[4,t.text()];case 2:return i=r.sent(),(0,o.assertNoChallenge)(i,e,t.url),[2,(0,a.load)(i)]}}))}))},e.prototype.ajax=function(e){return t(this,void 0,void 0,(function(){var t,i;return r(this,(function(r){switch(r.label){case 0:return[4,(0,n.fetchApi)(this.ajaxUrl,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded; charset=UTF-8","X-Requested-With":"XMLHttpRequest",Referer:this.site},body:new URLSearchParams(e).toString()})];case 1:t=r.sent(),(0,o.checkResponse)(t),r.label=2;case 2:return r.trys.push([2,4,,5]),[4,t.json()];case 3:return i=r.sent(),[3,5];case 4:throw r.sent(),(0,o.createPluginError)(o.PluginError.InvalidResponse,{url:this.ajaxUrl});case 5:if(!(null==i?void 0:i.success)||void 0===i.data)throw(0,o.createPluginError)(o.PluginError.InvalidResponse,{url:this.ajaxUrl});return[2,i.data]}}))}))},e.prototype.toPath=function(e){if(e){var t=new URL(e,this.site);if("devilnovels.com"===t.hostname.replace(/^www\./,""))return t.pathname.replace(/^\/+/,"")||void 0}},e.prototype.cleanTitle=function(e){return e.replace(/\s+[–-]\s+(Finalizada|En curso|En emisi[oó]n|Pausada)\s*$/i,"").trim()},e.prototype.popularNovels=function(e){return t(this,void 0,void 0,(function(){var t,n,i=this;return r(this,(function(r){switch(r.label){case 0:return e>1?[2,[]]:[4,this.page(this.site+"listado-de-novelas/")];case 1:return t=r.sent(),n=[],t("div.pvc-featured-page-item").each((function(e,r){var o=t(r).find("a[href]").first(),a=i.toPath(o.attr("href")),s=i.cleanTitle(t(r).find("p").first().text());a&&s&&n.push({name:s,path:a,cover:t(r).find("img").first().attr("src")})})),[2,n]}}))}))},e.prototype.searchNovels=function(e,n){return t(this,void 0,void 0,(function(){var t,i,s,u,l,c;return r(this,(function(r){switch(r.label){case 0:return n>1?[2,[]]:[4,this.ajax({action:"pvc_live_search",s:e.trim()})];case 1:if(t=r.sent(),!Array.isArray(t))throw(0,o.createPluginError)(o.PluginError.InvalidResponse,{url:this.ajaxUrl});for(i=[],s=0,u=t;s<u.length;s++)l=u[s],(c=this.toPath(l.link))&&l.title&&i.push({name:this.cleanTitle((0,a.load)(l.title).root().text()),path:c,cover:l.thumbnail||void 0});return[2,i]}}))}))},e.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,n,a,s,u,l,c,h,d,p,f,v,g,m,w,b,y,P,E,C,x;return r(this,(function(r){switch(r.label){case 0:return t=this.site+e.replace(/^\/+/,""),[4,this.page(t)];case 1:if(n=r.sent(),a=n("script").map((function(e,t){return n(t).html()||""})).get().join("\n"),!(s=null===(E=a.match(/var\s+CAT_ID\s*=\s*(\d+)\s*;/))||void 0===E?void 0:E[1]))throw(0,o.createPluginError)(o.PluginError.InvalidResponse,{url:t});if(u=new Set,l=null===(C=a.match(/var\s+LOCKED_IDS\s*=\s*(\[[^\]]*\])/))||void 0===C?void 0:C[1])try{u=new Set(JSON.parse(l).map(Number))}catch(e){}c=[],h=1,d=1,r.label=2;case 2:return d<=h&&d<=500?[4,this.ajax({action:"dv_load_chapters",cat_id:s,page:String(d),search:""})]:[3,5];case 3:if(p=r.sent(),!Array.isArray(p.chapters))throw(0,o.createPluginError)(o.PluginError.InvalidResponse,{url:this.ajaxUrl});for(h=Number(p.pages)||1,f=0,v=p.chapters;f<v.length;f++)g=v[f],u.has(Number(g.id))||(m=this.toPath(g.link))&&c.push({name:(null===(x=g.title)||void 0===x?void 0:x.trim())||m,path:m,chapterNumber:c.length+1});r.label=4;case 4:return d++,[3,2];case 5:return(w=n("#nvt-sinopsis .nv-synopsis").first()).find("style, script, figure").remove(),b=function(e){var t=w.find("p").filter((function(t,r){return e.test(n(r).find("strong").first().text())})).first();return t.length?t.text().replace(/^[^:]*:\s*/,"").replace(/\.\s*$/,"").trim():void 0},y=w.find("p").filter((function(e,t){return!n(t).find("strong").length})).map((function(e,t){return n(t).text().trim()})).get().filter((function(e,t,r){return!!e&&!/^sinopsis:?$/i.test(e)&&r.indexOf(e)===t})).join("\n\n"),P=n(".nv-status-inner").first().text().toLowerCase(),[2,{path:e.replace(/^\/+/,""),name:this.cleanTitle(n("h1.nv-title").first().text()),cover:n(".nv-cover img").first().attr("src"),author:b(/autor/i),genres:b(/g[ée]neros/i),summary:y||void 0,status:P.includes("finalizad")?i.NovelStatus.Completed:P.includes("pausad")?i.NovelStatus.OnHiatus:P.includes("curso")||P.includes("emisi")?i.NovelStatus.Ongoing:i.NovelStatus.Unknown,chapters:c}]}}))}))},e.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,n,i,a,s;return r(this,(function(r){switch(r.label){case 0:return t=this.site+e.replace(/^\/+/,""),[4,this.page(t)];case 1:if(n=r.sent(),(i=n("article.dv-post-article").first()).find('script, style, iframe, ins, noscript, [class^="dvam-"]').remove(),i.children("div").filter((function(e,t){return n(t).find('a[href*="paypal."], a[href*="patreon."], #randomGif').length>0})).remove(),!(a=null===(s=i.html())||void 0===s?void 0:s.trim())||!i.text().trim()&&!i.find("img").length)throw(0,o.createPluginError)(o.PluginError.EmptyContent,{url:t});return[2,a]}}))}))},e}();exports.default=new s;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var pluginError_1 = require("@libs/pluginError");
+var cheerio_1 = require("cheerio");
+var DevilNovelsPlugin = /** @class */ (function () {
+    function DevilNovelsPlugin() {
+        this.id = 'devilnovels';
+        this.name = 'DevilNovels';
+        this.icon = 'src/es/devilnovels/icon.png';
+        this.site = 'https://devilnovels.com/';
+        this.version = '1.0.0';
+        this.ajaxUrl = this.site + 'wp-admin/admin-ajax.php';
+    }
+    DevilNovelsPlugin.prototype.page = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, html;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _a.sent();
+                        (0, pluginError_1.checkResponse)(response);
+                        return [4 /*yield*/, response.text()];
+                    case 2:
+                        html = _a.sent();
+                        (0, pluginError_1.assertNoChallenge)(html, url, response.url);
+                        return [2 /*return*/, (0, cheerio_1.load)(html)];
+                }
+            });
+        });
+    };
+    DevilNovelsPlugin.prototype.ajax = function (params) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, json, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.ajaxUrl, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                                'X-Requested-With': 'XMLHttpRequest',
+                                Referer: this.site,
+                            },
+                            body: new URLSearchParams(params).toString(),
+                        })];
+                    case 1:
+                        response = _b.sent();
+                        (0, pluginError_1.checkResponse)(response);
+                        _b.label = 2;
+                    case 2:
+                        _b.trys.push([2, 4, , 5]);
+                        return [4 /*yield*/, response.json()];
+                    case 3:
+                        json = _b.sent();
+                        return [3 /*break*/, 5];
+                    case 4:
+                        _a = _b.sent();
+                        throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                            url: this.ajaxUrl,
+                        });
+                    case 5:
+                        if (!(json === null || json === void 0 ? void 0 : json.success) || json.data === undefined) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                url: this.ajaxUrl,
+                            });
+                        }
+                        return [2 /*return*/, json.data];
+                }
+            });
+        });
+    };
+    DevilNovelsPlugin.prototype.toPath = function (href) {
+        if (!href)
+            return undefined;
+        var url = new URL(href, this.site);
+        if (url.hostname.replace(/^www\./, '') !== 'devilnovels.com') {
+            return undefined;
+        }
+        var path = url.pathname.replace(/^\/+/, '');
+        return path || undefined;
+    };
+    /** Series titles carry their status: "A Will Eternal – Finalizada". */
+    DevilNovelsPlugin.prototype.cleanTitle = function (title) {
+        return title
+            .replace(/\s+[–-]\s+(Finalizada|En curso|En emisi[oó]n|Pausada)\s*$/i, '')
+            .trim();
+    };
+    DevilNovelsPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, novels;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.page(this.site + 'listado-de-novelas/')];
+                    case 1:
+                        $ = _a.sent();
+                        novels = [];
+                        $('div.pvc-featured-page-item').each(function (_, item) {
+                            var link = $(item).find('a[href]').first();
+                            var path = _this.toPath(link.attr('href'));
+                            var name = _this.cleanTitle($(item).find('p').first().text());
+                            if (!path || !name)
+                                return;
+                            novels.push({
+                                name: name,
+                                path: path,
+                                cover: $(item).find('img').first().attr('src'),
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    DevilNovelsPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var results, novels, _i, results_1, result, path;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.ajax({ action: 'pvc_live_search', s: searchTerm.trim() })];
+                    case 1:
+                        results = _a.sent();
+                        if (!Array.isArray(results)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                url: this.ajaxUrl,
+                            });
+                        }
+                        novels = [];
+                        for (_i = 0, results_1 = results; _i < results_1.length; _i++) {
+                            result = results_1[_i];
+                            path = this.toPath(result.link);
+                            if (!path || !result.title)
+                                continue;
+                            novels.push({
+                                name: this.cleanTitle((0, cheerio_1.load)(result.title).root().text()),
+                                path: path,
+                                cover: result.thumbnail || undefined,
+                            });
+                        }
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    DevilNovelsPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, $, scripts, catId, locked, lockedJson, chapters, pages, page, data, _i, _a, chapter, path, synopsis, meta, summary, status;
+            var _b, _c, _d;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0:
+                        url = this.site + novelPath.replace(/^\/+/, '');
+                        return [4 /*yield*/, this.page(url)];
+                    case 1:
+                        $ = _e.sent();
+                        scripts = $('script')
+                            .map(function (_, s) { return $(s).html() || ''; })
+                            .get()
+                            .join('\n');
+                        catId = (_b = scripts.match(/var\s+CAT_ID\s*=\s*(\d+)\s*;/)) === null || _b === void 0 ? void 0 : _b[1];
+                        if (!catId) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+                        }
+                        locked = new Set();
+                        lockedJson = (_c = scripts.match(/var\s+LOCKED_IDS\s*=\s*(\[[^\]]*\])/)) === null || _c === void 0 ? void 0 : _c[1];
+                        if (lockedJson) {
+                            try {
+                                locked = new Set(JSON.parse(lockedJson).map(Number));
+                            }
+                            catch (_f) {
+                                // An unreadable list locks nothing; a paid chapter then reports
+                                // empty content when opened.
+                            }
+                        }
+                        chapters = [];
+                        pages = 1;
+                        page = 1;
+                        _e.label = 2;
+                    case 2:
+                        if (!(page <= pages && page <= 500)) return [3 /*break*/, 5];
+                        return [4 /*yield*/, this.ajax({
+                                action: 'dv_load_chapters',
+                                cat_id: catId,
+                                page: String(page),
+                                search: '',
+                            })];
+                    case 3:
+                        data = _e.sent();
+                        if (!Array.isArray(data.chapters)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                url: this.ajaxUrl,
+                            });
+                        }
+                        pages = Number(data.pages) || 1;
+                        for (_i = 0, _a = data.chapters; _i < _a.length; _i++) {
+                            chapter = _a[_i];
+                            if (locked.has(Number(chapter.id)))
+                                continue;
+                            path = this.toPath(chapter.link);
+                            if (!path)
+                                continue;
+                            chapters.push({
+                                name: ((_d = chapter.title) === null || _d === void 0 ? void 0 : _d.trim()) || path,
+                                path: path,
+                                chapterNumber: chapters.length + 1,
+                            });
+                        }
+                        _e.label = 4;
+                    case 4:
+                        page++;
+                        return [3 /*break*/, 2];
+                    case 5:
+                        synopsis = $('#nvt-sinopsis .nv-synopsis').first();
+                        synopsis.find('style, script, figure').remove();
+                        meta = function (label) {
+                            var p = synopsis
+                                .find('p')
+                                .filter(function (_, el) { return label.test($(el).find('strong').first().text()); })
+                                .first();
+                            return p.length
+                                ? p
+                                    .text()
+                                    .replace(/^[^:]*:\s*/, '')
+                                    .replace(/\.\s*$/, '')
+                                    .trim()
+                                : undefined;
+                        };
+                        summary = synopsis
+                            .find('p')
+                            .filter(function (_, el) { return !$(el).find('strong').length; })
+                            .map(function (_, el) { return $(el).text().trim(); })
+                            .get()
+                            .filter(function (text, i, all) {
+                            return !!text && !/^sinopsis:?$/i.test(text) && all.indexOf(text) === i;
+                        })
+                            .join('\n\n');
+                        status = $('.nv-status-inner').first().text().toLowerCase();
+                        return [2 /*return*/, {
+                                path: novelPath.replace(/^\/+/, ''),
+                                name: this.cleanTitle($('h1.nv-title').first().text()),
+                                cover: $('.nv-cover img').first().attr('src'),
+                                author: meta(/autor/i),
+                                genres: meta(/g[ée]neros/i),
+                                summary: summary || undefined,
+                                status: status.includes('finalizad')
+                                    ? novelStatus_1.NovelStatus.Completed
+                                    : status.includes('pausad')
+                                        ? novelStatus_1.NovelStatus.OnHiatus
+                                        : status.includes('curso') || status.includes('emisi')
+                                            ? novelStatus_1.NovelStatus.Ongoing
+                                            : novelStatus_1.NovelStatus.Unknown,
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    DevilNovelsPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, $, article, html;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        url = this.site + chapterPath.replace(/^\/+/, '');
+                        return [4 /*yield*/, this.page(url)];
+                    case 1:
+                        $ = _b.sent();
+                        article = $('article.dv-post-article').first();
+                        article
+                            .find('script, style, iframe, ins, noscript, [class^="dvam-"]')
+                            .remove();
+                        // The donation box some chapters end with.
+                        article
+                            .children('div')
+                            .filter(function (_, div) {
+                            return $(div).find('a[href*="paypal."], a[href*="patreon."], #randomGif')
+                                .length > 0;
+                        })
+                            .remove();
+                        html = (_a = article.html()) === null || _a === void 0 ? void 0 : _a.trim();
+                        if (!html || (!article.text().trim() && !article.find('img').length)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, { url: url });
+                        }
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    return DevilNovelsPlugin;
+}());
+exports.default = new DevilNovelsPlugin();

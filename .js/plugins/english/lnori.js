@@ -1,1 +1,492 @@
-var t=this&&this.__assign||function(){return t=Object.assign||function(t){for(var e,r=1,a=arguments.length;r<a;r++)for(var n in e=arguments[r])Object.prototype.hasOwnProperty.call(e,n)&&(t[n]=e[n]);return t},t.apply(this,arguments)},e=this&&this.__awaiter||function(t,e,r,a){return new(r||(r=Promise))((function(n,i){function o(t){try{s(a.next(t))}catch(t){i(t)}}function l(t){try{s(a.throw(t))}catch(t){i(t)}}function s(t){var e;t.done?n(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(o,l)}s((a=a.apply(t,e||[])).next())}))},r=this&&this.__generator||function(t,e){var r,a,n,i={label:0,sent:function(){if(1&n[0])throw n[1];return n[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=l(0),o.throw=l(1),o.return=l(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function l(l){return function(s){return function(l){if(r)throw new TypeError("Generator is already executing.");for(;o&&(o=0,l[0]&&(i=0)),i;)try{if(r=1,a&&(n=2&l[0]?a.return:l[0]?a.throw||((n=a.return)&&n.call(a),0):a.next)&&!(n=n.call(a,l[1])).done)return n;switch(a=0,n&&(l=[2&l[0],n.value]),l[0]){case 0:case 1:n=l;break;case 4:return i.label++,{value:l[1],done:!1};case 5:i.label++,a=l[1],l=[0];continue;case 7:l=i.ops.pop(),i.trys.pop();continue;default:if(!(n=i.trys,(n=n.length>0&&n[n.length-1])||6!==l[0]&&2!==l[0])){i=0;continue}if(3===l[0]&&(!n||l[1]>n[0]&&l[1]<n[3])){i.label=l[1];break}if(6===l[0]&&i.label<n[1]){i.label=n[1],n=l;break}if(n&&i.label<n[2]){i.label=n[2],i.ops.push(l);break}n[2]&&i.ops.pop(),i.trys.pop();continue}l=e.call(t,i)}catch(t){l=[6,t],a=0}finally{r=n=0}if(5&l[0])throw l[1];return{value:l[0]?l[1]:void 0,done:!0}}([l,s])}}};Object.defineProperty(exports,"__esModule",{value:!0});var a=require("@libs/fetch"),n=require("@libs/filterInputs"),i=require("cheerio"),o=function(){function o(){this.id="lnori",this.name="LNORI",this.icon="src/en/lnori/icon.png",this.site="https://lnori.com/",this.version="1.0.2",this.filters={sort:{label:"Sort By",value:"popular",options:[{label:"Popular (Default)",value:"popular"},{label:"Title A-Z",value:"title-az"},{label:"Title Z-A",value:"title-za"}],type:n.FilterTypes.Picker},genre:{label:"Genre",value:"",options:[{label:"All",value:""},{label:"Academy",value:"academy"},{label:"Action",value:"action"},{label:"Adventure",value:"adventure"},{label:"Comedy",value:"comedy"},{label:"Drama",value:"drama"},{label:"Fantasy",value:"fantasy"},{label:"Harem",value:"harem"},{label:"Historical",value:"historical"},{label:"Isekai",value:"isekai"},{label:"Magic",value:"magic"},{label:"Mystery",value:"mystery"},{label:"Psychological",value:"psychological"},{label:"Reincarnation",value:"reincarnation"},{label:"Romance",value:"romance"},{label:"Sci-Fi",value:"sci-fi"},{label:"Slice of Life",value:"slice-of-life"},{label:"Tragedy",value:"tragedy"},{label:"Female Protagonist",value:"female protagonist"},{label:"Male Protagonist",value:"male protagonist"}],type:n.FilterTypes.Picker}}}return o.prototype.getLibraryNovels=function(){return e(this,void 0,void 0,(function(){var t,e,n,o,l=this;return r(this,(function(r){switch(r.label){case 0:return t=this.site+"library",[4,(0,a.fetchText)(t)];case 1:return e=r.sent(),n=(0,i.load)(e),o=[],n("article.card").each((function(t,e){var r=n(e).attr("data-t")||"",a=n(e).attr("data-a")||"",i=(n(e).attr("data-tags")||"").split(",").map((function(t){return t.trim().toLowerCase()})),s=n(e).find(".card-cover img").first().attr("src")||"";s&&s.startsWith("/")&&(s=l.site+s.substring(1));var c=n(e).find("a.stretched-link").first().attr("href")||"";c.startsWith("/")&&(c=c.substring(1)),c&&r&&o.push({novel:{name:r,path:c,cover:s},author:a,tags:i})})),[2,o]}}))}))},o.prototype.popularNovels=function(t,a){return e(this,arguments,void 0,(function(t,e){var a,n,i,o,l,s,c,u=e.filters;return r(this,(function(e){switch(e.label){case 0:return[4,this.getLibraryNovels()];case 1:return a=e.sent(),n=a,(i=null===(s=null==u?void 0:u.genre)||void 0===s?void 0:s.value)&&(n=n.filter((function(t){return t.tags.includes(i.toLowerCase())}))),"title-az"===(o=null===(c=null==u?void 0:u.sort)||void 0===c?void 0:c.value)?n.sort((function(t,e){return t.novel.name.localeCompare(e.novel.name)})):"title-za"===o&&n.sort((function(t,e){return e.novel.name.localeCompare(t.novel.name)})),l=36*(t-1),[2,n.slice(l,l+36).map((function(t){return t.novel}))]}}))}))},o.prototype.parseNovel=function(n){return e(this,void 0,void 0,(function(){var o,l,s,c,u,h,f,v,p,d,b,m,g,y,w,x,k,j,C,O,P=this;return r(this,(function(L){switch(L.label){case 0:return o=this.site+n,[4,(0,a.fetchText)(o)];case 1:if(l=L.sent(),s=(0,i.load)(l),c={path:n,name:s(".hero-card h1.s-title").text().trim()||"Untitled"},(u=s(".hero-card .cover-wrap img").attr("src"))&&(c.cover=u.startsWith("/")?this.site+u.substring(1):u),h=s("nav.tags-box.desktop").attr("data-tags"))try{f=JSON.parse(h),c.genres=f.map((function(t){return t.name})).join(", ")}catch(t){}c.genres||(v=[],s("nav.tags-box.desktop a, nav.tags-box a").each((function(t,e){var r=s(e).text().trim();r&&v.push(r)})),c.genres=v.join(", ")),p=[],s("section.desc-box p.description").each((function(t,e){var r=s(e).text().trim();r&&p.push(r)})),c.summary=p.join("\n\n"),c.author=s(".hero-card p.author").text().trim(),d={},s('a[href^="/book/"]').each((function(t,e){var r=s(e).attr("href"),a=s(e).text().trim().replace(/\s+/g," ");r&&(!d[r]||a&&a.length>d[r].length)&&(d[r]=a)})),b=function(t,e){var r=e.replace(/Start Reading/gi,"").trim();if(!r){var a=t.split("/");r=(a[a.length-1]||a[a.length-2]||"").split("-").map((function(t){return t.charAt(0).toUpperCase()+t.slice(1)})).join(" ")}return r},m=Object.keys(d),g=function(t,e,r){var a=(0,i.load)(e),n=[],o=a('nav.toc-view a[href^="#"], nav#toc-list a[href^="#"]');if(o.length>0){var l=!1;if(o.each((function(e,i){var o=a(i).attr("href");if(o){var s=o.substring(1),c=a(i).text().trim().replace(/\s+/g," ");if(r&&!c)return l=!0,!1;var u=a("section#".concat(s)).find("h2.chapter-title, h2, h3").first().text().trim(),h=c||u||"Page ".concat(s.replace(/\D/g,"")),f=b(t,d[t]),v=t;v.startsWith("/")&&(v=v.substring(1)),v=v+"#"+s,n.push({name:"".concat(f," - ").concat(h),path:v})}})),l)return null}else{if(r)return null;a("section.chapter").each((function(e,r){var i=a(r).attr("id");if(i){var o=a(r).find("h2.chapter-title, h2, h3").first().text().trim();if(!o)return;var l=b(t,d[t]),s=t;s.startsWith("/")&&(s=s.substring(1)),s=s+"#"+i,n.push({name:"".concat(l," - ").concat(o),path:s})}}))}return n},y=function(t){var e=t.search(/<nav[^>]*(?:class="[^"]*\btoc-view\b|id="toc-list")/);if(-1!==e){var r=t.indexOf("</nav>",e);if(-1!==r)return t.slice(e,r+6)}},w=4,x=[],k=0,L.label=2;case 2:return k<m.length?(j=m.slice(k,k+w),[4,Promise.all(j.map((function(t){return e(P,void 0,void 0,(function(){var e,n,i,o,l;return r(this,(function(r){switch(r.label){case 0:return e=this.site.replace(/\/$/,"")+t,[4,(0,a.fetchText)(e)];case 1:return n=r.sent(),(i=y(n))&&(o=g(t,i,!0))?[2,o]:[2,null!==(l=g(t,n,!1))&&void 0!==l?l:[]]}}))}))})))]):[3,5];case 3:C=L.sent(),x.push.apply(x,C),L.label=4;case 4:return k+=w,[3,2];case 5:return O=x.flat(),c.chapters=O.map((function(e,r){return t(t({},e),{chapterNumber:r+1})})),[2,c]}}))}))},o.prototype.parseChapter=function(t){return e(this,void 0,void 0,(function(){var e,n,o,l,s,c,u,h,f,v,p,d,b,m,g,y,w=this;return r(this,(function(r){switch(r.label){case 0:return e=t.split("#"),n=e[0],o=e[1],l=this.site.replace(/\/$/,"")+"/"+n,[4,(0,a.fetchText)(l)];case 1:if(s=r.sent(),c=(0,i.load)(s),u=[],c('nav.toc-view a[href^="#"], nav#toc-list a[href^="#"]').each((function(t,e){var r=c(e).attr("href");r&&u.push(r.substring(1))})),h=o?"section#".concat(o):"section.chapter",!(f=c(h)).length)throw new Error("Chapter section not found: ".concat(t));if(u.length>0&&o){for(v=u.indexOf(o),p=-1!==v&&v+1<u.length?u[v+1]:null,d=[],b=f;b.length;){for((y=b.find(".main").length?b.find(".main").clone():b.clone()).find("h2, h3, .chapter-title").remove(),y.find("img").each((function(t,e){var r=c(e).attr("src");r&&r.startsWith("/")&&c(e).attr("src",w.site.replace(/\/$/,"")+r)})),y.find("source").each((function(t,e){var r=c(e).attr("srcset");r&&r.startsWith("/")&&c(e).attr("srcset",w.site.replace(/\/$/,"")+r)})),(m=y.html())&&d.push(m),g=b.next();g.length&&!g.is("section.chapter");)g=g.next();if(b=g,p&&b.attr("id")===p)break}return[2,d.join("\n")]}return(y=f.find(".main").length?f.find(".main").clone():f.clone()).find("h2, h3, .chapter-title").remove(),y.find("img").each((function(t,e){var r=c(e).attr("src");r&&r.startsWith("/")&&c(e).attr("src",w.site.replace(/\/$/,"")+r)})),y.find("source").each((function(t,e){var r=c(e).attr("srcset");r&&r.startsWith("/")&&c(e).attr("srcset",w.site.replace(/\/$/,"")+r)})),[2,y.html()||""]}}))}))},o.prototype.searchNovels=function(t,a){return e(this,void 0,void 0,(function(){var e,n,i,o;return r(this,(function(r){switch(r.label){case 0:return[4,this.getLibraryNovels()];case 1:return e=r.sent(),n=t.toLowerCase(),i=e.filter((function(t){return t.novel.name.toLowerCase().includes(n)||t.author.toLowerCase().includes(n)||t.tags.some((function(t){return t.includes(n)}))})),o=36*(a-1),[2,i.slice(o,o+36).map((function(t){return t.novel}))]}}))}))},o}();exports.default=new o;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var cheerio_1 = require("cheerio");
+var LnorisPlugin = /** @class */ (function () {
+    function LnorisPlugin() {
+        this.id = 'lnori';
+        this.name = 'LNORI';
+        this.icon = 'src/en/lnori/icon.png';
+        this.site = 'https://lnori.com/';
+        this.version = '1.0.2';
+        // resolveUrl = (path: string, _isNovel?: boolean) => {
+        //   return new URL(path, this.site).href;
+        // };
+        this.filters = {
+            sort: {
+                label: 'Sort By',
+                value: 'popular',
+                options: [
+                    { label: 'Popular (Default)', value: 'popular' },
+                    { label: 'Title A-Z', value: 'title-az' },
+                    { label: 'Title Z-A', value: 'title-za' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            genre: {
+                label: 'Genre',
+                value: '',
+                options: [
+                    { label: 'All', value: '' },
+                    { label: 'Academy', value: 'academy' },
+                    { label: 'Action', value: 'action' },
+                    { label: 'Adventure', value: 'adventure' },
+                    { label: 'Comedy', value: 'comedy' },
+                    { label: 'Drama', value: 'drama' },
+                    { label: 'Fantasy', value: 'fantasy' },
+                    { label: 'Harem', value: 'harem' },
+                    { label: 'Historical', value: 'historical' },
+                    { label: 'Isekai', value: 'isekai' },
+                    { label: 'Magic', value: 'magic' },
+                    { label: 'Mystery', value: 'mystery' },
+                    { label: 'Psychological', value: 'psychological' },
+                    { label: 'Reincarnation', value: 'reincarnation' },
+                    { label: 'Romance', value: 'romance' },
+                    { label: 'Sci-Fi', value: 'sci-fi' },
+                    { label: 'Slice of Life', value: 'slice-of-life' },
+                    { label: 'Tragedy', value: 'tragedy' },
+                    { label: 'Female Protagonist', value: 'female protagonist' },
+                    { label: 'Male Protagonist', value: 'male protagonist' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+        };
+    }
+    LnorisPlugin.prototype.getLibraryNovels = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, body, $, parsedList;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        url = this.site + 'library';
+                        return [4 /*yield*/, (0, fetch_1.fetchText)(url)];
+                    case 1:
+                        body = _a.sent();
+                        $ = (0, cheerio_1.load)(body);
+                        parsedList = [];
+                        $('article.card').each(function (i, el) {
+                            var name = $(el).attr('data-t') || '';
+                            var author = $(el).attr('data-a') || '';
+                            var tagsAttr = $(el).attr('data-tags') || '';
+                            var tags = tagsAttr.split(',').map(function (t) { return t.trim().toLowerCase(); });
+                            var coverImg = $(el).find('.card-cover img').first();
+                            var cover = coverImg.attr('src') || '';
+                            if (cover && cover.startsWith('/')) {
+                                cover = _this.site + cover.substring(1);
+                            }
+                            var link = $(el).find('a.stretched-link').first();
+                            var path = link.attr('href') || '';
+                            if (path.startsWith('/')) {
+                                path = path.substring(1);
+                            }
+                            if (path && name) {
+                                parsedList.push({
+                                    novel: {
+                                        name: name,
+                                        path: path,
+                                        cover: cover,
+                                    },
+                                    author: author,
+                                    tags: tags,
+                                });
+                            }
+                        });
+                        return [2 /*return*/, parsedList];
+                }
+            });
+        });
+    };
+    LnorisPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var parsedList, filteredList, selectedGenre, selectedSort, pageSize, offset;
+            var _c, _d;
+            var filters = _b.filters;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0: return [4 /*yield*/, this.getLibraryNovels()];
+                    case 1:
+                        parsedList = _e.sent();
+                        filteredList = parsedList;
+                        selectedGenre = (_c = filters === null || filters === void 0 ? void 0 : filters.genre) === null || _c === void 0 ? void 0 : _c.value;
+                        if (selectedGenre) {
+                            filteredList = filteredList.filter(function (item) {
+                                return item.tags.includes(selectedGenre.toLowerCase());
+                            });
+                        }
+                        selectedSort = (_d = filters === null || filters === void 0 ? void 0 : filters.sort) === null || _d === void 0 ? void 0 : _d.value;
+                        if (selectedSort === 'title-az') {
+                            filteredList.sort(function (a, b) { return a.novel.name.localeCompare(b.novel.name); });
+                        }
+                        else if (selectedSort === 'title-za') {
+                            filteredList.sort(function (a, b) { return b.novel.name.localeCompare(a.novel.name); });
+                        }
+                        pageSize = 36;
+                        offset = (pageNo - 1) * pageSize;
+                        return [2 /*return*/, filteredList
+                                .slice(offset, offset + pageSize)
+                                .map(function (item) { return item.novel; })];
+                }
+            });
+        });
+    };
+    LnorisPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, body, $, novel, coverUrl, dataTagsAttr, parsedTags, genres_1, summaryParagraphs, volumeMap, getVolumeName, volumeUrls, parseVolume, sliceToc, CONCURRENT_VOLUMES, chapters2D, i, batch, results, chapters;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        url = this.site + novelPath;
+                        return [4 /*yield*/, (0, fetch_1.fetchText)(url)];
+                    case 1:
+                        body = _a.sent();
+                        $ = (0, cheerio_1.load)(body);
+                        novel = {
+                            path: novelPath,
+                            name: $('.hero-card h1.s-title').text().trim() || 'Untitled',
+                        };
+                        coverUrl = $('.hero-card .cover-wrap img').attr('src');
+                        if (coverUrl) {
+                            novel.cover = coverUrl.startsWith('/')
+                                ? this.site + coverUrl.substring(1)
+                                : coverUrl;
+                        }
+                        dataTagsAttr = $('nav.tags-box.desktop').attr('data-tags');
+                        if (dataTagsAttr) {
+                            try {
+                                parsedTags = JSON.parse(dataTagsAttr);
+                                novel.genres = parsedTags
+                                    .map(function (t) { return t.name; })
+                                    .join(', ');
+                            }
+                            catch (e) {
+                                // Fallback
+                            }
+                        }
+                        if (!novel.genres) {
+                            genres_1 = [];
+                            $('nav.tags-box.desktop a, nav.tags-box a').each(function (i, el) {
+                                var text = $(el).text().trim();
+                                if (text)
+                                    genres_1.push(text);
+                            });
+                            novel.genres = genres_1.join(', ');
+                        }
+                        summaryParagraphs = [];
+                        $('section.desc-box p.description').each(function (i, el) {
+                            var text = $(el).text().trim();
+                            if (text)
+                                summaryParagraphs.push(text);
+                        });
+                        novel.summary = summaryParagraphs.join('\n\n');
+                        novel.author = $('.hero-card p.author').text().trim();
+                        volumeMap = {};
+                        $('a[href^="/book/"]').each(function (i, el) {
+                            var href = $(el).attr('href');
+                            var text = $(el).text().trim().replace(/\s+/g, ' ');
+                            if (href) {
+                                if (!volumeMap[href] ||
+                                    (text && text.length > volumeMap[href].length)) {
+                                    volumeMap[href] = text;
+                                }
+                            }
+                        });
+                        getVolumeName = function (href, text) {
+                            var cleanText = text.replace(/Start Reading/gi, '').trim();
+                            if (!cleanText) {
+                                var parts = href.split('/');
+                                var slug = parts[parts.length - 1] || parts[parts.length - 2] || '';
+                                cleanText = slug
+                                    .split('-')
+                                    .map(function (word) { return word.charAt(0).toUpperCase() + word.slice(1); })
+                                    .join(' ');
+                            }
+                            return cleanText;
+                        };
+                        volumeUrls = Object.keys(volumeMap);
+                        parseVolume = function (volUrl, volHtml, isTocOnly) {
+                            var $vol = (0, cheerio_1.load)(volHtml);
+                            var volChapters = [];
+                            var tocLinks = $vol('nav.toc-view a[href^="#"], nav#toc-list a[href^="#"]');
+                            if (tocLinks.length > 0) {
+                                var needFullPage_1 = false;
+                                tocLinks.each(function (i, el) {
+                                    var href = $vol(el).attr('href');
+                                    if (!href)
+                                        return;
+                                    var id = href.substring(1);
+                                    var tocTitle = $vol(el).text().trim().replace(/\s+/g, ' ');
+                                    // A nameless TOC entry falls back to the chapter's own heading,
+                                    // which only the full page has.
+                                    if (isTocOnly && !tocTitle) {
+                                        needFullPage_1 = true;
+                                        return false;
+                                    }
+                                    var section = $vol("section#".concat(id));
+                                    var h2Title = section
+                                        .find('h2.chapter-title, h2, h3')
+                                        .first()
+                                        .text()
+                                        .trim();
+                                    var chapterName = tocTitle || h2Title || "Page ".concat(id.replace(/\D/g, ''));
+                                    var volTitle = getVolumeName(volUrl, volumeMap[volUrl]);
+                                    var path = volUrl;
+                                    if (path.startsWith('/')) {
+                                        path = path.substring(1);
+                                    }
+                                    path = path + '#' + id;
+                                    volChapters.push({
+                                        name: "".concat(volTitle, " - ").concat(chapterName),
+                                        path: path,
+                                    });
+                                });
+                                if (needFullPage_1) {
+                                    return null;
+                                }
+                            }
+                            else if (isTocOnly) {
+                                // No anchors in the TOC — chapters can only come from the page's
+                                // sections.
+                                return null;
+                            }
+                            else {
+                                $vol('section.chapter').each(function (i, el) {
+                                    var id = $vol(el).attr('id');
+                                    if (id) {
+                                        var h2Title = $vol(el)
+                                            .find('h2.chapter-title, h2, h3')
+                                            .first()
+                                            .text()
+                                            .trim();
+                                        if (!h2Title)
+                                            return;
+                                        var volTitle = getVolumeName(volUrl, volumeMap[volUrl]);
+                                        var path = volUrl;
+                                        if (path.startsWith('/')) {
+                                            path = path.substring(1);
+                                        }
+                                        path = path + '#' + id;
+                                        volChapters.push({
+                                            name: "".concat(volTitle, " - ").concat(h2Title),
+                                            path: path,
+                                        });
+                                    }
+                                });
+                            }
+                            return volChapters;
+                        };
+                        sliceToc = function (html) {
+                            var start = html.search(/<nav[^>]*(?:class="[^"]*\btoc-view\b|id="toc-list")/);
+                            if (start === -1)
+                                return undefined;
+                            var end = html.indexOf('</nav>', start);
+                            if (end === -1)
+                                return undefined;
+                            return html.slice(start, end + '</nav>'.length);
+                        };
+                        CONCURRENT_VOLUMES = 4;
+                        chapters2D = [];
+                        i = 0;
+                        _a.label = 2;
+                    case 2:
+                        if (!(i < volumeUrls.length)) return [3 /*break*/, 5];
+                        batch = volumeUrls.slice(i, i + CONCURRENT_VOLUMES);
+                        return [4 /*yield*/, Promise.all(batch.map(function (volUrl) { return __awaiter(_this, void 0, void 0, function () {
+                                var fullVolUrl, volHtml, toc, fromToc;
+                                var _a;
+                                return __generator(this, function (_b) {
+                                    switch (_b.label) {
+                                        case 0:
+                                            fullVolUrl = this.site.replace(/\/$/, '') + volUrl;
+                                            return [4 /*yield*/, (0, fetch_1.fetchText)(fullVolUrl)];
+                                        case 1:
+                                            volHtml = _b.sent();
+                                            toc = sliceToc(volHtml);
+                                            if (toc) {
+                                                fromToc = parseVolume(volUrl, toc, true);
+                                                if (fromToc) {
+                                                    return [2 /*return*/, fromToc];
+                                                }
+                                            }
+                                            return [2 /*return*/, (_a = parseVolume(volUrl, volHtml, false)) !== null && _a !== void 0 ? _a : []];
+                                    }
+                                });
+                            }); }))];
+                    case 3:
+                        results = _a.sent();
+                        chapters2D.push.apply(chapters2D, results);
+                        _a.label = 4;
+                    case 4:
+                        i += CONCURRENT_VOLUMES;
+                        return [3 /*break*/, 2];
+                    case 5:
+                        chapters = chapters2D.flat();
+                        novel.chapters = chapters.map(function (chap, idx) { return (__assign(__assign({}, chap), { chapterNumber: idx + 1 })); });
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    LnorisPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, pathWithoutAnchor, anchor, url, body, $, tocAnchors, chapterSelector, section, currentIndex, nextAnchor, pagesContent, stepSection, mainContent, html, nextSibling, mainContent;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = chapterPath.split('#'), pathWithoutAnchor = _a[0], anchor = _a[1];
+                        url = this.site.replace(/\/$/, '') + '/' + pathWithoutAnchor;
+                        return [4 /*yield*/, (0, fetch_1.fetchText)(url)];
+                    case 1:
+                        body = _b.sent();
+                        $ = (0, cheerio_1.load)(body);
+                        tocAnchors = [];
+                        $('nav.toc-view a[href^="#"], nav#toc-list a[href^="#"]').each(function (i, el) {
+                            var href = $(el).attr('href');
+                            if (href) {
+                                tocAnchors.push(href.substring(1));
+                            }
+                        });
+                        chapterSelector = anchor ? "section#".concat(anchor) : 'section.chapter';
+                        section = $(chapterSelector);
+                        if (!section.length) {
+                            throw new Error("Chapter section not found: ".concat(chapterPath));
+                        }
+                        if (tocAnchors.length > 0 && anchor) {
+                            currentIndex = tocAnchors.indexOf(anchor);
+                            nextAnchor = currentIndex !== -1 && currentIndex + 1 < tocAnchors.length
+                                ? tocAnchors[currentIndex + 1]
+                                : null;
+                            pagesContent = [];
+                            stepSection = section;
+                            while (stepSection.length) {
+                                mainContent = stepSection.find('.main').length
+                                    ? stepSection.find('.main').clone()
+                                    : stepSection.clone();
+                                mainContent.find('h2, h3, .chapter-title').remove();
+                                mainContent.find('img').each(function (i, el) {
+                                    var src = $(el).attr('src');
+                                    if (src && src.startsWith('/')) {
+                                        $(el).attr('src', _this.site.replace(/\/$/, '') + src);
+                                    }
+                                });
+                                mainContent.find('source').each(function (i, el) {
+                                    var srcset = $(el).attr('srcset');
+                                    if (srcset && srcset.startsWith('/')) {
+                                        $(el).attr('srcset', _this.site.replace(/\/$/, '') + srcset);
+                                    }
+                                });
+                                html = mainContent.html();
+                                if (html) {
+                                    pagesContent.push(html);
+                                }
+                                nextSibling = stepSection.next();
+                                while (nextSibling.length && !nextSibling.is('section.chapter')) {
+                                    nextSibling = nextSibling.next();
+                                }
+                                stepSection = nextSibling;
+                                if (nextAnchor && stepSection.attr('id') === nextAnchor) {
+                                    break;
+                                }
+                            }
+                            return [2 /*return*/, pagesContent.join('\n')];
+                        }
+                        else {
+                            mainContent = section.find('.main').length
+                                ? section.find('.main').clone()
+                                : section.clone();
+                            mainContent.find('h2, h3, .chapter-title').remove();
+                            mainContent.find('img').each(function (i, el) {
+                                var src = $(el).attr('src');
+                                if (src && src.startsWith('/')) {
+                                    $(el).attr('src', _this.site.replace(/\/$/, '') + src);
+                                }
+                            });
+                            mainContent.find('source').each(function (i, el) {
+                                var srcset = $(el).attr('srcset');
+                                if (srcset && srcset.startsWith('/')) {
+                                    $(el).attr('srcset', _this.site.replace(/\/$/, '') + srcset);
+                                }
+                            });
+                            return [2 /*return*/, mainContent.html() || ''];
+                        }
+                        return [2 /*return*/];
+                }
+            });
+        });
+    };
+    LnorisPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var parsedList, term, filteredList, pageSize, offset;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getLibraryNovels()];
+                    case 1:
+                        parsedList = _a.sent();
+                        term = searchTerm.toLowerCase();
+                        filteredList = parsedList.filter(function (item) {
+                            return (item.novel.name.toLowerCase().includes(term) ||
+                                item.author.toLowerCase().includes(term) ||
+                                item.tags.some(function (t) { return t.includes(term); }));
+                        });
+                        pageSize = 36;
+                        offset = (pageNo - 1) * pageSize;
+                        return [2 /*return*/, filteredList
+                                .slice(offset, offset + pageSize)
+                                .map(function (item) { return item.novel; })];
+                }
+            });
+        });
+    };
+    return LnorisPlugin;
+}());
+exports.default = new LnorisPlugin();

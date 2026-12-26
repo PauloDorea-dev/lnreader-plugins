@@ -1,1 +1,376 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(o,i){function a(t){try{c(n.next(t))}catch(t){i(t)}}function s(t){try{c(n.throw(t))}catch(t){i(t)}}function c(t){var e;t.done?o(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(a,s)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(c){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,n=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=e.call(t,i)}catch(t){s=[6,t],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),n=require("cheerio"),o=/^\/(\d{4})\/(\d{2})\/(\d{2})\/[^/]+\/$/,i=/\[?\s*(previous|next|toc)\s*(chapter)?\s*\]?/gi,a=/^(raw title|author|artist|illustrations|manga)\s*:/i,s=function(){function s(){var t=this;this.id="firsttrytranslations",this.name="First Try Translations",this.icon="src/en/firsttrytranslations/icon.png",this.site="https://firsttrytranslations.wordpress.com",this.version="1.0.1",this.filters=void 0,this.resolveUrl=function(e){return t.site+t.toPath(e)},this.toNovelItem=function(t){return{name:t.name,path:t.path,cover:t.cover}}}return s.prototype.popularNovels=function(r){return t(this,void 0,void 0,(function(){return e(this,(function(t){switch(t.label){case 0:return r>1?[2,[]]:[4,this.fetchCatalogue()];case 1:return[2,t.sent().map(this.toNovelItem)]}}))}))},s.prototype.parseNovel=function(r){return t(this,void 0,void 0,(function(){var t,n,o,i,a,s,c,h;return e(this,(function(e){switch(e.label){case 0:return t=this.toPath(r),[4,this.loadNovelPage(t)];case 1:if(n=e.sent(),0===(o=this.novelChapters(n)).length)throw new Error("First Try Translations: no chapters listed at ".concat(t));return i=this.toNovelPage(t,n),a={path:t,name:i.name,cover:i.cover,chapters:o},(s=this.novelMeta(n,"author"))&&(a.author=s),(c=this.novelMeta(n,"artist"))&&(a.artist=c),(h=this.novelSummary(n))&&(a.summary=h),[2,a]}}))}))},s.prototype.parseChapter=function(r){return t(this,void 0,void 0,(function(){var t,o,a,s;return e(this,(function(e){switch(e.label){case 0:return t=this.toPath(r),a=n.load,[4,this.fetchHtml(this.site+t)];case 1:if(o=a.apply(void 0,[e.sent()]),0===(s=this.entryContent(o)).length)throw new Error("First Try Translations: no chapter text at ".concat(t));return s.find("script, style, .sharedaddy, .jp-relatedposts").remove(),s.find("p").each((function(t,e){var r=o(e).text();/\b(previous|next|toc)\b/i.test(r)&&""===r.replace(i,"").replace(/[|\s]/g,"")&&o(e).remove()})),[2,s.html()||""]}}))}))},s.prototype.searchNovels=function(r,n){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return n>1?[2,[]]:(t=r.trim().toLowerCase(),[4,this.fetchCatalogue()]);case 1:return[2,e.sent().filter((function(e){return-1!==e.name.toLowerCase().indexOf(t)})).map(this.toNovelItem)]}}))}))},s.prototype.fetchCatalogue=function(){return t(this,void 0,void 0,(function(){var t,r,i,a,s,c,h,u,l=this;return e(this,(function(e){switch(e.label){case 0:return r=n.load,[4,this.fetchHtml(this.site+"/")];case 1:t=r.apply(void 0,[e.sent()]),i=[],t("li.menu-item > a").each((function(e,r){var n=l.toPath(t(r).attr("href")||"");"/"!==n.charAt(0)||"/"===n||o.test(n)||-1!==i.indexOf(n)||i.push(n)})),a=[],s=0,c=i,e.label=2;case 2:return s<c.length?(h=c[s],[4,this.loadNovelPage(h)]):[3,5];case 3:u=e.sent(),this.novelChapters(u).length>0&&a.push(this.toNovelPage(h,u)),e.label=4;case 4:return s++,[3,2];case 5:return[2,a]}}))}))},s.prototype.loadNovelPage=function(r){return t(this,void 0,void 0,(function(){var t,o;return e(this,(function(e){switch(e.label){case 0:return o=n.load,[4,this.fetchHtml(this.site+r)];case 1:return(t=o.apply(void 0,[e.sent()]))(".jp-relatedposts, .sharedaddy, script, style").remove(),[2,t]}}))}))},s.prototype.toNovelPage=function(t,e){return{path:t,name:this.normalizeText(e("h1.entry-title").first().text()).replace(/:\s*Table of Contents$/i,""),cover:this.entryContent(e).find("img[src]").first().attr("src")}},s.prototype.novelChapters=function(t){var e=this,r=[],n={},i="";return this.entryContent(t).find("p").each((function(a,s){var c=t(s),h=c.find("a[href]").toArray().filter((function(r){return o.test(e.toPath(t(r).attr("href")||""))}));if(0!==h.length)for(var u=0,l=h;u<l.length;u++){var f=l[u],p=e.toPath(t(f).attr("href")||""),v=o.exec(p);if(v&&!n[p]){n[p]=!0;var d=e.normalizeText(t(f).text());r.push({name:i&&d?"".concat(i," - ").concat(d):d||p,path:p,releaseTime:"".concat(v[1],"-").concat(v[2],"-").concat(v[3]),chapterNumber:r.length+1})}}else{var y=e.normalizeText(c.text());/^(prologue|volume\b|chapters?\b)[^.]{0,30}:$/i.test(y)&&(i=/^volume/i.test(y)?y.slice(0,-1):"")}})),r},s.prototype.novelMeta=function(t,e){var r=this,n="";return this.entryContent(t).find("p").each((function(o,i){var a=r.normalizeText(t(i).text()).match(new RegExp("^".concat(e,"\\s*:\\s*(.+)$"),"i"));if(a)return n=a[1],!1})),n},s.prototype.novelSummary=function(t){var e=this,r=[],n=this.toNovelPage("",t).name.toLowerCase();return this.entryContent(t).find("p").each((function(o,i){var s=t(i);s.find("br").replaceWith("\n");var c=s.text().split("\n").map((function(t){return e.normalizeText(t)})).filter((function(t){return t&&!a.test(t)})).join("\n").replace(/^Description\s*:\s*/i,"").trim();if(/^table of contents$/i.test(c))return!1;c&&c.toLowerCase()!==n&&!/^[-—–_\s]+$/.test(c)&&r.push(c)})),r.join("\n")},s.prototype.entryContent=function(t){var e=t(".entry-content").first();return 0===e.length&&(e=t("article .entry-content").first()),e},s.prototype.toPath=function(t){var e=t.trim(),r=e.match(/^https?:\/\/firsttrytranslations\.wordpress\.com(\/.*)?$/i);if(/^https?:\/\//i.test(e)&&!r)return e;var n=(r?r[1]||"/":e).split(/[?#]/)[0],o="/"===n.charAt(0)?n:"/"+n;return"/"===o.charAt(o.length-1)?o:o+"/"},s.prototype.fetchHtml=function(n){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,r.fetchApi)(n)];case 1:if(!(t=e.sent()).ok)throw this.httpError(t.status,n);return[2,t.text()]}}))}))},s.prototype.httpError=function(t,e){return Object.assign(new Error("HTTP ".concat(t," while fetching ").concat(e)),{status:t})},s.prototype.normalizeText=function(t){return t.replace(/\s+/g," ").trim()},s}();exports.default=new s;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+/** Dated permalink every chapter post uses, e.g. `/2022/02/25/<slug>/`. */
+var CHAPTER_PATH = /^\/(\d{4})\/(\d{2})\/(\d{2})\/[^/]+\/$/;
+/** Previous / TOC / Next navigation words at the top or bottom of a chapter. */
+var NAV_WORDS = /\[?\s*(previous|next|toc)\s*(chapter)?\s*\]?/gi;
+/** Metadata lines in a novel page that are not part of the synopsis. */
+var META_LINE = /^(raw title|author|artist|illustrations|manga)\s*:/i;
+/**
+ * First Try Translations (firsttrytranslations.wordpress.com) is a small
+ * WordPress.com fan translation blog:
+ *
+ * - Each novel is a WordPress *page* ("<novel>: Table of Contents") linked
+ *   from the main menu. Its content holds the synopsis and a hand-written
+ *   list of links to the released chapter posts, grouped under headings such
+ *   as "Prologue:" and "Volume One:".
+ * - Chapters are dated posts (`/2022/02/25/<slug>/`) with the text in
+ *   `.entry-content` followed by a "TOC | Next Chapter" line.
+ * - Posts are not categorised per novel, so the blog's own `?s=` search
+ *   cannot be mapped back to a novel; the three novels are filtered by name.
+ */
+var FirstTryTranslationsPlugin = /** @class */ (function () {
+    function FirstTryTranslationsPlugin() {
+        var _this = this;
+        this.id = 'firsttrytranslations';
+        this.name = 'First Try Translations';
+        this.icon = 'src/en/firsttrytranslations/icon.png';
+        this.site = 'https://firsttrytranslations.wordpress.com';
+        this.version = '1.0.1';
+        this.filters = undefined;
+        this.resolveUrl = function (path) { return _this.site + _this.toPath(path); };
+        this.toNovelItem = function (novel) { return ({
+            name: novel.name,
+            path: novel.path,
+            cover: novel.cover,
+        }); };
+    }
+    FirstTryTranslationsPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var catalogue;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        // Every novel is linked from the main menu; there is no paginated browse.
+                        if (pageNo > 1) {
+                            return [2 /*return*/, []];
+                        }
+                        return [4 /*yield*/, this.fetchCatalogue()];
+                    case 1:
+                        catalogue = _a.sent();
+                        return [2 /*return*/, catalogue.map(this.toNovelItem)];
+                }
+            });
+        });
+    };
+    FirstTryTranslationsPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, $, chapters, page, novel, author, artist, summary;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        path = this.toPath(novelPath);
+                        return [4 /*yield*/, this.loadNovelPage(path)];
+                    case 1:
+                        $ = _a.sent();
+                        chapters = this.novelChapters($);
+                        if (chapters.length === 0) {
+                            throw new Error("First Try Translations: no chapters listed at ".concat(path));
+                        }
+                        page = this.toNovelPage(path, $);
+                        novel = {
+                            path: path,
+                            name: page.name,
+                            cover: page.cover,
+                            chapters: chapters,
+                        };
+                        author = this.novelMeta($, 'author');
+                        if (author) {
+                            novel.author = author;
+                        }
+                        artist = this.novelMeta($, 'artist');
+                        if (artist) {
+                            novel.artist = artist;
+                        }
+                        summary = this.novelSummary($);
+                        if (summary) {
+                            novel.summary = summary;
+                        }
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    FirstTryTranslationsPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, $, _a, content;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        path = this.toPath(chapterPath);
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(this.site + path)];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        content = this.entryContent($);
+                        if (content.length === 0) {
+                            throw new Error("First Try Translations: no chapter text at ".concat(path));
+                        }
+                        content.find('script, style, .sharedaddy, .jp-relatedposts').remove();
+                        // Drop the Previous / TOC / Next navigation paragraphs, which hold nothing
+                        // but those words and their links.
+                        content.find('p').each(function (_, el) {
+                            var text = $(el).text();
+                            if (/\b(previous|next|toc)\b/i.test(text) &&
+                                text.replace(NAV_WORDS, '').replace(/[|\s]/g, '') === '') {
+                                $(el).remove();
+                            }
+                        });
+                        return [2 /*return*/, content.html() || ''];
+                }
+            });
+        });
+    };
+    FirstTryTranslationsPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var term, catalogue;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1) {
+                            return [2 /*return*/, []];
+                        }
+                        term = searchTerm.trim().toLowerCase();
+                        return [4 /*yield*/, this.fetchCatalogue()];
+                    case 1:
+                        catalogue = _a.sent();
+                        return [2 /*return*/, catalogue
+                                .filter(function (novel) { return novel.name.toLowerCase().indexOf(term) !== -1; })
+                                .map(this.toNovelItem)];
+                }
+            });
+        });
+    };
+    /** Novels are the menu pages whose content links to chapter posts. */
+    FirstTryTranslationsPlugin.prototype.fetchCatalogue = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, paths, pages, _i, paths_1, path, $_1;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(this.site + '/')];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        paths = [];
+                        $('li.menu-item > a').each(function (_, el) {
+                            var path = _this.toPath($(el).attr('href') || '');
+                            if (path.charAt(0) === '/' &&
+                                path !== '/' &&
+                                !CHAPTER_PATH.test(path) &&
+                                paths.indexOf(path) === -1) {
+                                paths.push(path);
+                            }
+                        });
+                        pages = [];
+                        _i = 0, paths_1 = paths;
+                        _b.label = 2;
+                    case 2:
+                        if (!(_i < paths_1.length)) return [3 /*break*/, 5];
+                        path = paths_1[_i];
+                        return [4 /*yield*/, this.loadNovelPage(path)];
+                    case 3:
+                        $_1 = _b.sent();
+                        if (this.novelChapters($_1).length > 0) {
+                            pages.push(this.toNovelPage(path, $_1));
+                        }
+                        _b.label = 4;
+                    case 4:
+                        _i++;
+                        return [3 /*break*/, 2];
+                    case 5: return [2 /*return*/, pages];
+                }
+            });
+        });
+    };
+    FirstTryTranslationsPlugin.prototype.loadNovelPage = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(this.site + path)];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        $('.jp-relatedposts, .sharedaddy, script, style').remove();
+                        return [2 /*return*/, $];
+                }
+            });
+        });
+    };
+    FirstTryTranslationsPlugin.prototype.toNovelPage = function (path, $) {
+        var name = this.normalizeText($('h1.entry-title').first().text()).replace(/:\s*Table of Contents$/i, '');
+        // The cover is the artwork inside the page; og:image falls back to the
+        // blog logo for novels without any.
+        var image = this.entryContent($).find('img[src]').first().attr('src');
+        return { path: path, name: name, cover: image };
+    };
+    /** Chapter links in page order, labelled with their "Volume ..." heading. */
+    FirstTryTranslationsPlugin.prototype.novelChapters = function ($) {
+        var _this = this;
+        var chapters = [];
+        var seen = {};
+        var volume = '';
+        this.entryContent($)
+            .find('p')
+            .each(function (_, el) {
+            var element = $(el);
+            var links = element.find('a[href]').toArray();
+            var chapterLinks = links.filter(function (link) {
+                return CHAPTER_PATH.test(_this.toPath($(link).attr('href') || ''));
+            });
+            if (chapterLinks.length === 0) {
+                var heading = _this.normalizeText(element.text());
+                if (/^(prologue|volume\b|chapters?\b)[^.]{0,30}:$/i.test(heading)) {
+                    volume = /^volume/i.test(heading) ? heading.slice(0, -1) : '';
+                }
+                return;
+            }
+            for (var _i = 0, chapterLinks_1 = chapterLinks; _i < chapterLinks_1.length; _i++) {
+                var link = chapterLinks_1[_i];
+                var path = _this.toPath($(link).attr('href') || '');
+                var match = CHAPTER_PATH.exec(path);
+                if (!match || seen[path]) {
+                    continue;
+                }
+                seen[path] = true;
+                var label = _this.normalizeText($(link).text());
+                chapters.push({
+                    name: volume && label ? "".concat(volume, " - ").concat(label) : label || path,
+                    path: path,
+                    releaseTime: "".concat(match[1], "-").concat(match[2], "-").concat(match[3]),
+                    chapterNumber: chapters.length + 1,
+                });
+            }
+        });
+        return chapters;
+    };
+    /** Value of an "Author:" / "Artist:" line on the novel page. */
+    FirstTryTranslationsPlugin.prototype.novelMeta = function ($, key) {
+        var _this = this;
+        var value = '';
+        this.entryContent($)
+            .find('p')
+            .each(function (_, el) {
+            var match = _this.normalizeText($(el).text()).match(new RegExp("^".concat(key, "\\s*:\\s*(.+)$"), 'i'));
+            if (match) {
+                value = match[1];
+                return false;
+            }
+        });
+        return value;
+    };
+    /** Synopsis paragraphs: the text between the metadata and the chapter list. */
+    FirstTryTranslationsPlugin.prototype.novelSummary = function ($) {
+        var _this = this;
+        var lines = [];
+        var title = this.toNovelPage('', $).name.toLowerCase();
+        this.entryContent($)
+            .find('p')
+            .each(function (_, el) {
+            var element = $(el);
+            element.find('br').replaceWith('\n');
+            var text = element
+                .text()
+                .split('\n')
+                .map(function (line) { return _this.normalizeText(line); })
+                .filter(function (line) { return line && !META_LINE.test(line); })
+                .join('\n')
+                .replace(/^Description\s*:\s*/i, '')
+                .trim();
+            if (/^table of contents$/i.test(text)) {
+                return false;
+            }
+            if (text && text.toLowerCase() !== title && !/^[-—–_\s]+$/.test(text)) {
+                lines.push(text);
+            }
+        });
+        return lines.join('\n');
+    };
+    FirstTryTranslationsPlugin.prototype.entryContent = function ($) {
+        var content = $('.entry-content').first();
+        if (content.length === 0) {
+            content = $('article .entry-content').first();
+        }
+        return content;
+    };
+    /** Normalize a URL or href to a site-relative path with a trailing slash. */
+    FirstTryTranslationsPlugin.prototype.toPath = function (href) {
+        var raw = href.trim();
+        var sameSite = raw.match(/^https?:\/\/firsttrytranslations\.wordpress\.com(\/.*)?$/i);
+        if (/^https?:\/\//i.test(raw) && !sameSite) {
+            return raw;
+        }
+        var clean = (sameSite ? sameSite[1] || '/' : raw).split(/[?#]/)[0];
+        var path = clean.charAt(0) === '/' ? clean : '/' + clean;
+        return path.charAt(path.length - 1) === '/' ? path : path + '/';
+    };
+    FirstTryTranslationsPlugin.prototype.fetchHtml = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        res = _a.sent();
+                        if (!res.ok) {
+                            throw this.httpError(res.status, url);
+                        }
+                        return [2 /*return*/, res.text()];
+                }
+            });
+        });
+    };
+    FirstTryTranslationsPlugin.prototype.httpError = function (status, url) {
+        // Carry the status so tooling can tell a refused/blocked request
+        // (403/503) apart from a genuine parsing failure.
+        return Object.assign(new Error("HTTP ".concat(status, " while fetching ").concat(url)), {
+            status: status,
+        });
+    };
+    FirstTryTranslationsPlugin.prototype.normalizeText = function (text) {
+        return text.replace(/\s+/g, ' ').trim();
+    };
+    return FirstTryTranslationsPlugin;
+}());
+exports.default = new FirstTryTranslationsPlugin();

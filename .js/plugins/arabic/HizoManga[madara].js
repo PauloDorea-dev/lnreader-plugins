@@ -1,1 +1,818 @@
-var e=this&&this.__assign||function(){return e=Object.assign||function(e){for(var t,a=1,r=arguments.length;a<r;a++)for(var n in t=arguments[a])Object.prototype.hasOwnProperty.call(t,n)&&(e[n]=t[n]);return e},e.apply(this,arguments)},t=this&&this.__awaiter||function(e,t,a,r){return new(a||(a=Promise))((function(n,i){function o(e){try{l(r.next(e))}catch(e){i(e)}}function s(e){try{l(r.throw(e))}catch(e){i(e)}}function l(e){var t;e.done?n(e.value):(t=e.value,t instanceof a?t:new a((function(e){e(t)}))).then(o,s)}l((r=r.apply(e,t||[])).next())}))},a=this&&this.__generator||function(e,t){var a,r,n,i={label:0,sent:function(){if(1&n[0])throw n[1];return n[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=s(0),o.throw=s(1),o.return=s(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function s(s){return function(l){return function(s){if(a)throw new TypeError("Generator is already executing.");for(;o&&(o=0,s[0]&&(i=0)),i;)try{if(a=1,r&&(n=2&s[0]?r.return:s[0]?r.throw||((n=r.return)&&n.call(r),0):r.next)&&!(n=n.call(r,s[1])).done)return n;switch(r=0,n&&(s=[2&s[0],n.value]),s[0]){case 0:case 1:n=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,r=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(n=i.trys,(n=n.length>0&&n[n.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!n||s[1]>n[0]&&s[1]<n[3])){i.label=s[1];break}if(6===s[0]&&i.label<n[1]){i.label=n[1],n=s;break}if(n&&i.label<n[2]){i.label=n[2],i.ops.push(s);break}n[2]&&i.ops.pop(),i.trys.pop();continue}s=t.call(e,i)}catch(e){s=[6,e],r=0}finally{a=n=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,l])}}},r=this&&this.__importDefault||function(e){return e&&e.__esModule?e:{default:e}};Object.defineProperty(exports,"__esModule",{value:!0}),exports.MadaraPlugin=void 0;var n=require("@libs/fetch"),i=require("cheerio"),o=require("@libs/novelStatus"),s=r(require("dayjs")),l=require("@libs/storage"),u=/detik|segundo|second|วินาที/i,c=/menit|dakika|min|minute|minuto|นาที|دقائق/i,h=/jam|saat|heure|hora|hour|ชั่วโมง|giờ|ore|ساعة|小时/i,p=/hari|gün|jour|día|dia|day|วัน|ngày|giorni|أيام|天/i,v=/week|semana/i,d=/month|mes/i,f=/year|año/i,m=function(){function r(e){var t,a,r=this;this.hideLocked=l.storage.get("hideLocked"),this.dateCache=new Map,this.parseData=function(e){var t,a=r.dateCache.get(e);if(void 0!==a)return a;r.dateCache.size>2e3&&r.dateCache.clear();var n,i=(0,s.default)(),o=(null===(t=e.match(/\d+/))||void 0===t?void 0:t[0])||"",l=parseInt(o,10);if(!o)return r.dateCache.set(e,e),e;if(u.test(e))n=i.subtract(l,"second").format("LL");else if(c.test(e))n=i.subtract(l,"minute").format("LL");else if(h.test(e))n=i.subtract(l,"hours").format("LL");else if(p.test(e))n=i.subtract(l,"days").format("LL");else if(v.test(e))n=i.subtract(l,"week").format("LL");else if(d.test(e))n=i.subtract(l,"month").format("LL");else if(f.test(e))n=i.subtract(l,"year").format("LL");else{var m=(0,s.default)(e).format("LL");n="Invalid Date"!==m?m:e}return r.dateCache.set(e,n),n},this.id=e.id,this.name=e.sourceName,this.icon="multisrc/madara/".concat(e.id.toLowerCase(),"/icon.png"),this.site=e.sourceSite;var n=(null===(t=e.options)||void 0===t?void 0:t.versionIncrements)||0;this.version="2.5.".concat(n),this.options=e.options,this.filters=e.filters,(null===(a=this.options)||void 0===a?void 0:a.hasLocked)&&(this.pluginSettings={hideLocked:{value:"",label:"Hide locked chapters",type:"Switch"}})}return Object.defineProperty(r.prototype,"requestHeaders",{get:function(){var e;if(null===(e=this.options)||void 0===e?void 0:e.browserHeaders)return{Accept:"text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8","Accept-Language":"en-US,en;q=0.9"}},enumerable:!1,configurable:!0}),r.prototype.translateDragontea=function(e){var t;if("dragontea"!==this.id)return e;var a=(0,i.load)((null===(t=e.html())||void 0===t?void 0:t.replace("\n","").replace(/<br\s*\/?>/g,"\n"))||"");return e.html(a.html()),e.find("*").addBack().contents().filter((function(e,t){return 3===t.nodeType})).each((function(e,t){var r=a(t),n=r.text().normalize("NFD").split("").map((function(e){var t=e.normalize("NFC"),a="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(t);return a>=0?"zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA"[a]+e.slice(t.length):e})).join("");r.replaceWith(n.replace("\n","<br>"))})),e},r.prototype.getHostname=function(e){var t=(e=e.split("/")[2]).split(".");return t.pop(),t.join(".")},r.prototype.getCheerio=function(e,r){return t(this,void 0,void 0,(function(){var t,o,s,l;return a(this,(function(a){switch(a.label){case 0:return[4,(0,n.fetchApi)(e,{headers:this.requestHeaders})];case 1:if(!(t=a.sent()).ok&&1!=r)throw new Error("Could not reach site ("+t.status+") try to open in webview.");return[4,t.text()];case 2:if(o=a.sent(),s=o.match(/<title[^>]*>([^<]+)<\/title>/i),l=s?s[1].trim():"",this.getHostname(e)!=this.getHostname(t.url)||"Bot Verification"==l||"You are being redirected..."==l||"Un instant..."==l||"Just a moment..."==l||"Redirecting..."==l)throw new Error("Captcha error, please open in webview");return[2,(0,i.load)(o)]}}))}))},r.prototype.extractCover=function(e){for(var t,a,r,n=0,i=[e.attr("data-lazy-src"),e.attr("data-src"),e.attr("data-cfsrc"),null===(t=e.attr("data-srcset"))||void 0===t?void 0:t.split(" ")[0],null===(a=e.attr("data-lazy-srcset"))||void 0===a?void 0:a.split(" ")[0],null===(r=e.attr("srcset"))||void 0===r?void 0:r.split(" ")[0],e.attr("src")];n<i.length;n++){var o=i[n];if(o&&!o.includes("dflazy"))return o}},r.prototype.parseNovels=function(e){var t=this,a=[];return e(".manga-title-badges").remove(),e(".page-item-detail, .c-tabs-item__content").each((function(r,n){var i=e(n),o=i.find(".post-title"),s=o.text().trim(),l=o.find("a").attr("href")||"";if(s&&l){var u={name:s,cover:t.extractCover(i.find("img")),path:l.replace(/https?:\/\/.*?\//,"")};a.push(u)}})),a},r.prototype.resolveCoverAsDataUri=function(r){return t(this,void 0,void 0,(function(){var t,i,o,s;return a(this,(function(a){switch(a.label){case 0:if(!r||!r.startsWith("http")||r.startsWith("data:"))return[2,r];t=null,a.label=1;case 1:return a.trys.push([1,5,6,7]),i="undefined"!=typeof AbortController?new AbortController:null,t=i?setTimeout((function(){return i.abort()}),4e3):null,[4,(0,n.fetchApi)(r,e({headers:this.requestHeaders},i?{signal:i.signal}:{}))];case 2:return(o=a.sent()).ok?[4,o.blob()]:[2,r];case 3:return s=a.sent(),[4,new Promise((function(e){var t="undefined"!=typeof FileReader?FileReader:globalThis.FileReader;if(!t)return e(r);var a=new t;a.onloadend=function(){"string"==typeof a.result?e(a.result):e(r)},a.onerror=function(){return e(r)},a.readAsDataURL(s)}))];case 4:return[2,a.sent()];case 5:return a.sent(),[2,r];case 6:return t&&clearTimeout(t),[7];case 7:return[2]}}))}))},r.prototype.resolveNovelsCovers=function(e){return t(this,void 0,void 0,(function(){var r,n=this;return a(this,(function(i){switch(i.label){case 0:return(null===(r=this.options)||void 0===r?void 0:r.resolveCoverDataUri)?[4,Promise.all(e.map((function(e){return t(n,void 0,void 0,(function(){var t;return a(this,(function(a){switch(a.label){case 0:return e.cover&&e.cover.startsWith("http")?(t=e,[4,this.resolveCoverAsDataUri(e.cover)]):[3,2];case 1:t.cover=a.sent(),a.label=2;case 2:return[2]}}))}))})))]:[2,e];case 1:return i.sent(),[2,e]}}))}))},r.prototype.popularNovels=function(e,r){return t(this,arguments,void 0,(function(e,t){var r,n,i,o,s,l,u,c,h=t.filters,p=t.showLatestNovels;return a(this,(function(t){switch(t.label){case 0:for(i in r=this.site.replace(/\/+$/,""),n="".concat(r,"/page/").concat(e,"/?s=&post_type=wp-manga"),h||(h=this.filters||{}),p&&(n+="&m_orderby=latest"),h)if("object"==typeof h[i].value)for(o=0,s=h[i].value;o<s.length;o++)l=s[o],n+="&".concat(i,"=").concat(l);else h[i].value&&(n+="&".concat(i,"=").concat(h[i].value));return[4,this.getCheerio(n,1!=e)];case 1:return u=t.sent(),c=this.parseNovels(u),[4,this.resolveNovelsCovers(c)];case 2:return[2,t.sent()]}}))}))},r.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,r,l,u,c,h,p,v,d,f,m,g,b,y,x,w,C,_,N,k,L,j,S,A,O,T,P,q,D,H,z,E,F,M,G,I,U,R,W=this;return a(this,(function(a){switch(a.label){case 0:return t=this.site.replace(/\/+$/,""),r=e.replace(/^\/+/,""),l=e.startsWith("http")?e:"".concat(t,"/").concat(r),c=null,h="".concat(l.replace(/\/+$/,""),"/ajax/chapters/"),(null===(I=this.options)||void 0===I?void 0:I.useNewChapterEndpoint)?(c=(0,n.fetchApi)(h,{method:"POST",headers:this.requestHeaders,referrer:l}).then((function(e){return e.text()})).catch((function(){return""})),[4,Promise.all([this.getCheerio(l,!1),c])]):[3,2];case 1:return u=a.sent()[0],[3,4];case 2:return[4,this.getCheerio(l,!1)];case 3:u=a.sent(),a.label=4;case 4:return u(".manga-title-badges, #manga-title span").remove(),(p={path:e,name:u(".post-title h1").text().trim()||u("#manga-title h1").text().trim()||u(".manga-title").text().trim()||u("h1.nhv-novel-title").text().trim()||""}).cover=this.extractCover(u(".summary_image > a > img")),p.cover||(p.cover=this.extractCover(u(".nhv-novel-cover img"))),u(".post-content_item, .post-content").each((function(){var e=u(this).find("h5").text().trim(),t=u(this).find(".summary-content")||u(this).find(".summary_content");switch(e){case"Genre(s)":case"Genre":case"Tags(s)":case"Tag(s)":case"Tags":case"Género(s)":case"Kategori":case"التصنيفات":p.genres?p.genres+=", "+t.find("a").map((function(e,t){return u(t).text()})).get().join(", "):p.genres=t.find("a").map((function(e,t){return u(t).text()})).get().join(", ");break;case"Author(s)":case"Author":case"Autor(es)":case"المؤلف":case"المؤلف (ين)":p.author=t.text().trim();break;case"Translator(s)":case"Translator":case"Translators":p.author||(p.author=t.text().trim());break;case"Status":case"Novel":case"Estado":case"Durum":p.status=t.text().trim().includes("OnGoing")||t.text().trim().includes("مستمرة")?o.NovelStatus.Ongoing:o.NovelStatus.Completed;break;case"Artist(s)":p.artist=t.text().trim()}})),p.author||(p.author=u('.nhv-novel-meta a[href*="cont-author"]').first().text().trim()||u('a[href*="cont-author"]').first().text().trim()),p.genres||(p.genres=u(".nhv-novel-genres a").map((function(e,t){return u(t).text()})).get().join(", ")),v=u(".nhv-novel-status").clone().children("span").remove().end().text().normalize("NFKC").split("").filter((function(e){var t=e.charCodeAt(0);return 1600!==t&&1648!==t&&!(t>=1611&&t<=1631)})).join("").replace(/\s+/g," ").trim(),!p.status&&v&&(d={"مستمرة":o.NovelStatus.Ongoing,"متوقفة":o.NovelStatus.OnHiatus,"مكتملة":o.NovelStatus.Completed},p.status=null!==(U=d[v])&&void 0!==U?U:p.status),p.rating||(f=parseFloat(u(".nhv-simple-rating__avg").text().trim()),isNaN(f)||(p.rating=f)),p.genres||(p.genres=u(".genres-content").text().trim()),p.status||u(".nhv-novel-status").text().trim()||(p.status=u(".manga-status").text().trim().includes("OnGoing")?o.NovelStatus.Ongoing:o.NovelStatus.Completed),p.author||(p.author=u(".manga-author a").text().trim()),p.rating||(p.rating=parseFloat(u(".post-rating span").text().trim())),p.author||(p.author=u(".manga-authors").text().trim()),u("div.summary__content .code-block,script,noscript").remove(),p.summary=this.translateDragontea(u("div.summary__content")).text().trim()||u("#tab-manga-about").text().trim()||u('.post-content_item h5:contains("Summary")').next().find("span").map((function(e,t){return u(t).text()})).get().join("\n\n").trim()||u('.post-content_item h5:contains("Summary")').next().find("p").map((function(e,t){return u(t).text()})).get().join("\n\n").trim()||u(".manga-summary p").map((function(e,t){return u(t).text()})).get().join("\n\n").trim()||u(".manga-excerpt p").map((function(e,t){return u(t).text()})).get().join("\n\n").trim()||u(".nhv-novel-synopsis p").map((function(e,t){return u(t).text()})).get().join("\n\n").trim(),m=[],g="",(null===(R=this.options)||void 0===R?void 0:R.useNewChapterEndpoint)?c?[4,c]:[3,6]:[3,14];case 5:return b=a.sent(),[3,7];case 6:b="",a.label=7;case 7:return(g=b||"")?[3,9]:[4,(0,n.fetchApi)(h,{method:"POST",headers:this.requestHeaders,referrer:l}).then((function(e){return e.text()})).catch((function(){return""}))];case 8:g=a.sent(),a.label=9;case 9:if(y=(0,i.load)(g),!((x=y(".pagination a[data-page]")).length>0))return[3,13];if(w=Math.max.apply(Math,x.map((function(e,t){return parseInt(y(t).attr("data-page")||"1",10)})).get()),C=x.last().attr("href")||"",-1===(_=C.indexOf("?")))return[3,13];for(N=C.slice(_).replace(/\d+$/,""),k=[],L=2;L<=w;L++)k.push("".concat(h).concat(N).concat(L));j=6,S=0,a.label=10;case 10:return S<k.length?(A=k.slice(S,S+j),[4,Promise.all(A.map((function(e){return(0,n.fetchApi)(e,{method:"POST",headers:W.requestHeaders,referrer:l}).then((function(e){return e.text()})).catch((function(){return""}))})))]):[3,13];case 11:for(O=a.sent(),T=0,P=O;T<P.length;T++)(q=P[T])&&"0"!==q&&(g+=q);a.label=12;case 12:return S+=j,[3,10];case 13:return[3,16];case 14:return D=u(".rating-post-id").attr("value")||u("#manga-chapters-holder").attr("data-id")||"",(H=new FormData).append("action","manga_get_chapters"),H.append("manga",D),[4,(0,n.fetchApi)("".concat(t,"/wp-admin/admin-ajax.php"),{method:"POST",headers:this.requestHeaders,body:H}).then((function(e){return e.text()}))];case 15:g=a.sent(),a.label=16;case 16:return"0"!==g&&g&&(u=(0,i.load)(g)),z=(0,s.default)().format("LL"),E=function(e){var t,a=u(e),r=a.find("a"),n=r.attr("href")||"";if(!n||"#"===n)return null;var i=((null===(t=e.attribs)||void 0===t?void 0:t.class)||"").includes("premium-block");if(i&&W.hideLocked)return null;var o=r.text().trim();i&&(o="🔒 "+o);var s=a.find("span.chapter-release-date").text().trim(),l=s?W.parseData(s):z;return{name:o,path:n.replace(/https?:\/\/.*?\//,""),releaseTime:l||null}},(F=u("li.parent.has-child")).length>0?(F.each((function(e,t){var a=[];u(t).find(".wp-manga-chapter").each((function(e,t){var r=E(t);r&&a.push(r)})),m.push.apply(m,a.reverse())})),M=[],u(".wp-manga-chapter").each((function(e,t){if(!u(t).parents("li.parent.has-child").length){var a=E(t);a&&M.push(a)}})),M.length>0&&m.push.apply(m,M.reverse())):(G=[],u(".wp-manga-chapter").each((function(e,t){var a=E(t);a&&G.push(a)})),m.push.apply(m,G.reverse())),m.forEach((function(e,t){e.chapterNumber=t+1})),p.chapters=m,[2,p]}}))}))},r.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,r,n,o,s,l,u,c,h,p,v,d,f,m=this;return a(this,(function(a){switch(a.label){case 0:return t=this.site.replace(/\/+$/,""),r=e.replace(/^\/+/,""),[4,this.getCheerio("".concat(t,"/").concat(r),!1)];case 1:for(n=a.sent(),o=function(e,t){var a;null===(a=m.options)||void 0===a||a.customJs},s=function(e){return!!e.text().trim()||e.find("img").length>0},l=(null===(d=this.options)||void 0===d?void 0:d.customJs)?n.html():"",c=(u=n)(".__no-chapter-content__"),h=0,p=[".text-left",".text-right",".text-content",".text-chapter-content","novel-chapter",".reading-content",".entry-content",".c-blog-post > div > div:nth-child(2)"];h<p.length;h++)if(v=u(p[h]),s(v)){if(!(null===(f=this.options)||void 0===f?void 0:f.customJs)||(o(),s(v))){c=v;break}u=(0,i.load)(l)}if(!c.length)throw new Error("Chapter text not found on the page, try to open in webview.");return[2,this.translateDragontea(c).html()||""]}}))}))},r.prototype.searchNovels=function(e,r){return t(this,void 0,void 0,(function(){var t,n,i,o;return a(this,(function(a){switch(a.label){case 0:return t=this.site.replace(/\/+$/,""),n="".concat(t,"/page/").concat(null!=r?r:1,"/?s=").concat(encodeURIComponent(e),"&post_type=wp-manga"),[4,this.getCheerio(n,!0)];case 1:return i=a.sent(),o=this.parseNovels(i),[4,this.resolveNovelsCovers(o)];case 2:return[2,a.sent()]}}))}))},r}();exports.MadaraPlugin=m;var g=new m({id:"hizomanga",sourceSite:"https://hizomanga.net/",sourceName:"HizoManga",options:{useNewChapterEndpoint:!0,lang:"Arabic"},filters:{"genre[]":{type:"Checkbox",label:"Genre",value:[],options:[{label:"آلات",value:"mechanisms"},{label:"أكشن",value:"action"},{label:"إثارة",value:"excitement"},{label:"إيسكاي",value:"إيسكاي"},{label:"الحياة اليومية",value:"slice-of-life"},{label:"الحياة مدرسية",value:"school-life"},{label:"تاريخي",value:"historical"},{label:"تراجيدي",value:"tragic"},{label:"جريمة",value:"جريمة"},{label:"جندر بندر",value:"جندر-بندر"},{label:"جوسي",value:"josei"},{label:"حريم",value:"harem"},{label:"خارق للطبيعة",value:"supernatural"},{label:"خيال",value:"fantasy"},{label:"خيال علمي",value:"sci-fi"},{label:"دراما",value:"drama"},{label:"دموي",value:"دموي"},{label:"راشد",value:"mature"},{label:"رعب",value:"horror"},{label:"رومانسي",value:"romance"},{label:"رياضة",value:"sports"},{label:"زمنكاني",value:"my-time"},{label:"زومبي",value:"زومبي"},{label:"سينين",value:"seinen"},{label:"شريحة من الحياة",value:"شريحة-من-الحياة"},{label:"شوجو",value:"shoujo"},{label:"شونين",value:"shounen"},{label:"طبي",value:"طبي"},{label:"غموض",value:"ambiguity"},{label:"فنون قتالية",value:"martial-arts"},{label:"قوة خارقة",value:"superpower"},{label:"كوميدي",value:"comedy"},{label:"مغامرات",value:"adventure"},{label:"نفسي",value:"psychological"}]},op:{type:"Switch",label:"مع كل التصنيفات المحددة",value:!1},author:{type:"Text",label:"المؤلف",value:""},artist:{type:"Text",label:"المترجم",value:""},release:{type:"Text",label:"سنة الإصدار",value:""},adult:{type:"Picker",label:"محتوى للبالغين",value:"",options:[{label:"الكل",value:""},{label:"لا يوجد محتوى للبالغين",value:"0"},{label:"محتوى للبالغين فقط",value:"1"}]},"status[]":{type:"Checkbox",label:"الحالة",value:[],options:[{label:"مكتملة",value:"complete"},{label:"مستمرة",value:"on-going"},{label:"ألغيت",value:"canceled"},{label:"قيد الانتظار",value:"on-hold"}]},m_orderby:{type:"Picker",label:"ترتيب حسب",value:"",options:[{label:"ملاءمة",value:""},{label:"الأحدث",value:"latest"},{label:"A-Z",value:"alphabet"},{label:"التقييم",value:"rating"},{label:"الرائج",value:"trending"},{label:"الأكثر مشاهدة",value:"views"},{label:"New",value:"new-manga"}]}}});exports.default=g;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.MadaraPlugin = void 0;
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+var novelStatus_1 = require("@libs/novelStatus");
+var dayjs_1 = __importDefault(require("dayjs"));
+var storage_1 = require("@libs/storage");
+var SECOND_REGEX = /detik|segundo|second|วินาที/i;
+var MINUTE_REGEX = /menit|dakika|min|minute|minuto|นาที|دقائق/i;
+var HOUR_REGEX = /jam|saat|heure|hora|hour|ชั่วโมง|giờ|ore|ساعة|小时/i;
+var DAY_REGEX = /hari|gün|jour|día|dia|day|วัน|ngày|giorni|أيام|天/i;
+var WEEK_REGEX = /week|semana/i;
+var MONTH_REGEX = /month|mes/i;
+var YEAR_REGEX = /year|año/i;
+var REVERSE_ALPHA = 'zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA';
+var FORWARD_ALPHA = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+var MadaraPlugin = /** @class */ (function () {
+    function MadaraPlugin(metadata) {
+        var _this = this;
+        var _a, _b;
+        this.hideLocked = storage_1.storage.get('hideLocked');
+        this.dateCache = new Map();
+        this.parseData = function (date) {
+            var _a;
+            var cached = _this.dateCache.get(date);
+            if (cached !== undefined)
+                return cached;
+            if (_this.dateCache.size > 2000)
+                _this.dateCache.clear();
+            var dayJSDate = (0, dayjs_1.default)(); // today
+            var timeAgo = ((_a = date.match(/\d+/)) === null || _a === void 0 ? void 0 : _a[0]) || '';
+            var timeAgoInt = parseInt(timeAgo, 10);
+            if (!timeAgo) {
+                _this.dateCache.set(date, date);
+                return date; // there is no number!
+            }
+            var result;
+            if (SECOND_REGEX.test(date)) {
+                result = dayJSDate.subtract(timeAgoInt, 'second').format('LL');
+            }
+            else if (MINUTE_REGEX.test(date)) {
+                result = dayJSDate.subtract(timeAgoInt, 'minute').format('LL');
+            }
+            else if (HOUR_REGEX.test(date)) {
+                result = dayJSDate.subtract(timeAgoInt, 'hours').format('LL');
+            }
+            else if (DAY_REGEX.test(date)) {
+                result = dayJSDate.subtract(timeAgoInt, 'days').format('LL');
+            }
+            else if (WEEK_REGEX.test(date)) {
+                result = dayJSDate.subtract(timeAgoInt, 'week').format('LL');
+            }
+            else if (MONTH_REGEX.test(date)) {
+                result = dayJSDate.subtract(timeAgoInt, 'month').format('LL');
+            }
+            else if (YEAR_REGEX.test(date)) {
+                result = dayJSDate.subtract(timeAgoInt, 'year').format('LL');
+            }
+            else {
+                var parsed = (0, dayjs_1.default)(date);
+                var formatted = parsed.format('LL');
+                result = formatted !== 'Invalid Date' ? formatted : date;
+            }
+            _this.dateCache.set(date, result);
+            return result;
+        };
+        this.id = metadata.id;
+        this.name = metadata.sourceName;
+        this.icon = "multisrc/madara/".concat(metadata.id.toLowerCase(), "/icon.png");
+        this.site = metadata.sourceSite;
+        var versionIncrements = ((_a = metadata.options) === null || _a === void 0 ? void 0 : _a.versionIncrements) || 0;
+        this.version = "2.5.".concat(versionIncrements);
+        this.options = metadata.options;
+        this.filters = metadata.filters;
+        if ((_b = this.options) === null || _b === void 0 ? void 0 : _b.hasLocked) {
+            this.pluginSettings = {
+                hideLocked: {
+                    value: '',
+                    label: 'Hide locked chapters',
+                    type: 'Switch',
+                },
+            };
+        }
+    }
+    Object.defineProperty(MadaraPlugin.prototype, "requestHeaders", {
+        // Opt-in for sites whose bot check rejects fetchApi's wildcard Accept
+        // headers (e.g. lovelyblossoms.com, see #2599). The app's User-Agent is
+        // left untouched so WebView clearance cookies still match.
+        get: function () {
+            var _a;
+            if (!((_a = this.options) === null || _a === void 0 ? void 0 : _a.browserHeaders))
+                return undefined;
+            return {
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+                'Accept-Language': 'en-US,en;q=0.9',
+            };
+        },
+        enumerable: false,
+        configurable: true
+    });
+    MadaraPlugin.prototype.translateDragontea = function (text) {
+        var _a;
+        if (this.id !== 'dragontea')
+            return text;
+        var $ = (0, cheerio_1.load)(((_a = text
+            .html()) === null || _a === void 0 ? void 0 : _a.replace('\n', '').replace(/<br\s*\/?>/g, '\n')) || '');
+        text.html($.html());
+        text
+            .find('*')
+            .addBack()
+            .contents()
+            .filter(function (_, el) { return el.nodeType === 3; })
+            .each(function (_, el) {
+            var $el = $(el);
+            var translated = $el
+                .text()
+                .normalize('NFD')
+                .split('')
+                .map(function (char) {
+                var base = char.normalize('NFC');
+                var idx = FORWARD_ALPHA.indexOf(base);
+                return idx >= 0
+                    ? REVERSE_ALPHA[idx] + char.slice(base.length)
+                    : char;
+            })
+                .join('');
+            $el.replaceWith(translated.replace('\n', '<br>'));
+        });
+        return text;
+    };
+    MadaraPlugin.prototype.getHostname = function (url) {
+        url = url.split('/')[2];
+        var url_parts = url.split('.');
+        url_parts.pop(); // remove TLD
+        return url_parts.join('.');
+    };
+    MadaraPlugin.prototype.getCheerio = function (url, search) {
+        return __awaiter(this, void 0, void 0, function () {
+            var r, text, titleMatch, title;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url, { headers: this.requestHeaders })];
+                    case 1:
+                        r = _a.sent();
+                        if (!r.ok && search != true)
+                            throw new Error('Could not reach site (' + r.status + ') try to open in webview.');
+                        return [4 /*yield*/, r.text()];
+                    case 2:
+                        text = _a.sent();
+                        titleMatch = text.match(/<title[^>]*>([^<]+)<\/title>/i);
+                        title = titleMatch ? titleMatch[1].trim() : '';
+                        if (this.getHostname(url) != this.getHostname(r.url) ||
+                            title == 'Bot Verification' ||
+                            title == 'You are being redirected...' ||
+                            title == 'Un instant...' ||
+                            title == 'Just a moment...' ||
+                            title == 'Redirecting...')
+                            throw new Error('Captcha error, please open in webview');
+                        return [2 /*return*/, (0, cheerio_1.load)(text)];
+                }
+            });
+        });
+    };
+    MadaraPlugin.prototype.extractCover = function (image) {
+        var _a, _b, _c;
+        var candidates = [
+            image.attr('data-lazy-src'),
+            image.attr('data-src'),
+            image.attr('data-cfsrc'),
+            (_a = image.attr('data-srcset')) === null || _a === void 0 ? void 0 : _a.split(' ')[0],
+            (_b = image.attr('data-lazy-srcset')) === null || _b === void 0 ? void 0 : _b.split(' ')[0],
+            (_c = image.attr('srcset')) === null || _c === void 0 ? void 0 : _c.split(' ')[0],
+            image.attr('src'),
+        ];
+        for (var _i = 0, candidates_1 = candidates; _i < candidates_1.length; _i++) {
+            var candidate = candidates_1[_i];
+            if (candidate && !candidate.includes('dflazy')) {
+                return candidate;
+            }
+        }
+        return undefined;
+    };
+    MadaraPlugin.prototype.parseNovels = function (loadedCheerio) {
+        var _this = this;
+        var novels = [];
+        loadedCheerio('.manga-title-badges').remove();
+        loadedCheerio('.page-item-detail, .c-tabs-item__content').each(function (index, element) {
+            var $el = loadedCheerio(element);
+            var $title = $el.find('.post-title');
+            var novelName = $title.text().trim();
+            var novelUrl = $title.find('a').attr('href') || '';
+            if (!novelName || !novelUrl)
+                return;
+            var novelCover = _this.extractCover($el.find('img'));
+            var novel = {
+                name: novelName,
+                cover: novelCover,
+                path: novelUrl.replace(/https?:\/\/.*?\//, ''),
+            };
+            novels.push(novel);
+        });
+        return novels;
+    };
+    MadaraPlugin.prototype.resolveCoverAsDataUri = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var timeout, controller_1, res, blob_1, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        if (!url || !url.startsWith('http') || url.startsWith('data:'))
+                            return [2 /*return*/, url];
+                        timeout = null;
+                        _b.label = 1;
+                    case 1:
+                        _b.trys.push([1, 5, 6, 7]);
+                        controller_1 = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                        timeout = controller_1 ? setTimeout(function () { return controller_1.abort(); }, 4000) : null;
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url, __assign({ headers: this.requestHeaders }, (controller_1 ? { signal: controller_1.signal } : {})))];
+                    case 2:
+                        res = _b.sent();
+                        if (!res.ok)
+                            return [2 /*return*/, url];
+                        return [4 /*yield*/, res.blob()];
+                    case 3:
+                        blob_1 = _b.sent();
+                        return [4 /*yield*/, new Promise(function (resolve) {
+                                var FileReaderClass = typeof FileReader !== 'undefined'
+                                    ? FileReader
+                                    : globalThis
+                                        .FileReader;
+                                if (!FileReaderClass)
+                                    return resolve(url);
+                                var fr = new FileReaderClass();
+                                fr.onloadend = function () {
+                                    if (typeof fr.result === 'string') {
+                                        resolve(fr.result);
+                                    }
+                                    else {
+                                        resolve(url);
+                                    }
+                                };
+                                fr.onerror = function () { return resolve(url); };
+                                fr.readAsDataURL(blob_1);
+                            })];
+                    case 4: return [2 /*return*/, _b.sent()];
+                    case 5:
+                        _a = _b.sent();
+                        return [2 /*return*/, url];
+                    case 6:
+                        if (timeout)
+                            clearTimeout(timeout);
+                        return [7 /*endfinally*/];
+                    case 7: return [2 /*return*/];
+                }
+            });
+        });
+    };
+    MadaraPlugin.prototype.resolveNovelsCovers = function (novels) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _this = this;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        if (!((_a = this.options) === null || _a === void 0 ? void 0 : _a.resolveCoverDataUri))
+                            return [2 /*return*/, novels];
+                        return [4 /*yield*/, Promise.all(novels.map(function (novel) { return __awaiter(_this, void 0, void 0, function () {
+                                var _a;
+                                return __generator(this, function (_b) {
+                                    switch (_b.label) {
+                                        case 0:
+                                            if (!(novel.cover && novel.cover.startsWith('http'))) return [3 /*break*/, 2];
+                                            _a = novel;
+                                            return [4 /*yield*/, this.resolveCoverAsDataUri(novel.cover)];
+                                        case 1:
+                                            _a.cover = _b.sent();
+                                            _b.label = 2;
+                                        case 2: return [2 /*return*/];
+                                    }
+                                });
+                            }); }))];
+                    case 1:
+                        _b.sent();
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    MadaraPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var baseUrl, url, key, _i, _c, value, loadedCheerio, novels;
+            var filters = _b.filters, showLatestNovels = _b.showLatestNovels;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        baseUrl = this.site.replace(/\/+$/, '');
+                        url = "".concat(baseUrl, "/page/").concat(pageNo, "/?s=&post_type=wp-manga");
+                        if (!filters)
+                            filters = this.filters || {};
+                        if (showLatestNovels)
+                            url += '&m_orderby=latest';
+                        for (key in filters) {
+                            if (typeof filters[key].value === 'object')
+                                for (_i = 0, _c = filters[key].value; _i < _c.length; _i++) {
+                                    value = _c[_i];
+                                    url += "&".concat(key, "=").concat(value);
+                                }
+                            else if (filters[key].value)
+                                url += "&".concat(key, "=").concat(filters[key].value);
+                        }
+                        return [4 /*yield*/, this.getCheerio(url, pageNo != 1)];
+                    case 1:
+                        loadedCheerio = _d.sent();
+                        novels = this.parseNovels(loadedCheerio);
+                        return [4 /*yield*/, this.resolveNovelsCovers(novels)];
+                    case 2: return [2 /*return*/, _d.sent()];
+                }
+            });
+        });
+    };
+    MadaraPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var baseUrl, cleanPath, novelUrl, loadedCheerio, initialChapterHtmlPromise, chapterEndpointUrl, novel, nhvStatus, nhvStatusMap, nhvRating, chapters, html, _a, $firstPage_1, pageLinks, maxPage, lastHref, queryIndex, queryTemplate, pageUrls, page, BATCH_SIZE, i, batch, batchResults, _i, batchResults_1, pageHtml, novelId, formData, defaultDate, parseChapterEl, volumeElements, outsideChapters_1, flatChapters_1;
+            var _this = this;
+            var _b, _c, _d;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0:
+                        baseUrl = this.site.replace(/\/+$/, '');
+                        cleanPath = novelPath.replace(/^\/+/, '');
+                        novelUrl = novelPath.startsWith('http')
+                            ? novelPath
+                            : "".concat(baseUrl, "/").concat(cleanPath);
+                        initialChapterHtmlPromise = null;
+                        chapterEndpointUrl = "".concat(novelUrl.replace(/\/+$/, ''), "/ajax/chapters/");
+                        if (!((_b = this.options) === null || _b === void 0 ? void 0 : _b.useNewChapterEndpoint)) return [3 /*break*/, 2];
+                        initialChapterHtmlPromise = (0, fetch_1.fetchApi)(chapterEndpointUrl, {
+                            method: 'POST',
+                            headers: this.requestHeaders,
+                            referrer: novelUrl,
+                        })
+                            .then(function (res) { return res.text(); })
+                            .catch(function () { return ''; });
+                        return [4 /*yield*/, Promise.all([
+                                this.getCheerio(novelUrl, false),
+                                initialChapterHtmlPromise,
+                            ])];
+                    case 1:
+                        loadedCheerio = (_e.sent())[0];
+                        return [3 /*break*/, 4];
+                    case 2: return [4 /*yield*/, this.getCheerio(novelUrl, false)];
+                    case 3:
+                        loadedCheerio = _e.sent();
+                        _e.label = 4;
+                    case 4:
+                        loadedCheerio('.manga-title-badges, #manga-title span').remove();
+                        novel = {
+                            path: novelPath,
+                            name: loadedCheerio('.post-title h1').text().trim() ||
+                                loadedCheerio('#manga-title h1').text().trim() ||
+                                loadedCheerio('.manga-title').text().trim() ||
+                                loadedCheerio('h1.nhv-novel-title').text().trim() ||
+                                '',
+                        };
+                        novel.cover = this.extractCover(loadedCheerio('.summary_image > a > img'));
+                        if (!novel.cover) {
+                            novel.cover = this.extractCover(loadedCheerio('.nhv-novel-cover img'));
+                        }
+                        loadedCheerio('.post-content_item, .post-content').each(function () {
+                            var detailName = loadedCheerio(this).find('h5').text().trim();
+                            var detail = loadedCheerio(this).find('.summary-content') ||
+                                loadedCheerio(this).find('.summary_content');
+                            switch (detailName) {
+                                case 'Genre(s)':
+                                case 'Genre':
+                                case 'Tags(s)':
+                                case 'Tag(s)':
+                                case 'Tags':
+                                case 'Género(s)':
+                                case 'Kategori':
+                                case 'التصنيفات':
+                                    if (novel.genres)
+                                        novel.genres +=
+                                            ', ' +
+                                                detail
+                                                    .find('a')
+                                                    .map(function (i, el) { return loadedCheerio(el).text(); })
+                                                    .get()
+                                                    .join(', ');
+                                    else
+                                        novel.genres = detail
+                                            .find('a')
+                                            .map(function (i, el) { return loadedCheerio(el).text(); })
+                                            .get()
+                                            .join(', ');
+                                    break;
+                                case 'Author(s)':
+                                case 'Author':
+                                case 'Autor(es)':
+                                case 'المؤلف':
+                                case 'المؤلف (ين)':
+                                    novel.author = detail.text().trim();
+                                    break;
+                                case 'Translator(s)':
+                                case 'Translator':
+                                case 'Translators':
+                                    if (!novel.author)
+                                        novel.author = detail.text().trim();
+                                    break;
+                                case 'Status':
+                                case 'Novel':
+                                case 'Estado':
+                                case 'Durum':
+                                    novel.status =
+                                        detail.text().trim().includes('OnGoing') ||
+                                            detail.text().trim().includes('مستمرة')
+                                            ? novelStatus_1.NovelStatus.Ongoing
+                                            : novelStatus_1.NovelStatus.Completed;
+                                    break;
+                                case 'Artist(s)':
+                                    novel.artist = detail.text().trim();
+                                    break;
+                            }
+                        });
+                        // Fallback for the custom "NHV" theme (e.g. cenele.com), which renders
+                        // novel pages without the classic Madara detail blocks. Every field is
+                        // only filled when the selectors above left it empty, so sources on the
+                        // classic theme keep their existing behaviour.
+                        {
+                            if (!novel.author)
+                                novel.author =
+                                    loadedCheerio('.nhv-novel-meta a[href*="cont-author"]')
+                                        .first()
+                                        .text()
+                                        .trim() ||
+                                        loadedCheerio('a[href*="cont-author"]').first().text().trim();
+                            if (!novel.genres)
+                                novel.genres = loadedCheerio('.nhv-novel-genres a')
+                                    .map(function (i, el) { return loadedCheerio(el).text(); })
+                                    .get()
+                                    .join(', ');
+                            nhvStatus = loadedCheerio('.nhv-novel-status')
+                                .clone()
+                                .children('span')
+                                .remove()
+                                .end()
+                                .text()
+                                .normalize('NFKC')
+                                .split('')
+                                .filter(function (ch) {
+                                // Drop tatweel and Arabic diacritics.
+                                var code = ch.charCodeAt(0);
+                                return (code !== 0x640 &&
+                                    code !== 0x670 &&
+                                    !(code >= 0x64b && code <= 0x65f));
+                            })
+                                .join('')
+                                .replace(/\s+/g, ' ')
+                                .trim();
+                            if (!novel.status && nhvStatus) {
+                                nhvStatusMap = {
+                                    مستمرة: novelStatus_1.NovelStatus.Ongoing,
+                                    متوقفة: novelStatus_1.NovelStatus.OnHiatus,
+                                    مكتملة: novelStatus_1.NovelStatus.Completed,
+                                };
+                                novel.status = (_c = nhvStatusMap[nhvStatus]) !== null && _c !== void 0 ? _c : novel.status;
+                            }
+                            if (!novel.rating) {
+                                nhvRating = parseFloat(loadedCheerio('.nhv-simple-rating__avg').text().trim());
+                                if (!isNaN(nhvRating))
+                                    novel.rating = nhvRating;
+                            }
+                        }
+                        // Checks for "Madara NovelHub" version
+                        {
+                            if (!novel.genres)
+                                novel.genres = loadedCheerio('.genres-content').text().trim();
+                            // An NHV page that carries a status label was handled above.
+                            if (!novel.status && !loadedCheerio('.nhv-novel-status').text().trim())
+                                novel.status = loadedCheerio('.manga-status')
+                                    .text()
+                                    .trim()
+                                    .includes('OnGoing')
+                                    ? novelStatus_1.NovelStatus.Ongoing
+                                    : novelStatus_1.NovelStatus.Completed;
+                            if (!novel.author)
+                                novel.author = loadedCheerio('.manga-author a').text().trim();
+                            if (!novel.rating)
+                                novel.rating = parseFloat(loadedCheerio('.post-rating span').text().trim());
+                        }
+                        if (!novel.author)
+                            novel.author = loadedCheerio('.manga-authors').text().trim();
+                        loadedCheerio('div.summary__content .code-block,script,noscript').remove();
+                        novel.summary =
+                            this.translateDragontea(loadedCheerio('div.summary__content'))
+                                .text()
+                                .trim() ||
+                                loadedCheerio('#tab-manga-about').text().trim() ||
+                                loadedCheerio('.post-content_item h5:contains("Summary")')
+                                    .next()
+                                    .find('span')
+                                    .map(function (i, el) { return loadedCheerio(el).text(); })
+                                    .get()
+                                    .join('\n\n')
+                                    .trim() ||
+                                loadedCheerio('.post-content_item h5:contains("Summary")')
+                                    .next()
+                                    .find('p')
+                                    .map(function (i, el) { return loadedCheerio(el).text(); })
+                                    .get()
+                                    .join('\n\n')
+                                    .trim() ||
+                                loadedCheerio('.manga-summary p')
+                                    .map(function (i, el) { return loadedCheerio(el).text(); })
+                                    .get()
+                                    .join('\n\n')
+                                    .trim() ||
+                                loadedCheerio('.manga-excerpt p')
+                                    .map(function (i, el) { return loadedCheerio(el).text(); })
+                                    .get()
+                                    .join('\n\n')
+                                    .trim() ||
+                                loadedCheerio('.nhv-novel-synopsis p')
+                                    .map(function (i, el) { return loadedCheerio(el).text(); })
+                                    .get()
+                                    .join('\n\n')
+                                    .trim();
+                        chapters = [];
+                        html = '';
+                        if (!((_d = this.options) === null || _d === void 0 ? void 0 : _d.useNewChapterEndpoint)) return [3 /*break*/, 14];
+                        if (!initialChapterHtmlPromise) return [3 /*break*/, 6];
+                        return [4 /*yield*/, initialChapterHtmlPromise];
+                    case 5:
+                        _a = _e.sent();
+                        return [3 /*break*/, 7];
+                    case 6:
+                        _a = '';
+                        _e.label = 7;
+                    case 7:
+                        html =
+                            (_a) ||
+                                '';
+                        if (!!html) return [3 /*break*/, 9];
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(chapterEndpointUrl, {
+                                method: 'POST',
+                                headers: this.requestHeaders,
+                                referrer: novelUrl,
+                            })
+                                .then(function (res) { return res.text(); })
+                                .catch(function () { return ''; })];
+                    case 8:
+                        html = _e.sent();
+                        _e.label = 9;
+                    case 9:
+                        $firstPage_1 = (0, cheerio_1.load)(html);
+                        pageLinks = $firstPage_1('.pagination a[data-page]');
+                        if (!(pageLinks.length > 0)) return [3 /*break*/, 13];
+                        maxPage = Math.max.apply(Math, pageLinks
+                            .map(function (_, el) {
+                            return parseInt($firstPage_1(el).attr('data-page') || '1', 10);
+                        })
+                            .get());
+                        lastHref = pageLinks.last().attr('href') || '';
+                        queryIndex = lastHref.indexOf('?');
+                        if (!(queryIndex !== -1)) return [3 /*break*/, 13];
+                        queryTemplate = lastHref.slice(queryIndex).replace(/\d+$/, '');
+                        pageUrls = [];
+                        for (page = 2; page <= maxPage; page++) {
+                            pageUrls.push("".concat(chapterEndpointUrl).concat(queryTemplate).concat(page));
+                        }
+                        BATCH_SIZE = 6;
+                        i = 0;
+                        _e.label = 10;
+                    case 10:
+                        if (!(i < pageUrls.length)) return [3 /*break*/, 13];
+                        batch = pageUrls.slice(i, i + BATCH_SIZE);
+                        return [4 /*yield*/, Promise.all(batch.map(function (url) {
+                                return (0, fetch_1.fetchApi)(url, {
+                                    method: 'POST',
+                                    headers: _this.requestHeaders,
+                                    referrer: novelUrl,
+                                })
+                                    .then(function (res) { return res.text(); })
+                                    .catch(function () { return ''; });
+                            }))];
+                    case 11:
+                        batchResults = _e.sent();
+                        for (_i = 0, batchResults_1 = batchResults; _i < batchResults_1.length; _i++) {
+                            pageHtml = batchResults_1[_i];
+                            if (pageHtml && pageHtml !== '0')
+                                html += pageHtml;
+                        }
+                        _e.label = 12;
+                    case 12:
+                        i += BATCH_SIZE;
+                        return [3 /*break*/, 10];
+                    case 13: return [3 /*break*/, 16];
+                    case 14:
+                        novelId = loadedCheerio('.rating-post-id').attr('value') ||
+                            loadedCheerio('#manga-chapters-holder').attr('data-id') ||
+                            '';
+                        formData = new FormData();
+                        formData.append('action', 'manga_get_chapters');
+                        formData.append('manga', novelId);
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(baseUrl, "/wp-admin/admin-ajax.php"), {
+                                method: 'POST',
+                                headers: this.requestHeaders,
+                                body: formData,
+                            }).then(function (res) { return res.text(); })];
+                    case 15:
+                        html = _e.sent();
+                        _e.label = 16;
+                    case 16:
+                        if (html !== '0' && html) {
+                            loadedCheerio = (0, cheerio_1.load)(html);
+                        }
+                        defaultDate = (0, dayjs_1.default)().format('LL');
+                        parseChapterEl = function (element) {
+                            var _a;
+                            var $el = loadedCheerio(element);
+                            var $a = $el.find('a');
+                            var chapterUrl = $a.attr('href') || '';
+                            if (!chapterUrl || chapterUrl === '#')
+                                return null;
+                            var elementClass = ((_a = element.attribs) === null || _a === void 0 ? void 0 : _a.class) || '';
+                            var locked = elementClass.includes('premium-block');
+                            if (locked && _this.hideLocked)
+                                return null;
+                            var chapterName = $a.text().trim();
+                            if (locked) {
+                                chapterName = '🔒 ' + chapterName;
+                            }
+                            var rawDate = $el.find('span.chapter-release-date').text().trim();
+                            var releaseDate = rawDate ? _this.parseData(rawDate) : defaultDate;
+                            return {
+                                name: chapterName,
+                                path: chapterUrl.replace(/https?:\/\/.*?\//, ''),
+                                releaseTime: releaseDate || null,
+                            };
+                        };
+                        volumeElements = loadedCheerio('li.parent.has-child');
+                        if (volumeElements.length > 0) {
+                            volumeElements.each(function (_, volEl) {
+                                var volChapters = [];
+                                loadedCheerio(volEl)
+                                    .find('.wp-manga-chapter')
+                                    .each(function (_, element) {
+                                    var chap = parseChapterEl(element);
+                                    if (chap)
+                                        volChapters.push(chap);
+                                });
+                                chapters.push.apply(chapters, volChapters.reverse());
+                            });
+                            outsideChapters_1 = [];
+                            loadedCheerio('.wp-manga-chapter').each(function (_, element) {
+                                if (!loadedCheerio(element).parents('li.parent.has-child').length) {
+                                    var chap = parseChapterEl(element);
+                                    if (chap)
+                                        outsideChapters_1.push(chap);
+                                }
+                            });
+                            if (outsideChapters_1.length > 0) {
+                                chapters.push.apply(chapters, outsideChapters_1.reverse());
+                            }
+                        }
+                        else {
+                            flatChapters_1 = [];
+                            loadedCheerio('.wp-manga-chapter').each(function (_, element) {
+                                var chap = parseChapterEl(element);
+                                if (chap)
+                                    flatChapters_1.push(chap);
+                            });
+                            chapters.push.apply(chapters, flatChapters_1.reverse());
+                        }
+                        chapters.forEach(function (chapter, index) {
+                            chapter.chapterNumber = index + 1;
+                        });
+                        novel.chapters = chapters;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    MadaraPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var baseUrl, cleanPath, loadedCheerio, cleanChapter, hasContent, pristineHtml, page, chapterText, _i, _a, selector, candidate;
+            var _this = this;
+            var _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        baseUrl = this.site.replace(/\/+$/, '');
+                        cleanPath = chapterPath.replace(/^\/+/, '');
+                        return [4 /*yield*/, this.getCheerio("".concat(baseUrl, "/").concat(cleanPath), false)];
+                    case 1:
+                        loadedCheerio = _d.sent();
+                        cleanChapter = function (loadedCheerio, chapterText) {
+                            var _a;
+                            if ((_a = _this.options) === null || _a === void 0 ? void 0 : _a.customJs) {
+                                try {
+                                }
+                                catch (error) {
+                                    console.error('Error executing customJs:', error);
+                                    throw error;
+                                }
+                            }
+                        };
+                        hasContent = function (element) {
+                            return !!element.text().trim() || element.find('img').length > 0;
+                        };
+                        pristineHtml = ((_b = this.options) === null || _b === void 0 ? void 0 : _b.customJs) ? loadedCheerio.html() : '';
+                        page = loadedCheerio;
+                        chapterText = page('.__no-chapter-content__');
+                        for (_i = 0, _a = [
+                            '.text-left',
+                            '.text-right',
+                            '.text-content',
+                            '.text-chapter-content',
+                            'novel-chapter',
+                            '.reading-content',
+                            '.entry-content',
+                            '.c-blog-post > div > div:nth-child(2)',
+                        ]; _i < _a.length; _i++) {
+                            selector = _a[_i];
+                            candidate = page(selector);
+                            if (!hasContent(candidate))
+                                continue;
+                            if ((_c = this.options) === null || _c === void 0 ? void 0 : _c.customJs) {
+                                cleanChapter(page, candidate);
+                                if (!hasContent(candidate)) {
+                                    page = (0, cheerio_1.load)(pristineHtml);
+                                    continue;
+                                }
+                            }
+                            chapterText = candidate;
+                            break;
+                        }
+                        if (!chapterText.length)
+                            throw new Error('Chapter text not found on the page, try to open in webview.');
+                        return [2 /*return*/, this.translateDragontea(chapterText).html() || ''];
+                }
+            });
+        });
+    };
+    MadaraPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var baseUrl, url, loadedCheerio, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        baseUrl = this.site.replace(/\/+$/, '');
+                        url = "".concat(baseUrl, "/page/").concat(pageNo !== null && pageNo !== void 0 ? pageNo : 1, "/?s=").concat(encodeURIComponent(searchTerm), "&post_type=wp-manga");
+                        return [4 /*yield*/, this.getCheerio(url, true)];
+                    case 1:
+                        loadedCheerio = _a.sent();
+                        novels = this.parseNovels(loadedCheerio);
+                        return [4 /*yield*/, this.resolveNovelsCovers(novels)];
+                    case 2: return [2 /*return*/, _a.sent()];
+                }
+            });
+        });
+    };
+    return MadaraPlugin;
+}());
+exports.MadaraPlugin = MadaraPlugin;
+var plugin = new MadaraPlugin({ "id": "hizomanga", "sourceSite": "https://hizomanga.net/", "sourceName": "HizoManga", "options": { "useNewChapterEndpoint": true, "lang": "Arabic" }, "filters": { "genre[]": { "type": "Checkbox", "label": "Genre", "value": [], "options": [{ "label": "آلات", "value": "mechanisms" }, { "label": "أكشن", "value": "action" }, { "label": "إثارة", "value": "excitement" }, { "label": "إيسكاي", "value": "إيسكاي" }, { "label": "الحياة اليومية", "value": "slice-of-life" }, { "label": "الحياة مدرسية", "value": "school-life" }, { "label": "تاريخي", "value": "historical" }, { "label": "تراجيدي", "value": "tragic" }, { "label": "جريمة", "value": "جريمة" }, { "label": "جندر بندر", "value": "جندر-بندر" }, { "label": "جوسي", "value": "josei" }, { "label": "حريم", "value": "harem" }, { "label": "خارق للطبيعة", "value": "supernatural" }, { "label": "خيال", "value": "fantasy" }, { "label": "خيال علمي", "value": "sci-fi" }, { "label": "دراما", "value": "drama" }, { "label": "دموي", "value": "دموي" }, { "label": "راشد", "value": "mature" }, { "label": "رعب", "value": "horror" }, { "label": "رومانسي", "value": "romance" }, { "label": "رياضة", "value": "sports" }, { "label": "زمنكاني", "value": "my-time" }, { "label": "زومبي", "value": "زومبي" }, { "label": "سينين", "value": "seinen" }, { "label": "شريحة من الحياة", "value": "شريحة-من-الحياة" }, { "label": "شوجو", "value": "shoujo" }, { "label": "شونين", "value": "shounen" }, { "label": "طبي", "value": "طبي" }, { "label": "غموض", "value": "ambiguity" }, { "label": "فنون قتالية", "value": "martial-arts" }, { "label": "قوة خارقة", "value": "superpower" }, { "label": "كوميدي", "value": "comedy" }, { "label": "مغامرات", "value": "adventure" }, { "label": "نفسي", "value": "psychological" }] }, "op": { "type": "Switch", "label": "مع كل التصنيفات المحددة", "value": false }, "author": { "type": "Text", "label": "المؤلف", "value": "" }, "artist": { "type": "Text", "label": "المترجم", "value": "" }, "release": { "type": "Text", "label": "سنة الإصدار", "value": "" }, "adult": { "type": "Picker", "label": "محتوى للبالغين", "value": "", "options": [{ "label": "الكل", "value": "" }, { "label": "لا يوجد محتوى للبالغين", "value": "0" }, { "label": "محتوى للبالغين فقط", "value": "1" }] }, "status[]": { "type": "Checkbox", "label": "الحالة", "value": [], "options": [{ "label": "مكتملة", "value": "complete" }, { "label": "مستمرة", "value": "on-going" }, { "label": "ألغيت", "value": "canceled" }, { "label": "قيد الانتظار", "value": "on-hold" }] }, "m_orderby": { "type": "Picker", "label": "ترتيب حسب", "value": "", "options": [{ "label": "ملاءمة", "value": "" }, { "label": "الأحدث", "value": "latest" }, { "label": "A-Z", "value": "alphabet" }, { "label": "التقييم", "value": "rating" }, { "label": "الرائج", "value": "trending" }, { "label": "الأكثر مشاهدة", "value": "views" }, { "label": "New", "value": "new-manga" }] } } });
+exports.default = plugin;

@@ -1,1 +1,312 @@
-var e=this&&this.__awaiter||function(e,t,a,r){return new(a||(a=Promise))((function(n,o){function l(e){try{i(r.next(e))}catch(e){o(e)}}function c(e){try{i(r.throw(e))}catch(e){o(e)}}function i(e){var t;e.done?n(e.value):(t=e.value,t instanceof a?t:new a((function(e){e(t)}))).then(l,c)}i((r=r.apply(e,t||[])).next())}))},t=this&&this.__generator||function(e,t){var a,r,n,o={label:0,sent:function(){if(1&n[0])throw n[1];return n[1]},trys:[],ops:[]},l=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return l.next=c(0),l.throw=c(1),l.return=c(2),"function"==typeof Symbol&&(l[Symbol.iterator]=function(){return this}),l;function c(c){return function(i){return function(c){if(a)throw new TypeError("Generator is already executing.");for(;l&&(l=0,c[0]&&(o=0)),o;)try{if(a=1,r&&(n=2&c[0]?r.return:c[0]?r.throw||((n=r.return)&&n.call(r),0):r.next)&&!(n=n.call(r,c[1])).done)return n;switch(r=0,n&&(c=[2&c[0],n.value]),c[0]){case 0:case 1:n=c;break;case 4:return o.label++,{value:c[1],done:!1};case 5:o.label++,r=c[1],c=[0];continue;case 7:c=o.ops.pop(),o.trys.pop();continue;default:if(!(n=o.trys,(n=n.length>0&&n[n.length-1])||6!==c[0]&&2!==c[0])){o=0;continue}if(3===c[0]&&(!n||c[1]>n[0]&&c[1]<n[3])){o.label=c[1];break}if(6===c[0]&&o.label<n[1]){o.label=n[1],n=c;break}if(n&&o.label<n[2]){o.label=n[2],o.ops.push(c);break}n[2]&&o.ops.pop(),o.trys.pop();continue}c=t.call(e,o)}catch(e){c=[6,e],r=0}finally{a=n=0}if(5&c[0])throw c[1];return{value:c[0]?c[1]:void 0,done:!0}}([c,i])}}};Object.defineProperty(exports,"__esModule",{value:!0});var a=require("@libs/fetch"),r=require("@libs/filterInputs"),n=require("@libs/novelStatus");function o(r,n){return e(this,void 0,void 0,(function(){var e,o,l;return t(this,(function(t){switch(t.label){case 0:return[4,(0,a.fetchApi)(r)];case 1:if(!(e=t.sent()).ok)throw new Error("Failed to fetch ".concat(n,": ").concat(e.status," ").concat(e.statusText));return[4,e.text()];case 2:o=t.sent();try{return[2,JSON.parse(o)]}catch(e){throw l=o.slice(0,80).replace(/\s+/g," ").trim(),new Error("Failed to parse ".concat(n,': Expected JSON response but received unexpected content ("').concat(l,'...")'))}return[2]}}))}))}var l=function(){function a(){var e=this;this.id="chikari",this.name="Chikari",this.icon="src/en/chikari/icon.png",this.site="https://chikari.moe",this.version="1.0.3",this.imageRequestInit=void 0,this.filters={sort:{type:r.FilterTypes.Picker,label:"Sort By",value:"popular",options:[{label:"Popular",value:"popular"},{label:"Trending",value:"trending"},{label:"Top Rated",value:"top_rated"},{label:"Recently Updated",value:"updated"},{label:"Recently Added",value:"added"},{label:"Most Bookmarked",value:"most_bookmarked"}]},genres:{type:r.FilterTypes.ExcludableCheckboxGroup,label:"Genres",value:{include:[],exclude:[]},options:[{label:"Action",value:"action"},{label:"Adventure",value:"adventure"},{label:"Comedy",value:"comedy"},{label:"Drama",value:"drama"},{label:"Ecchi",value:"ecchi"},{label:"Fantasy",value:"fantasy"},{label:"Gender Bender",value:"gender_bender"},{label:"Harem",value:"harem"},{label:"Historical",value:"historical"},{label:"Horror",value:"horror"},{label:"Josei",value:"josei"},{label:"Martial Arts",value:"martial_arts"},{label:"Mature",value:"mature"},{label:"Mecha",value:"mecha"},{label:"Mystery",value:"mystery"},{label:"Psychological",value:"psychological"},{label:"Romance",value:"romance"},{label:"School Life",value:"school_life"},{label:"Sci-Fi",value:"sci-fi"},{label:"Seinen",value:"seinen"},{label:"Shoujo",value:"shoujo"},{label:"Shoujo Ai",value:"shoujo_ai"},{label:"Shounen",value:"shounen"},{label:"Shounen Ai",value:"shounen_ai"},{label:"Slice of Life",value:"slice_of_life"},{label:"Sports",value:"sports"},{label:"Supernatural",value:"supernatural"},{label:"Tragedy",value:"tragedy"},{label:"Yaoi",value:"yaoi"},{label:"Yuri",value:"yuri"}]}},this.resolveUrl=function(t,a){return a?"".concat(e.site,"/novels/").concat(t):"".concat(e.site,"/").concat(t)}}return a.prototype.popularNovels=function(a,r){return e(this,arguments,void 0,(function(e,a){var r,n,l,c,i,u,s=a.showLatestNovels,p=a.filters;return t(this,(function(t){switch(t.label){case 0:return r=60*(e-1),n="popular",l="",s?n="updated":p&&p.sort&&(n="object"==typeof p.sort?p.sort.value:p.sort),c=null==p?void 0:p.genres,(i="object"==typeof c&&"value"in c?c.value:c)&&(Array.isArray(i)?i.forEach((function(e){e.startsWith("-")?l+="&genre_exclude=".concat(e.substring(1)):l+="&genre=".concat(e)})):"object"==typeof i&&(Array.isArray(i.include)&&i.include.forEach((function(e){l+="&genre=".concat(e)})),Array.isArray(i.exclude)&&i.exclude.forEach((function(e){l+="&genre_exclude=".concat(e)})))),[4,o("".concat(this.site,"/api/series?type=novel&sort=").concat(n).concat(l,"&limit=").concat(60,"&offset=").concat(r),"popular novels")];case 1:return u=t.sent(),[2,(u.items||[]).map((function(e){return{name:e.title,path:e.slug,cover:e.cover_url}}))]}}))}))},a.prototype.searchNovels=function(a,r){return e(this,void 0,void 0,(function(){var e,n;return t(this,(function(t){switch(t.label){case 0:return e=36*(r-1),[4,o("".concat(this.site,"/api/series?type=novel&sort=popular&q=").concat(encodeURIComponent(a),"&limit=").concat(36,"&offset=").concat(e),"search novels")];case 1:return n=t.sent(),[2,(n.items||[]).map((function(e){return{name:e.title,path:e.slug,cover:e.cover_url}}))]}}))}))},a.prototype.parseNovel=function(a){return e(this,void 0,void 0,(function(){var e,r,l,c,i,u,s,p,h,v;return t(this,(function(t){switch(t.label){case 0:return[4,o("".concat(this.site,"/api/novels/").concat(a),"novel details")];case 1:e=t.sent(),r=e.authors&&e.authors.length>0?e.authors.map((function(e){return e.name})).join(", "):"Unknown",l=e.genres&&e.genres.length>0?e.genres.map((function(e){return e.name})).join(", "):"",c={path:a,name:e.title||"Untitled",cover:e.cover_url,author:r,summary:e.description||"",genres:l,status:"releasing"===e.status?n.NovelStatus.Ongoing:n.NovelStatus.Completed},i=[],u=0,s=500,p=!0,t.label=2;case 2:return p?[4,o("".concat(this.site,"/api/novels/").concat(a,"/chapters?order=asc&limit=").concat(s,"&offset=").concat(u),"chapters")]:[3,4];case 3:return h=t.sent(),(v=h.items)&&0!==v.length?(v.forEach((function(e){i.push({name:e.title||"Chapter ".concat(e.number),path:"api/novels/".concat(a,"/chapters/").concat(e.number,"/read"),releaseTime:e.created_at||"",chapterNumber:e.number})})),v.length===s?u+=s:p=!1,[3,2]):(p=!1,[3,4]);case 4:return c.chapters=i,[2,c]}}))}))},a.prototype.parseChapter=function(a){return e(this,void 0,void 0,(function(){var e,r;return t(this,(function(t){switch(t.label){case 0:return[4,o("".concat(this.site,"/").concat(a),"chapter")];case 1:return e=t.sent(),r=e.body||"",[2,r.split("\n").map((function(e){return"<p>".concat(e.trim(),"</p>")})).filter((function(e){return"<p></p>"!==e})).join("")]}}))}))},a}();exports.default=new l;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var novelStatus_1 = require("@libs/novelStatus");
+function fetchJson(url, context) {
+    return __awaiter(this, void 0, void 0, function () {
+        var response, text, preview;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                case 1:
+                    response = _a.sent();
+                    if (!response.ok) {
+                        throw new Error("Failed to fetch ".concat(context, ": ").concat(response.status, " ").concat(response.statusText));
+                    }
+                    return [4 /*yield*/, response.text()];
+                case 2:
+                    text = _a.sent();
+                    try {
+                        return [2 /*return*/, JSON.parse(text)];
+                    }
+                    catch (_b) {
+                        preview = text.slice(0, 80).replace(/\s+/g, ' ').trim();
+                        throw new Error("Failed to parse ".concat(context, ": Expected JSON response but received unexpected content (\"").concat(preview, "...\")"));
+                    }
+                    return [2 /*return*/];
+            }
+        });
+    });
+}
+var ChikariPlugin = /** @class */ (function () {
+    function ChikariPlugin() {
+        var _this = this;
+        this.id = 'chikari';
+        this.name = 'Chikari';
+        this.icon = 'src/en/chikari/icon.png';
+        this.site = 'https://chikari.moe';
+        this.version = '1.0.3';
+        this.imageRequestInit = undefined;
+        // Define the filters for the app's filter menu
+        this.filters = {
+            sort: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort By',
+                value: 'popular',
+                options: [
+                    { label: 'Popular', value: 'popular' },
+                    { label: 'Trending', value: 'trending' },
+                    { label: 'Top Rated', value: 'top_rated' },
+                    { label: 'Recently Updated', value: 'updated' },
+                    { label: 'Recently Added', value: 'added' },
+                    { label: 'Most Bookmarked', value: 'most_bookmarked' },
+                ],
+            },
+            genres: {
+                type: filterInputs_1.FilterTypes.ExcludableCheckboxGroup,
+                label: 'Genres',
+                value: {
+                    include: [],
+                    exclude: [],
+                },
+                options: [
+                    { label: 'Action', value: 'action' },
+                    { label: 'Adventure', value: 'adventure' },
+                    { label: 'Comedy', value: 'comedy' },
+                    { label: 'Drama', value: 'drama' },
+                    { label: 'Ecchi', value: 'ecchi' },
+                    { label: 'Fantasy', value: 'fantasy' },
+                    { label: 'Gender Bender', value: 'gender_bender' },
+                    { label: 'Harem', value: 'harem' },
+                    { label: 'Historical', value: 'historical' },
+                    { label: 'Horror', value: 'horror' },
+                    { label: 'Josei', value: 'josei' },
+                    { label: 'Martial Arts', value: 'martial_arts' },
+                    { label: 'Mature', value: 'mature' },
+                    { label: 'Mecha', value: 'mecha' },
+                    { label: 'Mystery', value: 'mystery' },
+                    { label: 'Psychological', value: 'psychological' },
+                    { label: 'Romance', value: 'romance' },
+                    { label: 'School Life', value: 'school_life' },
+                    { label: 'Sci-Fi', value: 'sci-fi' },
+                    { label: 'Seinen', value: 'seinen' },
+                    { label: 'Shoujo', value: 'shoujo' },
+                    { label: 'Shoujo Ai', value: 'shoujo_ai' },
+                    { label: 'Shounen', value: 'shounen' },
+                    { label: 'Shounen Ai', value: 'shounen_ai' },
+                    { label: 'Slice of Life', value: 'slice_of_life' },
+                    { label: 'Sports', value: 'sports' },
+                    { label: 'Supernatural', value: 'supernatural' },
+                    { label: 'Tragedy', value: 'tragedy' },
+                    { label: 'Yaoi', value: 'yaoi' },
+                    { label: 'Yuri', value: 'yuri' },
+                ],
+            },
+        };
+        this.resolveUrl = function (path, isNovel) {
+            if (isNovel)
+                return "".concat(_this.site, "/novels/").concat(path);
+            return "".concat(_this.site, "/").concat(path);
+        };
+    }
+    ChikariPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var limit, offset, sort, genreQuery, genresFilter, genreValues, url, json, novels;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        limit = 60;
+                        offset = (pageNo - 1) * limit;
+                        sort = 'popular';
+                        genreQuery = '';
+                        if (showLatestNovels) {
+                            sort = 'updated';
+                        }
+                        else if (filters && filters.sort) {
+                            // Safely extract string value if wrapped in an object ({ type, value })
+                            sort =
+                                typeof filters.sort === 'object' ? filters.sort.value : filters.sort;
+                        }
+                        genresFilter = filters === null || filters === void 0 ? void 0 : filters.genres;
+                        genreValues = typeof genresFilter === 'object' && 'value' in genresFilter
+                            ? genresFilter.value
+                            : genresFilter;
+                        if (genreValues) {
+                            // 1. If passed as an Array
+                            if (Array.isArray(genreValues)) {
+                                genreValues.forEach(function (genre) {
+                                    if (genre.startsWith('-')) {
+                                        genreQuery += "&genre_exclude=".concat(genre.substring(1));
+                                    }
+                                    else {
+                                        genreQuery += "&genre=".concat(genre);
+                                    }
+                                });
+                            }
+                            // 2. If passed as an Object ({ include: [], exclude: [] })
+                            else if (typeof genreValues === 'object') {
+                                if (Array.isArray(genreValues.include)) {
+                                    genreValues.include.forEach(function (genre) {
+                                        genreQuery += "&genre=".concat(genre);
+                                    });
+                                }
+                                if (Array.isArray(genreValues.exclude)) {
+                                    genreValues.exclude.forEach(function (genre) {
+                                        genreQuery += "&genre_exclude=".concat(genre);
+                                    });
+                                }
+                            }
+                        }
+                        url = "".concat(this.site, "/api/series?type=novel&sort=").concat(sort).concat(genreQuery, "&limit=").concat(limit, "&offset=").concat(offset);
+                        return [4 /*yield*/, fetchJson(url, 'popular novels')];
+                    case 1:
+                        json = _c.sent();
+                        novels = (json.items || []).map(function (item) { return ({
+                            name: item.title,
+                            path: item.slug,
+                            cover: item.cover_url,
+                        }); });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    ChikariPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var limit, offset, url, json, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        limit = 36;
+                        offset = (pageNo - 1) * limit;
+                        url = "".concat(this.site, "/api/series?type=novel&sort=popular&q=").concat(encodeURIComponent(searchTerm), "&limit=").concat(limit, "&offset=").concat(offset);
+                        return [4 /*yield*/, fetchJson(url, 'search novels')];
+                    case 1:
+                        json = _a.sent();
+                        novels = (json.items || []).map(function (item) { return ({
+                            name: item.title,
+                            path: item.slug,
+                            cover: item.cover_url,
+                        }); });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    ChikariPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var detailUrl, detailJson, authorName, genres, novel, chapters, offset, limit, hasMoreChapters, chaptersUrl, chaptersJson, fetchedChapters;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        detailUrl = "".concat(this.site, "/api/novels/").concat(novelPath);
+                        return [4 /*yield*/, fetchJson(detailUrl, 'novel details')];
+                    case 1:
+                        detailJson = _a.sent();
+                        authorName = detailJson.authors && detailJson.authors.length > 0
+                            ? detailJson.authors.map(function (a) { return a.name; }).join(', ')
+                            : 'Unknown';
+                        genres = detailJson.genres && detailJson.genres.length > 0
+                            ? detailJson.genres.map(function (g) { return g.name; }).join(', ')
+                            : '';
+                        novel = {
+                            path: novelPath,
+                            name: detailJson.title || 'Untitled',
+                            cover: detailJson.cover_url,
+                            author: authorName,
+                            summary: detailJson.description || '',
+                            genres: genres, // Handled here!
+                            status: detailJson.status === 'releasing'
+                                ? novelStatus_1.NovelStatus.Ongoing
+                                : novelStatus_1.NovelStatus.Completed,
+                        };
+                        chapters = [];
+                        offset = 0;
+                        limit = 500;
+                        hasMoreChapters = true;
+                        _a.label = 2;
+                    case 2:
+                        if (!hasMoreChapters) return [3 /*break*/, 4];
+                        chaptersUrl = "".concat(this.site, "/api/novels/").concat(novelPath, "/chapters?order=asc&limit=").concat(limit, "&offset=").concat(offset);
+                        return [4 /*yield*/, fetchJson(chaptersUrl, 'chapters')];
+                    case 3:
+                        chaptersJson = _a.sent();
+                        fetchedChapters = chaptersJson.items;
+                        if (!fetchedChapters || fetchedChapters.length === 0) {
+                            hasMoreChapters = false;
+                            return [3 /*break*/, 4];
+                        }
+                        fetchedChapters.forEach(function (ch) {
+                            chapters.push({
+                                name: ch.title || "Chapter ".concat(ch.number),
+                                path: "api/novels/".concat(novelPath, "/chapters/").concat(ch.number, "/read"),
+                                releaseTime: ch.created_at || '',
+                                chapterNumber: ch.number,
+                            });
+                        });
+                        if (fetchedChapters.length === limit) {
+                            offset += limit;
+                        }
+                        else {
+                            hasMoreChapters = false;
+                        }
+                        return [3 /*break*/, 2];
+                    case 4:
+                        novel.chapters = chapters;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    ChikariPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, json, rawText, chapterHtml;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        url = "".concat(this.site, "/").concat(chapterPath);
+                        return [4 /*yield*/, fetchJson(url, 'chapter')];
+                    case 1:
+                        json = _a.sent();
+                        rawText = json.body || '';
+                        chapterHtml = rawText
+                            .split('\n')
+                            .map(function (paragraph) { return "<p>".concat(paragraph.trim(), "</p>"); })
+                            .filter(function (paragraph) { return paragraph !== '<p></p>'; })
+                            .join('');
+                        return [2 /*return*/, chapterHtml];
+                }
+            });
+        });
+    };
+    return ChikariPlugin;
+}());
+exports.default = new ChikariPlugin();

@@ -1,1 +1,509 @@
-var t=this&&this.__awaiter||function(t,e,n,r){return new(n||(n=Promise))((function(a,i){function o(t){try{c(r.next(t))}catch(t){i(t)}}function s(t){try{c(r.throw(t))}catch(t){i(t)}}function c(t){var e;t.done?a(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(o,s)}c((r=r.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var n,r,a,i={label:0,sent:function(){if(1&a[0])throw a[1];return a[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=s(0),o.throw=s(1),o.return=s(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function s(s){return function(c){return function(s){if(n)throw new TypeError("Generator is already executing.");for(;o&&(o=0,s[0]&&(i=0)),i;)try{if(n=1,r&&(a=2&s[0]?r.return:s[0]?r.throw||((a=r.return)&&a.call(r),0):r.next)&&!(a=a.call(r,s[1])).done)return a;switch(r=0,a&&(s=[2&s[0],a.value]),s[0]){case 0:case 1:a=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,r=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(a=i.trys,(a=a.length>0&&a[a.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!a||s[1]>a[0]&&s[1]<a[3])){i.label=s[1];break}if(6===s[0]&&i.label<a[1]){i.label=a[1],a=s;break}if(a&&i.label<a[2]){i.label=a[2],i.ops.push(s);break}a[2]&&i.ops.pop(),i.trys.pop();continue}s=e.call(t,i)}catch(t){s=[6,t],r=0}finally{n=a=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),r=require("@libs/filterInputs"),a=require("cheerio"),i=require("@libs/novelStatus"),o=/^(?:www\.)?machineslicedbread\.xyz$/i,s=/glossary|whats-with-the-passwords/i,c=/^\(?\s*direct link\s*\)?$/i,l=/patreon|discord|ko-fi|syosetu|amazon|twitter|x\.com/i,u=/notavailable/i,h=/^(?:raw|translat(?:ion|or|ed)|edit(?:or|ed)|proofread|author|autor|chapters?|table of contents|toc|note)\b/i,p="[\\s|‹›«»<>\\[\\]()\\-–—·]",f=new RegExp("^".concat(p,"*(?:").concat("(?:(?:previous|prev|next|back)(?:\\s+chapter)?|toc|table of contents|index|top)").concat(p,"*)+$"),"i"),d={"caught-up":i.NovelStatus.Ongoing,completed:i.NovelStatus.Completed,ongoing:i.NovelStatus.Ongoing,hiatus:i.NovelStatus.OnHiatus,originals:i.NovelStatus.Unknown},v=function(){function i(){var t=this;this.id="machineslicedbread",this.name="Machine Sliced Bread",this.site="https://machineslicedbread.xyz",this.icon="src/en/machineslicedbread/icon.png",this.version="1.0.1",this.filters={section:{label:"Section",value:"all",options:[{label:"All",value:"all"},{label:"Caught up with the author",value:"caught-up"},{label:"Ongoing translations",value:"ongoing"},{label:"Completed translations",value:"completed"},{label:"Hiatus / dropped",value:"hiatus"},{label:"Originals",value:"originals"}],type:r.FilterTypes.Picker}},this.resolveUrl=function(e){return new URL(e,t.site).href}}return i.prototype.request=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(r)];case 1:if(!(t=e.sent()).ok)throw Object.assign(new Error("Machine Sliced Bread: HTTP ".concat(t.status,".")),{status:t.status});return[2,t]}}))}))},i.prototype.sitePath=function(t){if(t){var e;try{e=new URL(t,this.site)}catch(t){return}if(o.test(e.hostname)){var n=e.pathname.replace(/\/{2,}/g,"/"),r=e.searchParams.get("page_id");if("/"===n&&r)return"/?page_id=".concat(r);if("/"!==n&&!e.search)return n}}},i.prototype.canonical=function(t){return t.replace(/\/+$/,"").toLowerCase()},i.prototype.cleanText=function(t){return t.replace(/\s+/g," ").trim()},i.prototype.catalogue=function(){return t(this,void 0,void 0,(function(){var t,n,r,i,o,s=this;return e(this,(function(e){switch(e.label){case 0:return n=a.load,[4,this.request(this.site)];case 1:return[4,e.sent().text()];case 2:return t=n.apply(void 0,[e.sent()]),r=[],i=new Set,t(".entry-content").first().find("h2, h3, ul").each((function(e,n){if(t(n).is("h2, h3"))return a=t(n).text(),c=a.toLowerCase(),void(o=(/hiatus|dropped/.test(c)?"hiatus":/completed/.test(c)?"completed":/ongoing/.test(c)?"ongoing":/caught up/.test(c)?"caught-up":/original/.test(c)?"originals":void 0)||o);var a,c;t(n).children("li").each((function(e,n){var a=t(n).children("a[href]").first(),c=s.sitePath(a.attr("href")),l=s.cleanText(a.text());c&&l&&!i.has(s.canonical(c))&&(i.add(s.canonical(c)),r.push({name:l,path:c,section:o,status:o?d[o]:void 0}))}))})),[2,r]}}))}))},i.prototype.popularNovels=function(n,r){return t(this,arguments,void 0,(function(t,n){var r,a,i=n.filters;return e(this,(function(e){switch(e.label){case 0:return t>1?[2,[]]:(r=null===(a=null==i?void 0:i.section)||void 0===a?void 0:a.value,[4,this.catalogue()]);case 1:return[2,e.sent().filter((function(t){return!r||"all"===r||t.section===r})).map((function(t){return{name:t.name,path:t.path,cover:t.cover}}))]}}))}))},i.prototype.newerChapters=function(r){return t(this,void 0,void 0,(function(){var t,i,o,s,c,l,u,h,p,f,d,v,g,w,b;return e(this,(function(e){switch(e.label){case 0:if(!(t=/^(.*-)(\d+)\/?$/.exec(r.path.split("/").filter(Boolean).pop()||"")))return[2,[]];i=t[1],o=t[2],s=new Map,e.label=1;case 1:e.trys.push([1,7,,8]),c=1,e.label=2;case 2:return c<=15?[4,(0,n.fetchApi)("".concat(this.site,"/wp-json/wp/v2/pages?search=").concat(encodeURIComponent(i.replace(/-/g," ")),"&per_page=100&page=").concat(c,"&orderby=date&order=desc&_fields=link,date,title"))]:[3,6];case 3:return(l=e.sent()).ok?[4,l.json()]:[3,6];case 4:for(u=e.sent(),h=!1,p=0,f=u;p<f.length;p++)d=f[p],v=this.sitePath(d.link),g=(null==v?void 0:v.split("/").filter(Boolean).pop())||"",v&&g.startsWith(i)&&(w=/^\d+$/.test(g.slice(i.length))?Number(g.slice(i.length)):NaN,isNaN(w)||(w<=Number(o)?h=!0:s.set(w,{name:this.cleanText((0,a.load)((null===(b=d.title)||void 0===b?void 0:b.rendered)||"").text()).replace(/^.*?(?=chapter\s+\d)/i,"").replace(/^chapter/,"Chapter")||"Chapter ".concat(w),path:v,chapterNumber:w,releaseTime:d.date?new Date(d.date+"Z").toISOString():void 0})));if(h||u.length<100)return[3,6];e.label=5;case 5:return c++,[3,2];case 6:return[3,8];case 7:return e.sent(),[2,[]];case 8:return[2,Array.from(s.keys()).sort((function(t,e){return t-e})).map((function(t){return s.get(t)}))]}}))}))},i.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,r,i,o,p,f,d,v,g,w,b,m,y,x,S,N,C,T,k,P,A,O,_,B,U,j=this;return e(this,(function(e){switch(e.label){case 0:return r=a.load,[4,this.request(this.resolveUrl(n))];case 1:return[4,e.sent().text()];case 2:return t=r.apply(void 0,[e.sent()]),(i=t(".entry-content").first()).find("script, style, .sharedaddy, #jp-post-flair").remove(),i.find("br").replaceWith("\n"),o=this.cleanText(t("h1.entry-title").first().text())||"Untitled",p=this.canonical(this.sitePath(n)||n),f=[],d=new Set([p]),i.find("a[href]").each((function(e,n){var r,a=j.sitePath(t(n).attr("href"));if(a&&!s.test(a)){var i=j.canonical(a);if(!d.has(i)){var o=j.cleanText(t(n).text());if(o&&!c.test(o)||(o=j.cleanText(t(n).prevAll("a").first().text())),o&&!s.test(o)){d.add(i);var l=null===(r=/^(?:chapter\s+)?(\d+(?:\.\d+)?)\b/i.exec(o))||void 0===r?void 0:r[1];f.push({name:o,path:a,chapterNumber:l?Number(l):void 0})}}}})),f.length?(v=new Set(f.map((function(t){return j.canonical(t.path)}))),g=0,[4,this.newerChapters(f[f.length-1])]):[3,6];case 3:w=e.sent(),e.label=4;case 4:if(!(g<w.length))return[3,6];b=w[g],v.has(this.canonical(b.path))||f.push(b),e.label=5;case 5:return g++,[3,4];case 6:if((m=!f.length&&this.cleanText(i.text()).length>8e3&&i.find("a[href]").filter((function(e,n){return!l.test(t(n).attr("href")||"")})).length<=2)&&f.push({name:o,path:n}),!f.length)throw new Error("Machine Sliced Bread: no chapters were found.");for(y=new Set(f.map((function(t){return t.path}))),x=[],S=0,N=i.children("p, div").toArray();S<N.length&&(C=N[S],!t(C).find("a[href]").toArray().some((function(e){return y.has(j.sitePath(t(e).attr("href")))})));S++)t(C).find("a[href]").length||(A=this.cleanText(t(C).text()))&&!h.test(A)&&x.push(A);for(T="",k=0,P=m?[]:x;k<P.length&&(A=P[k],!(T&&T.length+A.length>2500));k++)T+=(T?"\n\n":"")+A;return O=i.text().split("\n").map((function(t){var e;return null===(e=/^\s*Aut(?:h)?or\s*:\s*(.+?)\s*$/i.exec(t))||void 0===e?void 0:e[1]})).find(Boolean),_=i.find("img[src]").toArray().map((function(e){return t(e).attr("src")})).find((function(t){return!u.test(t)&&!t.startsWith("data:")})),B=_?new URL(_,this.site).href:void 0,[4,this.catalogue().then((function(t){return t.find((function(t){return j.canonical(t.path)===p}))})).catch((function(){}))];case 7:return U=e.sent(),[2,{path:n,name:o,cover:B,author:O,status:null==U?void 0:U.status,summary:T||void 0,chapters:f}]}}))}))},i.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){return e(this,(function(t){return[2,this.readChapter(n,!0)]}))}))},i.prototype.readChapter=function(n,r){return t(this,void 0,void 0,(function(){var t,i,o,s,c,l,u,h=this;return e(this,(function(e){switch(e.label){case 0:return i=a.load,[4,this.request(this.resolveUrl(n))];case 1:return[4,e.sent().text()];case 2:if((t=i.apply(void 0,[e.sent()]))("form.post-password-form").length)throw new Error('Machine Sliced Bread: this chapter is password protected. See "What\'s with the Passwords?" on the site.');if((o=t(".entry-content").first()).find("script, style, noscript, iframe, form, nav, .tap-nav, .sharedaddy, #jp-post-flair, .wpcnt, .adsbygoogle, .post-navigation, .nav-links").remove(),o.find("p, div").each((function(e,n){var r=h.cleanText(t(n).text());r&&r.length<60&&f.test(r)&&t(n).remove()})),s=(null===(u=o.html())||void 0===u?void 0:u.trim())||"",r&&this.cleanText((0,a.load)(s).text()).length<100&&(c=this.canonical(this.sitePath(n)||n),l=o.find("a[href]").toArray().map((function(e){return h.sitePath(t(e).attr("href"))})).find((function(t){return t&&h.canonical(t)!==c}))))return[2,this.readChapter(l,!1)];if(this.cleanText((0,a.load)(s).text()).length<100)throw new Error("Machine Sliced Bread: no readable chapter text found.");return[2,s]}}))}))},i.prototype.searchNovels=function(n,r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return!(t=n.toLowerCase().split(/\s+/).filter(Boolean)).length||r>1?[2,[]]:[4,this.catalogue()];case 1:return[2,e.sent().filter((function(e){var n=e.name.toLowerCase();return t.every((function(t){return n.includes(t)}))})).map((function(t){return{name:t.name,path:t.path,cover:t.cover}}))]}}))}))},i}();exports.default=new v;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var cheerio_1 = require("cheerio");
+var novelStatus_1 = require("@libs/novelStatus");
+var SITE_HOST = /^(?:www\.)?machineslicedbread\.xyz$/i;
+// Pages that are linked from a novel page but are not chapters.
+var NOT_CHAPTER = /glossary|whats-with-the-passwords/i;
+var DIRECT_LINK = /^\(?\s*direct link\s*\)?$/i;
+var SOCIAL_LINK = /patreon|discord|ko-fi|syosetu|amazon|twitter|x\.com/i;
+var SUMMARY_LIMIT = 2500;
+var MAX_REST_PAGES = 15;
+var PLACEHOLDER_COVER = /notavailable/i;
+// Credit lines, headings and notes that are not part of a synopsis.
+var SYNOPSIS_SKIP = /^(?:raw|translat(?:ion|or|ed)|edit(?:or|ed)|proofread|author|autor|chapters?|table of contents|toc|note)\b/i;
+// "Previous chapter | TOC | Next chapter" style lines inside chapters.
+var NAV_SEPARATOR = '[\\s|‹›«»<>\\[\\]()\\-–—·]';
+var NAV_WORD = '(?:(?:previous|prev|next|back)(?:\\s+chapter)?|toc|table of contents|index|top)';
+var CHAPTER_NAVIGATION = new RegExp("^".concat(NAV_SEPARATOR, "*(?:").concat(NAV_WORD).concat(NAV_SEPARATOR, "*)+$"), 'i');
+var SECTION_STATUS = {
+    'caught-up': novelStatus_1.NovelStatus.Ongoing,
+    completed: novelStatus_1.NovelStatus.Completed,
+    ongoing: novelStatus_1.NovelStatus.Ongoing,
+    hiatus: novelStatus_1.NovelStatus.OnHiatus,
+    originals: novelStatus_1.NovelStatus.Unknown,
+};
+var sectionFromHeading = function (heading) {
+    var text = heading.toLowerCase();
+    if (/hiatus|dropped/.test(text))
+        return 'hiatus';
+    if (/completed/.test(text))
+        return 'completed';
+    if (/ongoing/.test(text))
+        return 'ongoing';
+    if (/caught up/.test(text))
+        return 'caught-up';
+    if (/original/.test(text))
+        return 'originals';
+    return undefined;
+};
+var MachineSlicedBread = /** @class */ (function () {
+    function MachineSlicedBread() {
+        var _this = this;
+        this.id = 'machineslicedbread';
+        this.name = 'Machine Sliced Bread';
+        this.site = 'https://machineslicedbread.xyz';
+        this.icon = 'src/en/machineslicedbread/icon.png';
+        this.version = '1.0.1';
+        this.filters = {
+            section: {
+                label: 'Section',
+                value: 'all',
+                options: [
+                    { label: 'All', value: 'all' },
+                    { label: 'Caught up with the author', value: 'caught-up' },
+                    { label: 'Ongoing translations', value: 'ongoing' },
+                    { label: 'Completed translations', value: 'completed' },
+                    { label: 'Hiatus / dropped', value: 'hiatus' },
+                    { label: 'Originals', value: 'originals' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+        };
+        this.resolveUrl = function (path) { return new URL(path, _this.site).href; };
+    }
+    MachineSlicedBread.prototype.request = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _a.sent();
+                        if (!response.ok) {
+                            throw Object.assign(new Error("Machine Sliced Bread: HTTP ".concat(response.status, ".")), { status: response.status });
+                        }
+                        return [2 /*return*/, response];
+                }
+            });
+        });
+    };
+    /**
+     * Converts an href into a site-relative path (`/slug/` or `/?page_id=1`).
+     * Returns undefined for links to other sites, the home page or anchors.
+     */
+    MachineSlicedBread.prototype.sitePath = function (href) {
+        if (!href)
+            return undefined;
+        var url;
+        try {
+            url = new URL(href, this.site);
+        }
+        catch (_a) {
+            return undefined;
+        }
+        if (!SITE_HOST.test(url.hostname))
+            return undefined;
+        var path = url.pathname.replace(/\/{2,}/g, '/');
+        var pageId = url.searchParams.get('page_id');
+        if (path === '/' && pageId)
+            return "/?page_id=".concat(pageId);
+        if (path === '/' || url.search)
+            return undefined;
+        return path;
+    };
+    MachineSlicedBread.prototype.canonical = function (path) {
+        return path.replace(/\/+$/, '').toLowerCase();
+    };
+    MachineSlicedBread.prototype.cleanText = function (text) {
+        return text.replace(/\s+/g, ' ').trim();
+    };
+    /**
+     * The home page is the whole catalogue: one list per section heading, with
+     * only the series that are hosted on this site (the rest link to other sites
+     * and have no chapters that can be read here).
+     */
+    MachineSlicedBread.prototype.catalogue = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, novels, seen, section;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.request(this.site)];
+                    case 1: return [4 /*yield*/, (_b.sent()).text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        novels = [];
+                        seen = new Set();
+                        $('.entry-content')
+                            .first()
+                            .find('h2, h3, ul')
+                            .each(function (_, el) {
+                            if ($(el).is('h2, h3')) {
+                                section = sectionFromHeading($(el).text()) || section;
+                                return;
+                            }
+                            $(el)
+                                .children('li')
+                                .each(function (_, item) {
+                                var link = $(item).children('a[href]').first();
+                                var path = _this.sitePath(link.attr('href'));
+                                var name = _this.cleanText(link.text());
+                                if (!path || !name || seen.has(_this.canonical(path)))
+                                    return;
+                                seen.add(_this.canonical(path));
+                                novels.push({
+                                    name: name,
+                                    path: path,
+                                    section: section,
+                                    status: section ? SECTION_STATUS[section] : undefined,
+                                });
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    MachineSlicedBread.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var wanted, novels;
+            var _c;
+            var filters = _b.filters;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        // The catalogue is a single page without pagination.
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        wanted = (_c = filters === null || filters === void 0 ? void 0 : filters.section) === null || _c === void 0 ? void 0 : _c.value;
+                        return [4 /*yield*/, this.catalogue()];
+                    case 1:
+                        novels = _d.sent();
+                        return [2 /*return*/, novels
+                                .filter(function (novel) { return !wanted || wanted === 'all' || novel.section === wanted; })
+                                .map(function (_a) {
+                                var name = _a.name, path = _a.path, cover = _a.cover;
+                                return ({ name: name, path: path, cover: cover });
+                            })];
+                }
+            });
+        });
+    };
+    /**
+     * Some contents pages are not kept up to date (Half-Elves stops at chapter
+     * 350 while chapter 996 is published). Newer chapters follow the same slug
+     * pattern as the last listed one, so they are looked up through the site's
+     * WordPress REST API and appended in order.
+     */
+    MachineSlicedBread.prototype.newerChapters = function (last) {
+        return __awaiter(this, void 0, void 0, function () {
+            var match, prefix, lastNumber, found, page, response, items, reachedListed, _i, items_1, item, path, slug, number, _a;
+            var _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        match = /^(.*-)(\d+)\/?$/.exec(last.path.split('/').filter(Boolean).pop() || '');
+                        if (!match)
+                            return [2 /*return*/, []];
+                        prefix = match[1], lastNumber = match[2];
+                        found = new Map();
+                        _c.label = 1;
+                    case 1:
+                        _c.trys.push([1, 7, , 8]);
+                        page = 1;
+                        _c.label = 2;
+                    case 2:
+                        if (!(page <= MAX_REST_PAGES)) return [3 /*break*/, 6];
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site, "/wp-json/wp/v2/pages?search=").concat(encodeURIComponent(prefix.replace(/-/g, ' ')), "&per_page=100&page=").concat(page, "&orderby=date&order=desc&_fields=link,date,title"))];
+                    case 3:
+                        response = _c.sent();
+                        if (!response.ok)
+                            return [3 /*break*/, 6];
+                        return [4 /*yield*/, response.json()];
+                    case 4:
+                        items = _c.sent();
+                        reachedListed = false;
+                        for (_i = 0, items_1 = items; _i < items_1.length; _i++) {
+                            item = items_1[_i];
+                            path = this.sitePath(item.link);
+                            slug = (path === null || path === void 0 ? void 0 : path.split('/').filter(Boolean).pop()) || '';
+                            if (!path || !slug.startsWith(prefix))
+                                continue;
+                            number = /^\d+$/.test(slug.slice(prefix.length))
+                                ? Number(slug.slice(prefix.length))
+                                : NaN;
+                            if (isNaN(number))
+                                continue;
+                            if (number <= Number(lastNumber)) {
+                                reachedListed = true;
+                                continue;
+                            }
+                            found.set(number, {
+                                // "Half elves fall in love chapter 996" -> "chapter 996"
+                                name: this.cleanText((0, cheerio_1.load)(((_b = item.title) === null || _b === void 0 ? void 0 : _b.rendered) || '').text())
+                                    .replace(/^.*?(?=chapter\s+\d)/i, '')
+                                    .replace(/^chapter/, 'Chapter') || "Chapter ".concat(number),
+                                path: path,
+                                chapterNumber: number,
+                                releaseTime: item.date
+                                    ? new Date(item.date + 'Z').toISOString()
+                                    : undefined,
+                            });
+                        }
+                        if (reachedListed || items.length < 100)
+                            return [3 /*break*/, 6];
+                        _c.label = 5;
+                    case 5:
+                        page++;
+                        return [3 /*break*/, 2];
+                    case 6: return [3 /*break*/, 8];
+                    case 7:
+                        _a = _c.sent();
+                        return [2 /*return*/, []];
+                    case 8: return [2 /*return*/, Array.from(found.keys())
+                            .sort(function (a, b) { return a - b; })
+                            .map(function (number) { return found.get(number); })];
+                }
+            });
+        });
+    };
+    MachineSlicedBread.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, content, name, selfPath, chapters, seen, listed_1, _i, _b, chapter, singlePage, chapterPaths, lines, _c, _d, el, hasChapterLink, line, summary, _e, _f, line, author, coverSrc, cover, listed;
+            var _this = this;
+            return __generator(this, function (_g) {
+                switch (_g.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.request(this.resolveUrl(novelPath))];
+                    case 1: return [4 /*yield*/, (_g.sent()).text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_g.sent()]);
+                        content = $('.entry-content').first();
+                        content.find('script, style, .sharedaddy, #jp-post-flair').remove();
+                        content.find('br').replaceWith('\n');
+                        name = this.cleanText($('h1.entry-title').first().text()) || 'Untitled';
+                        selfPath = this.canonical(this.sitePath(novelPath) || novelPath);
+                        chapters = [];
+                        seen = new Set([selfPath]);
+                        content.find('a[href]').each(function (_, link) {
+                            var _a;
+                            var path = _this.sitePath($(link).attr('href'));
+                            if (!path || NOT_CHAPTER.test(path))
+                                return;
+                            var key = _this.canonical(path);
+                            if (seen.has(key))
+                                return;
+                            var chapterName = _this.cleanText($(link).text());
+                            // Some lists pair a title link (to an ad redirect) with a "(Direct Link)"
+                            // to the chapter itself: the title is the previous link.
+                            if (!chapterName || DIRECT_LINK.test(chapterName)) {
+                                chapterName = _this.cleanText($(link).prevAll('a').first().text());
+                            }
+                            if (!chapterName || NOT_CHAPTER.test(chapterName))
+                                return;
+                            seen.add(key);
+                            var number = (_a = /^(?:chapter\s+)?(\d+(?:\.\d+)?)\b/i.exec(chapterName)) === null || _a === void 0 ? void 0 : _a[1];
+                            chapters.push({
+                                name: chapterName,
+                                path: path,
+                                chapterNumber: number ? Number(number) : undefined,
+                            });
+                        });
+                        if (!chapters.length) return [3 /*break*/, 6];
+                        listed_1 = new Set(chapters.map(function (chapter) { return _this.canonical(chapter.path); }));
+                        _i = 0;
+                        return [4 /*yield*/, this.newerChapters(chapters[chapters.length - 1])];
+                    case 3:
+                        _b = _g.sent();
+                        _g.label = 4;
+                    case 4:
+                        if (!(_i < _b.length)) return [3 /*break*/, 6];
+                        chapter = _b[_i];
+                        if (!listed_1.has(this.canonical(chapter.path)))
+                            chapters.push(chapter);
+                        _g.label = 5;
+                    case 5:
+                        _i++;
+                        return [3 /*break*/, 4];
+                    case 6:
+                        singlePage = !chapters.length &&
+                            this.cleanText(content.text()).length > 8000 &&
+                            content
+                                .find('a[href]')
+                                .filter(function (_, link) { return !SOCIAL_LINK.test($(link).attr('href') || ''); })
+                                .length <= 2;
+                        if (singlePage) {
+                            chapters.push({ name: name, path: novelPath });
+                        }
+                        if (!chapters.length) {
+                            throw new Error('Machine Sliced Bread: no chapters were found.');
+                        }
+                        chapterPaths = new Set(chapters.map(function (chapter) { return chapter.path; }));
+                        lines = [];
+                        for (_c = 0, _d = content.children('p, div').toArray(); _c < _d.length; _c++) {
+                            el = _d[_c];
+                            hasChapterLink = $(el)
+                                .find('a[href]')
+                                .toArray()
+                                .some(function (link) { return chapterPaths.has(_this.sitePath($(link).attr('href'))); });
+                            if (hasChapterLink)
+                                break;
+                            if ($(el).find('a[href]').length)
+                                continue;
+                            line = this.cleanText($(el).text());
+                            if (!line || SYNOPSIS_SKIP.test(line))
+                                continue;
+                            lines.push(line);
+                        }
+                        summary = '';
+                        for (_e = 0, _f = singlePage ? [] : lines; _e < _f.length; _e++) {
+                            line = _f[_e];
+                            if (summary && summary.length + line.length > SUMMARY_LIMIT)
+                                break;
+                            summary += (summary ? '\n\n' : '') + line;
+                        }
+                        author = content
+                            .text()
+                            .split('\n')
+                            .map(function (line) { var _a; return (_a = /^\s*Aut(?:h)?or\s*:\s*(.+?)\s*$/i.exec(line)) === null || _a === void 0 ? void 0 : _a[1]; })
+                            .find(Boolean);
+                        coverSrc = content
+                            .find('img[src]')
+                            .toArray()
+                            .map(function (img) { return $(img).attr('src'); })
+                            .find(function (src) { return !PLACEHOLDER_COVER.test(src) && !src.startsWith('data:'); });
+                        cover = coverSrc ? new URL(coverSrc, this.site).href : undefined;
+                        return [4 /*yield*/, this.catalogue()
+                                .then(function (novels) {
+                                return novels.find(function (novel) { return _this.canonical(novel.path) === selfPath; });
+                            })
+                                .catch(function () { return undefined; })];
+                    case 7:
+                        listed = _g.sent();
+                        return [2 /*return*/, {
+                                path: novelPath,
+                                name: name,
+                                cover: cover,
+                                author: author,
+                                status: listed === null || listed === void 0 ? void 0 : listed.status,
+                                summary: summary || undefined,
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    MachineSlicedBread.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                return [2 /*return*/, this.readChapter(chapterPath, true)];
+            });
+        });
+    };
+    MachineSlicedBread.prototype.readChapter = function (chapterPath, followRedirect) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, content, chapter, selfKey_1, target;
+            var _this = this;
+            var _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.request(this.resolveUrl(chapterPath))];
+                    case 1: return [4 /*yield*/, (_c.sent()).text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_c.sent()]);
+                        if ($('form.post-password-form').length) {
+                            throw new Error('Machine Sliced Bread: this chapter is password protected. See "What\'s with the Passwords?" on the site.');
+                        }
+                        content = $('.entry-content').first();
+                        content
+                            .find('script, style, noscript, iframe, form, nav, .tap-nav, .sharedaddy, #jp-post-flair, .wpcnt, .adsbygoogle, .post-navigation, .nav-links')
+                            .remove();
+                        // Drop "Previous | TOC | Next" lines.
+                        content.find('p, div').each(function (_, el) {
+                            var text = _this.cleanText($(el).text());
+                            if (text && text.length < 60 && CHAPTER_NAVIGATION.test(text)) {
+                                $(el).remove();
+                            }
+                        });
+                        chapter = ((_b = content.html()) === null || _b === void 0 ? void 0 : _b.trim()) || '';
+                        if (followRedirect &&
+                            this.cleanText((0, cheerio_1.load)(chapter).text()).length < 100) {
+                            selfKey_1 = this.canonical(this.sitePath(chapterPath) || chapterPath);
+                            target = content
+                                .find('a[href]')
+                                .toArray()
+                                .map(function (link) { return _this.sitePath($(link).attr('href')); })
+                                .find(function (path) { return path && _this.canonical(path) !== selfKey_1; });
+                            if (target)
+                                return [2 /*return*/, this.readChapter(target, false)];
+                        }
+                        if (this.cleanText((0, cheerio_1.load)(chapter).text()).length < 100) {
+                            throw new Error('Machine Sliced Bread: no readable chapter text found.');
+                        }
+                        return [2 /*return*/, chapter];
+                }
+            });
+        });
+    };
+    MachineSlicedBread.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var tokens, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        tokens = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
+                        if (!tokens.length || pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.catalogue()];
+                    case 1:
+                        novels = _a.sent();
+                        return [2 /*return*/, novels
+                                .filter(function (novel) {
+                                var name = novel.name.toLowerCase();
+                                return tokens.every(function (token) { return name.includes(token); });
+                            })
+                                .map(function (_a) {
+                                var name = _a.name, path = _a.path, cover = _a.cover;
+                                return ({ name: name, path: path, cover: cover });
+                            })];
+                }
+            });
+        });
+    };
+    return MachineSlicedBread;
+}());
+exports.default = new MachineSlicedBread();

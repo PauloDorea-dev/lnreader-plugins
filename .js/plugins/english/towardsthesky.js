@@ -1,1 +1,328 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(i,a){function o(t){try{c(n.next(t))}catch(t){a(t)}}function s(t){try{c(n.throw(t))}catch(t){a(t)}}function c(t){var e;t.done?i(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(o,s)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,i,a={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=s(0),o.throw=s(1),o.return=s(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function s(s){return function(c){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;o&&(o=0,s[0]&&(a=0)),a;)try{if(r=1,n&&(i=2&s[0]?n.return:s[0]?n.throw||((i=n.return)&&i.call(n),0):n.next)&&!(i=i.call(n,s[1])).done)return i;switch(n=0,i&&(s=[2&s[0],i.value]),s[0]){case 0:case 1:i=s;break;case 4:return a.label++,{value:s[1],done:!1};case 5:a.label++,n=s[1],s=[0];continue;case 7:s=a.ops.pop(),a.trys.pop();continue;default:if(!(i=a.trys,(i=i.length>0&&i[i.length-1])||6!==s[0]&&2!==s[0])){a=0;continue}if(3===s[0]&&(!i||s[1]>i[0]&&s[1]<i[3])){a.label=s[1];break}if(6===s[0]&&a.label<i[1]){a.label=i[1],i=s;break}if(i&&a.label<i[2]){a.label=i[2],a.ops.push(s);break}i[2]&&a.ops.pop(),a.trys.pop();continue}s=e.call(t,a)}catch(t){s=[6,t],n=0}finally{r=i=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}},r=this&&this.__spreadArray||function(t,e,r){if(r||2===arguments.length)for(var n,i=0,a=e.length;i<a;i++)!n&&i in e||(n||(n=Array.prototype.slice.call(e,0,i)),n[i]=e[i]);return t.concat(n||Array.prototype.slice.call(e))};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),i=require("@libs/novelStatus"),a=require("cheerio"),o="adcaelumtranslations.wordpress.com",s=/^\/(?:(\d{4})\/(\d{2})\/(\d{2})|(\d{2})\/(\d{2})\/(\d{4}))\/[^/]+$/,c=/^(Raws?\b|Available here|Fan Discord|Official English|Link to|Shortcuts|Source:|Previous fan-translated)/i,l=function(){function l(){this.id="towardsthesky",this.name="Towards the Sky",this.icon="src/en/towardsthesky/icon.png",this.site="https://".concat(o),this.version="1.0.1",this.filters=void 0}return l.prototype.loadPage=function(r){return t(this,void 0,void 0,(function(){var t,i;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(this.resolveUrl(r))];case 1:if(!(t=e.sent()).ok)throw new Error("Towards the Sky: HTTP ".concat(t.status,"."));return i=a.load,[4,t.text()];case 2:return[2,i.apply(void 0,[e.sent()])]}}))}))},l.prototype.pathOf=function(t){try{var e=new URL(t,this.site);if(e.hostname!==o)return;var r=s.exec(e.pathname.replace(/\/+$/,""));if(null==r?void 0:r[4]){var n=e.pathname.replace(/\/+$/,"").split("/").pop();return"/".concat(r[6],"/").concat(r[4],"/").concat(r[5],"/").concat(n)}return e.pathname.replace(/\/+$/,"")||void 0}catch(t){return}},l.prototype.novelList=function(r){return t(this,void 0,void 0,(function(){var t,n,i,a=this;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage(r)];case 1:return t=e.sent(),n=[],i=new Set,t(".entry-content .wp-block-media-text").each((function(e,r){var o=t(r),s=o.find("h2 a").first(),c=a.pathOf(s.attr("href")||""),l=s.text().replace(/\s+/g," ").trim();if(c&&l&&!i.has(c)){i.add(c);var u=o.find("img").first().attr("src")||"";n.push({name:l,path:c,cover:u.startsWith("http")?u:void 0})}})),[2,n]}}))}))},l.prototype.popularNovels=function(n){return t(this,void 0,void 0,(function(){var t,i,a;return e(this,(function(e){switch(e.label){case 0:return n>1?[2,[]]:[4,Promise.all([this.novelList("/translations"),this.novelList("/dropped")])];case 1:return t=e.sent(),i=t[0],a=t[1],[2,r(r([],i,!0),a,!0)]}}))}))},l.prototype.searchNovels=function(r,n){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return(t=r.toLowerCase().split(/\s+/).filter(Boolean)).length?[4,this.popularNovels(n)]:[2,[]];case 1:return[2,e.sent().filter((function(e){return t.every((function(t){return e.name.toLowerCase().includes(t)}))}))]}}))}))},l.prototype.parseNovel=function(r){return t(this,void 0,void 0,(function(){var t,n,a,o,l,u,h,f,p,d,v,m,y,w,g,b,x,S,k,P,N,T,$,L,O,_=this;return e(this,(function(e){switch(e.label){case 0:return[4,Promise.all([this.loadPage(r),this.novelList("/translations"),this.novelList("/dropped")])];case 1:for(t=e.sent(),n=t[0],a=t[1],o=t[2],l=n(".entry-content").first(),u=o.find((function(t){return t.path===r})),h=u||a.find((function(t){return t.path===r})),f={path:r,name:(null==h?void 0:h.name)||n("title").first().text().replace(/\s*[–-]\s*Towards the Sky\s*$/,"").replace(/\s+/g," ").trim(),cover:(null==h?void 0:h.cover)||l.find("img").first().attr("src"),status:u?i.NovelStatus.Cancelled:i.NovelStatus.Ongoing,chapters:[]},p=[],d=0,v=l.children().toArray();d<v.length&&"hr"!==(m=v[d]).tagName;d++)"p"===m.tagName&&((y=n(m).clone()).find("br").replaceWith("\n"),p.push.apply(p,y.text().split("\n")));for(w=[],g=!1,b=0,x=p;b<x.length;b++)S=x[b],(k=S.replace(/\s+/g," ").trim())&&(P=/^Author:\s*(.+)$/i.exec(k),N=/^Genre:\s*(.+)$/i.exec(k),T=/^Synopsis:\s*(.*)$/i.exec(k),P?f.author=P[1].replace(/;.*$/,"").trim():N?f.genres=N[1].trim():T?(g=!0,T[1]&&w.push(T[1])):c.test(k)?g=!1:g&&w.push(k));return f.summary=w.join("\n")||void 0,$=new Set,L="",O="",l.find("p").each((function(t,e){n(e).contents().each((function(t,e){var r=n(e);if("tag"!==e.type||"strong"!==e.tagName){if("tag"===e.type&&"a"===e.tagName){var i=_.pathOf(r.attr("href")||"");if(i&&s.test(i)&&!$.has(i)){var a=r.text().replace(/\s+/g," ").trim();if(a){/^Part\s*\d+$/i.test(a)&&O?a="".concat(O.replace(/\s*Part\s*\d+$/i,"")," ").concat(a):O=a,$.add(i);var o=s.exec(i);f.chapters.push({name:"".concat(L).concat(a),path:i,releaseTime:o?new Date(Date.UTC(+o[1],+o[2]-1,+o[3])).toISOString():void 0})}}}}else{var c=/^Volume\s+(\d+)/i.exec(r.text().trim());c&&(L="Vol. ".concat(c[1]," - "))}}))})),[2,f]}}))}))},l.prototype.parseChapter=function(r){return t(this,void 0,void 0,(function(){var t,n,i,a;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage(r)];case 1:if(t=e.sent(),(n=t(".entry-content").first()).find("script,style,iframe,noscript,form,.sharedaddy").remove(),n.find('[id^="more-"],[id^="wordads"]').remove(),n.find("div").each((function(e,r){var n=t(r),i=n.text();i.length<300&&/(Previous|Next)\s+(Part|Chapter)|Table of Contents/i.test(i)&&(n.prev("hr").remove(),n.remove())})),n.find("p").each((function(e,r){var n=t(r);n.text().trim()||n.find("img").length||n.remove()})),i=(null===(a=n.html())||void 0===a?void 0:a.trim())||"",!n.find("img").length&&n.text().trim().length<200)throw new Error("Towards the Sky: no readable chapter text found.");return[2,i]}}))}))},l.prototype.resolveUrl=function(t){var e=new URL(t,this.site);if(e.hostname!==o)throw new Error("Towards the Sky: invalid page address.");return"".concat(this.site).concat(e.pathname).concat(e.search)},l}();exports.default=new l;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var cheerio_1 = require("cheerio");
+var SITE_HOST = 'adcaelumtranslations.wordpress.com';
+/** Chapters are dated posts: /YYYY/MM/DD/slug (some links are /MM/DD/YYYY/slug). */
+var POST_PATH = /^\/(?:(\d{4})\/(\d{2})\/(\d{2})|(\d{2})\/(\d{2})\/(\d{4}))\/[^/]+$/;
+/** Labelled lines of the details block that end the synopsis. */
+var END_OF_SYNOPSIS = /^(Raws?\b|Available here|Fan Discord|Official English|Link to|Shortcuts|Source:|Previous fan-translated)/i;
+var TowardsTheSkyPlugin = /** @class */ (function () {
+    function TowardsTheSkyPlugin() {
+        this.id = 'towardsthesky';
+        this.name = 'Towards the Sky';
+        this.icon = 'src/en/towardsthesky/icon.png';
+        this.site = "https://".concat(SITE_HOST);
+        this.version = '1.0.1';
+        this.filters = undefined;
+    }
+    TowardsTheSkyPlugin.prototype.loadPage = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl(path))];
+                    case 1:
+                        response = _b.sent();
+                        if (!response.ok) {
+                            throw new Error("Towards the Sky: HTTP ".concat(response.status, "."));
+                        }
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, response.text()];
+                    case 2: return [2 /*return*/, _a.apply(void 0, [_b.sent()])];
+                }
+            });
+        });
+    };
+    TowardsTheSkyPlugin.prototype.pathOf = function (href) {
+        try {
+            var url = new URL(href, this.site);
+            if (url.hostname !== SITE_HOST)
+                return undefined;
+            var parts = POST_PATH.exec(url.pathname.replace(/\/+$/, ''));
+            if (parts === null || parts === void 0 ? void 0 : parts[4]) {
+                // Normalise /MM/DD/YYYY/slug to the canonical /YYYY/MM/DD/slug.
+                var slug = url.pathname.replace(/\/+$/, '').split('/').pop();
+                return "/".concat(parts[6], "/").concat(parts[4], "/").concat(parts[5], "/").concat(slug);
+            }
+            return url.pathname.replace(/\/+$/, '') || undefined;
+        }
+        catch (_a) {
+            return undefined;
+        }
+    };
+    /** Novels are the entries of the "Translations" and "Dropped" index pages. */
+    TowardsTheSkyPlugin.prototype.novelList = function (indexPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, novels, seen;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(indexPath)];
+                    case 1:
+                        $ = _a.sent();
+                        novels = [];
+                        seen = new Set();
+                        $('.entry-content .wp-block-media-text').each(function (_, el) {
+                            var block = $(el);
+                            var anchor = block.find('h2 a').first();
+                            var path = _this.pathOf(anchor.attr('href') || '');
+                            var name = anchor.text().replace(/\s+/g, ' ').trim();
+                            if (!path || !name || seen.has(path))
+                                return;
+                            seen.add(path);
+                            var src = block.find('img').first().attr('src') || '';
+                            novels.push({
+                                name: name,
+                                path: path,
+                                cover: src.startsWith('http') ? src : undefined,
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    TowardsTheSkyPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, translations, dropped;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        // The whole catalogue fits on a single page.
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, Promise.all([
+                                this.novelList('/translations'),
+                                this.novelList('/dropped'),
+                            ])];
+                    case 1:
+                        _a = _b.sent(), translations = _a[0], dropped = _a[1];
+                        return [2 /*return*/, __spreadArray(__spreadArray([], translations, true), dropped, true)];
+                }
+            });
+        });
+    };
+    TowardsTheSkyPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var terms, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        terms = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
+                        if (!terms.length)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.popularNovels(pageNo)];
+                    case 1:
+                        novels = _a.sent();
+                        return [2 /*return*/, novels.filter(function (novel) {
+                                return terms.every(function (term) { return novel.name.toLowerCase().includes(term); });
+                            })];
+                }
+            });
+        });
+    };
+    TowardsTheSkyPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, $, translations, dropped, content, droppedEntry, entry, novel, details, _i, _b, el, paragraph, summary, inSynopsis, _c, details_1, rawLine, line, author, genre, synopsis, seen, volume, previous;
+            var _this = this;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0: return [4 /*yield*/, Promise.all([
+                            this.loadPage(novelPath),
+                            this.novelList('/translations'),
+                            this.novelList('/dropped'),
+                        ])];
+                    case 1:
+                        _a = _d.sent(), $ = _a[0], translations = _a[1], dropped = _a[2];
+                        content = $('.entry-content').first();
+                        droppedEntry = dropped.find(function (item) { return item.path === novelPath; });
+                        entry = droppedEntry || translations.find(function (item) { return item.path === novelPath; });
+                        novel = {
+                            path: novelPath,
+                            name: (entry === null || entry === void 0 ? void 0 : entry.name) ||
+                                $('title')
+                                    .first()
+                                    .text()
+                                    .replace(/\s*[–-]\s*Towards the Sky\s*$/, '')
+                                    .replace(/\s+/g, ' ')
+                                    .trim(),
+                            cover: (entry === null || entry === void 0 ? void 0 : entry.cover) || content.find('img').first().attr('src'),
+                            status: droppedEntry ? novelStatus_1.NovelStatus.Cancelled : novelStatus_1.NovelStatus.Ongoing,
+                            chapters: [],
+                        };
+                        details = [];
+                        for (_i = 0, _b = content.children().toArray(); _i < _b.length; _i++) {
+                            el = _b[_i];
+                            if (el.tagName === 'hr')
+                                break;
+                            if (el.tagName !== 'p')
+                                continue;
+                            paragraph = $(el).clone();
+                            paragraph.find('br').replaceWith('\n');
+                            details.push.apply(details, paragraph.text().split('\n'));
+                        }
+                        summary = [];
+                        inSynopsis = false;
+                        for (_c = 0, details_1 = details; _c < details_1.length; _c++) {
+                            rawLine = details_1[_c];
+                            line = rawLine.replace(/\s+/g, ' ').trim();
+                            if (!line)
+                                continue;
+                            author = /^Author:\s*(.+)$/i.exec(line);
+                            genre = /^Genre:\s*(.+)$/i.exec(line);
+                            synopsis = /^Synopsis:\s*(.*)$/i.exec(line);
+                            if (author) {
+                                novel.author = author[1].replace(/;.*$/, '').trim();
+                            }
+                            else if (genre) {
+                                novel.genres = genre[1].trim();
+                            }
+                            else if (synopsis) {
+                                inSynopsis = true;
+                                if (synopsis[1])
+                                    summary.push(synopsis[1]);
+                            }
+                            else if (END_OF_SYNOPSIS.test(line)) {
+                                inSynopsis = false;
+                            }
+                            else if (inSynopsis) {
+                                summary.push(line);
+                            }
+                        }
+                        novel.summary = summary.join('\n') || undefined;
+                        seen = new Set();
+                        volume = '';
+                        previous = '';
+                        content.find('p').each(function (_, paragraphEl) {
+                            $(paragraphEl)
+                                .contents()
+                                .each(function (__, node) {
+                                var item = $(node);
+                                if (node.type === 'tag' && node.tagName === 'strong') {
+                                    var heading = /^Volume\s+(\d+)/i.exec(item.text().trim());
+                                    if (heading)
+                                        volume = "Vol. ".concat(heading[1], " - ");
+                                    return;
+                                }
+                                if (node.type !== 'tag' || node.tagName !== 'a')
+                                    return;
+                                var path = _this.pathOf(item.attr('href') || '');
+                                if (!path || !POST_PATH.test(path) || seen.has(path))
+                                    return;
+                                var name = item.text().replace(/\s+/g, ' ').trim();
+                                if (!name)
+                                    return;
+                                // "Chapter 1 Part 1・Part 2": a bare part continues the previous title.
+                                if (/^Part\s*\d+$/i.test(name) && previous) {
+                                    name = "".concat(previous.replace(/\s*Part\s*\d+$/i, ''), " ").concat(name);
+                                }
+                                else {
+                                    previous = name;
+                                }
+                                seen.add(path);
+                                var date = POST_PATH.exec(path);
+                                novel.chapters.push({
+                                    name: "".concat(volume).concat(name),
+                                    path: path,
+                                    releaseTime: date
+                                        ? new Date(Date.UTC(+date[1], +date[2] - 1, +date[3])).toISOString()
+                                        : undefined,
+                                });
+                            });
+                        });
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    TowardsTheSkyPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, content, chapter;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(chapterPath)];
+                    case 1:
+                        $ = _b.sent();
+                        content = $('.entry-content').first();
+                        content.find('script,style,iframe,noscript,form,.sharedaddy').remove();
+                        content.find('[id^="more-"],[id^="wordads"]').remove();
+                        // Footer with Previous Part / Table of Contents / Next Part links.
+                        content.find('div').each(function (_, el) {
+                            var block = $(el);
+                            var text = block.text();
+                            if (text.length < 300 &&
+                                /(Previous|Next)\s+(Part|Chapter)|Table of Contents/i.test(text)) {
+                                block.prev('hr').remove();
+                                block.remove();
+                            }
+                        });
+                        content.find('p').each(function (_, el) {
+                            var paragraph = $(el);
+                            if (!paragraph.text().trim() && !paragraph.find('img').length)
+                                paragraph.remove();
+                        });
+                        chapter = ((_a = content.html()) === null || _a === void 0 ? void 0 : _a.trim()) || '';
+                        if (!content.find('img').length && content.text().trim().length < 200)
+                            throw new Error('Towards the Sky: no readable chapter text found.');
+                        return [2 /*return*/, chapter];
+                }
+            });
+        });
+    };
+    TowardsTheSkyPlugin.prototype.resolveUrl = function (path) {
+        var url = new URL(path, this.site);
+        if (url.hostname !== SITE_HOST)
+            throw new Error('Towards the Sky: invalid page address.');
+        return "".concat(this.site).concat(url.pathname).concat(url.search);
+    };
+    return TowardsTheSkyPlugin;
+}());
+exports.default = new TowardsTheSkyPlugin();

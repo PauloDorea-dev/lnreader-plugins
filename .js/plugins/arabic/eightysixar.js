@@ -1,1 +1,334 @@
-var t=this&&this.__awaiter||function(t,e,n,r){return new(n||(n=Promise))((function(i,o){function s(t){try{u(r.next(t))}catch(t){o(t)}}function a(t){try{u(r.throw(t))}catch(t){o(t)}}function u(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(s,a)}u((r=r.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var n,r,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},s=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return s.next=a(0),s.throw=a(1),s.return=a(2),"function"==typeof Symbol&&(s[Symbol.iterator]=function(){return this}),s;function a(a){return function(u){return function(a){if(n)throw new TypeError("Generator is already executing.");for(;s&&(s=0,a[0]&&(o=0)),o;)try{if(n=1,r&&(i=2&a[0]?r.return:a[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,a[1])).done)return i;switch(r=0,i&&(a=[2&a[0],i.value]),a[0]){case 0:case 1:i=a;break;case 4:return o.label++,{value:a[1],done:!1};case 5:o.label++,r=a[1],a=[0];continue;case 7:a=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==a[0]&&2!==a[0])){o=0;continue}if(3===a[0]&&(!i||a[1]>i[0]&&a[1]<i[3])){o.label=a[1];break}if(6===a[0]&&o.label<i[1]){o.label=i[1],i=a;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(a);break}i[2]&&o.ops.pop(),o.trys.pop();continue}a=e.call(t,o)}catch(t){a=[6,t],r=0}finally{n=i=0}if(5&a[0])throw a[1];return{value:a[0]?a[1]:void 0,done:!0}}([a,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),r=require("@libs/novelStatus"),i=require("cheerio"),o="Series",s=/^\/\d{4}\/\d{2}\/[^/]+\.html$/,a=/^Volume \d+$/,u=function(t){var e,n;return null===(n=null===(e=t.link)||void 0===e?void 0:e.find((function(t){return"alternate"===t.rel})))||void 0===n?void 0:n.href},l=function(){function l(){this.id="eightysixar",this.name="EightysixAR",this.icon="src/ar/eightysixar/icon.png",this.site="https://eightysixar.blogspot.com",this.version="1.0.1",this.filters=void 0}return l.prototype.request=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(r)];case 1:return 429!==(t=e.sent()).status?[3,4]:[4,new Promise((function(t){return setTimeout(t,2e3)}))];case 2:return e.sent(),[4,(0,n.fetchApi)(r)];case 3:t=e.sent(),e.label=4;case 4:if(!t.ok)throw Object.assign(new Error("EightysixAR: HTTP ".concat(t.status,".")),{status:t.status});return[2,t]}}))}))},l.prototype.labelPosts=function(n){return t(this,arguments,void 0,(function(t,n){var r,i,o,s,a,l,c,h,d,v,f,p,m,w;return void 0===n&&(n="summary"),e(this,(function(e){switch(e.label){case 0:r=[],i=new Set,o=1,s=1,e.label=1;case 1:return o<=s?(a=new URLSearchParams({alt:"json","max-results":String(150),"start-index":String(o)}).toString(),[4,this.request("".concat(this.site,"/feeds/posts/").concat(n,"/-/").concat(encodeURIComponent(t),"?").concat(a))]):[3,4];case 2:return[4,e.sent().json()];case 3:if(l=e.sent(),!(c=(null===(p=l.feed)||void 0===p?void 0:p.entry)||[]).length)return[3,4];for(h=0,d=c;h<d.length;h++)v=d[h],(f=u(v))&&!i.has(f)&&(i.add(f),r.push(v));return o+=c.length,s=Number((null===(w=null===(m=l.feed)||void 0===m?void 0:m.openSearch$totalResults)||void 0===w?void 0:w.$t)||0),[3,1];case 4:return[2,r]}}))}))},l.prototype.isVolume=function(t){var e;return!!(null===(e=t.category)||void 0===e?void 0:e.some((function(t){return t.term===o})))},l.prototype.coverFrom=function(t){var e,n=null===(e=null==t?void 0:t.media$thumbnail)||void 0===e?void 0:e.url;if(n)return n.replace(/\/s\d+(-c)?\//,"/".concat("s400","/"))},l.prototype.seriesEntries=function(){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return this.volumeCache&&Date.now()-this.volumeCache.at<6e4?[2,this.volumeCache.entries]:[4,this.labelPosts(o,"default")];case 1:return t=e.sent(),this.volumeCache={at:Date.now(),entries:t},[2,t]}}))}))},l.prototype.volumes=function(){return t(this,void 0,void 0,(function(){var t,n,r,i,o,a,l,c,h;return e(this,(function(e){switch(e.label){case 0:return t=[],n=0,[4,this.seriesEntries()];case 1:r=e.sent().slice().reverse(),e.label=2;case 2:if(!(n<r.length))return[3,4];if(i=r[n],o=u(i),a=null===(h=null===(c=i.title)||void 0===c?void 0:c.$t)||void 0===h?void 0:h.trim(),!o||!a)return[3,3];if(l=new URL(o).pathname,!s.test(l))return[3,3];t.push({name:a,path:l,cover:this.coverFrom(i)}),e.label=3;case 3:return n++,[3,2];case 4:return[2,t]}}))}))},l.prototype.popularNovels=function(n){return t(this,void 0,void 0,(function(){return e(this,(function(t){return n>1?[2,[]]:[2,this.volumes()]}))}))},l.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,o,l,c,h,d,v,f,p,m,w,y,b,g,x,E,R,S,U,C,$,A,L,j;return e(this,(function(e){switch(e.label){case 0:return t=new URL(this.resolveUrl(n,!0)).pathname,[4,this.seriesEntries()];case 1:if(o=e.sent().find((function(e){var n=u(e);return!!n&&new URL(n).pathname===t})),!o)throw new Error("EightysixAR: volume was not found.");if(l=(null===(R=o.category)||void 0===R?void 0:R.map((function(t){return t.term})))||[],!(c=l.find((function(t){return a.test(t)}))))throw new Error("EightysixAR: volume label was not found.");return h={path:n,name:(null===(U=null===(S=o.title)||void 0===S?void 0:S.$t)||void 0===U?void 0:U.trim())||c,cover:this.coverFrom(o)},d=(0,i.load)((null===(C=o.content)||void 0===C?void 0:C.$t)||""),(v=d(".author-name").first().text().trim())&&(h.author=v),(f=d(".artist-name").first().text().trim())&&(h.artist=f),(p=null===($=d(".descManga p").first().html())||void 0===$?void 0:$.replace(/<br\s*\/?>/gi,"\n").replace(/<[^>]+>/g,"").trim())&&(h.summary=p),l.includes("Completed")?h.status=r.NovelStatus.Completed:l.includes("Ongoing")&&(h.status=r.NovelStatus.Ongoing),m=[],w=0,[4,this.labelPosts(c)];case 2:y=e.sent().slice().reverse(),e.label=3;case 3:if(!(w<y.length))return[3,5];if(b=y[w],g=u(b),x=null===(L=null===(A=b.title)||void 0===A?void 0:A.$t)||void 0===L?void 0:L.trim(),!g||!x||this.isVolume(b))return[3,4];if(E=new URL(g).pathname,!s.test(E))return[3,4];m.push({name:x,path:E,releaseTime:null===(j=b.published)||void 0===j?void 0:j.$t}),e.label=4;case 4:return w++,[3,3];case 5:return h.chapters=m,[2,h]}}))}))},l.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,r,o,a,u,l,c,h,d,v,f;return e(this,(function(e){switch(e.label){case 0:if(t=new URL(this.resolveUrl(n)).pathname,!s.test(t))throw new Error("EightysixAR: invalid page address.");return[4,this.request("".concat(this.site,"/feeds/posts/default?alt=json&path=").concat(encodeURIComponent(t)))];case 1:return[4,e.sent().json()];case 2:if(r=e.sent(),!(o=null===(v=null===(d=null===(h=null===(c=r.feed)||void 0===c?void 0:c.entry)||void 0===h?void 0:h[0])||void 0===d?void 0:d.content)||void 0===v?void 0:v.$t))throw new Error("EightysixAR: chapter not found.");if(a=(0,i.load)("<div>".concat(o,"</div>")),(u=a("div").first()).find("script,style,iframe,noscript,form").remove(),l=(null===(f=u.html())||void 0===f?void 0:f.trim())||"",!(u.find("img").length>0)&&u.text().trim().length<100)throw new Error("EightysixAR: no readable chapter text was found.");return[2,l]}}))}))},l.prototype.searchNovels=function(n,r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return r>1?[2,[]]:(t=n.toLowerCase().split(/\s+/).filter(Boolean)).length?[4,this.volumes()]:[2,[]];case 1:return[2,e.sent().filter((function(e){return t.every((function(t){return e.name.toLowerCase().includes(t)}))}))]}}))}))},l.prototype.resolveUrl=function(t,e){var n=new URL(t,this.site);if(n.origin!==this.site)throw new Error("EightysixAR: invalid page address.");return n.href},l}();exports.default=new l;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var cheerio_1 = require("cheerio");
+var SERIES_LABEL = 'Series';
+var FEED_PAGE_SIZE = 150;
+var RETRY_DELAY_MS = 2000;
+var CACHE_TTL_MS = 60000;
+var COVER_SIZE = 's400';
+var VOLUME_PATH = /^\/\d{4}\/\d{2}\/[^/]+\.html$/;
+var VOLUME_LABEL = /^Volume \d+$/;
+var postHref = function (entry) { var _a, _b; return (_b = (_a = entry.link) === null || _a === void 0 ? void 0 : _a.find(function (link) { return link.rel === 'alternate'; })) === null || _b === void 0 ? void 0 : _b.href; };
+var EightysixAR = /** @class */ (function () {
+    function EightysixAR() {
+        this.id = 'eightysixar';
+        this.name = 'EightysixAR';
+        this.icon = 'src/ar/eightysixar/icon.png';
+        this.site = 'https://eightysixar.blogspot.com';
+        this.version = '1.0.1';
+        this.filters = undefined;
+    }
+    EightysixAR.prototype.request = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _a.sent();
+                        if (!(response.status === 429)) return [3 /*break*/, 4];
+                        // Blogger rate-limits bursts; wait briefly and retry once.
+                        return [4 /*yield*/, new Promise(function (resolve) { return setTimeout(resolve, RETRY_DELAY_MS); })];
+                    case 2:
+                        // Blogger rate-limits bursts; wait briefly and retry once.
+                        _a.sent();
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 3:
+                        response = _a.sent();
+                        _a.label = 4;
+                    case 4:
+                        if (!response.ok) {
+                            throw Object.assign(new Error("EightysixAR: HTTP ".concat(response.status, ".")), {
+                                status: response.status,
+                            });
+                        }
+                        return [2 /*return*/, response];
+                }
+            });
+        });
+    };
+    /** Every post of a label, newest first, with duplicates removed. */
+    EightysixAR.prototype.labelPosts = function (label_1) {
+        return __awaiter(this, arguments, void 0, function (label, kind) {
+            var posts, seen, start, total, query, data, entries, _i, entries_1, entry, href;
+            var _a, _b, _c;
+            if (kind === void 0) { kind = 'summary'; }
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        posts = [];
+                        seen = new Set();
+                        start = 1;
+                        total = 1;
+                        _d.label = 1;
+                    case 1:
+                        if (!(start <= total)) return [3 /*break*/, 4];
+                        query = new URLSearchParams({
+                            alt: 'json',
+                            'max-results': String(FEED_PAGE_SIZE),
+                            'start-index': String(start),
+                        }).toString();
+                        return [4 /*yield*/, this.request("".concat(this.site, "/feeds/posts/").concat(kind, "/-/").concat(encodeURIComponent(label), "?").concat(query))];
+                    case 2: return [4 /*yield*/, (_d.sent()).json()];
+                    case 3:
+                        data = _d.sent();
+                        entries = ((_a = data.feed) === null || _a === void 0 ? void 0 : _a.entry) || [];
+                        if (!entries.length)
+                            return [3 /*break*/, 4];
+                        for (_i = 0, entries_1 = entries; _i < entries_1.length; _i++) {
+                            entry = entries_1[_i];
+                            href = postHref(entry);
+                            if (!href || seen.has(href))
+                                continue;
+                            seen.add(href);
+                            posts.push(entry);
+                        }
+                        // Blogger can return fewer posts than asked, so step by what came back.
+                        start += entries.length;
+                        total = Number(((_c = (_b = data.feed) === null || _b === void 0 ? void 0 : _b.openSearch$totalResults) === null || _c === void 0 ? void 0 : _c.$t) || 0);
+                        return [3 /*break*/, 1];
+                    case 4: return [2 /*return*/, posts];
+                }
+            });
+        });
+    };
+    EightysixAR.prototype.isVolume = function (entry) {
+        var _a;
+        return !!((_a = entry.category) === null || _a === void 0 ? void 0 : _a.some(function (category) { return category.term === SERIES_LABEL; }));
+    };
+    EightysixAR.prototype.coverFrom = function (entry) {
+        var _a;
+        var thumbnail = (_a = entry === null || entry === void 0 ? void 0 : entry.media$thumbnail) === null || _a === void 0 ? void 0 : _a.url;
+        if (!thumbnail)
+            return undefined;
+        return thumbnail.replace(/\/s\d+(-c)?\//, "/".concat(COVER_SIZE, "/"));
+    };
+    /** Full entries of the Series label, newest first; shared via a short cache. */
+    EightysixAR.prototype.seriesEntries = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var entries;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (this.volumeCache && Date.now() - this.volumeCache.at < CACHE_TTL_MS)
+                            return [2 /*return*/, this.volumeCache.entries];
+                        return [4 /*yield*/, this.labelPosts(SERIES_LABEL, 'default')];
+                    case 1:
+                        entries = _a.sent();
+                        this.volumeCache = { at: Date.now(), entries: entries };
+                        return [2 /*return*/, entries];
+                }
+            });
+        });
+    };
+    /** Each volume of the novel is listed as a post carrying the Series label. */
+    EightysixAR.prototype.volumes = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var volumes, _i, _a, entry, href, name_1, path;
+            var _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        volumes = [];
+                        _i = 0;
+                        return [4 /*yield*/, this.seriesEntries()];
+                    case 1:
+                        _a = (_d.sent()).slice().reverse();
+                        _d.label = 2;
+                    case 2:
+                        if (!(_i < _a.length)) return [3 /*break*/, 4];
+                        entry = _a[_i];
+                        href = postHref(entry);
+                        name_1 = (_c = (_b = entry.title) === null || _b === void 0 ? void 0 : _b.$t) === null || _c === void 0 ? void 0 : _c.trim();
+                        if (!href || !name_1)
+                            return [3 /*break*/, 3];
+                        path = new URL(href).pathname;
+                        if (!VOLUME_PATH.test(path))
+                            return [3 /*break*/, 3];
+                        volumes.push({ name: name_1, path: path, cover: this.coverFrom(entry) });
+                        _d.label = 3;
+                    case 3:
+                        _i++;
+                        return [3 /*break*/, 2];
+                    case 4: return [2 /*return*/, volumes];
+                }
+            });
+        });
+    };
+    EightysixAR.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                // The whole catalogue fits in one page.
+                if (pageNo > 1)
+                    return [2 /*return*/, []];
+                return [2 /*return*/, this.volumes()];
+            });
+        });
+    };
+    EightysixAR.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, entry, categories, label, novel, $, author, artist, summary, chapters, _i, _a, entry_1, href, name_2, path_1;
+            var _b, _c, _d, _e, _f, _g, _h, _j;
+            return __generator(this, function (_k) {
+                switch (_k.label) {
+                    case 0:
+                        path = new URL(this.resolveUrl(novelPath, true)).pathname;
+                        return [4 /*yield*/, this.seriesEntries()];
+                    case 1:
+                        entry = (_k.sent()).find(function (item) {
+                            var href = postHref(item);
+                            return !!href && new URL(href).pathname === path;
+                        });
+                        if (!entry)
+                            throw new Error('EightysixAR: volume was not found.');
+                        categories = ((_b = entry.category) === null || _b === void 0 ? void 0 : _b.map(function (category) { return category.term; })) || [];
+                        label = categories.find(function (term) { return VOLUME_LABEL.test(term); });
+                        if (!label)
+                            throw new Error('EightysixAR: volume label was not found.');
+                        novel = {
+                            path: novelPath,
+                            name: ((_d = (_c = entry.title) === null || _c === void 0 ? void 0 : _c.$t) === null || _d === void 0 ? void 0 : _d.trim()) || label,
+                            cover: this.coverFrom(entry),
+                        };
+                        $ = (0, cheerio_1.load)(((_e = entry.content) === null || _e === void 0 ? void 0 : _e.$t) || '');
+                        author = $('.author-name').first().text().trim();
+                        if (author)
+                            novel.author = author;
+                        artist = $('.artist-name').first().text().trim();
+                        if (artist)
+                            novel.artist = artist;
+                        summary = (_f = $('.descManga p')
+                            .first()
+                            .html()) === null || _f === void 0 ? void 0 : _f.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').trim();
+                        if (summary)
+                            novel.summary = summary;
+                        if (categories.includes('Completed'))
+                            novel.status = novelStatus_1.NovelStatus.Completed;
+                        else if (categories.includes('Ongoing'))
+                            novel.status = novelStatus_1.NovelStatus.Ongoing;
+                        chapters = [];
+                        _i = 0;
+                        return [4 /*yield*/, this.labelPosts(label)];
+                    case 2:
+                        _a = (_k.sent()).slice().reverse();
+                        _k.label = 3;
+                    case 3:
+                        if (!(_i < _a.length)) return [3 /*break*/, 5];
+                        entry_1 = _a[_i];
+                        href = postHref(entry_1);
+                        name_2 = (_h = (_g = entry_1.title) === null || _g === void 0 ? void 0 : _g.$t) === null || _h === void 0 ? void 0 : _h.trim();
+                        if (!href || !name_2 || this.isVolume(entry_1))
+                            return [3 /*break*/, 4];
+                        path_1 = new URL(href).pathname;
+                        if (!VOLUME_PATH.test(path_1))
+                            return [3 /*break*/, 4];
+                        chapters.push({ name: name_2, path: path_1, releaseTime: (_j = entry_1.published) === null || _j === void 0 ? void 0 : _j.$t });
+                        _k.label = 4;
+                    case 4:
+                        _i++;
+                        return [3 /*break*/, 3];
+                    case 5:
+                        novel.chapters = chapters;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    EightysixAR.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, data, html, $, content, chapter, hasImages;
+            var _a, _b, _c, _d, _e;
+            return __generator(this, function (_f) {
+                switch (_f.label) {
+                    case 0:
+                        path = new URL(this.resolveUrl(chapterPath)).pathname;
+                        if (!VOLUME_PATH.test(path))
+                            throw new Error('EightysixAR: invalid page address.');
+                        return [4 /*yield*/, this.request("".concat(this.site, "/feeds/posts/default?alt=json&path=").concat(encodeURIComponent(path)))];
+                    case 1: return [4 /*yield*/, (_f.sent()).json()];
+                    case 2:
+                        data = _f.sent();
+                        html = (_d = (_c = (_b = (_a = data.feed) === null || _a === void 0 ? void 0 : _a.entry) === null || _b === void 0 ? void 0 : _b[0]) === null || _c === void 0 ? void 0 : _c.content) === null || _d === void 0 ? void 0 : _d.$t;
+                        if (!html)
+                            throw new Error('EightysixAR: chapter not found.');
+                        $ = (0, cheerio_1.load)("<div>".concat(html, "</div>"));
+                        content = $('div').first();
+                        content.find('script,style,iframe,noscript,form').remove();
+                        chapter = ((_e = content.html()) === null || _e === void 0 ? void 0 : _e.trim()) || '';
+                        hasImages = content.find('img').length > 0;
+                        if (!hasImages && content.text().trim().length < 100)
+                            throw new Error('EightysixAR: no readable chapter text was found.');
+                        return [2 /*return*/, chapter];
+                }
+            });
+        });
+    };
+    EightysixAR.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var terms;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        terms = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
+                        if (!terms.length)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.volumes()];
+                    case 1: 
+                    // The site only has a handful of volumes, so filter them by title.
+                    return [2 /*return*/, (_a.sent()).filter(function (volume) {
+                            return terms.every(function (term) { return volume.name.toLowerCase().includes(term); });
+                        })];
+                }
+            });
+        });
+    };
+    EightysixAR.prototype.resolveUrl = function (path, isNovel) {
+        void isNovel;
+        var url = new URL(path, this.site);
+        if (url.origin !== this.site)
+            throw new Error('EightysixAR: invalid page address.');
+        return url.href;
+    };
+    return EightysixAR;
+}());
+exports.default = new EightysixAR();

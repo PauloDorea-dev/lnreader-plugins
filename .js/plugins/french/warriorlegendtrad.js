@@ -1,1 +1,280 @@
-var e=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(i,o){function a(e){try{u(n.next(e))}catch(e){o(e)}}function s(e){try{u(n.throw(e))}catch(e){o(e)}}function u(e){var t;e.done?i(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(a,s)}u((n=n.apply(e,t||[])).next())}))},t=this&&this.__generator||function(e,t){var r,n,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(u){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(o=0)),o;)try{if(r=1,n&&(i=2&s[0]?n.return:s[0]?n.throw||((i=n.return)&&i.call(n),0):n.next)&&!(i=i.call(n,s[1])).done)return i;switch(n=0,i&&(s=[2&s[0],i.value]),s[0]){case 0:case 1:i=s;break;case 4:return o.label++,{value:s[1],done:!1};case 5:o.label++,n=s[1],s=[0];continue;case 7:s=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==s[0]&&2!==s[0])){o=0;continue}if(3===s[0]&&(!i||s[1]>i[0]&&s[1]<i[3])){o.label=s[1];break}if(6===s[0]&&o.label<i[1]){o.label=i[1],i=s;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(s);break}i[2]&&o.ops.pop(),o.trys.pop();continue}s=t.call(e,o)}catch(e){s=[6,e],n=0}finally{r=i=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,u])}}},r=this&&this.__importDefault||function(e){return e&&e.__esModule?e:{default:e}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("cheerio"),i=require("@libs/fetch"),o=require("@libs/novelStatus"),a=r(require("dayjs")),s=new Set(["bot verification","you are being redirected...","un instant...","just a moment...","redirecting..."]);function u(r,n){return e(this,void 0,void 0,(function(){var e,o,a,u,c;return t(this,(function(t){switch(t.label){case 0:return[4,(0,i.fetchApi)(r,n)];case 1:if(!(e=t.sent()).ok)throw new Error("HTTP ".concat(e.status," while loading ").concat(r));return[4,e.text()];case 2:if(o=t.sent(),(a=null===(c=null===(u=o.match(/<title[^>]*>(.*?)<\/title>/is))||void 0===u?void 0:u[1])||void 0===c?void 0:c.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim().toLowerCase())&&s.has(a))throw new Error("Bot challenge while loading ".concat(r));return[2,o]}}))}))}var c=function(){function r(){this.id="warriorlegendtrad",this.name="Warrior Legend Trad",this.icon="src/fr/warriorlegendtrad/icon.png",this.site="https://warriorlegendtrad.wordpress.com",this.version="1.0.5",this.regexAuthors=[/Auteur\u00A0:([^\n]*)/],this.regexGenres=[/Genre :([^\n]*)/],this.regexSummary=[/Synopsis\u00A0:([\s\S]*)index chapitre :/i]}return r.prototype.getCheerio=function(r){return e(this,void 0,void 0,(function(){var e;return t(this,(function(t){switch(t.label){case 0:return e=n.load,[4,u(r)];case 1:return[2,e.apply(void 0,[t.sent()])]}}))}))},r.prototype.popularNovels=function(r){return e(this,void 0,void 0,(function(){var e,n,i,o,a=this;return t(this,(function(t){switch(t.label){case 0:return r>2?[2,[]]:(e=[],i=1===r?this.site+"/light-novel":this.site+"/crea",[4,this.getCheerio(i)]);case 1:return(o=t.sent())("div div div article").each((function(t,r){var i=o(r).find(".entry-wrapper h2").first().text().trim(),s=o(r).find(".entry-wrapper h2 a").attr("href"),u=o(r).find("figure a img").attr("src");s&&i&&(n={name:i,cover:u,path:s.replace(a.site,"")},e.push(n))})),[2,e]}}))}))},r.prototype.parseNovel=function(r){return e(this,void 0,void 0,(function(){var e,n,i,o,s=this;return t(this,(function(t){switch(t.label){case 0:return e={path:r,name:"Sans titre"},[4,this.getCheerio(this.site+r)];case 1:return n=t.sent(),e.name=n(".site-main article header h1").text().trim(),e.cover=n(".site-main article figure img").first().attr("src"),i=n(".entry-content").text(),e.author=this.extractInfo(i,this.regexAuthors),e.genres=this.extractInfo(i,this.regexGenres),e.summary=this.extractInfo(i,this.regexSummary),e.status=this.getStatus(i),o=[],n("div div article div").find("h2 a, h3 a").each((function(e,t){var r=n(t).text().trim(),i=n(t).attr("href"),u=(0,a.default)(null==i?void 0:i.substring(s.site.length+1,s.site.length+11)).format("YYYY-MM-DD");i&&i.includes(s.site)&&r&&o.push({name:r,path:i.replace(s.site,""),releaseTime:u})})),e.chapters=o.sort((function(e,t){if(!e.releaseTime)return 1;if(!t.releaseTime)return-1;var r=new Date(e.releaseTime).getTime()-new Date(t.releaseTime).getTime();return 0===r?e.name.localeCompare(t.name):r})),[2,e]}}))}))},r.prototype.extractInfo=function(e,t){for(var r=0,n=t;r<n.length;r++){var i=n[r].exec(e);if(null!==i)return i[1].trim()}return""},r.prototype.getStatus=function(e){var t=this.extractInfo(e,[/État sur le site :([^\n]*)/i,/état sur le site:([^\n]*)/i]);return t.includes("en cours")?o.NovelStatus.Ongoing:t.includes("en pause")?o.NovelStatus.OnHiatus:t.includes("terminé")?o.NovelStatus.Completed:t.includes("abandonné")?o.NovelStatus.Cancelled:o.NovelStatus.Unknown},r.prototype.parseChapter=function(r){return e(this,void 0,void 0,(function(){var e,n;return t(this,(function(t){switch(t.label){case 0:return[4,this.getCheerio(this.site+r)];case 1:return(e=t.sent())(".entry-content").find("script, style, ins, iframe, .ads").remove(),n="",e(".entry-content").contents().each((function(){var t,r,i;(null===(t=e.html(this))||void 0===t?void 0:t.startsWith("<div"))||(null===(r=e.html(this))||void 0===r?void 0:r.startsWith("<hr"))||(null===(i=e.html(this))||void 0===i?void 0:i.includes("<script"))||(n+=e.html(this))})),[2,n]}}))}))},r.prototype.searchNovels=function(r,n){return e(this,void 0,void 0,(function(){var e;return t(this,(function(t){switch(t.label){case 0:return 1!==n?[2,[]]:[4,Promise.all([this.popularNovels(1),this.popularNovels(2)])];case 1:return e=t.sent().flat(),[2,e.filter((function(e){return e.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().includes(r.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim())}))]}}))}))},r}();exports.default=new c;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var dayjs_1 = __importDefault(require("dayjs"));
+var challengeTitles = new Set([
+    'bot verification',
+    'you are being redirected...',
+    'un instant...',
+    'just a moment...',
+    'redirecting...',
+]);
+function fetchCheckedHtml(url, init) {
+    return __awaiter(this, void 0, void 0, function () {
+        var response, html, title;
+        var _a, _b;
+        return __generator(this, function (_c) {
+            switch (_c.label) {
+                case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url, init)];
+                case 1:
+                    response = _c.sent();
+                    if (!response.ok)
+                        throw new Error("HTTP ".concat(response.status, " while loading ").concat(url));
+                    return [4 /*yield*/, response.text()];
+                case 2:
+                    html = _c.sent();
+                    title = (_b = (_a = html
+                        .match(/<title[^>]*>(.*?)<\/title>/is)) === null || _a === void 0 ? void 0 : _a[1]) === null || _b === void 0 ? void 0 : _b.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+                    if (title && challengeTitles.has(title))
+                        throw new Error("Bot challenge while loading ".concat(url));
+                    return [2 /*return*/, html];
+            }
+        });
+    });
+}
+var WarriorLegendTradPlugin = /** @class */ (function () {
+    function WarriorLegendTradPlugin() {
+        this.id = 'warriorlegendtrad';
+        this.name = 'Warrior Legend Trad';
+        this.icon = 'src/fr/warriorlegendtrad/icon.png';
+        this.site = 'https://warriorlegendtrad.wordpress.com';
+        this.version = '1.0.5';
+        this.regexAuthors = [/Auteur\u00A0:([^\n]*)/];
+        this.regexGenres = [/Genre :([^\n]*)/];
+        this.regexSummary = [/Synopsis\u00A0:([\s\S]*)index chapitre :/i];
+    }
+    WarriorLegendTradPlugin.prototype.getCheerio = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, fetchCheckedHtml(url)];
+                    case 1: return [2 /*return*/, _a.apply(void 0, [_b.sent()])];
+                }
+            });
+        });
+    };
+    WarriorLegendTradPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novels, novel, url, $;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 2)
+                            return [2 /*return*/, []];
+                        novels = [];
+                        // light novel
+                        if (pageNo === 1) {
+                            url = this.site + '/light-novel';
+                        }
+                        // Original creation
+                        else {
+                            url = this.site + '/crea';
+                        }
+                        return [4 /*yield*/, this.getCheerio(url)];
+                    case 1:
+                        $ = _a.sent();
+                        $('div div div article').each(function (i, elem) {
+                            var novelName = $(elem).find('.entry-wrapper h2').first().text().trim();
+                            var novelUrl = $(elem).find('.entry-wrapper h2 a').attr('href');
+                            var novelCover = $(elem).find('figure a img').attr('src');
+                            if (novelUrl && novelName) {
+                                novel = {
+                                    name: novelName,
+                                    cover: novelCover,
+                                    path: novelUrl.replace(_this.site, ''),
+                                };
+                                novels.push(novel);
+                            }
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    WarriorLegendTradPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novel, $, entryContentText, chapters;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        novel = {
+                            path: novelPath,
+                            name: 'Sans titre',
+                        };
+                        return [4 /*yield*/, this.getCheerio(this.site + novelPath)];
+                    case 1:
+                        $ = _a.sent();
+                        novel.name = $('.site-main article header h1').text().trim();
+                        novel.cover = $('.site-main article figure img').first().attr('src');
+                        entryContentText = $('.entry-content').text();
+                        novel.author = this.extractInfo(entryContentText, this.regexAuthors);
+                        novel.genres = this.extractInfo(entryContentText, this.regexGenres);
+                        novel.summary = this.extractInfo(entryContentText, this.regexSummary);
+                        novel.status = this.getStatus(entryContentText);
+                        chapters = [];
+                        $('div div article div')
+                            .find('h2 a, h3 a')
+                            .each(function (i, elem) {
+                            var chapterName = $(elem).text().trim();
+                            var chapterUrl = $(elem).attr('href');
+                            var releaseDate = (0, dayjs_1.default)(chapterUrl === null || chapterUrl === void 0 ? void 0 : chapterUrl.substring(_this.site.length + 1, _this.site.length + 11)).format('YYYY-MM-DD');
+                            if (chapterUrl && chapterUrl.includes(_this.site) && chapterName) {
+                                chapters.push({
+                                    name: chapterName,
+                                    path: chapterUrl.replace(_this.site, ''),
+                                    releaseTime: releaseDate,
+                                });
+                            }
+                        });
+                        //We sort by date because the elements are not in a fixed order,
+                        //and then by name because there are chapters with the same dates.
+                        novel.chapters = chapters.sort(function (a, b) {
+                            if (!a.releaseTime)
+                                return 1;
+                            if (!b.releaseTime)
+                                return -1;
+                            var dateA = new Date(a.releaseTime).getTime();
+                            var dateB = new Date(b.releaseTime).getTime();
+                            var dateComparison = dateA - dateB;
+                            if (dateComparison === 0) {
+                                return a.name.localeCompare(b.name);
+                            }
+                            return dateComparison;
+                        });
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    WarriorLegendTradPlugin.prototype.extractInfo = function (text, regexes) {
+        for (var _i = 0, regexes_1 = regexes; _i < regexes_1.length; _i++) {
+            var regex = regexes_1[_i];
+            var match = regex.exec(text);
+            if (match !== null) {
+                return match[1].trim();
+            }
+        }
+        return '';
+    };
+    WarriorLegendTradPlugin.prototype.getStatus = function (text) {
+        var regexSummary = [
+            /État sur le site :([^\n]*)/i,
+            /état sur le site:([^\n]*)/i,
+        ];
+        var status = this.extractInfo(text, regexSummary);
+        if (status.includes('en cours')) {
+            return novelStatus_1.NovelStatus.Ongoing;
+        }
+        else if (status.includes('en pause')) {
+            return novelStatus_1.NovelStatus.OnHiatus;
+        }
+        else if (status.includes('terminé')) {
+            return novelStatus_1.NovelStatus.Completed;
+        }
+        else if (status.includes('abandonné')) {
+            return novelStatus_1.NovelStatus.Cancelled;
+        }
+        return novelStatus_1.NovelStatus.Unknown;
+    };
+    WarriorLegendTradPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, contenuHtml;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getCheerio(this.site + chapterPath)];
+                    case 1:
+                        $ = _a.sent();
+                        $('.entry-content').find('script, style, ins, iframe, .ads').remove();
+                        contenuHtml = '';
+                        $('.entry-content')
+                            .contents()
+                            .each(function () {
+                            var _a, _b, _c;
+                            if (!((_a = $.html(this)) === null || _a === void 0 ? void 0 : _a.startsWith('<div')) &&
+                                !((_b = $.html(this)) === null || _b === void 0 ? void 0 : _b.startsWith('<hr')) &&
+                                !((_c = $.html(this)) === null || _c === void 0 ? void 0 : _c.includes('<script'))) {
+                                contenuHtml += $.html(this);
+                            }
+                        });
+                        return [2 /*return*/, contenuHtml];
+                }
+            });
+        });
+    };
+    WarriorLegendTradPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var popularNovels, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo !== 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, Promise.all([this.popularNovels(1), this.popularNovels(2)])];
+                    case 1:
+                        popularNovels = (_a.sent()).flat();
+                        novels = popularNovels.filter(function (novel) {
+                            return novel.name
+                                .toLowerCase()
+                                .normalize('NFD')
+                                .replace(/[\u0300-\u036f]/g, '')
+                                .trim()
+                                .includes(searchTerm
+                                .toLowerCase()
+                                .normalize('NFD')
+                                .replace(/[\u0300-\u036f]/g, '')
+                                .trim());
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    return WarriorLegendTradPlugin;
+}());
+exports.default = new WarriorLegendTradPlugin();

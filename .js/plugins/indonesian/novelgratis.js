@@ -1,1 +1,421 @@
-var e=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=l,e.httpError=u,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw l(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw u(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=s,e.assertNoChallenge=function(t,r,a,n){if(o(a))throw l(e.PluginError.InvalidResponse,{message:n||"Site redirected to an app store; content is unavailable on the web.",url:a});if(s(t,r,a))throw l(e.PluginError.Captcha,{status:403,message:n,url:a||r})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var r=e.code;return"string"==typeof r&&-1!==t.indexOf(r)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),r={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},a=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],n=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function o(e){return Boolean(e&&n.test(e))}function i(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),r=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var a=r.split(".");return a.length>1&&a.pop(),a.join(".")}function l(e,t){var r=(null==t?void 0:t.message)||e,a=new Error(r);return a.name="PluginError",a.code=e,void 0!==(null==t?void 0:t.status)&&(a.status=t.status),(null==t?void 0:t.url)&&(a.url=t.url),a}function u(t,a,n){var o,i=null!==(o=r[t])&&void 0!==o?o:e.PluginError.NetworkError,u=i===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):i;return l(i,{status:t,message:a||u,url:n})}function s(e,t,r){if(o(r))return!1;if(t&&r){var n=i(t),l=i(r);if(n&&l&&n!==l)return!0}var u=e.match(/<title[^>]*>([^<]*)<\/title>/i),s=u?u[1].trim().toLowerCase():"";return!!s&&(-1!==a.indexOf(s)||/\bcloudflare\b/i.test(s))}return e}(),t=this&&this.__awaiter||function(e,t,r,a){return new(r||(r=Promise))((function(n,o){function i(e){try{u(a.next(e))}catch(e){o(e)}}function l(e){try{u(a.throw(e))}catch(e){o(e)}}function u(e){var t;e.done?n(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(i,l)}u((a=a.apply(e,t||[])).next())}))},r=this&&this.__generator||function(e,t){var r,a,n,o={label:0,sent:function(){if(1&n[0])throw n[1];return n[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=l(0),i.throw=l(1),i.return=l(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function l(l){return function(u){return function(l){if(r)throw new TypeError("Generator is already executing.");for(;i&&(i=0,l[0]&&(o=0)),o;)try{if(r=1,a&&(n=2&l[0]?a.return:l[0]?a.throw||((n=a.return)&&n.call(a),0):a.next)&&!(n=n.call(a,l[1])).done)return n;switch(a=0,n&&(l=[2&l[0],n.value]),l[0]){case 0:case 1:n=l;break;case 4:return o.label++,{value:l[1],done:!1};case 5:o.label++,a=l[1],l=[0];continue;case 7:l=o.ops.pop(),o.trys.pop();continue;default:if(!(n=o.trys,(n=n.length>0&&n[n.length-1])||6!==l[0]&&2!==l[0])){o=0;continue}if(3===l[0]&&(!n||l[1]>n[0]&&l[1]<n[3])){o.label=l[1];break}if(6===l[0]&&o.label<n[1]){o.label=n[1],n=l;break}if(n&&o.label<n[2]){o.label=n[2],o.ops.push(l);break}n[2]&&o.ops.pop(),o.trys.pop();continue}l=t.call(e,o)}catch(e){l=[6,e],a=0}finally{r=n=0}if(5&l[0])throw l[1];return{value:l[0]?l[1]:void 0,done:!0}}([l,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});var a=require("cheerio"),n=require("@libs/fetch"),o=require("@libs/novelStatus"),i=require("@libs/filterInputs"),l=require("@libs/pluginError")||e,u="https://novelgratis.com",s=function(e){return e.replace(/\s+/g," ").trim()},c=function(e){var t=new Date(s(e));if(!Number.isNaN(t.getTime())){var r=function(e){return String(e).padStart(2,"0")};return"".concat(t.getFullYear(),"-").concat(r(t.getMonth()+1),"-").concat(r(t.getDate()))}},v=function(){function e(){this.id="novelgratis",this.name="NovelGratis",this.icon="src/id/novelgratis/icon.png",this.site="".concat(u,"/"),this.version="1.0.0",this.filters={sort:{label:"Sort",value:"",type:i.FilterTypes.Picker,options:[{label:"Latest",value:""},{label:"Rating",value:"rating"},{label:"Most chapters",value:"chapters"},{label:"Title A-Z",value:"title"}]},status:{label:"Status",value:"",type:i.FilterTypes.Picker,options:[{label:"All",value:""},{label:"Ongoing",value:"OnGoing"},{label:"Completed",value:"Completed"}]},genre:{label:"Genre",value:"",type:i.FilterTypes.Picker,options:[{label:"All",value:""},{label:"Action",value:"action"},{label:"Adventure",value:"adventure"},{label:"Comedy",value:"comedy"},{label:"Cooking",value:"cooking"},{label:"Drama",value:"drama"},{label:"Ecchi",value:"ecchi"},{label:"Fanfiction",value:"fanfiction"},{label:"Fantasy",value:"fantasy"},{label:"Gender Bender",value:"gender-bender"},{label:"Harem",value:"harem"},{label:"Historical",value:"historical"},{label:"Horror",value:"horror"},{label:"Isekai",value:"isekai"},{label:"Josei",value:"josei"},{label:"Magic",value:"magic"},{label:"Martial Arts",value:"martial-arts"},{label:"Mature",value:"mature"},{label:"Mecha",value:"mecha"},{label:"Music",value:"musik"},{label:"Mystery",value:"mystery"},{label:"One shot",value:"one-shot"},{label:"Psychological",value:"psychological"},{label:"Reverse Harem",value:"reverse-harem"},{label:"Romance",value:"romance"},{label:"School Life",value:"school-life"},{label:"Sci-fi",value:"sci-fi"},{label:"Seinen",value:"seinen"},{label:"Shoujo",value:"shoujo"},{label:"Shounen",value:"shounen"},{label:"Slice of Life",value:"slice-of-life"},{label:"Sports",value:"sports"},{label:"Supernatural",value:"supernatural"},{label:"Tragedy",value:"tragedy"},{label:"Wuxia",value:"wuxia"},{label:"Xianxia",value:"xianxia"},{label:"Xuanhuan",value:"xuanhuan"}]}},this.resolveUrl=function(e){return e.startsWith("http")?e:"".concat(u,"/").concat(e.replace(/^\/+/,""))}}return e.prototype.fetchHtml=function(e,a){return t(this,void 0,void 0,(function(){var t,o,i;return r(this,(function(r){switch(r.label){case 0:t=1,r.label=1;case 1:return[4,(0,n.fetchApi)(e)];case 2:return[4,(o=r.sent()).text()];case 3:return i=r.sent(),503===o.status&&t<2?[4,new Promise((function(e){return setTimeout(e,1200)}))]:[3,5];case 4:return r.sent(),[3,6];case 5:return(0,l.assertNoChallenge)(i,e,o.url),(0,l.checkResponse)(o,a),[2,i];case 6:return t++,[3,1];case 7:return[2]}}))}))},e.prototype.parseNovelCards=function(e){var t=[],r=new Set;return e('.novel-grid a[href^="/daftar-pustaka/"]').each((function(a,n){var o=e(n),i=(o.attr("href")||"").replace(/^\/daftar-pustaka\//,"");if(i&&!i.includes("/")&&!r.has(i)){r.add(i);var l=o.find("img").first().attr("src");t.push({name:s(o.find(".novel-title").first().text())||i,cover:(null==l?void 0:l.startsWith("/"))?"".concat(u).concat(l):l,path:"daftar-pustaka/".concat(i)})}})),t},e.prototype.popularNovels=function(e,n){return t(this,arguments,void 0,(function(e,t){var n,o,i,l,s,c,v,h,d,f,p,b=t.filters,m=t.showLatestNovels;return r(this,(function(t){switch(t.label){case 0:return n=Math.max(1,e||1),o=(null===(d=null==b?void 0:b.genre)||void 0===d?void 0:d.value)||"",i=m?"":(null===(f=null==b?void 0:b.sort)||void 0===f?void 0:f.value)||"",l=(null===(p=null==b?void 0:b.status)||void 0===p?void 0:p.value)||"",s=new URLSearchParams,i&&s.set("sort",i),l&&s.set("status",l),n>1&&s.set("page",String(n)),c=o?"/genre/".concat(o):"/daftar-pustaka",v=s.toString(),[4,this.fetchHtml("".concat(u).concat(c).concat(v?"?".concat(v):""))];case 1:return h=t.sent(),[2,this.parseNovelCards((0,a.load)(h))]}}))}))},e.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,n,i,c,v,h,d,f,p,b,m;return r(this,(function(r){switch(r.label){case 0:return t=e.replace(/^\/+/,""),n=t.split("/").pop()||t,[4,this.fetchHtml("".concat(u,"/").concat(t),{notFoundCode:l.PluginError.NovelNotFound})];case 1:return i=r.sent(),c=(0,a.load)(i),v=s(c(".novel-status-text").first().text()).toLowerCase(),h=v.includes("tamat")?o.NovelStatus.Completed:v.includes("ongoing")?o.NovelStatus.Ongoing:v.includes("hiatus")?o.NovelStatus.OnHiatus:o.NovelStatus.Unknown,d=parseFloat(c(".rating-score").first().text().trim()),g=c(".chapter-list-head strong").first().text(),f=parseInt(g.replace(/\./g,""),10)||0,p=null===(m=/Rilis\s+(\d{4})/.exec(s(c(".detail-meta-row").first().text())))||void 0===m?void 0:m[1],b={path:t,name:s(c(".novel-detail-info h1").first().text()),cover:c(".novel-detail-cover img").first().attr("src")||c('meta[property="og:image"]').attr("content")||void 0,author:s(c(".novel-detail-info").find('strong:contains("Author")').next().text())||void 0,summary:s(c(".synopsis").first().text())||void 0,genres:c(".detail-genre-row a").map((function(e,t){return s(c(t).text())})).get().filter(Boolean).join(", ")||void 0,status:h,rating:Number.isFinite(d)&&d>0?d:void 0,info:[{label:"Chapters",value:f?String(f):""},{label:"Released",value:p||""}].filter((function(e){return e.value}))},[4,this.fetchChapters(n,f,c)];case 2:return[2,(b.chapters=r.sent(),b)]}var g}))}))},e.prototype.fetchChapters=function(e,n,o){return t(this,void 0,void 0,(function(){var t,i,l,v,h,d;return r(this,(function(f){switch(f.label){case 0:t=[],i=new Set,l=Math.min(60,Math.max(1,Math.ceil(n/100))),v=function(n){var l,v,d,f,p;return r(this,(function(r){switch(r.label){case 0:return(l=1===n&&o)?(d=l,[3,3]):[3,1];case 1:return f=a.load,[4,h.fetchHtml("".concat(u,"/daftar-pustaka/").concat(e,"?cp=").concat(n,"#chapters"))];case 2:d=f.apply(void 0,[r.sent()]),r.label=3;case 3:return p=[],(v=d)(".chapter-item").each((function(e,t){var r=v(t),a=(r.attr("href")||"").replace(/^\/+/,"");if(/^[^/]+\/chapter-\d+$/.test(a)&&!i.has(a)){i.add(a);var n=parseInt(a.split("chapter-").pop()||"",10);p.push({name:s(r.find(".chapter-item-title").first().text())||"Chapter ".concat(n),path:a,chapterNumber:Number.isFinite(n)?n:void 0,releaseTime:c(r.find(".ch-meta").first().text())})}})),p.length?(t.push.apply(t,p),[2]):[2,"break"]}}))},h=this,d=1,f.label=1;case 1:return d<=l?[5,v(d)]:[3,4];case 2:if("break"===f.sent())return[3,4];f.label=3;case 3:return d++,[3,1];case 4:return[2,t.sort((function(e,t){return(e.chapterNumber||0)-(t.chapterNumber||0)}))]}}))}))},e.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,n,o,i,s,c,v;return r(this,(function(r){switch(r.label){case 0:return t=e.replace(/^\/+/,""),n="".concat(u,"/").concat(t),[4,this.fetchHtml(n,{notFoundCode:l.PluginError.ChapterNotFound})];case 1:if(o=r.sent(),i=(0,a.load)(o),!(s=i("article.reader-fallback").first()).length)throw(0,l.createPluginError)(l.PluginError.EmptyContent,{url:n});if(/Konten chapter ini belum tersedia/i.test(s.text()))throw(0,l.createPluginError)(l.PluginError.EmptyContent,{url:n});if(c=function(e,t){var r,n,o=(0,a.load)(e),i=o("body").length?o("body"):o.root();return i.find("script, style, ins, noscript, iframe").remove(),i.find("img").each((function(e,r){var a=o(r),n=a.attr("src");if(null==n?void 0:n.trim()){if(!n.startsWith("data:"))try{a.attr("src",new URL(n.startsWith("//")?"https:".concat(n):n,t).href)}catch(e){}}else a.remove()})),i.find("*").each((function(e,t){for(var r=0,a=Object.keys(t.attribs||{});r<a.length;r++){var n=a[r];/^on/i.test(n)&&o(t).removeAttr(n)}})),null!==(n=null===(r=i.html())||void 0===r?void 0:r.trim())&&void 0!==n?n:""}(null!==(v=s.html())&&void 0!==v?v:"",n),!c)throw(0,l.createPluginError)(l.PluginError.EmptyContent,{url:n});return[2,c]}}))}))},e.prototype.searchNovels=function(e,n){return t(this,void 0,void 0,(function(){var t,o,i;return r(this,(function(r){switch(r.label){case 0:return t="".concat(u,"/search?q=").concat(encodeURIComponent(e)),[4,this.fetchHtml(t,{search:!0})];case 1:return o=r.sent(),i=this.parseNovelCards((0,a.load)(o)),[2,n>1?[]:i]}}))}))},e}();exports.default=new v;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var filterInputs_1 = require("@libs/filterInputs");
+var pluginError_1 = require("@libs/pluginError");
+var SITE = 'https://novelgratis.com';
+var PER_PAGE = 100;
+var collapse = function (text) { return text.replace(/\s+/g, ' ').trim(); };
+/** Site prints counts with thousand dots, e.g. "1.289 Chapter". */
+var toCount = function (text) { return parseInt(text.replace(/\./g, ''), 10) || 0; };
+var toDate = function (text) {
+    var date = new Date(collapse(text));
+    if (Number.isNaN(date.getTime()))
+        return undefined;
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return "".concat(date.getFullYear(), "-").concat(pad(date.getMonth() + 1), "-").concat(pad(date.getDate()));
+};
+/** Chapter bodies are a plain article; keep the markup, drop wrappers. */
+var cleanChapterHtml = function (html, baseUrl) {
+    var _a, _b;
+    var $ = (0, cheerio_1.load)(html);
+    var content = $('body').length ? $('body') : $.root();
+    content.find('script, style, ins, noscript, iframe').remove();
+    content.find('img').each(function (_, el) {
+        var img = $(el);
+        var src = img.attr('src');
+        if (!(src === null || src === void 0 ? void 0 : src.trim())) {
+            img.remove();
+            return;
+        }
+        if (src.startsWith('data:'))
+            return;
+        try {
+            img.attr('src', new URL(src.startsWith('//') ? "https:".concat(src) : src, baseUrl).href);
+        }
+        catch (_a) {
+            // Leave unparsable sources untouched instead of dropping the image.
+        }
+    });
+    content.find('*').each(function (_, el) {
+        for (var _i = 0, _a = Object.keys(el.attribs || {}); _i < _a.length; _i++) {
+            var name_1 = _a[_i];
+            if (/^on/i.test(name_1))
+                $(el).removeAttr(name_1);
+        }
+    });
+    return (_b = (_a = content.html()) === null || _a === void 0 ? void 0 : _a.trim()) !== null && _b !== void 0 ? _b : '';
+};
+var NovelGratisPlugin = /** @class */ (function () {
+    function NovelGratisPlugin() {
+        this.id = 'novelgratis';
+        this.name = 'NovelGratis';
+        this.icon = 'src/id/novelgratis/icon.png';
+        this.site = "".concat(SITE, "/");
+        this.version = '1.0.0';
+        this.filters = {
+            sort: {
+                label: 'Sort',
+                value: '',
+                type: filterInputs_1.FilterTypes.Picker,
+                options: [
+                    { label: 'Latest', value: '' },
+                    { label: 'Rating', value: 'rating' },
+                    { label: 'Most chapters', value: 'chapters' },
+                    { label: 'Title A-Z', value: 'title' },
+                ],
+            },
+            status: {
+                label: 'Status',
+                value: '',
+                type: filterInputs_1.FilterTypes.Picker,
+                options: [
+                    { label: 'All', value: '' },
+                    { label: 'Ongoing', value: 'OnGoing' },
+                    { label: 'Completed', value: 'Completed' },
+                ],
+            },
+            genre: {
+                label: 'Genre',
+                value: '',
+                type: filterInputs_1.FilterTypes.Picker,
+                options: [
+                    { label: 'All', value: '' },
+                    { label: 'Action', value: 'action' },
+                    { label: 'Adventure', value: 'adventure' },
+                    { label: 'Comedy', value: 'comedy' },
+                    { label: 'Cooking', value: 'cooking' },
+                    { label: 'Drama', value: 'drama' },
+                    { label: 'Ecchi', value: 'ecchi' },
+                    { label: 'Fanfiction', value: 'fanfiction' },
+                    { label: 'Fantasy', value: 'fantasy' },
+                    { label: 'Gender Bender', value: 'gender-bender' },
+                    { label: 'Harem', value: 'harem' },
+                    { label: 'Historical', value: 'historical' },
+                    { label: 'Horror', value: 'horror' },
+                    { label: 'Isekai', value: 'isekai' },
+                    { label: 'Josei', value: 'josei' },
+                    { label: 'Magic', value: 'magic' },
+                    { label: 'Martial Arts', value: 'martial-arts' },
+                    { label: 'Mature', value: 'mature' },
+                    { label: 'Mecha', value: 'mecha' },
+                    { label: 'Music', value: 'musik' },
+                    { label: 'Mystery', value: 'mystery' },
+                    { label: 'One shot', value: 'one-shot' },
+                    { label: 'Psychological', value: 'psychological' },
+                    { label: 'Reverse Harem', value: 'reverse-harem' },
+                    { label: 'Romance', value: 'romance' },
+                    { label: 'School Life', value: 'school-life' },
+                    { label: 'Sci-fi', value: 'sci-fi' },
+                    { label: 'Seinen', value: 'seinen' },
+                    { label: 'Shoujo', value: 'shoujo' },
+                    { label: 'Shounen', value: 'shounen' },
+                    { label: 'Slice of Life', value: 'slice-of-life' },
+                    { label: 'Sports', value: 'sports' },
+                    { label: 'Supernatural', value: 'supernatural' },
+                    { label: 'Tragedy', value: 'tragedy' },
+                    { label: 'Wuxia', value: 'wuxia' },
+                    { label: 'Xianxia', value: 'xianxia' },
+                    { label: 'Xuanhuan', value: 'xuanhuan' },
+                ],
+            },
+        };
+        this.resolveUrl = function (path) {
+            if (path.startsWith('http'))
+                return path;
+            return "".concat(SITE, "/").concat(path.replace(/^\/+/, ''));
+        };
+    }
+    NovelGratisPlugin.prototype.fetchHtml = function (url, options) {
+        return __awaiter(this, void 0, void 0, function () {
+            var attempt, response, html;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        attempt = 1;
+                        _a.label = 1;
+                    case 1: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 2:
+                        response = _a.sent();
+                        return [4 /*yield*/, response.text()];
+                    case 3:
+                        html = _a.sent();
+                        if (!(response.status === 503 && attempt < 2)) return [3 /*break*/, 5];
+                        return [4 /*yield*/, new Promise(function (resolve) { return setTimeout(resolve, 1200); })];
+                    case 4:
+                        _a.sent();
+                        return [3 /*break*/, 6];
+                    case 5:
+                        (0, pluginError_1.assertNoChallenge)(html, url, response.url);
+                        (0, pluginError_1.checkResponse)(response, options);
+                        return [2 /*return*/, html];
+                    case 6:
+                        attempt++;
+                        return [3 /*break*/, 1];
+                    case 7: return [2 /*return*/];
+                }
+            });
+        });
+    };
+    NovelGratisPlugin.prototype.parseNovelCards = function ($) {
+        var novels = [];
+        var seen = new Set();
+        $('.novel-grid a[href^="/daftar-pustaka/"]').each(function (_, el) {
+            var card = $(el);
+            var slug = (card.attr('href') || '').replace(/^\/daftar-pustaka\//, '');
+            if (!slug || slug.includes('/') || seen.has(slug))
+                return;
+            seen.add(slug);
+            var cover = card.find('img').first().attr('src');
+            novels.push({
+                name: collapse(card.find('.novel-title').first().text()) || slug,
+                cover: (cover === null || cover === void 0 ? void 0 : cover.startsWith('/')) ? "".concat(SITE).concat(cover) : cover,
+                path: "daftar-pustaka/".concat(slug),
+            });
+        });
+        return novels;
+    };
+    NovelGratisPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var page, genre, sort, status, params, base, query, html;
+            var _c, _d, _e;
+            var filters = _b.filters, showLatestNovels = _b.showLatestNovels;
+            return __generator(this, function (_f) {
+                switch (_f.label) {
+                    case 0:
+                        page = Math.max(1, pageNo || 1);
+                        genre = ((_c = filters === null || filters === void 0 ? void 0 : filters.genre) === null || _c === void 0 ? void 0 : _c.value) || '';
+                        sort = showLatestNovels ? '' : ((_d = filters === null || filters === void 0 ? void 0 : filters.sort) === null || _d === void 0 ? void 0 : _d.value) || '';
+                        status = ((_e = filters === null || filters === void 0 ? void 0 : filters.status) === null || _e === void 0 ? void 0 : _e.value) || '';
+                        params = new URLSearchParams();
+                        if (sort)
+                            params.set('sort', sort);
+                        if (status)
+                            params.set('status', status);
+                        if (page > 1)
+                            params.set('page', String(page));
+                        base = genre ? "/genre/".concat(genre) : '/daftar-pustaka';
+                        query = params.toString();
+                        return [4 /*yield*/, this.fetchHtml("".concat(SITE).concat(base).concat(query ? "?".concat(query) : ''))];
+                    case 1:
+                        html = _f.sent();
+                        return [2 /*return*/, this.parseNovelCards((0, cheerio_1.load)(html))];
+                }
+            });
+        });
+    };
+    NovelGratisPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, slug, html, $, statusText, status, rating, total, release;
+            var _a;
+            var _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        path = novelPath.replace(/^\/+/, '');
+                        slug = path.split('/').pop() || path;
+                        return [4 /*yield*/, this.fetchHtml("".concat(SITE, "/").concat(path), {
+                                notFoundCode: pluginError_1.PluginError.NovelNotFound,
+                            })];
+                    case 1:
+                        html = _c.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        statusText = collapse($('.novel-status-text').first().text()).toLowerCase();
+                        status = statusText.includes('tamat')
+                            ? novelStatus_1.NovelStatus.Completed
+                            : statusText.includes('ongoing')
+                                ? novelStatus_1.NovelStatus.Ongoing
+                                : statusText.includes('hiatus')
+                                    ? novelStatus_1.NovelStatus.OnHiatus
+                                    : novelStatus_1.NovelStatus.Unknown;
+                        rating = parseFloat($('.rating-score').first().text().trim());
+                        total = toCount($('.chapter-list-head strong').first().text());
+                        release = (_b = /Rilis\s+(\d{4})/.exec(collapse($('.detail-meta-row').first().text()))) === null || _b === void 0 ? void 0 : _b[1];
+                        _a = {
+                            path: path,
+                            name: collapse($('.novel-detail-info h1').first().text()),
+                            cover: $('.novel-detail-cover img').first().attr('src') ||
+                                $('meta[property="og:image"]').attr('content') ||
+                                undefined,
+                            author: collapse($('.novel-detail-info')
+                                .find('strong:contains("Author")')
+                                .next()
+                                .text()) || undefined,
+                            summary: collapse($('.synopsis').first().text()) || undefined,
+                            genres: $('.detail-genre-row a')
+                                .map(function (_, el) { return collapse($(el).text()); })
+                                .get()
+                                .filter(Boolean)
+                                .join(', ') || undefined,
+                            status: status,
+                            rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+                            info: [
+                                { label: 'Chapters', value: total ? String(total) : '' },
+                                { label: 'Released', value: release || '' },
+                            ].filter(function (item) { return item.value; })
+                        };
+                        return [4 /*yield*/, this.fetchChapters(slug, total, $)];
+                    case 2: return [2 /*return*/, (_a.chapters = _c.sent(),
+                            _a)];
+                }
+            });
+        });
+    };
+    NovelGratisPlugin.prototype.fetchChapters = function (slug, total, firstPage) {
+        return __awaiter(this, void 0, void 0, function () {
+            var chapters, seen, pages, _loop_1, this_1, cp, state_1;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        chapters = [];
+                        seen = new Set();
+                        pages = Math.min(60, Math.max(1, Math.ceil(total / PER_PAGE)));
+                        _loop_1 = function (cp) {
+                            var source, $, _b, _c, found;
+                            return __generator(this, function (_d) {
+                                switch (_d.label) {
+                                    case 0:
+                                        source = cp === 1 && firstPage;
+                                        if (!source) return [3 /*break*/, 1];
+                                        _b = source;
+                                        return [3 /*break*/, 3];
+                                    case 1:
+                                        _c = cheerio_1.load;
+                                        return [4 /*yield*/, this_1.fetchHtml("".concat(SITE, "/daftar-pustaka/").concat(slug, "?cp=").concat(cp, "#chapters"))];
+                                    case 2:
+                                        _b = _c.apply(void 0, [_d.sent()]);
+                                        _d.label = 3;
+                                    case 3:
+                                        $ = _b;
+                                        found = [];
+                                        $('.chapter-item').each(function (_, el) {
+                                            var item = $(el);
+                                            var href = item.attr('href') || '';
+                                            var path = href.replace(/^\/+/, '');
+                                            if (!/^[^/]+\/chapter-\d+$/.test(path) || seen.has(path))
+                                                return;
+                                            seen.add(path);
+                                            var number = parseInt(path.split('chapter-').pop() || '', 10);
+                                            found.push({
+                                                name: collapse(item.find('.chapter-item-title').first().text()) ||
+                                                    "Chapter ".concat(number),
+                                                path: path,
+                                                chapterNumber: Number.isFinite(number) ? number : undefined,
+                                                releaseTime: toDate(item.find('.ch-meta').first().text()),
+                                            });
+                                        });
+                                        if (!found.length)
+                                            return [2 /*return*/, "break"];
+                                        chapters.push.apply(chapters, found);
+                                        return [2 /*return*/];
+                                }
+                            });
+                        };
+                        this_1 = this;
+                        cp = 1;
+                        _a.label = 1;
+                    case 1:
+                        if (!(cp <= pages)) return [3 /*break*/, 4];
+                        return [5 /*yield**/, _loop_1(cp)];
+                    case 2:
+                        state_1 = _a.sent();
+                        if (state_1 === "break")
+                            return [3 /*break*/, 4];
+                        _a.label = 3;
+                    case 3:
+                        cp++;
+                        return [3 /*break*/, 1];
+                    case 4: return [2 /*return*/, chapters.sort(function (a, b) { return (a.chapterNumber || 0) - (b.chapterNumber || 0); })];
+                }
+            });
+        });
+    };
+    NovelGratisPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, url, html, $, article, chapterText;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        path = chapterPath.replace(/^\/+/, '');
+                        url = "".concat(SITE, "/").concat(path);
+                        return [4 /*yield*/, this.fetchHtml(url, {
+                                notFoundCode: pluginError_1.PluginError.ChapterNotFound,
+                            })];
+                    case 1:
+                        html = _b.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        article = $('article.reader-fallback').first();
+                        if (!article.length) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, { url: url });
+                        }
+                        // Placeholder pages exist for chapters that have no text yet.
+                        if (/Konten chapter ini belum tersedia/i.test(article.text())) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, { url: url });
+                        }
+                        chapterText = cleanChapterHtml((_a = article.html()) !== null && _a !== void 0 ? _a : '', url);
+                        if (!chapterText) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, { url: url });
+                        }
+                        return [2 /*return*/, chapterText];
+                }
+            });
+        });
+    };
+    NovelGratisPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, html, result;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        url = "".concat(SITE, "/search?q=").concat(encodeURIComponent(searchTerm));
+                        return [4 /*yield*/, this.fetchHtml(url, { search: true })];
+                    case 1:
+                        html = _a.sent();
+                        result = this.parseNovelCards((0, cheerio_1.load)(html));
+                        return [2 /*return*/, pageNo > 1 ? [] : result];
+                }
+            });
+        });
+    };
+    return NovelGratisPlugin;
+}());
+exports.default = new NovelGratisPlugin();

@@ -1,1 +1,356 @@
-var t=function(){var t={};Object.defineProperty(t,"__esModule",{value:!0}),t.PluginError=t.NovelStatus=void 0,t.createPluginError=s,t.httpError=u,t.checkResponse=function(t,e){if(t.ok||(null==e?void 0:e.search)&&404===t.status)return t;if(404===t.status&&(null==e?void 0:e.notFoundCode))throw s(e.notFoundCode,{status:t.status,message:e.message,url:t.url||void 0});throw u(t.status,null==e?void 0:e.message,t.url||void 0)},t.isChallengeHtml=l,t.assertNoChallenge=function(e,r,n,o){if(i(n))throw s(t.PluginError.InvalidResponse,{message:o||"Site redirected to an app store; content is unavailable on the web.",url:n});if(l(e,r,n))throw s(t.PluginError.Captcha,{status:403,message:o,url:n||r})},t.isPluginError=function(t){if(!(t instanceof Error))return!1;var r=t.code;return"string"==typeof r&&-1!==e.indexOf(r)},t.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},t.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var e=Object.keys(t.PluginError).map((function(e){return t.PluginError[e]})),r={401:t.PluginError.AuthRequired,403:t.PluginError.Cloudflare,404:t.PluginError.NotFound,429:t.PluginError.RateLimited,503:t.PluginError.Cloudflare},n=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],o=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function i(t){return Boolean(t&&o.test(t))}function a(t){var e=t.match(/^https?:\/\/([^/?#]+)/i),r=(e?e[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var n=r.split(".");return n.length>1&&n.pop(),n.join(".")}function s(t,e){var r=(null==e?void 0:e.message)||t,n=new Error(r);return n.name="PluginError",n.code=t,void 0!==(null==e?void 0:e.status)&&(n.status=e.status),(null==e?void 0:e.url)&&(n.url=e.url),n}function u(e,n,o){var i,a=null!==(i=r[e])&&void 0!==i?i:t.PluginError.NetworkError,u=a===t.PluginError.NetworkError&&e?"Could not reach site (".concat(e,"), please try to open in webview."):a;return s(a,{status:e,message:n||u,url:o})}function l(t,e,r){if(i(r))return!1;if(e&&r){var o=a(e),s=a(r);if(o&&s&&o!==s)return!0}var u=t.match(/<title[^>]*>([^<]*)<\/title>/i),l=u?u[1].trim().toLowerCase():"";return!!l&&(-1!==n.indexOf(l)||/\bcloudflare\b/i.test(l))}return t}(),e=this&&this.__assign||function(){return e=Object.assign||function(t){for(var e,r=1,n=arguments.length;r<n;r++)for(var o in e=arguments[r])Object.prototype.hasOwnProperty.call(e,o)&&(t[o]=e[o]);return t},e.apply(this,arguments)},r=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(o,i){function a(t){try{u(n.next(t))}catch(t){i(t)}}function s(t){try{u(n.throw(t))}catch(t){i(t)}}function u(t){var e;t.done?o(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(a,s)}u((n=n.apply(t,e||[])).next())}))},n=this&&this.__generator||function(t,e){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(u){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,n=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=e.call(t,i)}catch(t){s=[6,t],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,u])}}},o=this&&this.__spreadArray||function(t,e,r){if(r||2===arguments.length)for(var n,o=0,i=e.length;o<i;o++)!n&&o in e||(n||(n=Array.prototype.slice.call(e,0,o)),n[o]=e[o]);return t.concat(n||Array.prototype.slice.call(e))};Object.defineProperty(exports,"__esModule",{value:!0});var i=require("cheerio"),a=require("@libs/fetch"),s=require("@libs/novelStatus"),u=require("@libs/filterInputs"),l=require("@libs/pluginError")||t,c="https://www.wattpad.com",d="".concat(c,"/api/v3"),h=[[4,"Romance"],[14,"Action"],[11,"Adventure"],[3,"Fantasy"],[5,"Science Fiction"],[8,"Mystery / Thriller"],[9,"Horror"],[12,"Paranormal"],[22,"Werewolf"],[18,"Vampire"],[23,"Historical Fiction"],[1,"Teen Fiction"],[24,"ChickLit"],[7,"Humor"],[2,"Poetry"],[17,"Short Story"],[21,"General Fiction"],[13,"Spiritual"],[16,"Non-Fiction"],[10,"Classics"],[6,"Fanfiction"],[19,"Random"]],p=function(){function t(){this.id="wattpad",this.name="Wattpad",this.icon="src/id/wattpad/icon.png",this.site="".concat(c,"/"),this.version="1.0.1",this.filters={category:{label:"Category",value:"",type:u.FilterTypes.Picker,options:o([{label:"All",value:""}],h.map((function(t){var e=t[0];return{label:t[1],value:String(e)}})),!0)}},this.resolveUrl=function(t){return/^(?:https?:)?\/\//i.test(t)?t.replace(/^\/\//,"https://"):/^\d+$/.test(t)?"".concat(c,"/").concat(t):"".concat(c,"/").concat(t.replace(/^\/+/,""))}}return t.prototype.fetchJson=function(t){return r(this,void 0,void 0,(function(){var e,r;return n(this,(function(n){switch(n.label){case 0:return[4,(0,a.fetchApi)(t,{headers:{Accept:"application/json"}})];case 1:return e=n.sent(),(0,l.checkResponse)(e),r=this.readJson,[4,e.text()];case 2:return[2,r.apply(this,[n.sent(),t,e])]}}))}))},t.prototype.readJson=function(t,e,r){try{return JSON.parse(t)}catch(n){throw(0,l.assertNoChallenge)(t,e,r.url),(0,l.createPluginError)(l.PluginError.InvalidResponse,{status:r.status,url:e})}},t.prototype.toCards=function(t){for(var e=[],r=new Set,n=0,o=t.stories||[];n<o.length;n++){var i=o[n];(null==i?void 0:i.id)&&i.title&&!r.has(i.id)&&(r.add(i.id),e.push({name:i.title.trim(),path:"story/".concat(i.id),cover:i.cover}))}return e},t.prototype.fetchCards=function(t,o){return r(this,void 0,void 0,(function(){var r,i,a;return n(this,(function(n){switch(n.label){case 0:return(r=50*(Math.max(1,t)-1))>=1500?[2,[]]:(i=new URLSearchParams(e({limit:String(50),offset:String(r),language:String(20),fields:"stories(id,title,cover)"},o)),a=this.toCards,[4,this.fetchJson("".concat(d,"/stories?").concat(i))]);case 1:return[2,a.apply(this,[n.sent()])]}}))}))},t.prototype.popularNovels=function(t,o){return r(this,arguments,void 0,(function(t,r){var o,i,a=r.filters,s=r.showLatestNovels;return n(this,(function(r){return o=null===(i=null==a?void 0:a.category)||void 0===i?void 0:i.value,[2,this.fetchCards(t,s&&!o?{filter:"new"}:e({filter:"hot"},o?{category:o}:{}))]}))}))},t.prototype.parseNovel=function(t){return r(this,void 0,void 0,(function(){var e,r,o,i,u,h,p,f;return n(this,(function(n){switch(n.label){case 0:if(!(e=this.storyId(t)))throw(0,l.createPluginError)(l.PluginError.NovelNotFound,{url:t});return r="".concat(d,"/stories/").concat(e),[4,(0,a.fetchApi)(r,{headers:{Accept:"application/json"}})];case 1:if(400===(o=n.sent()).status||404===o.status)throw(0,l.createPluginError)(l.PluginError.NovelNotFound,{status:o.status,url:"".concat(c,"/story/").concat(e)});return(0,l.checkResponse)(o),u=this.readJson,[4,o.text()];case 2:return i=u.apply(this,[n.sent(),r,o]),h=(i.parts||[]).filter((function(t){return t.id&&!t.draft})).map((function(t,e){var r,n;return{name:(null===(r=t.title)||void 0===r?void 0:r.trim())||"Part ".concat(e+1),path:String(t.id),chapterNumber:e+1,releaseTime:null===(n=t.createDate||t.modifyDate)||void 0===n?void 0:n.slice(0,10)}})),[2,{path:"story/".concat(e),name:i.title.trim(),cover:i.cover,author:null===(p=i.user)||void 0===p?void 0:p.name,summary:(null===(f=i.description)||void 0===f?void 0:f.trim())||void 0,genres:(i.tags||[]).slice(0,10).join(", ")||void 0,status:i.completed?s.NovelStatus.Completed:s.NovelStatus.Ongoing,chapters:h}]}}))}))},t.prototype.parseChapter=function(t){return r(this,void 0,void 0,(function(){var e,r,o,s,u,d;return n(this,(function(n){switch(n.label){case 0:if(!(e=null===(d=t.match(/(\d+)/))||void 0===d?void 0:d[1]))throw(0,l.createPluginError)(l.PluginError.ChapterNotFound,{url:t});return r="".concat(c,"/apiv2/storytext?id=").concat(e),[4,(0,a.fetchApi)(r)];case 1:return[4,(o=n.sent()).text()];case 2:if(s=n.sent(),(0,l.assertNoChallenge)(s,r,o.url),400===o.status||404===o.status)throw(0,l.createPluginError)(l.PluginError.ChapterNotFound,{status:o.status,url:"".concat(c,"/").concat(e)});if((0,l.checkResponse)(o),!s.trim().startsWith("<"))throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{status:o.status,url:r});if(u=function(t,e){var r,n,o=(0,i.load)(t),a=o("body").length?o("body"):o.root();return a.find("script, style, ins, noscript, iframe").remove(),a.find("img").each((function(t,r){var n=o(r),i=n.attr("src")||"";if(i.trim()){if(!i.startsWith("data:"))try{n.attr("src",new URL(i.startsWith("//")?"https:".concat(i):i,e).href)}catch(t){}}else n.remove()})),a.find("*").each((function(t,e){for(var r=0,n=Object.keys(e.attribs||{});r<n.length;r++){var i=n[r];/^on/i.test(i)&&o(e).removeAttr(i)}})),null!==(n=null===(r=a.html())||void 0===r?void 0:r.trim())&&void 0!==n?n:""}(s,"".concat(c,"/").concat(e)),!u)throw(0,l.createPluginError)(l.PluginError.EmptyContent,{url:t});return[2,u]}}))}))},t.prototype.searchNovels=function(t,e){return r(this,void 0,void 0,(function(){var r;return n(this,(function(n){return(r=t.trim())?[2,this.fetchCards(e,{query:r})]:[2,[]]}))}))},t.prototype.storyId=function(t){var e=t.match(/story\/(\d+)/)||t.match(/\/(\d{4,})/);return e?Number(e[1]):void 0},t}();exports.default=new p;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var filterInputs_1 = require("@libs/filterInputs");
+var pluginError_1 = require("@libs/pluginError");
+var SITE = 'https://www.wattpad.com';
+var API = "".concat(SITE, "/api/v3");
+var LANGUAGE = 20; // Bahasa Indonesia
+var PAGE_SIZE = 50;
+/** Wattpad's endpoint silently stops paginating past ~1500 stories. */
+var MAX_OFFSET = 1500;
+var CATEGORIES = [
+    [4, 'Romance'],
+    [14, 'Action'],
+    [11, 'Adventure'],
+    [3, 'Fantasy'],
+    [5, 'Science Fiction'],
+    [8, 'Mystery / Thriller'],
+    [9, 'Horror'],
+    [12, 'Paranormal'],
+    [22, 'Werewolf'],
+    [18, 'Vampire'],
+    [23, 'Historical Fiction'],
+    [1, 'Teen Fiction'],
+    [24, 'ChickLit'],
+    [7, 'Humor'],
+    [2, 'Poetry'],
+    [17, 'Short Story'],
+    [21, 'General Fiction'],
+    [13, 'Spiritual'],
+    [16, 'Non-Fiction'],
+    [10, 'Classics'],
+    [6, 'Fanfiction'],
+    [19, 'Random'],
+];
+/** Chapter bodies arrive as a bare HTML fragment; keep the markup, drop wrappers. */
+var cleanChapterHtml = function (html, baseUrl) {
+    var _a, _b;
+    var $ = (0, cheerio_1.load)(html);
+    var content = $('body').length ? $('body') : $.root();
+    content.find('script, style, ins, noscript, iframe').remove();
+    content.find('img').each(function (_, el) {
+        var img = $(el);
+        var src = img.attr('src') || '';
+        // Wattpad leaves image placeholders with an empty src.
+        if (!src.trim()) {
+            img.remove();
+            return;
+        }
+        if (src.startsWith('data:'))
+            return;
+        try {
+            img.attr('src', new URL(src.startsWith('//') ? "https:".concat(src) : src, baseUrl).href);
+        }
+        catch (_a) {
+            // Leave unparsable sources untouched instead of dropping the image.
+        }
+    });
+    content.find('*').each(function (_, el) {
+        for (var _i = 0, _a = Object.keys(el.attribs || {}); _i < _a.length; _i++) {
+            var name_1 = _a[_i];
+            if (/^on/i.test(name_1))
+                $(el).removeAttr(name_1);
+        }
+    });
+    return (_b = (_a = content.html()) === null || _a === void 0 ? void 0 : _a.trim()) !== null && _b !== void 0 ? _b : '';
+};
+var WattpadPlugin = /** @class */ (function () {
+    function WattpadPlugin() {
+        this.id = 'wattpad';
+        this.name = 'Wattpad';
+        this.icon = 'src/id/wattpad/icon.png';
+        this.site = "".concat(SITE, "/");
+        this.version = '1.0.1';
+        this.filters = {
+            category: {
+                label: 'Category',
+                value: '',
+                type: filterInputs_1.FilterTypes.Picker,
+                options: __spreadArray([
+                    { label: 'All', value: '' }
+                ], CATEGORIES.map(function (_a) {
+                    var value = _a[0], label = _a[1];
+                    return ({
+                        label: label,
+                        value: String(value),
+                    });
+                }), true),
+            },
+        };
+        /** Absolute URLs (EPUB cover) pass through; everything else resolves here. */
+        this.resolveUrl = function (path) {
+            if (/^(?:https?:)?\/\//i.test(path)) {
+                return path.replace(/^\/\//, 'https://');
+            }
+            return /^\d+$/.test(path)
+                ? "".concat(SITE, "/").concat(path)
+                : "".concat(SITE, "/").concat(path.replace(/^\/+/, ''));
+        };
+    }
+    WattpadPlugin.prototype.fetchJson = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url, {
+                            headers: { Accept: 'application/json' },
+                        })];
+                    case 1:
+                        response = _b.sent();
+                        (0, pluginError_1.checkResponse)(response);
+                        _a = this.readJson;
+                        return [4 /*yield*/, response.text()];
+                    case 2: return [2 /*return*/, _a.apply(this, [_b.sent(), url, response])];
+                }
+            });
+        });
+    };
+    /** A challenge page answers HTML even to `Accept: application/json`. */
+    WattpadPlugin.prototype.readJson = function (text, url, response) {
+        try {
+            return JSON.parse(text);
+        }
+        catch (_a) {
+            (0, pluginError_1.assertNoChallenge)(text, url, response.url);
+            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                status: response.status,
+                url: url,
+            });
+        }
+    };
+    WattpadPlugin.prototype.toCards = function (payload) {
+        var novels = [];
+        var seen = new Set();
+        for (var _i = 0, _a = payload.stories || []; _i < _a.length; _i++) {
+            var story = _a[_i];
+            if (!(story === null || story === void 0 ? void 0 : story.id) || !story.title || seen.has(story.id))
+                continue;
+            seen.add(story.id);
+            novels.push({
+                name: story.title.trim(),
+                path: "story/".concat(story.id),
+                cover: story.cover,
+            });
+        }
+        return novels;
+    };
+    /** Lists are offset-paginated; page numbers map to non-overlapping windows. */
+    WattpadPlugin.prototype.fetchCards = function (pageNo, extra) {
+        return __awaiter(this, void 0, void 0, function () {
+            var offset, params, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        offset = (Math.max(1, pageNo) - 1) * PAGE_SIZE;
+                        if (offset >= MAX_OFFSET)
+                            return [2 /*return*/, []];
+                        params = new URLSearchParams(__assign({ limit: String(PAGE_SIZE), offset: String(offset), language: String(LANGUAGE), fields: 'stories(id,title,cover)' }, extra));
+                        _a = this.toCards;
+                        return [4 /*yield*/, this.fetchJson("".concat(API, "/stories?").concat(params))];
+                    case 1: return [2 /*return*/, _a.apply(this, [_b.sent()])];
+                }
+            });
+        });
+    };
+    WattpadPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var category;
+            var _c;
+            var filters = _b.filters, showLatestNovels = _b.showLatestNovels;
+            return __generator(this, function (_d) {
+                category = (_c = filters === null || filters === void 0 ? void 0 : filters.category) === null || _c === void 0 ? void 0 : _c.value;
+                // The API answers with an empty list for `filter=new` plus `category`, so
+                // category listings always stay on "hot".
+                return [2 /*return*/, this.fetchCards(pageNo, showLatestNovels && !category
+                        ? { filter: 'new' }
+                        : __assign({ filter: 'hot' }, (category ? { category: category } : {})))];
+            });
+        });
+    };
+    WattpadPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var id, url, response, story, _a, chapters;
+            var _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        id = this.storyId(novelPath);
+                        if (!id) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.NovelNotFound, { url: novelPath });
+                        }
+                        url = "".concat(API, "/stories/").concat(id);
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url, {
+                                headers: { Accept: 'application/json' },
+                            })];
+                    case 1:
+                        response = _d.sent();
+                        // Wattpad answers 400 (not 404) for story ids that no longer exist.
+                        if (response.status === 400 || response.status === 404) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.NovelNotFound, {
+                                status: response.status,
+                                url: "".concat(SITE, "/story/").concat(id),
+                            });
+                        }
+                        (0, pluginError_1.checkResponse)(response);
+                        _a = this.readJson;
+                        return [4 /*yield*/, response.text()];
+                    case 2:
+                        story = _a.apply(this, [_d.sent(), url, response]);
+                        chapters = (story.parts || [])
+                            .filter(function (part) { return part.id && !part.draft; })
+                            .map(function (part, index) {
+                            var _a, _b;
+                            return ({
+                                name: ((_a = part.title) === null || _a === void 0 ? void 0 : _a.trim()) || "Part ".concat(index + 1),
+                                path: String(part.id),
+                                chapterNumber: index + 1,
+                                releaseTime: (_b = (part.createDate || part.modifyDate)) === null || _b === void 0 ? void 0 : _b.slice(0, 10),
+                            });
+                        });
+                        return [2 /*return*/, {
+                                path: "story/".concat(id),
+                                name: story.title.trim(),
+                                cover: story.cover,
+                                author: (_b = story.user) === null || _b === void 0 ? void 0 : _b.name,
+                                summary: ((_c = story.description) === null || _c === void 0 ? void 0 : _c.trim()) || undefined,
+                                genres: (story.tags || []).slice(0, 10).join(', ') || undefined,
+                                status: story.completed ? novelStatus_1.NovelStatus.Completed : novelStatus_1.NovelStatus.Ongoing,
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    WattpadPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var partId, url, response, body, text;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        partId = (_a = chapterPath.match(/(\d+)/)) === null || _a === void 0 ? void 0 : _a[1];
+                        if (!partId) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.ChapterNotFound, {
+                                url: chapterPath,
+                            });
+                        }
+                        url = "".concat(SITE, "/apiv2/storytext?id=").concat(partId);
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _b.sent();
+                        return [4 /*yield*/, response.text()];
+                    case 2:
+                        body = _b.sent();
+                        // A challenge page is HTML too - never render it as a chapter.
+                        (0, pluginError_1.assertNoChallenge)(body, url, response.url);
+                        // Wattpad answers 400 (not 404) for ids that no longer exist.
+                        if (response.status === 400 || response.status === 404) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.ChapterNotFound, {
+                                status: response.status,
+                                url: "".concat(SITE, "/").concat(partId),
+                            });
+                        }
+                        // 429/503/401 must keep their own error codes instead of "not found".
+                        (0, pluginError_1.checkResponse)(response);
+                        if (!body.trim().startsWith('<')) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                status: response.status,
+                                url: url,
+                            });
+                        }
+                        text = cleanChapterHtml(body, "".concat(SITE, "/").concat(partId));
+                        if (!text) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, { url: chapterPath });
+                        }
+                        return [2 /*return*/, text];
+                }
+            });
+        });
+    };
+    WattpadPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var term;
+            return __generator(this, function (_a) {
+                term = searchTerm.trim();
+                if (!term)
+                    return [2 /*return*/, []];
+                return [2 /*return*/, this.fetchCards(pageNo, { query: term })];
+            });
+        });
+    };
+    WattpadPlugin.prototype.storyId = function (path) {
+        var match = path.match(/story\/(\d+)/) || path.match(/\/(\d{4,})/);
+        return match ? Number(match[1]) : undefined;
+    };
+    return WattpadPlugin;
+}());
+exports.default = new WattpadPlugin();

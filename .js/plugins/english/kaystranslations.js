@@ -1,1 +1,457 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(a,o){function i(t){try{l(n.next(t))}catch(t){o(t)}}function s(t){try{l(n.throw(t))}catch(t){o(t)}}function l(t){var e;t.done?a(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(i,s)}l((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,a,o={label:0,sent:function(){if(1&a[0])throw a[1];return a[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=s(0),i.throw=s(1),i.return=s(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function s(s){return function(l){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;i&&(i=0,s[0]&&(o=0)),o;)try{if(r=1,n&&(a=2&s[0]?n.return:s[0]?n.throw||((a=n.return)&&a.call(n),0):n.next)&&!(a=a.call(n,s[1])).done)return a;switch(n=0,a&&(s=[2&s[0],a.value]),s[0]){case 0:case 1:a=s;break;case 4:return o.label++,{value:s[1],done:!1};case 5:o.label++,n=s[1],s=[0];continue;case 7:s=o.ops.pop(),o.trys.pop();continue;default:if(!(a=o.trys,(a=a.length>0&&a[a.length-1])||6!==s[0]&&2!==s[0])){o=0;continue}if(3===s[0]&&(!a||s[1]>a[0]&&s[1]<a[3])){o.label=s[1];break}if(6===s[0]&&o.label<a[1]){o.label=a[1],a=s;break}if(a&&o.label<a[2]){o.label=a[2],o.ops.push(s);break}a[2]&&o.ops.pop(),o.trys.pop();continue}s=e.call(t,o)}catch(t){s=[6,t],n=0}finally{r=a=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,l])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),n=require("@libs/filterInputs"),a=require("@libs/novelStatus"),o=require("cheerio"),i=function(){function i(){var t=this;this.id="kaystranslations",this.name="Kay's Translations",this.icon="src/en/kaystranslations/icon.png",this.site="https://kaystls.site/",this.version="1.0.1",this.ajaxUrl="https://kaystls.site/wp-admin/admin-ajax.php",this.resolveUrl=function(e){return t.site+e},this.filters={status:{label:"Status",value:"all",options:[{label:"All",value:"all"},{label:"Ongoing",value:"ongoing"},{label:"On Hiatus",value:"hiatus"},{label:"Dropped",value:"dropped"},{label:"Completed",value:"completed"}],type:n.FilterTypes.Picker},sort:{label:"Sort by",value:"popular",options:[{label:"Popular",value:"popular"},{label:"Updated (Free)",value:"updated_free"},{label:"Updated (Premium)",value:"updated_premium"},{label:"Newest",value:"newest"},{label:"Oldest",value:"oldest"}],type:n.FilterTypes.Picker}}}return i.prototype.popularNovels=function(r,n){return t(this,arguments,void 0,(function(t,r){var n,a,i,s,l,u,c,h=this,p=r.showLatestNovels,f=r.filters;return e(this,(function(e){switch(e.label){case 0:return n=(null===(u=null==f?void 0:f.status)||void 0===u?void 0:u.value)||"all",a=p?"updated_free":(null===(c=null==f?void 0:f.sort)||void 0===c?void 0:c.value)||"popular",[4,this.browse(t,n,a,!1)];case 1:return void 0!==(i=e.sent())?[3,3]:[4,this.browse(t,n,a,!0)];case 2:i=e.sent(),e.label=3;case 3:if(void 0===i)throw new Error("Kay's Translations: the browse request was rejected.");return s=(0,o.load)(i),l=[],s("article.kay-card").each((function(t,e){var r=s(e),n=r.find("h3.kay-card-title a").first(),a=h.toPath(n.attr("href")||""),o=n.text().trim();a&&o&&l.push({name:o,path:a,cover:h.imageOrDefault(r.find("img").first().attr("src"))})})),[2,l]}}))}))},i.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,a,i,s,l,u,c,h,p,f=this;return e(this,(function(e){switch(e.label){case 0:return[4,(0,r.fetchApi)(this.resolveUrl(n))];case 1:if(!(t=e.sent()).ok)throw new Error("Kay's Translations: HTTP ".concat(t.status,"."));return[4,t.text()];case 2:if(a=e.sent(),i=(0,o.load)(a),s=i(".wp-block-column h1.wp-block-heading").first().text(),l={path:n,name:this.normalizeText(s)||this.titleFromDocument(i),cover:this.imageOrDefault(i(".wp-block-cover__image-background").first().attr("src")),chapters:[]},(u=this.readSynopsis(i))&&(l.summary=u),!(c=this.readToc(a))||!Array.isArray(c.chapters))throw new Error("Kay's Translations: no chapter list found at ".concat(n,"."));return l.status=this.toStatus(c.statusKey),h=new Set((i("input.lockedChapters").attr("value")||"").split(",").map((function(t){return f.toPath(t)})).filter((function(t){return t}))),p=[],c.chapters.forEach((function(t){var e=f.toPath(t.href);if(e&&!h.has(e)){var r=t.title.match(/^Chapter\s*(\d+(?:\.\d+)?)/i);p.push({name:f.normalizeText(t.title),path:e,releaseTime:t.ts?new Date(1e3*t.ts).toISOString():void 0,chapterNumber:r?Number(r[1]):p.length+1})}})),l.chapters=p,[2,l]}}))}))},i.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,a,i,s,l;return e(this,(function(e){switch(e.label){case 0:return[4,(0,r.fetchApi)(this.resolveUrl(n))];case 1:if(!(t=e.sent()).ok)throw new Error("Kay's Translations: HTTP ".concat(t.status,"."));return i=o.load,[4,t.text()];case 2:if(a=i.apply(void 0,[e.sent()]),s=a(".wp-block-column > h3.wp-block-heading + p.wp-block-paragraph").first().parent(),l=[],s.children().slice(1).each((function(t,e){if("h3"===e.tagName)return!1;var r=a(e);"p"===e.tagName&&r.hasClass("wp-block-paragraph")&&(r.text().trim()||r.find("img").length)&&l.push(a.html(r))})),0===l.length)throw new Error("Kay's Translations: no readable chapter text at ".concat(n,". ")+"The chapter may be early access and need a sign-in on the site.");return[2,l.join("\n")]}}))}))},i.prototype.searchNovels=function(n,a){return t(this,void 0,void 0,(function(){var t,o,i,s,l=this;return e(this,(function(e){switch(e.label){case 0:return a>1||(t=n.trim()).length<2?[2,[]]:[4,(0,r.fetchApi)(this.ajaxUrl,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded","X-Requested-With":"XMLHttpRequest"},body:new URLSearchParams({action:"kay_series_search",q:t}).toString()})];case 1:if(!(o=e.sent()).ok)throw new Error("Kay's Translations: HTTP ".concat(o.status,"."));return[4,o.json()];case 2:return i=e.sent(),Array.isArray(i)?(s=[],i.forEach((function(t){var e=l.toPath(t.url);e&&t.title&&s.push({name:l.normalizeText(t.title),path:e,cover:l.imageOrDefault(t.image)})})),[2,s]):[2,[]]}}))}))},i.prototype.browse=function(n,a,o,i){return t(this,void 0,void 0,(function(){var t,s,l;return e(this,(function(e){switch(e.label){case 0:return!i&&this.nonce?[3,2]:(t=this,[4,this.fetchNonce()]);case 1:t.nonce=e.sent(),e.label=2;case 2:return[4,(0,r.fetchApi)(this.ajaxUrl,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded","X-Requested-With":"XMLHttpRequest"},body:new URLSearchParams({action:"kay_browse_query",status:a,sort:o,page:String(n),_wpnonce:this.nonce}).toString()})];case 3:return(s=e.sent()).ok?[4,s.json()]:[2,void 0];case 4:return[2,"string"==typeof(l=e.sent()).html?l.html:void 0]}}))}))},i.prototype.fetchNonce=function(){return t(this,void 0,void 0,(function(){var t,n,a,i;return e(this,(function(e){switch(e.label){case 0:return[4,(0,r.fetchApi)(this.site+"browse/")];case 1:if(!(t=e.sent()).ok)throw new Error("Kay's Translations: HTTP ".concat(t.status,"."));return a=o.load,[4,t.text()];case 2:if(n=a.apply(void 0,[e.sent()]),!(i=n("#kay-browse-grid").attr("data-nonce")))throw new Error("Kay's Translations: the browse page has no nonce.");return[2,i]}}))}))},i.prototype.readSynopsis=function(t){for(var e,r=[],n=t(".wp-block-column h4.wp-block-heading").filter((function(e,r){return/synopsis/i.test(t(r).text())})).first().next();n.length&&!/^h\d$/.test((null===(e=n.get(0))||void 0===e?void 0:e.tagName)||"");){if(n.is("p.wp-block-paragraph")){n.find("br").replaceWith("\n");var a=this.normalizeText(n.text());a&&!/novel\s*updates/i.test(a)&&r.push(a)}n=n.next()}return r.join("\n\n")},i.prototype.readToc=function(t){var e=t.indexOf("KaySeriesTOCData");if(-1!==e){var r=t.indexOf("{",t.indexOf("=",e));if(-1!==r)for(var n=0,a=!1,o=r;o<t.length;o++){var i=t[o];if(a)"\\"===i?o++:'"'===i&&(a=!1);else if('"'===i)a=!0;else if("{"===i)n++;else if("}"===i&&0==--n)try{return JSON.parse(t.slice(r,o+1))}catch(t){return}}}},i.prototype.toStatus=function(t){switch(t){case"ongoing":return a.NovelStatus.Ongoing;case"completed":return a.NovelStatus.Completed;case"hiatus":return a.NovelStatus.OnHiatus;case"dropped":return a.NovelStatus.Cancelled;default:return a.NovelStatus.Unknown}},i.prototype.titleFromDocument=function(t){return this.normalizeText(t("title").text().split(/[–|-]\s*Kay/)[0])},i.prototype.imageOrDefault=function(t){if(t&&!/no-image/i.test(t))return t},i.prototype.toPath=function(t){try{var e=new URL(t,this.site);return"kaystls.site"!==e.hostname.replace(/^www\./,"")?"":e.pathname.replace(/^\/+/,"")}catch(t){return""}},i.prototype.normalizeText=function(t){return t.replace(new RegExp("\\u3000","g")," ").replace(/[ \t]+/g," ").replace(/ *\n */g,"\n").trim()},i}();exports.default=new i;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var novelStatus_1 = require("@libs/novelStatus");
+var cheerio_1 = require("cheerio");
+/**
+ * Kay's Translations (kaystls.site) is a custom WordPress site, so this
+ * plugin reads the site's own pages and AJAX actions:
+ *
+ * - The "Browse" page lists every series through the `kay_browse_query`
+ *   admin-ajax action (20 series per page). The action needs a nonce that is
+ *   printed on the Browse page itself.
+ * - Search uses the `kay_series_search` action behind the Browse page's live
+ *   search box. It returns every match at once.
+ * - A series page embeds its complete chapter list as `KaySeriesTOCData`
+ *   (title, address, timestamp) and a `lockedChapters` field holding the
+ *   early-access chapters that cannot be read without signing in. Those are
+ *   left out of the chapter list.
+ * - A chapter page holds the story text as paragraphs of the column that
+ *   starts with the chapter heading.
+ */
+var KaysTranslationsPlugin = /** @class */ (function () {
+    function KaysTranslationsPlugin() {
+        var _this = this;
+        this.id = 'kaystranslations';
+        this.name = "Kay's Translations";
+        this.icon = 'src/en/kaystranslations/icon.png';
+        this.site = 'https://kaystls.site/';
+        this.version = '1.0.1';
+        this.ajaxUrl = 'https://kaystls.site/wp-admin/admin-ajax.php';
+        this.resolveUrl = function (path) { return _this.site + path; };
+        this.filters = {
+            status: {
+                label: 'Status',
+                value: 'all',
+                options: [
+                    { label: 'All', value: 'all' },
+                    { label: 'Ongoing', value: 'ongoing' },
+                    { label: 'On Hiatus', value: 'hiatus' },
+                    { label: 'Dropped', value: 'dropped' },
+                    { label: 'Completed', value: 'completed' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            sort: {
+                label: 'Sort by',
+                value: 'popular',
+                options: [
+                    { label: 'Popular', value: 'popular' },
+                    { label: 'Updated (Free)', value: 'updated_free' },
+                    { label: 'Updated (Premium)', value: 'updated_premium' },
+                    { label: 'Newest', value: 'newest' },
+                    { label: 'Oldest', value: 'oldest' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+        };
+    }
+    KaysTranslationsPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var status, sort, result, $, novels;
+            var _this = this;
+            var _c, _d;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0:
+                        status = ((_c = filters === null || filters === void 0 ? void 0 : filters.status) === null || _c === void 0 ? void 0 : _c.value) || 'all';
+                        sort = showLatestNovels
+                            ? 'updated_free'
+                            : ((_d = filters === null || filters === void 0 ? void 0 : filters.sort) === null || _d === void 0 ? void 0 : _d.value) || 'popular';
+                        return [4 /*yield*/, this.browse(pageNo, status, sort, false)];
+                    case 1:
+                        result = _e.sent();
+                        if (!(result === undefined)) return [3 /*break*/, 3];
+                        return [4 /*yield*/, this.browse(pageNo, status, sort, true)];
+                    case 2:
+                        // The cached nonce expired: read a fresh one and retry once.
+                        result = _e.sent();
+                        _e.label = 3;
+                    case 3:
+                        if (result === undefined) {
+                            throw new Error("Kay's Translations: the browse request was rejected.");
+                        }
+                        $ = (0, cheerio_1.load)(result);
+                        novels = [];
+                        $('article.kay-card').each(function (_, el) {
+                            var card = $(el);
+                            var link = card.find('h3.kay-card-title a').first();
+                            var path = _this.toPath(link.attr('href') || '');
+                            var name = link.text().trim();
+                            if (!path || !name)
+                                return;
+                            novels.push({
+                                name: name,
+                                path: path,
+                                cover: _this.imageOrDefault(card.find('img').first().attr('src')),
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    KaysTranslationsPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, html, $, name, novel, synopsis, toc, locked, chapters;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl(novelPath))];
+                    case 1:
+                        response = _a.sent();
+                        if (!response.ok) {
+                            throw new Error("Kay's Translations: HTTP ".concat(response.status, "."));
+                        }
+                        return [4 /*yield*/, response.text()];
+                    case 2:
+                        html = _a.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        name = $('.wp-block-column h1.wp-block-heading').first().text();
+                        novel = {
+                            path: novelPath,
+                            name: this.normalizeText(name) || this.titleFromDocument($),
+                            cover: this.imageOrDefault($('.wp-block-cover__image-background').first().attr('src')),
+                            chapters: [],
+                        };
+                        synopsis = this.readSynopsis($);
+                        if (synopsis)
+                            novel.summary = synopsis;
+                        toc = this.readToc(html);
+                        if (!toc || !Array.isArray(toc.chapters)) {
+                            throw new Error("Kay's Translations: no chapter list found at ".concat(novelPath, "."));
+                        }
+                        novel.status = this.toStatus(toc.statusKey);
+                        locked = new Set(($('input.lockedChapters').attr('value') || '')
+                            .split(',')
+                            .map(function (href) { return _this.toPath(href); })
+                            .filter(function (path) { return path; }));
+                        chapters = [];
+                        toc.chapters.forEach(function (item) {
+                            var path = _this.toPath(item.href);
+                            if (!path || locked.has(path))
+                                return;
+                            var numbered = item.title.match(/^Chapter\s*(\d+(?:\.\d+)?)/i);
+                            chapters.push({
+                                name: _this.normalizeText(item.title),
+                                path: path,
+                                releaseTime: item.ts
+                                    ? new Date(item.ts * 1000).toISOString()
+                                    : undefined,
+                                chapterNumber: numbered ? Number(numbered[1]) : chapters.length + 1,
+                            });
+                        });
+                        novel.chapters = chapters;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    KaysTranslationsPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, $, _a, column, parts;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.resolveUrl(chapterPath))];
+                    case 1:
+                        response = _b.sent();
+                        if (!response.ok) {
+                            throw new Error("Kay's Translations: HTTP ".concat(response.status, "."));
+                        }
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, response.text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        column = $('.wp-block-column > h3.wp-block-heading + p.wp-block-paragraph')
+                            .first()
+                            .parent();
+                        parts = [];
+                        column
+                            .children()
+                            .slice(1)
+                            .each(function (_, el) {
+                            if (el.tagName === 'h3')
+                                return false;
+                            var node = $(el);
+                            if (el.tagName === 'p' && node.hasClass('wp-block-paragraph')) {
+                                if (node.text().trim() || node.find('img').length) {
+                                    parts.push($.html(node));
+                                }
+                            }
+                        });
+                        if (parts.length === 0) {
+                            throw new Error("Kay's Translations: no readable chapter text at ".concat(chapterPath, ". ") +
+                                'The chapter may be early access and need a sign-in on the site.');
+                        }
+                        return [2 /*return*/, parts.join('\n')];
+                }
+            });
+        });
+    };
+    KaysTranslationsPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var query, response, hits, novels;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        // The site's search answers with every match at once and has no pages.
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        query = searchTerm.trim();
+                        if (query.length < 2)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(this.ajaxUrl, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded',
+                                    'X-Requested-With': 'XMLHttpRequest',
+                                },
+                                body: new URLSearchParams({
+                                    action: 'kay_series_search',
+                                    q: query,
+                                }).toString(),
+                            })];
+                    case 1:
+                        response = _a.sent();
+                        if (!response.ok) {
+                            throw new Error("Kay's Translations: HTTP ".concat(response.status, "."));
+                        }
+                        return [4 /*yield*/, response.json()];
+                    case 2:
+                        hits = _a.sent();
+                        if (!Array.isArray(hits))
+                            return [2 /*return*/, []];
+                        novels = [];
+                        hits.forEach(function (hit) {
+                            var path = _this.toPath(hit.url);
+                            if (!path || !hit.title)
+                                return;
+                            novels.push({
+                                name: _this.normalizeText(hit.title),
+                                path: path,
+                                cover: _this.imageOrDefault(hit.image),
+                            });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    /**
+     * Run the Browse page's `kay_browse_query` action. Resolves to the cards'
+     * HTML, or to `undefined` when the site rejected the nonce.
+     */
+    KaysTranslationsPlugin.prototype.browse = function (pageNo, status, sort, refreshNonce) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, response, data;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        if (!(refreshNonce || !this.nonce)) return [3 /*break*/, 2];
+                        _a = this;
+                        return [4 /*yield*/, this.fetchNonce()];
+                    case 1:
+                        _a.nonce = _b.sent();
+                        _b.label = 2;
+                    case 2: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.ajaxUrl, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                                'X-Requested-With': 'XMLHttpRequest',
+                            },
+                            body: new URLSearchParams({
+                                action: 'kay_browse_query',
+                                status: status,
+                                sort: sort,
+                                page: String(pageNo),
+                                _wpnonce: this.nonce,
+                            }).toString(),
+                        })];
+                    case 3:
+                        response = _b.sent();
+                        if (!response.ok) {
+                            return [2 /*return*/, undefined];
+                        }
+                        return [4 /*yield*/, response.json()];
+                    case 4:
+                        data = _b.sent();
+                        return [2 /*return*/, typeof data.html === 'string' ? data.html : undefined];
+                }
+            });
+        });
+    };
+    KaysTranslationsPlugin.prototype.fetchNonce = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, $, _a, nonce;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(this.site + 'browse/')];
+                    case 1:
+                        response = _b.sent();
+                        if (!response.ok) {
+                            throw new Error("Kay's Translations: HTTP ".concat(response.status, "."));
+                        }
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, response.text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        nonce = $('#kay-browse-grid').attr('data-nonce');
+                        if (!nonce) {
+                            throw new Error("Kay's Translations: the browse page has no nonce.");
+                        }
+                        return [2 /*return*/, nonce];
+                }
+            });
+        });
+    };
+    /** The synopsis is the paragraphs between its heading and the TOC. */
+    KaysTranslationsPlugin.prototype.readSynopsis = function ($) {
+        var _a;
+        var heading = $('.wp-block-column h4.wp-block-heading')
+            .filter(function (_, el) { return /synopsis/i.test($(el).text()); })
+            .first();
+        var paragraphs = [];
+        var node = heading.next();
+        while (node.length && !/^h\d$/.test(((_a = node.get(0)) === null || _a === void 0 ? void 0 : _a.tagName) || '')) {
+            if (node.is('p.wp-block-paragraph')) {
+                node.find('br').replaceWith('\n');
+                var text = this.normalizeText(node.text());
+                // The closing paragraph asks readers to rate the series.
+                if (text && !/novel\s*updates/i.test(text))
+                    paragraphs.push(text);
+            }
+            node = node.next();
+        }
+        return paragraphs.join('\n\n');
+    };
+    /** Read the `KaySeriesTOCData = {...};` object out of the page's scripts. */
+    KaysTranslationsPlugin.prototype.readToc = function (html) {
+        var marker = html.indexOf('KaySeriesTOCData');
+        if (marker === -1)
+            return undefined;
+        var start = html.indexOf('{', html.indexOf('=', marker));
+        if (start === -1)
+            return undefined;
+        var depth = 0;
+        var inString = false;
+        for (var i = start; i < html.length; i++) {
+            var char = html[i];
+            if (inString) {
+                if (char === '\\')
+                    i++;
+                else if (char === '"')
+                    inString = false;
+            }
+            else if (char === '"') {
+                inString = true;
+            }
+            else if (char === '{') {
+                depth++;
+            }
+            else if (char === '}' && --depth === 0) {
+                try {
+                    return JSON.parse(html.slice(start, i + 1));
+                }
+                catch (_a) {
+                    return undefined;
+                }
+            }
+        }
+        return undefined;
+    };
+    KaysTranslationsPlugin.prototype.toStatus = function (key) {
+        switch (key) {
+            case 'ongoing':
+                return novelStatus_1.NovelStatus.Ongoing;
+            case 'completed':
+                return novelStatus_1.NovelStatus.Completed;
+            case 'hiatus':
+                return novelStatus_1.NovelStatus.OnHiatus;
+            case 'dropped':
+                return novelStatus_1.NovelStatus.Cancelled;
+            default:
+                return novelStatus_1.NovelStatus.Unknown;
+        }
+    };
+    KaysTranslationsPlugin.prototype.titleFromDocument = function ($) {
+        return this.normalizeText($('title')
+            .text()
+            .split(/[–|-]\s*Kay/)[0]);
+    };
+    KaysTranslationsPlugin.prototype.imageOrDefault = function (src) {
+        // The site fills missing covers with a shared "no-image" placeholder.
+        if (!src || /no-image/i.test(src))
+            return undefined;
+        return src;
+    };
+    /** Reduce an address on this site to the path stored for novels/chapters. */
+    KaysTranslationsPlugin.prototype.toPath = function (href) {
+        try {
+            var url = new URL(href, this.site);
+            if (url.hostname.replace(/^www\./, '') !== 'kaystls.site')
+                return '';
+            return url.pathname.replace(/^\/+/, '');
+        }
+        catch (_a) {
+            return '';
+        }
+    };
+    KaysTranslationsPlugin.prototype.normalizeText = function (text) {
+        return text
+            .replace(new RegExp('\\u3000', 'g'), ' ')
+            .replace(/[ \t]+/g, ' ')
+            .replace(/ *\n */g, '\n')
+            .trim();
+    };
+    return KaysTranslationsPlugin;
+}());
+exports.default = new KaysTranslationsPlugin();

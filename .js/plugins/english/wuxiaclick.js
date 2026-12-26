@@ -1,1 +1,368 @@
-var e=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=l,e.httpError=u,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw l(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw u(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=s,e.assertNoChallenge=function(t,r,n,o){if(i(n))throw l(e.PluginError.InvalidResponse,{message:o||"Site redirected to an app store; content is unavailable on the web.",url:n});if(s(t,r,n))throw l(e.PluginError.Captcha,{status:403,message:o,url:n||r})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var r=e.code;return"string"==typeof r&&-1!==t.indexOf(r)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),r={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},n=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],o=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function i(e){return Boolean(e&&o.test(e))}function a(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),r=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var n=r.split(".");return n.length>1&&n.pop(),n.join(".")}function l(e,t){var r=(null==t?void 0:t.message)||e,n=new Error(r);return n.name="PluginError",n.code=e,void 0!==(null==t?void 0:t.status)&&(n.status=t.status),(null==t?void 0:t.url)&&(n.url=t.url),n}function u(t,n,o){var i,a=null!==(i=r[t])&&void 0!==i?i:e.PluginError.NetworkError,u=a===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):a;return l(a,{status:t,message:n||u,url:o})}function s(e,t,r){if(i(r))return!1;if(t&&r){var o=a(t),l=a(r);if(o&&l&&o!==l)return!0}var u=e.match(/<title[^>]*>([^<]*)<\/title>/i),s=u?u[1].trim().toLowerCase():"";return!!s&&(-1!==n.indexOf(s)||/\bcloudflare\b/i.test(s))}return e}(),t=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(o,i){function a(e){try{u(n.next(e))}catch(e){i(e)}}function l(e){try{u(n.throw(e))}catch(e){i(e)}}function u(e){var t;e.done?o(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(a,l)}u((n=n.apply(e,t||[])).next())}))},r=this&&this.__generator||function(e,t){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=l(0),a.throw=l(1),a.return=l(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function l(l){return function(u){return function(l){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,l[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&l[0]?n.return:l[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,l[1])).done)return o;switch(n=0,o&&(l=[2&l[0],o.value]),l[0]){case 0:case 1:o=l;break;case 4:return i.label++,{value:l[1],done:!1};case 5:i.label++,n=l[1],l=[0];continue;case 7:l=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==l[0]&&2!==l[0])){i=0;continue}if(3===l[0]&&(!o||l[1]>o[0]&&l[1]<o[3])){i.label=l[1];break}if(6===l[0]&&i.label<o[1]){i.label=o[1],o=l;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(l);break}o[2]&&i.ops.pop(),i.trys.pop();continue}l=t.call(e,i)}catch(e){l=[6,e],n=0}finally{r=o=0}if(5&l[0])throw l[1];return{value:l[0]?l[1]:void 0,done:!0}}([l,u])}}},n=this&&this.__spreadArray||function(e,t,r){if(r||2===arguments.length)for(var n,o=0,i=t.length;o<i;o++)!n&&o in t||(n||(n=Array.prototype.slice.call(t,0,o)),n[o]=t[o]);return e.concat(n||Array.prototype.slice.call(t))};Object.defineProperty(exports,"__esModule",{value:!0});var o=require("@libs/fetch"),i=require("@libs/filterInputs"),a=require("@libs/novelStatus"),l=require("@libs/pluginError")||e,u="https://cdn.wuxiaworld.eu/",s=[["Action","action"],["Adult","adult"],["Adventure","adventure"],["Comedy","comedy"],["Drama","drama"],["Ecchi","ecchi"],["Fantasy","fantasy"],["Gender Bender","gender-bender"],["Harem","harem"],["Historical","historical"],["Horror","horror"],["Josei","josei"],["Martial Arts","martial-arts"],["Mature","mature"],["Mecha","mecha"],["MTL","mtl"],["Mystery","mystery"],["Psychological","psychological"],["Romance","romance"],["School Life","school-life"],["Sci-fi","sci-fi"],["Seinen","seinen"],["Shoujo","shoujo"],["Shoujo Ai","shoujo-ai"],["Shounen","shounen"],["Shounen Ai","shounen-ai"],["Slice of Life","slice-of-life"],["Smut","smut"],["Sports","sports"],["Supernatural","supernatural"],["Tragedy","tragedy"],["Wuxia","wuxia"],["Xianxia","xianxia"],["Xuanhuan","xuanhuan"],["Yaoi","yaoi"],["Yuri","yuri"]],c=function(){function e(){this.id="wuxiaclick",this.name="WuxiaClick",this.icon="src/en/wuxiaclick/icon.png",this.site="https://wuxia.click/",this.version="1.0.0",this.filters={sort:{type:i.FilterTypes.Picker,label:"Sort",value:"popular",options:[{label:"Popular",value:"popular"},{label:"Latest update",value:"latest"},{label:"Newest",value:"new"},{label:"Most viewed",value:"views"},{label:"Rating",value:"rating"},{label:"Chapters",value:"chapters"}]},status:{type:i.FilterTypes.Picker,label:"Status",value:"",options:[{label:"All",value:""},{label:"Ongoing",value:"ONGOING"},{label:"Completed",value:"COMPLETED"}]},genres:{type:i.FilterTypes.ExcludableCheckboxGroup,label:"Genres",value:{include:[],exclude:[]},options:s.map((function(e){return{label:e[0],value:e[1]}}))}}}return e.prototype.pageProps=function(e){return t(this,void 0,void 0,(function(){var t,n,i,a,u,s;return r(this,(function(r){switch(r.label){case 0:return[4,(0,o.fetchApi)(e)];case 1:return t=r.sent(),(0,l.checkResponse)(t),[4,t.text()];case 2:n=r.sent(),(0,l.assertNoChallenge)(n,e,t.url),i=n.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);try{if(a=i&&(null===(s=null===(u=JSON.parse(i[1]))||void 0===u?void 0:u.props)||void 0===s?void 0:s.pageProps))return[2,a]}catch(e){}throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{url:e})}}))}))},e.prototype.cover=function(e){return e.coverKey?"".concat(u).concat(e.coverKey,"-480.webp"):e.coverOriginal?new URL(e.coverOriginal,u).href:void 0},e.prototype.toItems=function(e,t){var r=this;if(!Array.isArray(null==e?void 0:e.items))throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{url:t});return e.items.map((function(e){return{name:e.title,path:"novel/"+e.slug,cover:r.cover(e)}}))},e.prototype.popularNovels=function(e,n){return t(this,arguments,void 0,(function(e,t){var n,o,i,a,l,u,s,c,p,d,v,h,f,g,m=t.showLatestNovels,y=t.filters;return r(this,(function(t){switch(t.label){case 0:for(n=new URLSearchParams({sort:m?"latest":(null===(p=null==y?void 0:y.sort)||void 0===p?void 0:p.value)||"popular",page:String(e)}),(null===(d=null==y?void 0:y.status)||void 0===d?void 0:d.value)&&n.set("status",y.status.value),o=0,i=(null===(h=null===(v=null==y?void 0:y.genres)||void 0===v?void 0:v.value)||void 0===h?void 0:h.include)||[];o<i.length;o++)u=i[o],n.append("genre",u);for(a=0,l=(null===(g=null===(f=null==y?void 0:y.genres)||void 0===f?void 0:f.value)||void 0===g?void 0:g.exclude)||[];a<l.length;a++)u=l[a],n.append("xgenre",u);return s="".concat(this.site,"browse?").concat(n),[4,this.pageProps(s)];case 1:return c=t.sent(),[2,this.toItems(c.listing,s)]}}))}))},e.prototype.searchNovels=function(e,n){return t(this,void 0,void 0,(function(){var t,o;return r(this,(function(r){switch(r.label){case 0:return t="".concat(this.site,"search/").concat(encodeURIComponent(e.trim()),"?page=").concat(n),[4,this.pageProps(t)];case 1:return o=r.sent(),[2,this.toItems(o.result,t)]}}))}))},e.prototype.chapterList=function(e){return t(this,void 0,void 0,(function(){var t,n,i,a,u,s,c,p,d,v,h,f,g,m;return r(this,(function(r){switch(r.label){case 0:t=[],i=0,r.label=1;case 1:return i<500?(a={novelId:e.id,limit:200},null!=n&&(a.cursor=n),u="".concat(this.site,"api/trpc/chapter.list?batch=1&input=")+encodeURIComponent(JSON.stringify({0:{json:a}})),[4,(0,o.fetchApi)(u,{headers:{Accept:"application/json"}})]):[3,8];case 2:s=r.sent(),(0,l.checkResponse)(s),c=void 0,r.label=3;case 3:return r.trys.push([3,5,,6]),[4,s.json()];case 4:return c=null===(m=null===(g=null===(f=null===(h=r.sent())||void 0===h?void 0:h[0])||void 0===f?void 0:f.result)||void 0===g?void 0:g.data)||void 0===m?void 0:m.json,[3,6];case 5:return r.sent(),c=void 0,[3,6];case 6:if(!c||!Array.isArray(c.items))throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{url:u});for(p=0,d=c.items;p<d.length;p++)v=d[p],t.push({name:v.title||"Chapter ".concat(v.number),path:"chapter/".concat(e.slug,"-").concat(v.number),chapterNumber:v.number});if(void 0===c.nextCursor||null===c.nextCursor||c.nextCursor===n||!c.items.length)return[3,8];n=c.nextCursor,r.label=7;case 7:return i++,[3,1];case 8:return[2,t]}}))}))},e.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,o,i,u,s,c,p,d;return r(this,(function(r){switch(r.label){case 0:return t=e.replace(/^\/+|\/+$/g,"").split("/").pop()||"",o="".concat(this.site,"novel/").concat(encodeURIComponent(t)),[4,this.pageProps(o)];case 1:if(!(null==(i=r.sent().novel)?void 0:i.id)||!i.title)throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{url:o});return u=(i.status||"").toUpperCase(),s=n(n([],i.genres||[],!0),i.tags||[],!0).map((function(e){var t;return null===(t=e.name)||void 0===t?void 0:t.trim()})).filter(Boolean),c={path:"novel/"+i.slug,name:i.title,cover:this.cover(i),author:(null===(p=i.author)||void 0===p?void 0:p.name)||void 0,summary:(null===(d=i.description)||void 0===d?void 0:d.trim())||void 0,genres:s.join(", ")||void 0,status:"ONGOING"===u?a.NovelStatus.Ongoing:"COMPLETED"===u?a.NovelStatus.Completed:"HIATUS"===u?a.NovelStatus.OnHiatus:a.NovelStatus.Unknown},[4,this.chapterList(i)];case 2:return[2,(c.chapters=r.sent(),c)]}}))}))},e.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,n,o,i,a,u;return r(this,(function(r){switch(r.label){case 0:return t=this.site+e.replace(/^\/+/,""),[4,this.pageProps(t)];case 1:if(n=r.sent(),o=null===(u=null===(a=n.data)||void 0===a?void 0:a.chapter)||void 0===u?void 0:u.paragraphs,!(i=Array.isArray(o)?o.filter((function(e){return"string"==typeof e&&!!e.trim()})):[]).length)throw(0,l.createPluginError)(l.PluginError.EmptyContent,{url:t});return[2,i.map((function(e){return"<p>".concat(function(e){return e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}(e),"</p>")})).join("\n")]}}))}))},e}();exports.default=new c;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var novelStatus_1 = require("@libs/novelStatus");
+var pluginError_1 = require("@libs/pluginError");
+var CDN = 'https://cdn.wuxiaworld.eu/';
+var CHAPTER_PAGE_SIZE = 200;
+var GENRES = [
+    ['Action', 'action'],
+    ['Adult', 'adult'],
+    ['Adventure', 'adventure'],
+    ['Comedy', 'comedy'],
+    ['Drama', 'drama'],
+    ['Ecchi', 'ecchi'],
+    ['Fantasy', 'fantasy'],
+    ['Gender Bender', 'gender-bender'],
+    ['Harem', 'harem'],
+    ['Historical', 'historical'],
+    ['Horror', 'horror'],
+    ['Josei', 'josei'],
+    ['Martial Arts', 'martial-arts'],
+    ['Mature', 'mature'],
+    ['Mecha', 'mecha'],
+    ['MTL', 'mtl'],
+    ['Mystery', 'mystery'],
+    ['Psychological', 'psychological'],
+    ['Romance', 'romance'],
+    ['School Life', 'school-life'],
+    ['Sci-fi', 'sci-fi'],
+    ['Seinen', 'seinen'],
+    ['Shoujo', 'shoujo'],
+    ['Shoujo Ai', 'shoujo-ai'],
+    ['Shounen', 'shounen'],
+    ['Shounen Ai', 'shounen-ai'],
+    ['Slice of Life', 'slice-of-life'],
+    ['Smut', 'smut'],
+    ['Sports', 'sports'],
+    ['Supernatural', 'supernatural'],
+    ['Tragedy', 'tragedy'],
+    ['Wuxia', 'wuxia'],
+    ['Xianxia', 'xianxia'],
+    ['Xuanhuan', 'xuanhuan'],
+    ['Yaoi', 'yaoi'],
+    ['Yuri', 'yuri'],
+];
+var WuxiaClickPlugin = /** @class */ (function () {
+    function WuxiaClickPlugin() {
+        this.id = 'wuxiaclick';
+        this.name = 'WuxiaClick';
+        this.icon = 'src/en/wuxiaclick/icon.png';
+        this.site = 'https://wuxia.click/';
+        this.version = '1.0.0';
+        this.filters = {
+            sort: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort',
+                value: 'popular',
+                options: [
+                    { label: 'Popular', value: 'popular' },
+                    { label: 'Latest update', value: 'latest' },
+                    { label: 'Newest', value: 'new' },
+                    { label: 'Most viewed', value: 'views' },
+                    { label: 'Rating', value: 'rating' },
+                    { label: 'Chapters', value: 'chapters' },
+                ],
+            },
+            status: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Status',
+                value: '',
+                options: [
+                    { label: 'All', value: '' },
+                    { label: 'Ongoing', value: 'ONGOING' },
+                    { label: 'Completed', value: 'COMPLETED' },
+                ],
+            },
+            genres: {
+                type: filterInputs_1.FilterTypes.ExcludableCheckboxGroup,
+                label: 'Genres',
+                value: { include: [], exclude: [] },
+                options: GENRES.map(function (_a) {
+                    var label = _a[0], value = _a[1];
+                    return ({ label: label, value: value });
+                }),
+            },
+        };
+    }
+    /** Fetches a page and returns its `pageProps`. */
+    WuxiaClickPlugin.prototype.pageProps = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, html, match, props;
+            var _a, _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _c.sent();
+                        (0, pluginError_1.checkResponse)(response);
+                        return [4 /*yield*/, response.text()];
+                    case 2:
+                        html = _c.sent();
+                        (0, pluginError_1.assertNoChallenge)(html, url, response.url);
+                        match = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+                        try {
+                            props = match && ((_b = (_a = JSON.parse(match[1])) === null || _a === void 0 ? void 0 : _a.props) === null || _b === void 0 ? void 0 : _b.pageProps);
+                            if (props)
+                                return [2 /*return*/, props];
+                        }
+                        catch (_d) {
+                            // Reported below as an invalid response.
+                        }
+                        throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+                }
+            });
+        });
+    };
+    WuxiaClickPlugin.prototype.cover = function (novel) {
+        if (novel.coverKey)
+            return "".concat(CDN).concat(novel.coverKey, "-480.webp");
+        if (novel.coverOriginal)
+            return new URL(novel.coverOriginal, CDN).href;
+        return undefined;
+    };
+    WuxiaClickPlugin.prototype.toItems = function (listing, url) {
+        var _this = this;
+        if (!Array.isArray(listing === null || listing === void 0 ? void 0 : listing.items)) {
+            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+        }
+        return listing.items.map(function (novel) { return ({
+            name: novel.title,
+            path: 'novel/' + novel.slug,
+            cover: _this.cover(novel),
+        }); });
+    };
+    WuxiaClickPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var params, _i, _c, genre, _d, _e, genre, url, props;
+            var _f, _g, _h, _j, _k, _l;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_m) {
+                switch (_m.label) {
+                    case 0:
+                        params = new URLSearchParams({
+                            sort: showLatestNovels ? 'latest' : ((_f = filters === null || filters === void 0 ? void 0 : filters.sort) === null || _f === void 0 ? void 0 : _f.value) || 'popular',
+                            page: String(pageNo),
+                        });
+                        if ((_g = filters === null || filters === void 0 ? void 0 : filters.status) === null || _g === void 0 ? void 0 : _g.value)
+                            params.set('status', filters.status.value);
+                        for (_i = 0, _c = ((_j = (_h = filters === null || filters === void 0 ? void 0 : filters.genres) === null || _h === void 0 ? void 0 : _h.value) === null || _j === void 0 ? void 0 : _j.include) || []; _i < _c.length; _i++) {
+                            genre = _c[_i];
+                            params.append('genre', genre);
+                        }
+                        for (_d = 0, _e = ((_l = (_k = filters === null || filters === void 0 ? void 0 : filters.genres) === null || _k === void 0 ? void 0 : _k.value) === null || _l === void 0 ? void 0 : _l.exclude) || []; _d < _e.length; _d++) {
+                            genre = _e[_d];
+                            params.append('xgenre', genre);
+                        }
+                        url = "".concat(this.site, "browse?").concat(params);
+                        return [4 /*yield*/, this.pageProps(url)];
+                    case 1:
+                        props = _m.sent();
+                        return [2 /*return*/, this.toItems(props.listing, url)];
+                }
+            });
+        });
+    };
+    WuxiaClickPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, props;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        url = "".concat(this.site, "search/").concat(encodeURIComponent(searchTerm.trim()), "?page=").concat(pageNo);
+                        return [4 /*yield*/, this.pageProps(url)];
+                    case 1:
+                        props = _a.sent();
+                        return [2 /*return*/, this.toItems(props.result, url)];
+                }
+            });
+        });
+    };
+    WuxiaClickPlugin.prototype.chapterList = function (novel) {
+        return __awaiter(this, void 0, void 0, function () {
+            var chapters, cursor, i, input, url, response, page, _a, _i, _b, chapter;
+            var _c, _d, _e, _f;
+            return __generator(this, function (_g) {
+                switch (_g.label) {
+                    case 0:
+                        chapters = [];
+                        i = 0;
+                        _g.label = 1;
+                    case 1:
+                        if (!(i < 500)) return [3 /*break*/, 8];
+                        input = {
+                            novelId: novel.id,
+                            limit: CHAPTER_PAGE_SIZE,
+                        };
+                        if (cursor !== undefined && cursor !== null)
+                            input.cursor = cursor;
+                        url = "".concat(this.site, "api/trpc/chapter.list?batch=1&input=") +
+                            encodeURIComponent(JSON.stringify({ 0: { json: input } }));
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url, {
+                                headers: { Accept: 'application/json' },
+                            })];
+                    case 2:
+                        response = _g.sent();
+                        (0, pluginError_1.checkResponse)(response);
+                        page = void 0;
+                        _g.label = 3;
+                    case 3:
+                        _g.trys.push([3, 5, , 6]);
+                        return [4 /*yield*/, response.json()];
+                    case 4:
+                        page = (_f = (_e = (_d = (_c = (_g.sent())) === null || _c === void 0 ? void 0 : _c[0]) === null || _d === void 0 ? void 0 : _d.result) === null || _e === void 0 ? void 0 : _e.data) === null || _f === void 0 ? void 0 : _f.json;
+                        return [3 /*break*/, 6];
+                    case 5:
+                        _a = _g.sent();
+                        page = undefined;
+                        return [3 /*break*/, 6];
+                    case 6:
+                        if (!page || !Array.isArray(page.items)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+                        }
+                        for (_i = 0, _b = page.items; _i < _b.length; _i++) {
+                            chapter = _b[_i];
+                            chapters.push({
+                                name: chapter.title || "Chapter ".concat(chapter.number),
+                                path: "chapter/".concat(novel.slug, "-").concat(chapter.number),
+                                chapterNumber: chapter.number,
+                            });
+                        }
+                        if (page.nextCursor === undefined ||
+                            page.nextCursor === null ||
+                            page.nextCursor === cursor ||
+                            !page.items.length) {
+                            return [3 /*break*/, 8];
+                        }
+                        cursor = page.nextCursor;
+                        _g.label = 7;
+                    case 7:
+                        i++;
+                        return [3 /*break*/, 1];
+                    case 8: return [2 /*return*/, chapters];
+                }
+            });
+        });
+    };
+    WuxiaClickPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var slug, url, novel, status, genres;
+            var _a;
+            var _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        slug = novelPath
+                            .replace(/^\/+|\/+$/g, '')
+                            .split('/')
+                            .pop() || '';
+                        url = "".concat(this.site, "novel/").concat(encodeURIComponent(slug));
+                        return [4 /*yield*/, this.pageProps(url)];
+                    case 1:
+                        novel = (_d.sent()).novel;
+                        if (!(novel === null || novel === void 0 ? void 0 : novel.id) || !novel.title) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+                        }
+                        status = (novel.status || '').toUpperCase();
+                        genres = __spreadArray(__spreadArray([], (novel.genres || []), true), (novel.tags || []), true).map(function (genre) { var _a; return (_a = genre.name) === null || _a === void 0 ? void 0 : _a.trim(); })
+                            .filter(Boolean);
+                        _a = {
+                            path: 'novel/' + novel.slug,
+                            name: novel.title,
+                            cover: this.cover(novel),
+                            author: ((_b = novel.author) === null || _b === void 0 ? void 0 : _b.name) || undefined,
+                            summary: ((_c = novel.description) === null || _c === void 0 ? void 0 : _c.trim()) || undefined,
+                            genres: genres.join(', ') || undefined,
+                            status: status === 'ONGOING'
+                                ? novelStatus_1.NovelStatus.Ongoing
+                                : status === 'COMPLETED'
+                                    ? novelStatus_1.NovelStatus.Completed
+                                    : status === 'HIATUS'
+                                        ? novelStatus_1.NovelStatus.OnHiatus
+                                        : novelStatus_1.NovelStatus.Unknown
+                        };
+                        return [4 /*yield*/, this.chapterList(novel)];
+                    case 2: return [2 /*return*/, (_a.chapters = _d.sent(),
+                            _a)];
+                }
+            });
+        });
+    };
+    WuxiaClickPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, props, paragraphs, text;
+            var _a, _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        url = this.site + chapterPath.replace(/^\/+/, '');
+                        return [4 /*yield*/, this.pageProps(url)];
+                    case 1:
+                        props = _c.sent();
+                        paragraphs = (_b = (_a = props.data) === null || _a === void 0 ? void 0 : _a.chapter) === null || _b === void 0 ? void 0 : _b.paragraphs;
+                        text = Array.isArray(paragraphs)
+                            ? paragraphs.filter(function (p) { return typeof p === 'string' && !!p.trim(); })
+                            : [];
+                        if (!text.length) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, { url: url });
+                        }
+                        return [2 /*return*/, text.map(function (p) { return "<p>".concat(escapeHtml(p), "</p>"); }).join('\n')];
+                }
+            });
+        });
+    };
+    return WuxiaClickPlugin;
+}());
+function escapeHtml(text) {
+    return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+exports.default = new WuxiaClickPlugin();

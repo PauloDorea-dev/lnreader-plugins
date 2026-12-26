@@ -1,1 +1,562 @@
-var e=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=s,e.httpError=u,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw s(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw u(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=l,e.assertNoChallenge=function(t,r,n,o){if(i(n))throw s(e.PluginError.InvalidResponse,{message:o||"Site redirected to an app store; content is unavailable on the web.",url:n});if(l(t,r,n))throw s(e.PluginError.Captcha,{status:403,message:o,url:n||r})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var r=e.code;return"string"==typeof r&&-1!==t.indexOf(r)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),r={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},n=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],o=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function i(e){return Boolean(e&&o.test(e))}function a(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),r=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var n=r.split(".");return n.length>1&&n.pop(),n.join(".")}function s(e,t){var r=(null==t?void 0:t.message)||e,n=new Error(r);return n.name="PluginError",n.code=e,void 0!==(null==t?void 0:t.status)&&(n.status=t.status),(null==t?void 0:t.url)&&(n.url=t.url),n}function u(t,n,o){var i,a=null!==(i=r[t])&&void 0!==i?i:e.PluginError.NetworkError,u=a===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):a;return s(a,{status:t,message:n||u,url:o})}function l(e,t,r){if(i(r))return!1;if(t&&r){var o=a(t),s=a(r);if(o&&s&&o!==s)return!0}var u=e.match(/<title[^>]*>([^<]*)<\/title>/i),l=u?u[1].trim().toLowerCase():"";return!!l&&(-1!==n.indexOf(l)||/\bcloudflare\b/i.test(l))}return e}(),t=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(o,i){function a(e){try{u(n.next(e))}catch(e){i(e)}}function s(e){try{u(n.throw(e))}catch(e){i(e)}}function u(e){var t;e.done?o(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(a,s)}u((n=n.apply(e,t||[])).next())}))},r=this&&this.__generator||function(e,t){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(u){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,n=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=t.call(e,i)}catch(e){s=[6,e],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),o=require("@libs/filterInputs"),i=require("@libs/novelStatus"),a=require("@libs/pluginError")||e,s=require("cheerio"),u="https://wuxiaworld.site/",l=function(e){return String(null!=e?e:"").replace(/\s+/g," ").trim()},c=function(e){return String(e||"").replace(/^https?:\/\/(?:www\.)?wuxiaworld\.site\//i,"").replace(/^\/+|\/+$/g,"")},h=function(e){return e?u+"_next/image?url="+encodeURIComponent(e)+"&w=384&q=75":void 0};function p(e){for(var t,r="",n=/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g;t=n.exec(e);)r+=JSON.parse(t[1]);return r}function f(e,t){var r='"'+t+'":',n=e.indexOf(r);if(!(n<0)){var o=e[n+=r.length];if("["!==o&&"{"!==o){var i=e.slice(n).match(/^("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?|true|false|null)/);return i?JSON.parse(i[1]):void 0}for(var a="["===o?"]":"}",s=0,u=!1,l=n;l<e.length;l++){var c=e[l];if(u)"\\"===c?l++:'"'===c&&(u=!1);else if('"'===c)u=!0;else if(c===o)s++;else if(c===a&&0==--s)return JSON.parse(e.slice(n,l+1))}}}var d=function(e){return{name:l(e.title),path:"novel/"+e.slug,cover:h(e.coverImage)}},v=function(e,t){return(0,a.createPluginError)(a.PluginError.InvalidResponse,{message:"WuxiaWorld.Site's ".concat(e,": its layout changed."),url:t})},g={ONGOING:i.NovelStatus.Ongoing,COMPLETED:i.NovelStatus.Completed,HIATUS:i.NovelStatus.OnHiatus,CANCELLED:i.NovelStatus.Cancelled},m=function(e){return e.map((function(e){var t=e[0];return{label:e[1],value:t}}))},y=function(){function e(){this.id="wuxiaworld.site",this.name="WuxiaWorld.Site",this.icon="src/en/wuxiaworld.site/icon.png",this.site=u,this.version="3.0.0",this.filters={sort:{type:o.FilterTypes.Picker,label:"Sort",value:"rating-desc",options:m([["rating-desc","Highest rated"],["chapterCount-desc","Most chapters"],["createdAt-desc","Newest first"],["createdAt-asc","Oldest first"],["title-asc","Title A-Z"],["title-desc","Title Z-A"]])},status:{type:o.FilterTypes.CheckboxGroup,label:"Status",value:[],options:m([["ONGOING","Ongoing"],["COMPLETED","Completed"],["HIATUS","Hiatus"],["CANCELLED","Cancelled"]])},type:{type:o.FilterTypes.CheckboxGroup,label:"Type",value:[],options:m([["WEB_NOVEL","Web novel"],["LIGHT_NOVEL","Light novel"]])},origin:{type:o.FilterTypes.CheckboxGroup,label:"Original language",value:[],options:m([["CHINESE","Chinese"],["KOREAN","Korean"],["JAPANESE","Japanese"],["ENGLISH","English"],["OTHER","Other"]])},genre:{type:o.FilterTypes.CheckboxGroup,label:"Genres",value:[],options:m([["action","Action"],["adult","Adult"],["adventure","Adventure"],["comedy","Comedy"],["drama-genre","Drama"],["ecchi","Ecchi"],["fantasy","Fantasy"],["gender-bender","Gender Bender"],["harems-novel","Harem"],["historical","Historical"],["horror","Horror"],["isekai","Isekai"],["josei","Josei"],["lgbt","LGBT+"],["magical-realism","Magical Realism"],["manhwa","Manhwa"],["martial-arts-genre","Martial Arts"],["mature","Mature"],["mecha","Mecha"],["mystery","Mystery"],["psychological","Psychological"],["reincarnation","Reincarnation"],["romance","Romance"],["school-life","School Life"],["sci-fi","Sci-fi"],["seinen","Seinen"],["shoujo-genre","Shoujo"],["shoujo-ai","Shoujo Ai"],["shounen","Shounen"],["shounen-ai","Shounen Ai"],["slice-of-life","Slice of Life"],["smut","Smut"],["sports","Sports"],["supernatural","Supernatural"],["teen","Teen"],["thriller","Thriller"],["tragedy","Tragedy"],["video-games","Video Games"],["webcomics","Webcomics"],["wuxia","Wuxia"],["xianxia","Xianxia"],["xuanhuan","Xuanhuan"],["yaoi","Yaoi"],["yuri","Yuri"]])}},this.resolveUrl=function(e){return u+c(e)}}return e.prototype.fetchHtml=function(e,o){return t(this,void 0,void 0,(function(){var t,i;return r(this,(function(r){switch(r.label){case 0:return[4,(0,n.fetchApi)(e,{headers:{Accept:"text/html"}})];case 1:if(404===(t=r.sent()).status&&o)throw(0,a.createPluginError)(a.PluginError.NotFound,{status:404,message:o,url:e});return(0,a.checkResponse)(t),[4,t.text()];case 2:return i=r.sent(),(0,a.assertNoChallenge)(i,e,t.url),[2,i]}}))}))},e.prototype.novelsList=function(e,n){return t(this,void 0,void 0,(function(){var t,o,i,a,s;return r(this,(function(r){switch(r.label){case 0:return n>1&&e.push("page="+n),t=u+"novels-list"+(e.length?"?"+e.join("&"):""),i=p,[4,this.fetchHtml(t)];case 1:if(o=i.apply(void 0,[r.sent()]),a=f(o,"novels"),!Array.isArray(a))throw v('novel list has no "novels" data',t);return"number"==typeof(s=f(o,"totalPages"))&&n>s?[2,[]]:[2,a.filter((function(e){return e&&e.slug})).map(d)]}}))}))},e.prototype.popularNovels=function(e,n){return t(this,arguments,void 0,(function(e,t){var n,o,i,a,s,l,c,h,g,m,y,b,w,E,N,C,P=t.showLatestNovels,x=t.filters;return r(this,(function(t){switch(t.label){case 0:return P?(n=u+"latest-updates"+(e>1?"?page="+e:""),i=p,[4,this.fetchHtml(n)]):[3,2];case 1:if(o=i.apply(void 0,[t.sent()]),a=f(o,"updates"),!Array.isArray(a))throw v('latest updates have no "updates" data',n);return"number"==typeof(s=f(o,"totalPages"))&&e>s?[2,[]]:(l={},[2,a.map((function(e){return e&&e.novel})).filter((function(e){return!(!e||!e.slug||l[e.slug])&&(l[e.slug]=!0,!0)})).map(d)]);case 2:for(c=String((null===(N=null==x?void 0:x.sort)||void 0===N?void 0:N.value)||"rating-desc").split("-"),h=c[0],g=c[1],m=["sortBy="+encodeURIComponent(h),"sortOrder="+encodeURIComponent(g||"desc")],y=0,b=["status","type","origin","genre"];y<b.length;y++)w=b[y],(E=(null===(C=null==x?void 0:x[w])||void 0===C?void 0:C.value)||[]).length&&m.push(w+"="+E.map(encodeURIComponent).join(","));return[2,this.novelsList(m,e)]}}))}))},e.prototype.searchNovels=function(e,n){return t(this,void 0,void 0,(function(){return r(this,(function(t){return[2,this.novelsList(["search="+encodeURIComponent(l(e))],n)]}))}))},e.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var n,o,i,d,m,y,b,w,E,N,C,P,x,S,O,A,I,T,L,k,H,R,F,j,G,W=this;return r(this,(function(_){switch(_.label){case 0:if(n=c(e),!(o=null===(G=n.match(/^novel\/([^/?#]+)$/))||void 0===G?void 0:G[1]))throw(0,a.createPluginError)(a.PluginError.NovelNotFound,{message:"Not a WuxiaWorld.Site novel path: "+e});return i=u+n,[4,this.fetchHtml(i,a.PluginError.NovelNotFound)];case 1:if(d=_.sent(),m=(0,s.load)(d),y=p(d),!(b=l(m("h1").first().text())))throw v('page for "'.concat(o,'" has no title'),i);return w=function(e,t){if("string"==typeof t){if("$"!==t[0])return t;if("$"===t[1])return t.slice(1);var r=t.match(/^\$([0-9a-f]+)$/);if(r){var n="\n"+r[1]+":T",o=e.indexOf(n);if(!(o<0)){var i=e.slice(o+n.length).match(/^([0-9a-f]+),/);if(i){for(var a=parseInt(i[1],16),s=o+n.length+i[0].length,u=s;a>0&&u<e.length;){var l=e.charCodeAt(u),c=l>=55296&&l<56320;a-=l<128?1:l<2048?2:c?4:3,u+=c?2:1}return e.slice(s,u)}}}}}(y,f(y,"description")),E=l(m("h1").first().closest("div").parent().find('[data-slot="badge"]').first().text()),N=[],C=[],m('a[href*="/novels-list?author="]').each((function(e,t){var r=l(m(t).text());r&&N.indexOf(r)<0&&N.push(r)})),m('a[href*="/novels-list?genre="]').each((function(e,t){var r=l(m(t).text());r&&C.indexOf(r)<0&&C.push(r)})),P=function(e){return u+n+"/chapters"+(e>1?"?page="+e:"")},S=p,[4,this.fetchHtml(P(1))];case 2:if(x=S.apply(void 0,[_.sent()]),O=Number(f(x,"totalPages"))||1,!Number.isInteger(O)||O<1||O>1e3)throw(0,a.createPluginError)(a.PluginError.InvalidResponse,{message:"WuxiaWorld.Site gave an unusable chapter page count (".concat(O,")."),url:P(1)});for(A=[f(x,"chapters")],I=[],T=2;T<=O;T++)I.push(T);_.label=3;case 3:return I.length?(L=I.splice(0,4),[4,Promise.all(L.map((function(e){return t(W,void 0,void 0,(function(){var t,n;return r(this,(function(r){switch(r.label){case 0:return t=f,n=p,[4,this.fetchHtml(P(e))];case 1:return[2,t.apply(void 0,[n.apply(void 0,[r.sent()]),"chapters"])]}}))}))})))]):[3,5];case 4:return k=_.sent(),A.push.apply(A,k),[3,3];case 5:return H=[],R={},A.forEach((function(e,t){if(!Array.isArray(e))throw v("chapter list page ".concat(t+1,' for "').concat(b,'" has no "chapters" data'),P(t+1));for(var r=0,o=e;r<o.length;r++){var i=o[r];if(i&&i.slug&&!R[i.slug]){if(R[i.slug]=!0,"number"!=typeof i.chapterNumber)throw v('chapter "'.concat(i.slug,'" of "').concat(b,'" has no chapter number'),P(t+1));H.push({name:l(i.title)||"Chapter "+i.chapterNumber,path:n+"/"+i.slug,releaseTime:"string"==typeof i.createdAt?i.createdAt.replace(/^\$D/,""):void 0,chapterNumber:i.chapterNumber})}}})),H.sort((function(e,t){return(e.chapterNumber||0)-(t.chapterNumber||0)})),F={path:n,name:b,chapters:H},(j=h(m('meta[property="og:image"]').attr("content")))&&(F.cover=j),w&&(F.summary=w.trim()),N.length&&(F.author=N.join(", ")),C.length&&(F.genres=C.join(", ")),E&&(F.status=g[E.toUpperCase()]||E),[2,F]}}))}))},e.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,n,o,i,h;return r(this,(function(r){switch(r.label){case 0:if(t=c(e),!/^novel\/[^/?#]+\/[^/?#]+$/.test(t))throw(0,a.createPluginError)(a.PluginError.ChapterNotFound,{message:"Not a WuxiaWorld.Site chapter path: "+e});return n=u+t,i=s.load,[4,this.fetchHtml(n,a.PluginError.ChapterNotFound)];case 1:if(o=i.apply(void 0,[r.sent()]),!(h=o("div.content-rendered").first()).length)throw v("chapter page has no text block (div.content-rendered)",n);if(h.find("script, style, noscript, ins, iframe, button, form").remove(),l(h.text()).length<20)throw(0,a.createPluginError)(a.PluginError.EmptyContent,{url:n});return[2,h.html()||""]}}))}))},e}();exports.default=new y;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var novelStatus_1 = require("@libs/novelStatus");
+var pluginError_1 = require("@libs/pluginError");
+var cheerio_1 = require("cheerio");
+/**
+ * wuxiaworld.site was rebuilt as a Next.js app; the Madara pages the old
+ * generated plugin read are gone (HTTP 404). The new pages carry their data in
+ * the React Server Components stream (`self.__next_f.push([1,"..."])` script
+ * chunks), read here as JSON:
+ *
+ * - lists: `/novels-list?sortBy=&sortOrder=&status=&genre=&type=&origin=&search=&page=`
+ *   -> `"novels":[{slug,title,coverImage}]`, 20 per page, `"totalPages"`;
+ *   list filters take comma-separated values
+ * - latest: `/latest-updates?page=` -> `"updates":[{novel:{slug,title,coverImage}}]`
+ * - novel: `/novel/<slug>` -> h1 title, status badge, author and genre links,
+ *   the synopsis as the first `"description"` in the stream
+ * - chapters: `/novel/<slug>/chapters?page=` -> `"chapters":[{slug,chapterNumber,
+ *   title,createdAt}]`, 50 per page, `"totalPages"`
+ * - chapter: `/novel/<slug>/<chapter slug>` -> `div.content-rendered`
+ *
+ * Covers are on cdn.wuxiaworld.site (some 1.5 MB); the site's own image
+ * resizer (`/_next/image`, w=384) serves the same picture at about 50 KB.
+ * Paths: `novel/<slug>` and `novel/<slug>/<chapter slug>`; leading and
+ * trailing slashes (the Madara paths of 2.x) are accepted.
+ */
+var SITE = 'https://wuxiaworld.site/';
+var PARALLEL = 4;
+/** Upper bound on chapter-list pages (the largest novel seen needs far fewer). */
+var MAX_LIST_PAGES = 1000;
+var clean = function (s) {
+    return String(s !== null && s !== void 0 ? s : '')
+        .replace(/\s+/g, ' ')
+        .trim();
+};
+var trimPath = function (p) {
+    return String(p || '')
+        .replace(/^https?:\/\/(?:www\.)?wuxiaworld\.site\//i, '')
+        .replace(/^\/+|\/+$/g, '');
+};
+var coverUrl = function (url) {
+    return url
+        ? SITE + '_next/image?url=' + encodeURIComponent(url) + '&w=384&q=75'
+        : undefined;
+};
+/** The page's server-component stream, as one string. */
+function flight(html) {
+    var out = '';
+    var re = /self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g;
+    var m;
+    while ((m = re.exec(html)))
+        out += JSON.parse(m[1]);
+    return out;
+}
+/**
+ * The JSON value after the first `"key":` in the stream (an array, object,
+ * string or number), or undefined.
+ */
+function valueOf(stream, key) {
+    var tag = '"' + key + '":';
+    var i = stream.indexOf(tag);
+    if (i < 0)
+        return undefined;
+    i += tag.length;
+    var open = stream[i];
+    if (open !== '[' && open !== '{') {
+        var m = stream
+            .slice(i)
+            .match(/^("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?|true|false|null)/);
+        return m ? JSON.parse(m[1]) : undefined;
+    }
+    var close = open === '[' ? ']' : '}';
+    var depth = 0;
+    var inString = false;
+    for (var j = i; j < stream.length; j++) {
+        var c = stream[j];
+        if (inString) {
+            if (c === '\\')
+                j++;
+            else if (c === '"')
+                inString = false;
+        }
+        else if (c === '"')
+            inString = true;
+        else if (c === open)
+            depth++;
+        else if (c === close && --depth === 0) {
+            return JSON.parse(stream.slice(i, j + 1));
+        }
+    }
+    return undefined;
+}
+/**
+ * A string value of the stream. Strings starting with "$" are encoded: "$$..."
+ * is a literal "$...", and "$<id>" a long string sent as its own text row
+ * ("\n<id>:T<UTF-8 byte length in hex>,<text>"). Any other "$" reference is
+ * not text: undefined.
+ */
+function streamText(stream, v) {
+    if (typeof v !== 'string')
+        return undefined;
+    if (v[0] !== '$')
+        return v;
+    if (v[1] === '$')
+        return v.slice(1);
+    var m = v.match(/^\$([0-9a-f]+)$/);
+    if (!m)
+        return undefined;
+    var row = '\n' + m[1] + ':T';
+    var i = stream.indexOf(row);
+    if (i < 0)
+        return undefined;
+    var head = stream.slice(i + row.length).match(/^([0-9a-f]+),/);
+    if (!head)
+        return undefined;
+    var bytes = parseInt(head[1], 16);
+    var start = i + row.length + head[0].length;
+    var k = start;
+    while (bytes > 0 && k < stream.length) {
+        var c = stream.charCodeAt(k);
+        var surrogate = c >= 0xd800 && c < 0xdc00;
+        bytes -= c < 0x80 ? 1 : c < 0x800 ? 2 : surrogate ? 4 : 3;
+        k += surrogate ? 2 : 1;
+    }
+    return stream.slice(start, k);
+}
+var listed = function (n) { return ({
+    name: clean(n.title),
+    path: 'novel/' + n.slug,
+    cover: coverUrl(n.coverImage),
+}); };
+var layoutChanged = function (what, url) {
+    return (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+        message: "WuxiaWorld.Site's ".concat(what, ": its layout changed."),
+        url: url,
+    });
+};
+var STATUS = {
+    ONGOING: novelStatus_1.NovelStatus.Ongoing,
+    COMPLETED: novelStatus_1.NovelStatus.Completed,
+    HIATUS: novelStatus_1.NovelStatus.OnHiatus,
+    CANCELLED: novelStatus_1.NovelStatus.Cancelled,
+};
+var options = function (pairs) {
+    return pairs.map(function (_a) {
+        var value = _a[0], label = _a[1];
+        return ({ label: label, value: value });
+    });
+};
+var WuxiaWorldSitePlugin = /** @class */ (function () {
+    function WuxiaWorldSitePlugin() {
+        this.id = 'wuxiaworld.site';
+        this.name = 'WuxiaWorld.Site';
+        this.icon = 'src/en/wuxiaworld.site/icon.png';
+        this.site = SITE;
+        this.version = '3.0.0';
+        // The options the site's own novels-list page offers; every chosen value of
+        // one group may match.
+        this.filters = {
+            sort: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort',
+                value: 'rating-desc',
+                options: options([
+                    ['rating-desc', 'Highest rated'],
+                    ['chapterCount-desc', 'Most chapters'],
+                    ['createdAt-desc', 'Newest first'],
+                    ['createdAt-asc', 'Oldest first'],
+                    ['title-asc', 'Title A-Z'],
+                    ['title-desc', 'Title Z-A'],
+                ]),
+            },
+            status: {
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+                label: 'Status',
+                value: [],
+                options: options([
+                    ['ONGOING', 'Ongoing'],
+                    ['COMPLETED', 'Completed'],
+                    ['HIATUS', 'Hiatus'],
+                    ['CANCELLED', 'Cancelled'],
+                ]),
+            },
+            type: {
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+                label: 'Type',
+                value: [],
+                options: options([
+                    ['WEB_NOVEL', 'Web novel'],
+                    ['LIGHT_NOVEL', 'Light novel'],
+                ]),
+            },
+            origin: {
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+                label: 'Original language',
+                value: [],
+                options: options([
+                    ['CHINESE', 'Chinese'],
+                    ['KOREAN', 'Korean'],
+                    ['JAPANESE', 'Japanese'],
+                    ['ENGLISH', 'English'],
+                    ['OTHER', 'Other'],
+                ]),
+            },
+            genre: {
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+                label: 'Genres',
+                value: [],
+                options: options([
+                    ['action', 'Action'],
+                    ['adult', 'Adult'],
+                    ['adventure', 'Adventure'],
+                    ['comedy', 'Comedy'],
+                    ['drama-genre', 'Drama'],
+                    ['ecchi', 'Ecchi'],
+                    ['fantasy', 'Fantasy'],
+                    ['gender-bender', 'Gender Bender'],
+                    ['harems-novel', 'Harem'],
+                    ['historical', 'Historical'],
+                    ['horror', 'Horror'],
+                    ['isekai', 'Isekai'],
+                    ['josei', 'Josei'],
+                    ['lgbt', 'LGBT+'],
+                    ['magical-realism', 'Magical Realism'],
+                    ['manhwa', 'Manhwa'],
+                    ['martial-arts-genre', 'Martial Arts'],
+                    ['mature', 'Mature'],
+                    ['mecha', 'Mecha'],
+                    ['mystery', 'Mystery'],
+                    ['psychological', 'Psychological'],
+                    ['reincarnation', 'Reincarnation'],
+                    ['romance', 'Romance'],
+                    ['school-life', 'School Life'],
+                    ['sci-fi', 'Sci-fi'],
+                    ['seinen', 'Seinen'],
+                    ['shoujo-genre', 'Shoujo'],
+                    ['shoujo-ai', 'Shoujo Ai'],
+                    ['shounen', 'Shounen'],
+                    ['shounen-ai', 'Shounen Ai'],
+                    ['slice-of-life', 'Slice of Life'],
+                    ['smut', 'Smut'],
+                    ['sports', 'Sports'],
+                    ['supernatural', 'Supernatural'],
+                    ['teen', 'Teen'],
+                    ['thriller', 'Thriller'],
+                    ['tragedy', 'Tragedy'],
+                    ['video-games', 'Video Games'],
+                    ['webcomics', 'Webcomics'],
+                    ['wuxia', 'Wuxia'],
+                    ['xianxia', 'Xianxia'],
+                    ['xuanhuan', 'Xuanhuan'],
+                    ['yaoi', 'Yaoi'],
+                    ['yuri', 'Yuri'],
+                ]),
+            },
+        };
+        this.resolveUrl = function (path) { return SITE + trimPath(path); };
+    }
+    WuxiaWorldSitePlugin.prototype.fetchHtml = function (url, notFound) {
+        return __awaiter(this, void 0, void 0, function () {
+            var r, html;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url, { headers: { Accept: 'text/html' } })];
+                    case 1:
+                        r = _a.sent();
+                        if (r.status === 404 && notFound) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.NotFound, {
+                                status: 404,
+                                message: notFound,
+                                url: url,
+                            });
+                        }
+                        (0, pluginError_1.checkResponse)(r);
+                        return [4 /*yield*/, r.text()];
+                    case 2:
+                        html = _a.sent();
+                        (0, pluginError_1.assertNoChallenge)(html, url, r.url);
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    WuxiaWorldSitePlugin.prototype.novelsList = function (query, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, stream, _a, novels, total;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            query.push('page=' + pageNo);
+                        url = SITE + 'novels-list' + (query.length ? '?' + query.join('&') : '');
+                        _a = flight;
+                        return [4 /*yield*/, this.fetchHtml(url)];
+                    case 1:
+                        stream = _a.apply(void 0, [_b.sent()]);
+                        novels = valueOf(stream, 'novels');
+                        if (!Array.isArray(novels)) {
+                            throw layoutChanged('novel list has no "novels" data', url);
+                        }
+                        total = valueOf(stream, 'totalPages');
+                        if (typeof total === 'number' && pageNo > total)
+                            return [2 /*return*/, []];
+                        return [2 /*return*/, novels.filter(function (n) { return n && n.slug; }).map(listed)];
+                }
+            });
+        });
+    };
+    WuxiaWorldSitePlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var url, stream, _c, updates, total, seen_1, _d, sortBy, sortOrder, query, _i, _e, key, values;
+            var _f, _g;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_h) {
+                switch (_h.label) {
+                    case 0:
+                        if (!showLatestNovels) return [3 /*break*/, 2];
+                        url = SITE + 'latest-updates' + (pageNo > 1 ? '?page=' + pageNo : '');
+                        _c = flight;
+                        return [4 /*yield*/, this.fetchHtml(url)];
+                    case 1:
+                        stream = _c.apply(void 0, [_h.sent()]);
+                        updates = valueOf(stream, 'updates');
+                        if (!Array.isArray(updates)) {
+                            throw layoutChanged('latest updates have no "updates" data', url);
+                        }
+                        total = valueOf(stream, 'totalPages');
+                        if (typeof total === 'number' && pageNo > total)
+                            return [2 /*return*/, []];
+                        seen_1 = {};
+                        return [2 /*return*/, updates
+                                .map(function (u) { return u && u.novel; })
+                                .filter(function (n) {
+                                if (!n || !n.slug || seen_1[n.slug])
+                                    return false;
+                                seen_1[n.slug] = true;
+                                return true;
+                            })
+                                .map(listed)];
+                    case 2:
+                        _d = String(((_f = filters === null || filters === void 0 ? void 0 : filters.sort) === null || _f === void 0 ? void 0 : _f.value) || 'rating-desc').split('-'), sortBy = _d[0], sortOrder = _d[1];
+                        query = [
+                            'sortBy=' + encodeURIComponent(sortBy),
+                            'sortOrder=' + encodeURIComponent(sortOrder || 'desc'),
+                        ];
+                        for (_i = 0, _e = ['status', 'type', 'origin', 'genre']; _i < _e.length; _i++) {
+                            key = _e[_i];
+                            values = ((_g = filters === null || filters === void 0 ? void 0 : filters[key]) === null || _g === void 0 ? void 0 : _g.value) || [];
+                            if (values.length) {
+                                query.push(key + '=' + values.map(encodeURIComponent).join(','));
+                            }
+                        }
+                        return [2 /*return*/, this.novelsList(query, pageNo)];
+                }
+            });
+        });
+    };
+    WuxiaWorldSitePlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                return [2 /*return*/, this.novelsList(['search=' + encodeURIComponent(clean(searchTerm))], pageNo)];
+            });
+        });
+    };
+    WuxiaWorldSitePlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, slug, url, html, $, stream, name, description, badge, authors, genres, listUrl, first, _a, pages, lists, todo, p, batch, got, chapters, seen, novel, cover;
+            var _this = this;
+            var _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        path = trimPath(novelPath);
+                        slug = (_b = path.match(/^novel\/([^/?#]+)$/)) === null || _b === void 0 ? void 0 : _b[1];
+                        if (!slug) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.NovelNotFound, {
+                                message: 'Not a WuxiaWorld.Site novel path: ' + novelPath,
+                            });
+                        }
+                        url = SITE + path;
+                        return [4 /*yield*/, this.fetchHtml(url, pluginError_1.PluginError.NovelNotFound)];
+                    case 1:
+                        html = _c.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        stream = flight(html);
+                        name = clean($('h1').first().text());
+                        if (!name)
+                            throw layoutChanged("page for \"".concat(slug, "\" has no title"), url);
+                        description = streamText(stream, valueOf(stream, 'description'));
+                        badge = clean($('h1')
+                            .first()
+                            .closest('div')
+                            .parent()
+                            .find('[data-slot="badge"]')
+                            .first()
+                            .text());
+                        authors = [];
+                        genres = [];
+                        $('a[href*="/novels-list?author="]').each(function (_, el) {
+                            var t = clean($(el).text());
+                            if (t && authors.indexOf(t) < 0)
+                                authors.push(t);
+                        });
+                        $('a[href*="/novels-list?genre="]').each(function (_, el) {
+                            var t = clean($(el).text());
+                            if (t && genres.indexOf(t) < 0)
+                                genres.push(t);
+                        });
+                        listUrl = function (page) {
+                            return SITE + path + '/chapters' + (page > 1 ? '?page=' + page : '');
+                        };
+                        _a = flight;
+                        return [4 /*yield*/, this.fetchHtml(listUrl(1))];
+                    case 2:
+                        first = _a.apply(void 0, [_c.sent()]);
+                        pages = Number(valueOf(first, 'totalPages')) || 1;
+                        if (!Number.isInteger(pages) || pages < 1 || pages > MAX_LIST_PAGES) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                message: "WuxiaWorld.Site gave an unusable chapter page count (".concat(pages, ")."),
+                                url: listUrl(1),
+                            });
+                        }
+                        lists = [valueOf(first, 'chapters')];
+                        todo = [];
+                        for (p = 2; p <= pages; p++)
+                            todo.push(p);
+                        _c.label = 3;
+                    case 3:
+                        if (!todo.length) return [3 /*break*/, 5];
+                        batch = todo.splice(0, PARALLEL);
+                        return [4 /*yield*/, Promise.all(batch.map(function (n) { return __awaiter(_this, void 0, void 0, function () { var _a, _b; return __generator(this, function (_c) {
+                                switch (_c.label) {
+                                    case 0:
+                                        _a = valueOf;
+                                        _b = flight;
+                                        return [4 /*yield*/, this.fetchHtml(listUrl(n))];
+                                    case 1: return [2 /*return*/, _a.apply(void 0, [_b.apply(void 0, [_c.sent()]), 'chapters'])];
+                                }
+                            }); }); }))];
+                    case 4:
+                        got = _c.sent();
+                        lists.push.apply(lists, got);
+                        return [3 /*break*/, 3];
+                    case 5:
+                        chapters = [];
+                        seen = {};
+                        lists.forEach(function (list, i) {
+                            if (!Array.isArray(list)) {
+                                throw layoutChanged("chapter list page ".concat(i + 1, " for \"").concat(name, "\" has no \"chapters\" data"), listUrl(i + 1));
+                            }
+                            for (var _i = 0, _a = list; _i < _a.length; _i++) {
+                                var c = _a[_i];
+                                if (!c || !c.slug || seen[c.slug])
+                                    continue;
+                                seen[c.slug] = true;
+                                if (typeof c.chapterNumber !== 'number') {
+                                    throw layoutChanged("chapter \"".concat(c.slug, "\" of \"").concat(name, "\" has no chapter number"), listUrl(i + 1));
+                                }
+                                chapters.push({
+                                    // A chapter without a title is shown by its number, as the site does.
+                                    name: clean(c.title) || 'Chapter ' + c.chapterNumber,
+                                    path: path + '/' + c.slug,
+                                    releaseTime: typeof c.createdAt === 'string'
+                                        ? c.createdAt.replace(/^\$D/, '')
+                                        : undefined,
+                                    chapterNumber: c.chapterNumber,
+                                });
+                            }
+                        });
+                        chapters.sort(function (a, b) { return (a.chapterNumber || 0) - (b.chapterNumber || 0); });
+                        novel = {
+                            path: path,
+                            name: name,
+                            chapters: chapters,
+                        };
+                        cover = coverUrl($('meta[property="og:image"]').attr('content'));
+                        if (cover)
+                            novel.cover = cover;
+                        if (description)
+                            novel.summary = description.trim();
+                        if (authors.length)
+                            novel.author = authors.join(', ');
+                        if (genres.length)
+                            novel.genres = genres.join(', ');
+                        if (badge)
+                            novel.status = STATUS[badge.toUpperCase()] || badge;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    WuxiaWorldSitePlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, url, $, _a, content;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        path = trimPath(chapterPath);
+                        if (!/^novel\/[^/?#]+\/[^/?#]+$/.test(path)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.ChapterNotFound, {
+                                message: 'Not a WuxiaWorld.Site chapter path: ' + chapterPath,
+                            });
+                        }
+                        url = SITE + path;
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(url, pluginError_1.PluginError.ChapterNotFound)];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        content = $('div.content-rendered').first();
+                        if (!content.length) {
+                            throw layoutChanged('chapter page has no text block (div.content-rendered)', url);
+                        }
+                        content.find('script, style, noscript, ins, iframe, button, form').remove();
+                        if (clean(content.text()).length < 20) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, { url: url });
+                        }
+                        return [2 /*return*/, content.html() || ''];
+                }
+            });
+        });
+    };
+    return WuxiaWorldSitePlugin;
+}());
+exports.default = new WuxiaWorldSitePlugin();

@@ -1,1 +1,823 @@
-var t=this&&this.__awaiter||function(t,e,n,r){return new(n||(n=Promise))((function(i,a){function o(t){try{c(r.next(t))}catch(t){a(t)}}function s(t){try{c(r.throw(t))}catch(t){a(t)}}function c(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(o,s)}c((r=r.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var n,r,i,a={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=s(0),o.throw=s(1),o.return=s(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function s(s){return function(c){return function(s){if(n)throw new TypeError("Generator is already executing.");for(;o&&(o=0,s[0]&&(a=0)),a;)try{if(n=1,r&&(i=2&s[0]?r.return:s[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,s[1])).done)return i;switch(r=0,i&&(s=[2&s[0],i.value]),s[0]){case 0:case 1:i=s;break;case 4:return a.label++,{value:s[1],done:!1};case 5:a.label++,r=s[1],s=[0];continue;case 7:s=a.ops.pop(),a.trys.pop();continue;default:if(!(i=a.trys,(i=i.length>0&&i[i.length-1])||6!==s[0]&&2!==s[0])){a=0;continue}if(3===s[0]&&(!i||s[1]>i[0]&&s[1]<i[3])){a.label=s[1];break}if(6===s[0]&&a.label<i[1]){a.label=i[1],i=s;break}if(i&&a.label<i[2]){a.label=i[2],a.ops.push(s);break}i[2]&&a.ops.pop(),a.trys.pop();continue}s=e.call(t,a)}catch(t){s=[6,t],r=0}finally{n=i=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),r=require("cheerio"),i=require("@libs/novelStatus"),a=require("@libs/isAbsoluteUrl"),o=["/projects/","/about/"],s=["firebirdsnest.org","www.firebirdsnest.org","firebirdsnest.wordpress.com"],c=function(){function c(){var t=this;this.id="firebirdsnest",this.name="Firebird's Nest",this.icon="src/en/firebirdsnest/icon.png",this.site="https://firebirdsnest.org",this.version="1.0.1",this.filters=void 0,this.resolveUrl=function(e){return(0,a.isUrlAbsolute)(e)?e:t.site+t.toPath(e)}}return c.prototype.popularNovels=function(n){return t(this,void 0,void 0,(function(){return e(this,(function(t){return n>1?[2,[]]:[2,this.fetchNovelCatalog()]}))}))},c.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,i,a,o,s,c,h,u,l,f,p,v,d,g,m,y,b,w,x,T,N,P,O,S,A=this;return e(this,(function(e){switch(e.label){case 0:return t=this.toPath(n),a=r.load,[4,this.fetchHtml(this.site+t)];case 1:if(i=a.apply(void 0,[e.sent()]),0===(o=this.entryContent(i)).length)throw new Error("Firebird's Nest: no entry content at ".concat(t));if(!(s=this.normalizeText(i("#main h1.entry-title").first().text())))throw new Error("Firebird's Nest: missing novel title at ".concat(t));return c=this.lastSegment(t),h={path:t,name:s},this.applyMetadata(o,i,h),u=this.parseToc(o,i),[4,this.fetchTagArchive(c)];case 2:if(l=e.sent(),f={},l)for(p=0,v=l.posts;p<v.length;p++)d=v[p],f[d.slug]=d.date;for(g=[],m={},y=0,b=u;y<b.length;y++)w=b[y],m[w.path]||(m[w.path]=!0,x={name:w.name,path:w.path},(T=this.announcementDateFor(w.path,c,l,f))&&(x.releaseTime=T),g.push(x));return l?[4,this.resolveAnnouncementChapters(l,c,t)]:[3,4];case 3:for((N=e.sent()).sort((function(t,e){return t.post.date!==e.post.date?t.post.date<e.post.date?-1:1:A.lastNumber(t.post.slug)-A.lastNumber(e.post.slug)})),P=0,O=N;P<O.length;P++)S=O[P],m[S.path]||(m[S.path]=!0,g.push({name:S.post.title,path:S.path,releaseTime:S.post.date}));e.label=4;case 4:if(0===g.length)throw new Error("Firebird's Nest: no chapters found for ".concat(t));return g.forEach((function(t,e){t.chapterNumber=e+1})),h.chapters=g,[2,h]}}))}))},c.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,i,o,s,c,h,u=this;return e(this,(function(e){switch(e.label){case 0:return t=this.toPath(n),i=(0,a.isUrlAbsolute)(t)?t:this.site+t,s=r.load,[4,this.fetchHtml(i)];case 1:if(o=s.apply(void 0,[e.sent()]),0===(c=this.entryContent(o)).length)throw new Error("Firebird's Nest: no chapter content at ".concat(t));if(c.find("#jp-post-flair, .sharedaddy, .jp-relatedposts").remove(),c.find("p").each((function(t,e){var n=u.normalizeText(o(e).text());n.length<60&&-1!==n.indexOf("|")&&/(TOC|Contents)/i.test(n)&&o(e).remove()})),!(h=c.html())||0===h.trim().length)throw new Error("Firebird's Nest: empty chapter content at ".concat(t));return[2,h.trim()]}}))}))},c.prototype.searchNovels=function(n,i){return t(this,void 0,void 0,(function(){var t,a,o,s,c,h,u,l,f,p,v,d,g,m=this;return e(this,(function(e){switch(e.label){case 0:return[4,this.fetchNovelCatalog()];case 1:return t=e.sent(),a=encodeURIComponent(n),o=i>1?"&paged=".concat(i):"",c=r.load,[4,this.fetchHtml("".concat(this.site,"/?s=").concat(a).concat(o))];case 2:for(s=c.apply(void 0,[e.sent()]),h={},u=[],l=0,f=t;l<f.length;l++)p=f[l],v=this.lastSegment(p.path),u.push(v),h[v]=p.name;return d=[],g={},s("h2.entry-title > a").each((function(t,e){var n=s(e).attr("href");if(n){var r=m.novelSlugForResult(m.toPath(n),u);r&&!g[r]&&(g[r]=!0,d.push({name:h[r],path:"/".concat(r,"/")}))}})),[2,d]}}))}))},c.prototype.fetchNovelCatalog=function(){return t(this,void 0,void 0,(function(){var t,n,i,a,s=this;return e(this,(function(e){switch(e.label){case 0:return n=r.load,[4,this.fetchHtml(this.site+"/")];case 1:if(t=n.apply(void 0,[e.sent()]),i=[],a={},t("#site-navigation .sub-menu a").each((function(e,n){var r=t(n).attr("href");if(r){var c=s.toPath(r);if(c&&-1===o.indexOf(c)&&!a[c]){var h=s.normalizeText(t(n).text());h&&(a[c]=!0,i.push({name:h,path:c}))}}})),0===i.length)throw new Error("Firebird's Nest: no novels found in the site menu");return[2,i]}}))}))},c.prototype.applyMetadata=function(t,e,n){for(var i=this,a=(t.html()||"").replace(/<br\s*\/?>/gi,"\n").replace(/<\/p>/gi,"\n"),o=(0,r.load)("<div>".concat(a,"</div>"))("div").text().split("\n").map((function(t){return i.normalizeText(t)})).filter((function(t){return t})),s=0,c=o;s<c.length;s++){var h=c[s],u=h.match(/^Author:\s*(.+)$/i);if(u)n.author=this.normalizeText(u[1]);else{var l=h.match(/^Status:\s*(.+)$/i);l&&(n.status=this.parseStatus(l[1]))}}var f=[],p=!1;t.find("p, strong, h1, h2, h3, h4, h5, h6").each((function(t,n){if(!p){var r=e(n),a=i.normalizeText(r.text());i.isTocMarker(r,a)?p=!0:r.is("p")&&(r.find("a").length>0||/^Author:/i.test(a)||/^Status:/i.test(a)||!a||f.push(a))}})),f.length>0&&(n.summary=f.join("\n\n"))},c.prototype.isTocMarker=function(t,e){return t.is("p")?/^table of contents/i.test(e):/(table of )?contents$/i.test(e)},c.prototype.parseStatus=function(t){var e=t.toLowerCase();return 0===e.indexOf("ongoing")?i.NovelStatus.Ongoing:0===e.indexOf("completed")?i.NovelStatus.Completed:-1!==e.indexOf("hiatus")?i.NovelStatus.OnHiatus:i.NovelStatus.Unknown},c.prototype.parseToc=function(t,e){var n=this,r=[],i={},a=!1;return t.find("a, p, strong, h1, h2, h3, h4, h5, h6").each((function(t,o){var s=e(o);if(a){if(s.is("a")){var c=s.attr("href");if(c){var h=n.toPath(c),u=n.normalizeText(s.text());h&&u&&!i[h]&&-1===h.indexOf("/feed")&&(i[h]=!0,r.push({path:h,name:u}))}}}else{if(s.is("a"))return;n.isTocMarker(s,n.normalizeText(s.text()))&&(a=!0)}})),r},c.prototype.fetchTagArchive=function(r){return t(this,void 0,void 0,(function(){var t,i,a,o,s,c,h,u,l=this;return e(this,(function(f){switch(f.label){case 0:t=[r],(i=r.split("-")[0])&&i!==r&&t.push(i),a=function(t){var r,i,a,s,c,h,u,f,p,v,d,g,m,y,b;return e(this,(function(e){switch(e.label){case 0:return r="".concat(o.site,"/tag/").concat(t,"/"),[4,(0,n.fetchApi)(r)];case 1:if(404===(i=e.sent()).status)return[2,"continue"];if(!i.ok)throw o.httpError(i.status,r);return c=(s=o).parseTagPage,[4,i.text()];case 2:for(a=c.apply(s,[e.sent()]),h=[],u=2;u<=a.maxPage;u++)h.push(u);return[4,o.mapLimit(h,6,(function(e){return l.parseTagPageAsync(e,t)}))];case 3:for(f=e.sent(),p=a.posts,v=0,d=f;v<d.length;v++)for(g=d[v],m=0,y=g.posts;m<y.length;m++)b=y[m],p.push(b);return[2,{value:{tagSlug:t,posts:p}}]}}))},o=this,s=0,c=t,f.label=1;case 1:return s<c.length?(h=c[s],[5,a(h)]):[3,4];case 2:if("object"==typeof(u=f.sent()))return[2,u.value];f.label=3;case 3:return s++,[3,1];case 4:return[2,null]}}))}))},c.prototype.parseTagPageAsync=function(n,r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return t=this.parseTagPage,[4,this.fetchHtml("".concat(this.site,"/tag/").concat(r,"/page/").concat(n,"/"))];case 1:return[2,t.apply(this,[e.sent()])]}}))}))},c.prototype.parseTagPage=function(t){var e=this,n=(0,r.load)(t),i=[];n("#main h2.entry-title > a").each((function(t,r){var a=n(r).attr("href");if(a){var o=e.toPath(a),s=o.match(/^\/(\d{4})\/(\d{2})\/(\d{2})\/([^/]+)\/$/);s&&i.push({path:o,slug:s[4],date:"".concat(s[1],"-").concat(s[2],"-").concat(s[3]),title:e.normalizeText(n(r).text())})}}));var a=1;return n("#main .nav-links a").each((function(t,e){var r=(n(e).attr("href")||"").match(/\/page\/(\d+)\//);r&&Number(r[1])>a&&(a=Number(r[1]))})),{posts:i,maxPage:a}},c.prototype.resolveAnnouncementChapters=function(n,r,i){return t(this,void 0,void 0,(function(){var a,o,s,c,h,u,l,f,p,v,d,g,m=this;return e(this,(function(y){switch(y.label){case 0:for(a=n.tagSlug+"-",o=[],s=[],c=0,h=n.posts;c<h.length;c++)0===(u=h[c]).slug.indexOf(a)&&(l=u.slug.slice(a.length),(f=this.deriveChapterPath(l,r,u.path))?o.push({post:u,path:f}):s.push(u));return[4,this.mapLimit(s,4,(function(n){return t(m,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,this.resolveAnnouncementPath(n,i)];case 1:return[2,(t=e.sent())?{post:n,path:t}:null]}}))}))}))];case 1:for(p=y.sent(),v=0,d=p;v<d.length;v++)(g=d[v])&&o.push(g);return[2,o]}}))}))},c.prototype.deriveChapterPath=function(t,e,n){if(/^ch-\d+(-\d+)?$/.test(t))return n;var r=t.match(/^v(\d+)ch(\d+)$/);return r?"/".concat(e,"/v").concat(r[1],"-ch").concat(r[2],"/"):/^(v\d+c\d+|ch\d+)(-\d+)?$/.test(t)?"/".concat(e,"/").concat(t,"/"):null},c.prototype.resolveAnnouncementPath=function(n,i){return t(this,void 0,void 0,(function(){var t,a,o,s,c,h=this;return e(this,(function(e){switch(e.label){case 0:return a=r.load,[4,this.fetchHtml(this.site+n.path)];case 1:return t=a.apply(void 0,[e.sent()]),0===(o=this.entryContent(t)).length?[2,null]:(s="/"===i.charAt(i.length-1)?i:i+"/",c=null,o.find("a").each((function(e,n){if(!c){var r=t(n).attr("href");if(r){var a=h.toPath(r);0===a.indexOf(s)&&a!==i&&-1===a.indexOf("/feed")&&(c=a)}}})),c?[2,c]:[2,this.normalizeText(o.text()).length>=200?n.path:null])}}))}))},c.prototype.announcementDateFor=function(t,e,n,r){if(!(0,a.isUrlAbsolute)(t)&&n)for(var i=this.lastSegment(t),o=i.replace(/^v(\d+)-ch/,"v$1ch"),s=0,c=[i,o,"".concat(e,"-").concat(i),"".concat(e,"-").concat(o),"".concat(n.tagSlug,"-").concat(i),"".concat(n.tagSlug,"-").concat(o)];s<c.length;s++){var h=c[s];if(r[h])return r[h]}},c.prototype.novelSlugForResult=function(t,e){var n=t.split("/").filter((function(t){return t}));if(0===n.length)return null;if(4===n.length&&/^\d{4}$/.test(n[0])){for(var r=n[3],i=0,a=e;i<a.length;i++){var o=a[i];if(0===r.indexOf(o+"-"))return o}return null}return-1!==e.indexOf(n[0])?n[0]:n.length>1&&-1!==e.indexOf(n[1])?n[1]:null},c.prototype.entryContent=function(t){var e=t("#main .entry-content").first();return 0===e.length&&(e=t(".entry-content").first()),e},c.prototype.toPath=function(t){var e=t.trim();if(0===e.indexOf("//")&&(e="https:"+e),/^https?:\/\//i.test(e)){var n=e.match(/^https?:\/\/([^/?#]+)([/?#].*)?$/i);if(!n)return"";var r=n[1].toLowerCase();if(-1===s.indexOf(r))return e.split("#")[0];e=n[2]||"/"}var i=e.split("#")[0].split("?")[0];if(!i)return"/";var a="/"===i.charAt(0)?i:"/"+i;return"/"===a.charAt(a.length-1)?a:a+"/"},c.prototype.fetchHtml=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(r)];case 1:if(!(t=e.sent()).ok)throw this.httpError(t.status,r);return[2,t.text()]}}))}))},c.prototype.httpError=function(t,e){return Object.assign(new Error("HTTP ".concat(t," while fetching ").concat(e)),{status:t})},c.prototype.mapLimit=function(n,r,i){return t(this,void 0,void 0,(function(){var a,o,s,c,h,u=this;return e(this,(function(l){switch(l.label){case 0:for(a=new Array(n.length),o=0,s=[],c=Math.min(r,n.length),h=0;h<c;h++)s.push(t(u,void 0,void 0,(function(){var t,r,s;return e(this,(function(e){switch(e.label){case 0:return o<n.length?(t=o,o+=1,r=a,s=t,[4,i(n[t])]):[3,2];case 1:return r[s]=e.sent(),[3,0];case 2:return[2]}}))})));return[4,Promise.all(s)];case 1:return l.sent(),[2,a]}}))}))},c.prototype.normalizeText=function(t){return t.replace(/\u00a0/g," ").replace(/\s+/g," ").trim()},c.prototype.lastSegment=function(t){var e=t.split("/").filter((function(t){return t}));return e.length>0?e[e.length-1]:""},c.prototype.lastNumber=function(t){var e=t.match(/\d+/g);return e?Number(e[e.length-1]):0},c}();exports.default=new c;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+var novelStatus_1 = require("@libs/novelStatus");
+var isAbsoluteUrl_1 = require("@libs/isAbsoluteUrl");
+/** Non-novel pages that can sit next to novels in navigation menus. */
+var NON_NOVEL_PATHS = ['/projects/', '/about/'];
+/** Hosts that serve this same site (custom domain + wpcom mapped domain). */
+var SAME_SITE_HOSTS = [
+    'firebirdsnest.org',
+    'www.firebirdsnest.org',
+    'firebirdsnest.wordpress.com',
+];
+/**
+ * Firebird's Nest (firebirdsnest.org) is a small WordPress.com-hosted fan
+ * translation site. Its structure differs from the usual novel CMS themes:
+ *
+ * - Each novel is a WordPress *page* (`/heavy-knight/`) whose entry content
+ *   holds the synopsis and a hand-maintained "Table of Contents".
+ *   Chapters are child pages (`/heavy-knight/v1-ch1/`).
+ * - The site's novel catalogue is the "Projects" sub-menu of the primary
+ *   navigation; the homepage itself is a paginated feed of chapter
+ *   *announcement posts* (`/2024/03/25/heavy-knight-v3ch39/`), not novels.
+ * - Announcement posts are tagged per novel (`/tag/heavy-knight/`, paginated
+ *   10 per page) and each announcement links to the real chapter page. The
+ *   tag archives are the only complete index of chapters: the hand-written
+ *   ToCs are stale (Heavy Knight's ToC stops at v2-ch19 while the site
+ *   publishes up to v3-ch39). Pre-2017 announcement-style posts (e.g. the
+ *   No Fatigue "ch-6" era) contain the chapter text directly instead of
+ *   linking to a child page.
+ * - Search is native WordPress `/?s=term&paged=N` and mixes chapter posts
+ *   with chapter pages; results are mapped back to their novel.
+ */
+var FirebirdsNestPlugin = /** @class */ (function () {
+    function FirebirdsNestPlugin() {
+        var _this = this;
+        this.id = 'firebirdsnest';
+        this.name = "Firebird's Nest";
+        this.icon = 'src/en/firebirdsnest/icon.png';
+        this.site = 'https://firebirdsnest.org';
+        this.version = '1.0.1';
+        this.filters = undefined;
+        this.resolveUrl = function (path) {
+            return (0, isAbsoluteUrl_1.isUrlAbsolute)(path) ? path : _this.site + _this.toPath(path);
+        };
+    }
+    FirebirdsNestPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                // The full catalogue lives in the site's "Projects" navigation sub-menu
+                // and is a single page; there is no paginated novel browse on this site.
+                if (pageNo > 1) {
+                    return [2 /*return*/, []];
+                }
+                return [2 /*return*/, this.fetchNovelCatalog()];
+            });
+        });
+    };
+    FirebirdsNestPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, $, _a, content, name, novelSlug, novel, tocEntries, archive, annDates, _i, _b, post, chapters, used, _c, tocEntries_1, entry, chapter, date, extras, _d, extras_1, candidate;
+            var _this = this;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0:
+                        path = this.toPath(novelPath);
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(this.site + path)];
+                    case 1:
+                        $ = _a.apply(void 0, [_e.sent()]);
+                        content = this.entryContent($);
+                        if (content.length === 0) {
+                            throw new Error("Firebird's Nest: no entry content at ".concat(path));
+                        }
+                        name = this.normalizeText($('#main h1.entry-title').first().text());
+                        if (!name) {
+                            throw new Error("Firebird's Nest: missing novel title at ".concat(path));
+                        }
+                        novelSlug = this.lastSegment(path);
+                        novel = {
+                            path: path,
+                            name: name,
+                        };
+                        this.applyMetadata(content, $, novel);
+                        tocEntries = this.parseToc(content, $);
+                        return [4 /*yield*/, this.fetchTagArchive(novelSlug)];
+                    case 2:
+                        archive = _e.sent();
+                        annDates = {};
+                        if (archive) {
+                            for (_i = 0, _b = archive.posts; _i < _b.length; _i++) {
+                                post = _b[_i];
+                                annDates[post.slug] = post.date;
+                            }
+                        }
+                        chapters = [];
+                        used = {};
+                        for (_c = 0, tocEntries_1 = tocEntries; _c < tocEntries_1.length; _c++) {
+                            entry = tocEntries_1[_c];
+                            if (used[entry.path]) {
+                                continue;
+                            }
+                            used[entry.path] = true;
+                            chapter = {
+                                name: entry.name,
+                                path: entry.path,
+                            };
+                            date = this.announcementDateFor(entry.path, novelSlug, archive, annDates);
+                            if (date) {
+                                chapter.releaseTime = date;
+                            }
+                            chapters.push(chapter);
+                        }
+                        if (!archive) return [3 /*break*/, 4];
+                        return [4 /*yield*/, this.resolveAnnouncementChapters(archive, novelSlug, path)];
+                    case 3:
+                        extras = _e.sent();
+                        extras.sort(function (a, b) {
+                            if (a.post.date !== b.post.date) {
+                                return a.post.date < b.post.date ? -1 : 1;
+                            }
+                            return _this.lastNumber(a.post.slug) - _this.lastNumber(b.post.slug);
+                        });
+                        for (_d = 0, extras_1 = extras; _d < extras_1.length; _d++) {
+                            candidate = extras_1[_d];
+                            if (used[candidate.path]) {
+                                continue;
+                            }
+                            used[candidate.path] = true;
+                            chapters.push({
+                                name: candidate.post.title,
+                                path: candidate.path,
+                                releaseTime: candidate.post.date,
+                            });
+                        }
+                        _e.label = 4;
+                    case 4:
+                        if (chapters.length === 0) {
+                            throw new Error("Firebird's Nest: no chapters found for ".concat(path));
+                        }
+                        chapters.forEach(function (chapter, index) {
+                            chapter.chapterNumber = index + 1;
+                        });
+                        novel.chapters = chapters;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    FirebirdsNestPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, url, $, _a, content, html;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        path = this.toPath(chapterPath);
+                        url = (0, isAbsoluteUrl_1.isUrlAbsolute)(path) ? path : this.site + path;
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(url)];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        content = this.entryContent($);
+                        if (content.length === 0) {
+                            throw new Error("Firebird's Nest: no chapter content at ".concat(path));
+                        }
+                        // Drop the "Previous | TOC | Next" navigation line and Jetpack widgets
+                        // (sharing/likes/rating) that live inside the entry content.
+                        content.find('#jp-post-flair, .sharedaddy, .jp-relatedposts').remove();
+                        content.find('p').each(function (i, el) {
+                            var text = _this.normalizeText($(el).text());
+                            if (text.length < 60 &&
+                                text.indexOf('|') !== -1 &&
+                                /(TOC|Contents)/i.test(text)) {
+                                $(el).remove();
+                            }
+                        });
+                        html = content.html();
+                        if (!html || html.trim().length === 0) {
+                            throw new Error("Firebird's Nest: empty chapter content at ".concat(path));
+                        }
+                        return [2 /*return*/, html.trim()];
+                }
+            });
+        });
+    };
+    FirebirdsNestPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var catalog, query, paged, $, _a, slugByName, novelSlugs, _i, catalog_1, novel, slug, results, seen;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, this.fetchNovelCatalog()];
+                    case 1:
+                        catalog = _b.sent();
+                        query = encodeURIComponent(searchTerm);
+                        paged = pageNo > 1 ? "&paged=".concat(pageNo) : '';
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml("".concat(this.site, "/?s=").concat(query).concat(paged))];
+                    case 2:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        slugByName = {};
+                        novelSlugs = [];
+                        for (_i = 0, catalog_1 = catalog; _i < catalog_1.length; _i++) {
+                            novel = catalog_1[_i];
+                            slug = this.lastSegment(novel.path);
+                            novelSlugs.push(slug);
+                            slugByName[slug] = novel.name;
+                        }
+                        results = [];
+                        seen = {};
+                        $('h2.entry-title > a').each(function (i, el) {
+                            var href = $(el).attr('href');
+                            if (!href) {
+                                return;
+                            }
+                            var slug = _this.novelSlugForResult(_this.toPath(href), novelSlugs);
+                            if (!slug || seen[slug]) {
+                                return;
+                            }
+                            seen[slug] = true;
+                            results.push({
+                                name: slugByName[slug],
+                                path: "/".concat(slug, "/"),
+                            });
+                        });
+                        return [2 /*return*/, results];
+                }
+            });
+        });
+    };
+    /**
+     * The site's novel catalogue: the "Projects" sub-menus of the primary
+     * navigation, which list every live novel page with its real title.
+     */
+    FirebirdsNestPlugin.prototype.fetchNovelCatalog = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, novels, seen;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(this.site + '/')];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        novels = [];
+                        seen = {};
+                        $('#site-navigation .sub-menu a').each(function (i, el) {
+                            var href = $(el).attr('href');
+                            if (!href) {
+                                return;
+                            }
+                            var path = _this.toPath(href);
+                            if (!path || NON_NOVEL_PATHS.indexOf(path) !== -1 || seen[path]) {
+                                return;
+                            }
+                            var name = _this.normalizeText($(el).text());
+                            if (!name) {
+                                return;
+                            }
+                            seen[path] = true;
+                            novels.push({ name: name, path: path });
+                        });
+                        if (novels.length === 0) {
+                            throw new Error("Firebird's Nest: no novels found in the site menu");
+                        }
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    /** Author/status/synopsis from the info block above the ToC. */
+    FirebirdsNestPlugin.prototype.applyMetadata = function (content, $, novel) {
+        var _this = this;
+        // Flatten the info block into lines so "Author: ..." / "Status: ..."
+        // (separated by <br>) can be picked up regardless of markup.
+        var raw = (content.html() || '')
+            .replace(/<br\s*\/?>/gi, '\n')
+            .replace(/<\/p>/gi, '\n');
+        var flattened = (0, cheerio_1.load)("<div>".concat(raw, "</div>"))('div').text();
+        var lines = flattened
+            .split('\n')
+            .map(function (line) { return _this.normalizeText(line); })
+            .filter(function (line) { return line; });
+        for (var _i = 0, lines_1 = lines; _i < lines_1.length; _i++) {
+            var line = lines_1[_i];
+            var authorMatch = line.match(/^Author:\s*(.+)$/i);
+            if (authorMatch) {
+                novel.author = this.normalizeText(authorMatch[1]);
+                continue;
+            }
+            var statusMatch = line.match(/^Status:\s*(.+)$/i);
+            if (statusMatch) {
+                novel.status = this.parseStatus(statusMatch[1]);
+            }
+        }
+        // The synopsis is every link-free paragraph above the ToC heading; the
+        // info paragraph itself carries links (source novel, collaborator blogs)
+        // and is skipped by the same rule.
+        var paragraphs = [];
+        var reachedToc = false;
+        content.find('p, strong, h1, h2, h3, h4, h5, h6').each(function (i, el) {
+            if (reachedToc) {
+                return;
+            }
+            var element = $(el);
+            var text = _this.normalizeText(element.text());
+            if (_this.isTocMarker(element, text)) {
+                reachedToc = true;
+                return;
+            }
+            if (!element.is('p')) {
+                return;
+            }
+            if (element.find('a').length > 0 ||
+                /^Author:/i.test(text) ||
+                /^Status:/i.test(text) ||
+                !text) {
+                return;
+            }
+            paragraphs.push(text);
+        });
+        if (paragraphs.length > 0) {
+            novel.summary = paragraphs.join('\n\n');
+        }
+    };
+    /** Detect the "Table of Contents" / "VOLUME 1 CONTENTS" heading. */
+    FirebirdsNestPlugin.prototype.isTocMarker = function (element, text) {
+        if (element.is('p')) {
+            return /^table of contents/i.test(text);
+        }
+        return /(table of )?contents$/i.test(text);
+    };
+    FirebirdsNestPlugin.prototype.parseStatus = function (value) {
+        var normalized = value.toLowerCase();
+        if (normalized.indexOf('ongoing') === 0) {
+            return novelStatus_1.NovelStatus.Ongoing;
+        }
+        if (normalized.indexOf('completed') === 0) {
+            return novelStatus_1.NovelStatus.Completed;
+        }
+        if (normalized.indexOf('hiatus') !== -1) {
+            return novelStatus_1.NovelStatus.OnHiatus;
+        }
+        return novelStatus_1.NovelStatus.Unknown;
+    };
+    /**
+     * Chapter links from the novel page's "Table of Contents" block: every
+     * anchor after the ToC marker inside the entry content, in document order.
+     */
+    FirebirdsNestPlugin.prototype.parseToc = function (content, $) {
+        var _this = this;
+        var entries = [];
+        var seen = {};
+        var reachedToc = false;
+        content.find('a, p, strong, h1, h2, h3, h4, h5, h6').each(function (i, el) {
+            var element = $(el);
+            if (!reachedToc) {
+                if (element.is('a')) {
+                    return;
+                }
+                if (_this.isTocMarker(element, _this.normalizeText(element.text()))) {
+                    reachedToc = true;
+                }
+                return;
+            }
+            if (!element.is('a')) {
+                return;
+            }
+            var href = element.attr('href');
+            if (!href) {
+                return;
+            }
+            var path = _this.toPath(href);
+            var name = _this.normalizeText(element.text());
+            if (!path || !name || seen[path] || path.indexOf('/feed') !== -1) {
+                return;
+            }
+            seen[path] = true;
+            entries.push({ path: path, name: name });
+        });
+        return entries;
+    };
+    /**
+     * All chapter announcements for a novel from its paginated tag archive.
+     * The tag slug is usually the novel slug; for novels whose tag was created
+     * under a shorter name (e.g. `contractor`), fall back to the first word of
+     * the novel slug. Returns null when the site has no tag archive at all.
+     */
+    FirebirdsNestPlugin.prototype.fetchTagArchive = function (novelSlug) {
+        return __awaiter(this, void 0, void 0, function () {
+            var candidates, firstWord, _loop_1, this_1, _i, candidates_1, tagSlug, state_1;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        candidates = [novelSlug];
+                        firstWord = novelSlug.split('-')[0];
+                        if (firstWord && firstWord !== novelSlug) {
+                            candidates.push(firstWord);
+                        }
+                        _loop_1 = function (tagSlug) {
+                            var url, res, first, _b, _c, pageNumbers, n, restPages, posts, _d, restPages_1, page, _e, _f, post;
+                            return __generator(this, function (_g) {
+                                switch (_g.label) {
+                                    case 0:
+                                        url = "".concat(this_1.site, "/tag/").concat(tagSlug, "/");
+                                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                                    case 1:
+                                        res = _g.sent();
+                                        if (res.status === 404) {
+                                            return [2 /*return*/, "continue"];
+                                        }
+                                        if (!res.ok) {
+                                            throw this_1.httpError(res.status, url);
+                                        }
+                                        _c = (_b = this_1).parseTagPage;
+                                        return [4 /*yield*/, res.text()];
+                                    case 2:
+                                        first = _c.apply(_b, [_g.sent()]);
+                                        pageNumbers = [];
+                                        for (n = 2; n <= first.maxPage; n++) {
+                                            pageNumbers.push(n);
+                                        }
+                                        return [4 /*yield*/, this_1.mapLimit(pageNumbers, 6, function (n) {
+                                                return _this.parseTagPageAsync(n, tagSlug);
+                                            })];
+                                    case 3:
+                                        restPages = _g.sent();
+                                        posts = first.posts;
+                                        for (_d = 0, restPages_1 = restPages; _d < restPages_1.length; _d++) {
+                                            page = restPages_1[_d];
+                                            for (_e = 0, _f = page.posts; _e < _f.length; _e++) {
+                                                post = _f[_e];
+                                                posts.push(post);
+                                            }
+                                        }
+                                        return [2 /*return*/, { value: { tagSlug: tagSlug, posts: posts } }];
+                                }
+                            });
+                        };
+                        this_1 = this;
+                        _i = 0, candidates_1 = candidates;
+                        _a.label = 1;
+                    case 1:
+                        if (!(_i < candidates_1.length)) return [3 /*break*/, 4];
+                        tagSlug = candidates_1[_i];
+                        return [5 /*yield**/, _loop_1(tagSlug)];
+                    case 2:
+                        state_1 = _a.sent();
+                        if (typeof state_1 === "object")
+                            return [2 /*return*/, state_1.value];
+                        _a.label = 3;
+                    case 3:
+                        _i++;
+                        return [3 /*break*/, 1];
+                    case 4: return [2 /*return*/, null];
+                }
+            });
+        });
+    };
+    FirebirdsNestPlugin.prototype.parseTagPageAsync = function (pageNo, tagSlug) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = this.parseTagPage;
+                        return [4 /*yield*/, this.fetchHtml("".concat(this.site, "/tag/").concat(tagSlug, "/page/").concat(pageNo, "/"))];
+                    case 1: return [2 /*return*/, _a.apply(this, [_b.sent()])];
+                }
+            });
+        });
+    };
+    FirebirdsNestPlugin.prototype.parseTagPage = function (html) {
+        var _this = this;
+        var $ = (0, cheerio_1.load)(html);
+        var posts = [];
+        $('#main h2.entry-title > a').each(function (i, el) {
+            var href = $(el).attr('href');
+            if (!href) {
+                return;
+            }
+            var path = _this.toPath(href);
+            var match = path.match(/^\/(\d{4})\/(\d{2})\/(\d{2})\/([^/]+)\/$/);
+            if (!match) {
+                return;
+            }
+            posts.push({
+                path: path,
+                slug: match[4],
+                date: "".concat(match[1], "-").concat(match[2], "-").concat(match[3]),
+                title: _this.normalizeText($(el).text()),
+            });
+        });
+        var maxPage = 1;
+        $('#main .nav-links a').each(function (i, el) {
+            var href = $(el).attr('href') || '';
+            var match = href.match(/\/page\/(\d+)\//);
+            if (match && Number(match[1]) > maxPage) {
+                maxPage = Number(match[1]);
+            }
+        });
+        return { posts: posts, maxPage: maxPage };
+    };
+    /**
+     * Turn announcement posts into chapter paths the ToC does not already
+     * cover. Most slugs map directly onto their child chapter page; unusual
+     * slugs are resolved by reading the announcement's own chapter link, and
+     * pre-2017 text posts (no child link) are chapters themselves.
+     */
+    FirebirdsNestPlugin.prototype.resolveAnnouncementChapters = function (archive, novelSlug, novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var prefix, resolved, unresolved, _i, _a, post, rest, direct, fetched, _b, fetched_1, candidate;
+            var _this = this;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        prefix = archive.tagSlug + '-';
+                        resolved = [];
+                        unresolved = [];
+                        for (_i = 0, _a = archive.posts; _i < _a.length; _i++) {
+                            post = _a[_i];
+                            if (post.slug.indexOf(prefix) !== 0) {
+                                continue;
+                            }
+                            rest = post.slug.slice(prefix.length);
+                            direct = this.deriveChapterPath(rest, novelSlug, post.path);
+                            if (direct) {
+                                resolved.push({ post: post, path: direct });
+                            }
+                            else {
+                                unresolved.push(post);
+                            }
+                        }
+                        return [4 /*yield*/, this.mapLimit(unresolved, 4, function (post) { return __awaiter(_this, void 0, void 0, function () {
+                                var path;
+                                return __generator(this, function (_a) {
+                                    switch (_a.label) {
+                                        case 0: return [4 /*yield*/, this.resolveAnnouncementPath(post, novelPath)];
+                                        case 1:
+                                            path = _a.sent();
+                                            return [2 /*return*/, path ? { post: post, path: path } : null];
+                                    }
+                                });
+                            }); })];
+                    case 1:
+                        fetched = _c.sent();
+                        for (_b = 0, fetched_1 = fetched; _b < fetched_1.length; _b++) {
+                            candidate = fetched_1[_b];
+                            if (candidate) {
+                                resolved.push(candidate);
+                            }
+                        }
+                        return [2 /*return*/, resolved];
+                }
+            });
+        });
+    };
+    /**
+     * Known announcement-slug shapes. Returns the chapter path, the post's own
+     * path when the post *is* the chapter (2015-era `ch-6` style posts), or
+     * null when the slug is unknown and the announcement must be read.
+     */
+    FirebirdsNestPlugin.prototype.deriveChapterPath = function (rest, novelSlug, postPath) {
+        if (/^ch-\d+(-\d+)?$/.test(rest)) {
+            return postPath;
+        }
+        var volume = rest.match(/^v(\d+)ch(\d+)$/);
+        if (volume) {
+            return "/".concat(novelSlug, "/v").concat(volume[1], "-ch").concat(volume[2], "/");
+        }
+        if (/^(v\d+c\d+|ch\d+)(-\d+)?$/.test(rest)) {
+            return "/".concat(novelSlug, "/").concat(rest, "/");
+        }
+        return null;
+    };
+    /** Read an announcement and follow its "Chapter here." style link. */
+    FirebirdsNestPlugin.prototype.resolveAnnouncementPath = function (post, novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, content, prefix, found, text;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(this.site + post.path)];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        content = this.entryContent($);
+                        if (content.length === 0) {
+                            return [2 /*return*/, null];
+                        }
+                        prefix = novelPath.charAt(novelPath.length - 1) === '/'
+                            ? novelPath
+                            : novelPath + '/';
+                        found = null;
+                        content.find('a').each(function (i, el) {
+                            if (found) {
+                                return;
+                            }
+                            var href = $(el).attr('href');
+                            if (!href) {
+                                return;
+                            }
+                            var path = _this.toPath(href);
+                            if (path.indexOf(prefix) === 0 &&
+                                path !== novelPath &&
+                                path.indexOf('/feed') === -1) {
+                                found = path;
+                            }
+                        });
+                        if (found) {
+                            return [2 /*return*/, found];
+                        }
+                        text = this.normalizeText(content.text());
+                        return [2 /*return*/, text.length >= 200 ? post.path : null];
+                }
+            });
+        });
+    };
+    /** Release date of a ToC chapter, when the site announced it by date. */
+    FirebirdsNestPlugin.prototype.announcementDateFor = function (chapterPath, novelSlug, archive, annDates) {
+        if ((0, isAbsoluteUrl_1.isUrlAbsolute)(chapterPath) || !archive) {
+            return undefined;
+        }
+        var base = this.lastSegment(chapterPath);
+        var compact = base.replace(/^v(\d+)-ch/, 'v$1ch');
+        var keys = [
+            base,
+            compact,
+            "".concat(novelSlug, "-").concat(base),
+            "".concat(novelSlug, "-").concat(compact),
+            "".concat(archive.tagSlug, "-").concat(base),
+            "".concat(archive.tagSlug, "-").concat(compact),
+        ];
+        for (var _i = 0, keys_1 = keys; _i < keys_1.length; _i++) {
+            var key = keys_1[_i];
+            if (annDates[key]) {
+                return annDates[key];
+            }
+        }
+        return undefined;
+    };
+    /**
+     * Map one search-result URL (dated announcement, chapter child page, or
+     * top-level novel page) back to a novel slug from the site catalogue.
+     */
+    FirebirdsNestPlugin.prototype.novelSlugForResult = function (path, novelSlugs) {
+        var segments = path.split('/').filter(function (segment) { return segment; });
+        if (segments.length === 0) {
+            return null;
+        }
+        var isDatedPost = segments.length === 4 && /^\d{4}$/.test(segments[0]);
+        if (isDatedPost) {
+            var slug = segments[3];
+            for (var _i = 0, novelSlugs_1 = novelSlugs; _i < novelSlugs_1.length; _i++) {
+                var novelSlug = novelSlugs_1[_i];
+                if (slug.indexOf(novelSlug + '-') === 0) {
+                    return novelSlug;
+                }
+            }
+            return null;
+        }
+        if (novelSlugs.indexOf(segments[0]) !== -1) {
+            return segments[0];
+        }
+        if (segments.length > 1 && novelSlugs.indexOf(segments[1]) !== -1) {
+            return segments[1];
+        }
+        return null;
+    };
+    FirebirdsNestPlugin.prototype.entryContent = function ($) {
+        var content = $('#main .entry-content').first();
+        if (content.length === 0) {
+            content = $('.entry-content').first();
+        }
+        return content;
+    };
+    /** Normalize a URL or href to a site-relative path (or an external URL). */
+    FirebirdsNestPlugin.prototype.toPath = function (href) {
+        var raw = href.trim();
+        if (raw.indexOf('//') === 0) {
+            raw = 'https:' + raw;
+        }
+        if (/^https?:\/\//i.test(raw)) {
+            var match = raw.match(/^https?:\/\/([^/?#]+)([/?#].*)?$/i);
+            if (!match) {
+                return '';
+            }
+            var host = match[1].toLowerCase();
+            if (SAME_SITE_HOSTS.indexOf(host) === -1) {
+                return raw.split('#')[0];
+            }
+            raw = match[2] || '/';
+        }
+        var clean = raw.split('#')[0].split('?')[0];
+        if (!clean) {
+            return '/';
+        }
+        var path = clean.charAt(0) === '/' ? clean : '/' + clean;
+        return path.charAt(path.length - 1) === '/' ? path : path + '/';
+    };
+    FirebirdsNestPlugin.prototype.fetchHtml = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        res = _a.sent();
+                        if (!res.ok) {
+                            throw this.httpError(res.status, url);
+                        }
+                        return [2 /*return*/, res.text()];
+                }
+            });
+        });
+    };
+    FirebirdsNestPlugin.prototype.httpError = function (status, url) {
+        // Carry the status so tooling can tell a refused/blocked request
+        // (403/503) apart from a genuine parsing failure.
+        return Object.assign(new Error("HTTP ".concat(status, " while fetching ").concat(url)), {
+            status: status,
+        });
+    };
+    FirebirdsNestPlugin.prototype.mapLimit = function (items, limit, task) {
+        return __awaiter(this, void 0, void 0, function () {
+            var results, next, workers, count, w;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        results = new Array(items.length);
+                        next = 0;
+                        workers = [];
+                        count = Math.min(limit, items.length);
+                        for (w = 0; w < count; w++) {
+                            workers.push((function () { return __awaiter(_this, void 0, void 0, function () {
+                                var index, _a, _b;
+                                return __generator(this, function (_c) {
+                                    switch (_c.label) {
+                                        case 0:
+                                            if (!(next < items.length)) return [3 /*break*/, 2];
+                                            index = next;
+                                            next += 1;
+                                            _a = results;
+                                            _b = index;
+                                            return [4 /*yield*/, task(items[index])];
+                                        case 1:
+                                            _a[_b] = _c.sent();
+                                            return [3 /*break*/, 0];
+                                        case 2: return [2 /*return*/];
+                                    }
+                                });
+                            }); })());
+                        }
+                        return [4 /*yield*/, Promise.all(workers)];
+                    case 1:
+                        _a.sent();
+                        return [2 /*return*/, results];
+                }
+            });
+        });
+    };
+    FirebirdsNestPlugin.prototype.normalizeText = function (text) {
+        return text
+            .replace(/\u00a0/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    };
+    FirebirdsNestPlugin.prototype.lastSegment = function (path) {
+        var segments = path.split('/').filter(function (segment) { return segment; });
+        return segments.length > 0 ? segments[segments.length - 1] : '';
+    };
+    FirebirdsNestPlugin.prototype.lastNumber = function (value) {
+        var matches = value.match(/\d+/g);
+        if (!matches) {
+            return 0;
+        }
+        return Number(matches[matches.length - 1]);
+    };
+    return FirebirdsNestPlugin;
+}());
+exports.default = new FirebirdsNestPlugin();

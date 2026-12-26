@@ -1,1 +1,386 @@
-var e=this&&this.__assign||function(){return e=Object.assign||function(e){for(var t,r=1,n=arguments.length;r<n;r++)for(var a in t=arguments[r])Object.prototype.hasOwnProperty.call(t,a)&&(e[a]=t[a]);return e},e.apply(this,arguments)},t=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(a,i){function o(e){try{s(n.next(e))}catch(e){i(e)}}function l(e){try{s(n.throw(e))}catch(e){i(e)}}function s(e){var t;e.done?a(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(o,l)}s((n=n.apply(e,t||[])).next())}))},r=this&&this.__generator||function(e,t){var r,n,a,i={label:0,sent:function(){if(1&a[0])throw a[1];return a[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=l(0),o.throw=l(1),o.return=l(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function l(l){return function(s){return function(l){if(r)throw new TypeError("Generator is already executing.");for(;o&&(o=0,l[0]&&(i=0)),i;)try{if(r=1,n&&(a=2&l[0]?n.return:l[0]?n.throw||((a=n.return)&&a.call(n),0):n.next)&&!(a=a.call(n,l[1])).done)return a;switch(n=0,a&&(l=[2&l[0],a.value]),l[0]){case 0:case 1:a=l;break;case 4:return i.label++,{value:l[1],done:!1};case 5:i.label++,n=l[1],l=[0];continue;case 7:l=i.ops.pop(),i.trys.pop();continue;default:if(!(a=i.trys,(a=a.length>0&&a[a.length-1])||6!==l[0]&&2!==l[0])){i=0;continue}if(3===l[0]&&(!a||l[1]>a[0]&&l[1]<a[3])){i.label=l[1];break}if(6===l[0]&&i.label<a[1]){i.label=a[1],a=l;break}if(a&&i.label<a[2]){i.label=a[2],i.ops.push(l);break}a[2]&&i.ops.pop(),i.trys.pop();continue}l=t.call(e,i)}catch(e){l=[6,e],n=0}finally{r=a=0}if(5&l[0])throw l[1];return{value:l[0]?l[1]:void 0,done:!0}}([l,s])}}},n=this&&this.__spreadArray||function(e,t,r){if(r||2===arguments.length)for(var n,a=0,i=t.length;a<i;a++)!n&&a in t||(n||(n=Array.prototype.slice.call(t,0,a)),n[a]=t[a]);return e.concat(n||Array.prototype.slice.call(t))};Object.defineProperty(exports,"__esModule",{value:!0});var a=require("@libs/fetch"),i=require("@libs/filterInputs"),o=require("cheerio"),l=require("@libs/novelStatus"),s="/series/",c=function(){function c(){var e=this;this.id="readingpia",this.name="ReadingPia",this.icon="src/en/readingpia/icon.png",this.site="https://www.readingpia.me",this.version="1.0.1",this.filters={sort:{label:"Sort by",type:i.FilterTypes.Picker,value:"popular",options:[{label:"Popular",value:"popular"},{label:"Recent",value:"recent"},{label:"Chapters",value:"chaptes"},{label:"Views",value:"views"}]},order:{label:"Order",type:i.FilterTypes.Picker,value:"desc",options:[{label:"Descending",value:"desc"},{label:"Ascending",value:"asc"}]},status:{label:"Status",type:i.FilterTypes.Picker,value:"all",options:[{label:"All",value:"all"},{label:"Ongoing",value:"ongoing"},{label:"Completed",value:"completed"}]},genres:{label:"Genres",type:i.FilterTypes.CheckboxGroup,value:[],options:[{label:"Academy",value:"1"},{label:"Harem",value:"2"},{label:"Fantasy",value:"3"},{label:"Romance",value:"4"},{label:"Transmigration",value:"5"},{label:"Reincarnation",value:"6"},{label:"Action",value:"7"},{label:"Comedy",value:"8"},{label:"Drama",value:"9"},{label:"Regression",value:"10"},{label:"Revenge",value:"11"},{label:"Mystery",value:"12"},{label:"Sci-fi",value:"13"},{label:"Slice of Life",value:"14"},{label:"Supernatural",value:"15"},{label:"Martial Arts",value:"16"},{label:"Wuxia",value:"17"},{label:"Shounen",value:"18"}]}},this.fullNames=new Map,this.resolveUrl=function(t){return e.site+t}}return c.prototype.getHtml=function(e){return t(this,void 0,void 0,(function(){var t;return r(this,(function(r){switch(r.label){case 0:return[4,(0,a.fetchApi)(e)];case 1:if(!(t=r.sent()).ok)throw new Error("ReadingPia: HTTP ".concat(t.status," for ").concat(e));return[2,t.text()]}}))}))},c.prototype.clean=function(e){return e.replace(/\s+/g," ").trim()},c.prototype.fullName=function(e,n){return t(this,void 0,void 0,(function(){var t,a,i,l,s;return r(this,(function(r){switch(r.label){case 0:if((t=n.replace(/\.{3}$/,"").trim()).length<40)return[2,t];if(a=this.fullNames.get(e))return[2,a];r.label=1;case 1:return r.trys.push([1,3,,4]),l=o.load,[4,this.getHtml(this.site+e)];case 2:return i=l.apply(void 0,[r.sent()]),(s=this.clean(i(".novel-title").first().text()))?(this.fullNames.set(e,s),[2,s]):[3,4];case 3:return r.sent(),[3,4];case 4:return[2,t]}}))}))},c.prototype.absolute=function(e){return e?new URL(e,this.site).href:void 0},c.prototype.listNovels=function(a,i){return t(this,void 0,void 0,(function(){var l,c,u,p,h,f=this;return r(this,(function(v){switch(v.label){case 0:return l=n(n(["search=".concat(encodeURIComponent(i.search)),"sort=".concat(i.sort),"order_by=".concat(i.order),"status=".concat(i.status)],i.genres.map((function(e){return"genres[]=".concat(encodeURIComponent(e))})),!0),["page=".concat(a)],!1).join("&"),u=o.load,[4,this.getHtml("".concat(this.site,"/series?").concat(l))];case 1:return c=u.apply(void 0,[v.sent()]),p=[],h=new Set,c(".chapter-collection a[href]").each((function(e,t){var r=c(t),n=new URL(r.attr("href")||"",f.site).pathname;if(n.startsWith(s)&&!h.has(n)){var a=f.clean(r.find(".chapter-novel-title").text());a&&(h.add(n),p.push({name:a,path:n,cover:f.absolute(r.find("img").attr("src"))}))}})),[2,Promise.all(p.map((function(n){return t(f,void 0,void 0,(function(){var t,a;return r(this,(function(r){switch(r.label){case 0:return t=[e({},n)],a={},[4,this.fullName(n.path,n.name)];case 1:return[2,e.apply(void 0,t.concat([(a.name=r.sent(),a)]))]}}))}))})))]}}))}))},c.prototype.popularNovels=function(e,n){return t(this,arguments,void 0,(function(e,t){var n=t.showLatestNovels,a=t.filters;return r(this,(function(t){return[2,this.listNovels(e,{search:"",sort:n?"recent":a.sort.value,order:a.order.value,status:a.status.value,genres:a.genres.value})]}))}))},c.prototype.searchNovels=function(e,n){return t(this,void 0,void 0,(function(){return r(this,(function(t){return[2,this.listNovels(n,{search:e.trim(),sort:"popular",order:"desc",status:"all",genres:[]})]}))}))},c.prototype.parseSynopsis=function(e){var t=this,r=/fullSynopsis\s*=\s*`([\s\S]*?)`\s*;/.exec(e);if(r){var n=r[1].replace(/\\(.)/g,"$1"),a=(0,o.load)("<div>".concat(n,"</div>")),i=a("p").toArray().map((function(e){return t.clean(a(e).text())})).filter(Boolean);return(i.length?i.join("\n\n"):this.clean(a("div").text()))||void 0}},c.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,n,a,i,s,c,u,p,h,f,v=this;return r(this,(function(r){switch(r.label){case 0:return[4,this.getHtml(this.site+e)];case 1:return t=r.sent(),n=(0,o.load)(t),a=e.slice(8).replace(/\/+$/,""),i={path:e,name:this.clean(n(".novel-title").first().text())||"Untitled",cover:this.absolute(n(".novel-cover img").first().attr("src"))},(s=this.clean(n(".novel-info .text-secondary").first().text()).replace(/^by\s+/i,"").trim())&&(i.author=s),c=this.clean(n(".novel-info .badge").first().text()).toLowerCase(),i.status="ongoing"===c?l.NovelStatus.Ongoing:"completed"===c?l.NovelStatus.Completed:"hiatus"===c?l.NovelStatus.OnHiatus:l.NovelStatus.Unknown,(u=n(".novel-tags a[href]").toArray().map((function(e){return v.clean(n(e).text())})).filter(Boolean)).length&&(i.genres=Array.from(new Set(u)).join(", ")),(p=this.parseSynopsis(t))&&(i.summary=p),h=new RegExp("^/".concat(a,"-chapter-(\\d+)$")),f=new Map,n("a[href]").each((function(e,t){var r=n(t),a=new URL(r.attr("href")||"",v.site).pathname,i=h.exec(a);if(i&&!f.has(a)){var o=Number(i[1]),l=v.clean(r.find("span").first().text());/^chapter\s+\d+/i.test(l)&&f.set(a,{name:l,path:a,chapterNumber:o})}})),i.chapters=Array.from(f.values()).sort((function(e,t){return(e.chapterNumber||0)-(t.chapterNumber||0)})),[2,i]}}))}))},c.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,n,a,i=this;return r(this,(function(r){switch(r.label){case 0:return n=o.load,[4,this.getHtml(this.site+e)];case 1:if((t=n.apply(void 0,[r.sent()]))("script, style, noscript, ins, iframe").remove(),t('[style*="display:none"], [style*="display: none"]').remove(),t(".advertisement, .advertisement_warpper, .novel-promo-card, .promo-container, .comments").remove(),!(a=t("main > div").toArray().map((function(e){return t(e)})).sort((function(e,t){return t.find("p").length-e.find("p").length}))[0])||!a.find("p").length)throw new Error("ReadingPia: chapter text not found");return a.find("a").each((function(e,r){i.clean(t(r).text())||t(r).remove()})),[2,a.html()||""]}}))}))},c}();exports.default=new c;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var cheerio_1 = require("cheerio");
+var novelStatus_1 = require("@libs/novelStatus");
+var SERIES_PREFIX = '/series/';
+// The listing cuts every title to this many characters and appends "...".
+var LISTING_TITLE_LIMIT = 40;
+// The site randomises its class names on every request (and sprinkles hidden
+// decoy paragraphs through the pages), so the parsers below rely on URL shapes
+// and page structure instead of class names wherever they can.
+var ReadingPiaPlugin = /** @class */ (function () {
+    function ReadingPiaPlugin() {
+        var _this = this;
+        this.id = 'readingpia';
+        this.name = 'ReadingPia';
+        this.icon = 'src/en/readingpia/icon.png';
+        this.site = 'https://www.readingpia.me';
+        this.version = '1.0.1';
+        this.filters = {
+            sort: {
+                label: 'Sort by',
+                type: filterInputs_1.FilterTypes.Picker,
+                value: 'popular',
+                options: [
+                    { label: 'Popular', value: 'popular' },
+                    { label: 'Recent', value: 'recent' },
+                    { label: 'Chapters', value: 'chaptes' },
+                    { label: 'Views', value: 'views' },
+                ],
+            },
+            order: {
+                label: 'Order',
+                type: filterInputs_1.FilterTypes.Picker,
+                value: 'desc',
+                options: [
+                    { label: 'Descending', value: 'desc' },
+                    { label: 'Ascending', value: 'asc' },
+                ],
+            },
+            status: {
+                label: 'Status',
+                type: filterInputs_1.FilterTypes.Picker,
+                value: 'all',
+                options: [
+                    { label: 'All', value: 'all' },
+                    { label: 'Ongoing', value: 'ongoing' },
+                    { label: 'Completed', value: 'completed' },
+                ],
+            },
+            genres: {
+                label: 'Genres',
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+                value: [],
+                options: [
+                    { label: 'Academy', value: '1' },
+                    { label: 'Harem', value: '2' },
+                    { label: 'Fantasy', value: '3' },
+                    { label: 'Romance', value: '4' },
+                    { label: 'Transmigration', value: '5' },
+                    { label: 'Reincarnation', value: '6' },
+                    { label: 'Action', value: '7' },
+                    { label: 'Comedy', value: '8' },
+                    { label: 'Drama', value: '9' },
+                    { label: 'Regression', value: '10' },
+                    { label: 'Revenge', value: '11' },
+                    { label: 'Mystery', value: '12' },
+                    { label: 'Sci-fi', value: '13' },
+                    { label: 'Slice of Life', value: '14' },
+                    { label: 'Supernatural', value: '15' },
+                    { label: 'Martial Arts', value: '16' },
+                    { label: 'Wuxia', value: '17' },
+                    { label: 'Shounen', value: '18' },
+                ],
+            },
+        };
+        this.fullNames = new Map();
+        this.resolveUrl = function (path) { return _this.site + path; };
+    }
+    ReadingPiaPlugin.prototype.getHtml = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _a.sent();
+                        if (!response.ok) {
+                            throw new Error("ReadingPia: HTTP ".concat(response.status, " for ").concat(url));
+                        }
+                        return [2 /*return*/, response.text()];
+                }
+            });
+        });
+    };
+    ReadingPiaPlugin.prototype.clean = function (text) {
+        return text.replace(/\s+/g, ' ').trim();
+    };
+    /**
+     * The listing shortens long titles ("The Third-Rate Martial Arts Family
+     * Becom..."), so the series page supplies the real name when needed.
+     */
+    ReadingPiaPlugin.prototype.fullName = function (path, listed) {
+        return __awaiter(this, void 0, void 0, function () {
+            var name, known, $, _a, title, _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        name = listed.replace(/\.{3}$/, '').trim();
+                        if (name.length < LISTING_TITLE_LIMIT)
+                            return [2 /*return*/, name];
+                        known = this.fullNames.get(path);
+                        if (known)
+                            return [2 /*return*/, known];
+                        _c.label = 1;
+                    case 1:
+                        _c.trys.push([1, 3, , 4]);
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.getHtml(this.site + path)];
+                    case 2:
+                        $ = _a.apply(void 0, [_c.sent()]);
+                        title = this.clean($('.novel-title').first().text());
+                        if (title) {
+                            this.fullNames.set(path, title);
+                            return [2 /*return*/, title];
+                        }
+                        return [3 /*break*/, 4];
+                    case 3:
+                        _b = _c.sent();
+                        return [3 /*break*/, 4];
+                    case 4: return [2 /*return*/, name];
+                }
+            });
+        });
+    };
+    ReadingPiaPlugin.prototype.absolute = function (src) {
+        return src ? new URL(src, this.site).href : undefined;
+    };
+    ReadingPiaPlugin.prototype.listNovels = function (pageNo, params) {
+        return __awaiter(this, void 0, void 0, function () {
+            var query, $, _a, listed, seen;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        query = __spreadArray(__spreadArray([
+                            "search=".concat(encodeURIComponent(params.search)),
+                            "sort=".concat(params.sort),
+                            "order_by=".concat(params.order),
+                            "status=".concat(params.status)
+                        ], params.genres.map(function (id) { return "genres[]=".concat(encodeURIComponent(id)); }), true), [
+                            "page=".concat(pageNo),
+                        ], false).join('&');
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.getHtml("".concat(this.site, "/series?").concat(query))];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        listed = [];
+                        seen = new Set();
+                        $('.chapter-collection a[href]').each(function (_, el) {
+                            var link = $(el);
+                            var path = new URL(link.attr('href') || '', _this.site).pathname;
+                            if (!path.startsWith(SERIES_PREFIX) || seen.has(path))
+                                return;
+                            var name = _this.clean(link.find('.chapter-novel-title').text());
+                            if (!name)
+                                return;
+                            seen.add(path);
+                            listed.push({
+                                name: name,
+                                path: path,
+                                cover: _this.absolute(link.find('img').attr('src')),
+                            });
+                        });
+                        return [2 /*return*/, Promise.all(listed.map(function (novel) { return __awaiter(_this, void 0, void 0, function () {
+                                var _a;
+                                var _b;
+                                return __generator(this, function (_c) {
+                                    switch (_c.label) {
+                                        case 0:
+                                            _a = [__assign({}, novel)];
+                                            _b = {};
+                                            return [4 /*yield*/, this.fullName(novel.path, novel.name)];
+                                        case 1: return [2 /*return*/, (__assign.apply(void 0, _a.concat([(_b.name = _c.sent(), _b)])))];
+                                    }
+                                });
+                            }); }))];
+                }
+            });
+        });
+    };
+    ReadingPiaPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_c) {
+                return [2 /*return*/, this.listNovels(pageNo, {
+                        search: '',
+                        sort: showLatestNovels ? 'recent' : filters.sort.value,
+                        order: filters.order.value,
+                        status: filters.status.value,
+                        genres: filters.genres.value,
+                    })];
+            });
+        });
+    };
+    ReadingPiaPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                return [2 /*return*/, this.listNovels(pageNo, {
+                        search: searchTerm.trim(),
+                        sort: 'popular',
+                        order: 'desc',
+                        status: 'all',
+                        genres: [],
+                    })];
+            });
+        });
+    };
+    /** The synopsis is injected by a script as a template literal. */
+    ReadingPiaPlugin.prototype.parseSynopsis = function (html) {
+        var _this = this;
+        var match = /fullSynopsis\s*=\s*`([\s\S]*?)`\s*;/.exec(html);
+        if (!match)
+            return undefined;
+        var raw = match[1].replace(/\\(.)/g, '$1');
+        var $ = (0, cheerio_1.load)("<div>".concat(raw, "</div>"));
+        var paragraphs = $('p')
+            .toArray()
+            .map(function (p) { return _this.clean($(p).text()); })
+            .filter(Boolean);
+        var text = paragraphs.length
+            ? paragraphs.join('\n\n')
+            : this.clean($('div').text());
+        return text || undefined;
+    };
+    ReadingPiaPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var html, $, slug, novel, author, statusText, genres, summary, chapterPath, chapters;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getHtml(this.site + novelPath)];
+                    case 1:
+                        html = _a.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        slug = novelPath.slice(SERIES_PREFIX.length).replace(/\/+$/, '');
+                        novel = {
+                            path: novelPath,
+                            name: this.clean($('.novel-title').first().text()) || 'Untitled',
+                            cover: this.absolute($('.novel-cover img').first().attr('src')),
+                        };
+                        author = this.clean($('.novel-info .text-secondary').first().text())
+                            .replace(/^by\s+/i, '')
+                            .trim();
+                        if (author)
+                            novel.author = author;
+                        statusText = this.clean($('.novel-info .badge').first().text()).toLowerCase();
+                        if (statusText === 'ongoing')
+                            novel.status = novelStatus_1.NovelStatus.Ongoing;
+                        else if (statusText === 'completed')
+                            novel.status = novelStatus_1.NovelStatus.Completed;
+                        else if (statusText === 'hiatus')
+                            novel.status = novelStatus_1.NovelStatus.OnHiatus;
+                        else
+                            novel.status = novelStatus_1.NovelStatus.Unknown;
+                        genres = $('.novel-tags a[href]')
+                            .toArray()
+                            .map(function (a) { return _this.clean($(a).text()); })
+                            .filter(Boolean);
+                        if (genres.length)
+                            novel.genres = Array.from(new Set(genres)).join(', ');
+                        summary = this.parseSynopsis(html);
+                        if (summary)
+                            novel.summary = summary;
+                        chapterPath = new RegExp("^/".concat(slug, "-chapter-(\\d+)$"));
+                        chapters = new Map();
+                        $('a[href]').each(function (_, el) {
+                            var link = $(el);
+                            var path = new URL(link.attr('href') || '', _this.site).pathname;
+                            var match = chapterPath.exec(path);
+                            if (!match || chapters.has(path))
+                                return;
+                            var chapterNumber = Number(match[1]);
+                            var label = _this.clean(link.find('span').first().text());
+                            if (!/^chapter\s+\d+/i.test(label))
+                                return;
+                            chapters.set(path, { name: label, path: path, chapterNumber: chapterNumber });
+                        });
+                        novel.chapters = Array.from(chapters.values()).sort(function (a, b) { return (a.chapterNumber || 0) - (b.chapterNumber || 0); });
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    ReadingPiaPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, container;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.getHtml(this.site + chapterPath)];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        // Hidden decoy paragraphs, ads and promo blocks surround the real text.
+                        $('script, style, noscript, ins, iframe').remove();
+                        $('[style*="display:none"], [style*="display: none"]').remove();
+                        $('.advertisement, .advertisement_warpper, .novel-promo-card, .promo-container, .comments').remove();
+                        container = $('main > div')
+                            .toArray()
+                            .map(function (el) { return $(el); })
+                            .sort(function (a, b) { return b.find('p').length - a.find('p').length; })[0];
+                        if (!container || !container.find('p').length) {
+                            throw new Error('ReadingPia: chapter text not found');
+                        }
+                        // Links left empty once their promo card was removed.
+                        container.find('a').each(function (_, el) {
+                            if (!_this.clean($(el).text()))
+                                $(el).remove();
+                        });
+                        return [2 /*return*/, container.html() || ''];
+                }
+            });
+        });
+    };
+    return ReadingPiaPlugin;
+}());
+exports.default = new ReadingPiaPlugin();

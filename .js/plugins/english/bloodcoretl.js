@@ -1,1 +1,278 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(o,i){function a(t){try{c(n.next(t))}catch(t){i(t)}}function s(t){try{c(n.throw(t))}catch(t){i(t)}}function c(t){var e;t.done?o(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(a,s)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(c){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,n=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=e.call(t,i)}catch(t){s=[6,t],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),n=require("cheerio"),o=/^\/chapter\/[^/?#]+$/,i=function(){function i(){var t=this;this.id="bloodcoretl",this.name="BloodcoreTL",this.icon="src/en/bloodcoretl/icon.png",this.site="https://bloodcoretl.com",this.version="1.0.2",this.filters=void 0,this.resolveUrl=function(e){return t.site+t.toPath(e)}}return i.prototype.popularNovels=function(r){return t(this,void 0,void 0,(function(){return e(this,(function(t){switch(t.label){case 0:return r>1?[2,[]]:[4,this.fetchNovelItem()];case 1:return[2,[t.sent()]]}}))}))},i.prototype.parseNovel=function(r){return t(this,void 0,void 0,(function(){var t,n,o,i,a,s;return e(this,(function(e){switch(e.label){case 0:return t=this.toPath(r),[4,this.loadPage(t)];case 1:if(n=e.sent(),0===(o=this.novelChapters(n)).length)throw new Error("BloodcoreTL: no chapters listed at ".concat(t));return i={path:t,name:this.novelName(n),cover:this.novelCover(n),chapters:o},(a=this.novelAuthor(n))&&(i.author=a),(s=this.novelSummary(n))&&(i.summary=s),[2,i]}}))}))},i.prototype.parseChapter=function(r){return t(this,void 0,void 0,(function(){var t,n,o;return e(this,(function(e){switch(e.label){case 0:return t=this.toPath(r),[4,this.loadPage(t)];case 1:if(n=e.sent(),0===(o=n("div.reader-prose").first()).length||""===o.text().trim())throw new Error("BloodcoreTL: no chapter text at ".concat(t));return[2,o.html()||""]}}))}))},i.prototype.searchNovels=function(r,n){return t(this,void 0,void 0,(function(){var t,o;return e(this,(function(e){switch(e.label){case 0:return n>1?[2,[]]:(t=r.trim().toLowerCase(),[4,this.fetchNovelItem()]);case 1:return[2,-1!==(o=e.sent()).name.toLowerCase().indexOf(t)?[o]:[]]}}))}))},i.prototype.fetchNovelItem=function(){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage("/")];case 1:return t=e.sent(),[2,{name:this.novelName(t),path:"/",cover:this.novelCover(t)}]}}))}))},i.prototype.novelName=function(t){return this.normalizeText(t("h1").first().text())},i.prototype.novelCover=function(t){var e=t('img[alt="Cover Image"]').first().attr("src")||"",r=e.match(/[?&]url=([^&]+)/);return r?this.site+decodeURIComponent(r[1]):e?this.site+this.toPath(e):void 0},i.prototype.novelAuthor=function(t){var e=this,r="";return t("p").each((function(n,o){var i=e.normalizeText(t(o).children("span").first().text());if(/^author:?$/i.test(i))return r=e.normalizeText(t(o).clone().children("span").remove().end().text()),!1})),r},i.prototype.novelSummary=function(t){var e=this,r=t("h3").filter((function(r,n){return/^synopsis$/i.test(e.normalizeText(t(n).text()))})).first(),n=[];return r.parent().find("p").each((function(r,o){var i=e.normalizeText(t(o).text());i&&n.push(i)})),n.join("\n")},i.prototype.novelChapters=function(t){var e=this,r=[],n={},i="";return t('p.bg-gray-600, a[href^="/chapter/"]').each((function(a,s){var c=t(s);if("p"!==s.tagName){var u=e.toPath(c.attr("href")||""),h=e.normalizeText(c.find("p").first().text());o.test(u)&&h&&!n[u]&&(n[u]=!0,r.push({name:i?"".concat(i," - ").concat(h):h,path:u,chapterNumber:r.length+1}))}else i=e.normalizeText(c.text())})),r},i.prototype.loadPage=function(o){return t(this,void 0,void 0,(function(){var t,i,a;return e(this,(function(e){switch(e.label){case 0:return t=this.site+o,[4,(0,r.fetchApi)(t)];case 1:if(!(i=e.sent()).ok)throw Object.assign(new Error("HTTP ".concat(i.status," while fetching ").concat(t)),{status:i.status});return a=n.load,[4,i.text()];case 2:return[2,a.apply(void 0,[e.sent()])]}}))}))},i.prototype.toPath=function(t){var e=t.trim().replace(/^https?:\/\/(www\.)?bloodcoretl\.com/i,"").split(/[?#]/)[0];return"/"===e.charAt(0)?e:"/"+e},i.prototype.normalizeText=function(t){return t.replace(/\s+/g," ").trim()},i}();exports.default=new i;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+/** Every chapter lives at `/chapter/<slug>`. */
+var CHAPTER_PATH = /^\/chapter\/[^/?#]+$/;
+/**
+ * BloodcoreTL (bloodcoretl.com) is a one-novel fan translation site built with
+ * Next.js. It publishes a single series, "Infinite Bloodcore":
+ *
+ * - The home page is the novel page. It server-renders the title, author,
+ *   synopsis and the full chapter list, split into "Book 1", "Book 2", ...
+ *   sections, each chapter linking to `/chapter/<slug>`.
+ * - A chapter page server-renders the translated text in a `div.reader-prose`
+ *   below the chapter heading, followed by an optional "Show Notes" button.
+ * - There is no browse listing beyond that novel and no site search, so the
+ *   catalogue is the home page and search filters it by name.
+ */
+var BloodcoreTLPlugin = /** @class */ (function () {
+    function BloodcoreTLPlugin() {
+        var _this = this;
+        this.id = 'bloodcoretl';
+        this.name = 'BloodcoreTL';
+        this.icon = 'src/en/bloodcoretl/icon.png';
+        this.site = 'https://bloodcoretl.com';
+        this.version = '1.0.2';
+        this.filters = undefined;
+        this.resolveUrl = function (path) { return _this.site + _this.toPath(path); };
+    }
+    BloodcoreTLPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        // The site hosts exactly one novel, so there is no second page.
+                        if (pageNo > 1) {
+                            return [2 /*return*/, []];
+                        }
+                        return [4 /*yield*/, this.fetchNovelItem()];
+                    case 1: return [2 /*return*/, [_a.sent()]];
+                }
+            });
+        });
+    };
+    BloodcoreTLPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, $, chapters, novel, author, summary;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        path = this.toPath(novelPath);
+                        return [4 /*yield*/, this.loadPage(path)];
+                    case 1:
+                        $ = _a.sent();
+                        chapters = this.novelChapters($);
+                        if (chapters.length === 0) {
+                            throw new Error("BloodcoreTL: no chapters listed at ".concat(path));
+                        }
+                        novel = {
+                            path: path,
+                            name: this.novelName($),
+                            cover: this.novelCover($),
+                            chapters: chapters,
+                        };
+                        author = this.novelAuthor($);
+                        if (author) {
+                            novel.author = author;
+                        }
+                        summary = this.novelSummary($);
+                        if (summary) {
+                            novel.summary = summary;
+                        }
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    BloodcoreTLPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, $, content;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        path = this.toPath(chapterPath);
+                        return [4 /*yield*/, this.loadPage(path)];
+                    case 1:
+                        $ = _a.sent();
+                        content = $('div.reader-prose').first();
+                        if (content.length === 0 || content.text().trim() === '') {
+                            throw new Error("BloodcoreTL: no chapter text at ".concat(path));
+                        }
+                        return [2 /*return*/, content.html() || ''];
+                }
+            });
+        });
+    };
+    BloodcoreTLPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var term, novel;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1) {
+                            return [2 /*return*/, []];
+                        }
+                        term = searchTerm.trim().toLowerCase();
+                        return [4 /*yield*/, this.fetchNovelItem()];
+                    case 1:
+                        novel = _a.sent();
+                        return [2 /*return*/, novel.name.toLowerCase().indexOf(term) !== -1 ? [novel] : []];
+                }
+            });
+        });
+    };
+    BloodcoreTLPlugin.prototype.fetchNovelItem = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var $;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.loadPage('/')];
+                    case 1:
+                        $ = _a.sent();
+                        return [2 /*return*/, {
+                                name: this.novelName($),
+                                path: '/',
+                                cover: this.novelCover($),
+                            }];
+                }
+            });
+        });
+    };
+    BloodcoreTLPlugin.prototype.novelName = function ($) {
+        return this.normalizeText($('h1').first().text());
+    };
+    /** The cover is served through `/_next/image?url=<encoded original>`. */
+    BloodcoreTLPlugin.prototype.novelCover = function ($) {
+        var src = $('img[alt="Cover Image"]').first().attr('src') || '';
+        var original = src.match(/[?&]url=([^&]+)/);
+        if (original) {
+            return this.site + decodeURIComponent(original[1]);
+        }
+        return src ? this.site + this.toPath(src) : undefined;
+    };
+    /** Value of the "Author:" line next to the cover. */
+    BloodcoreTLPlugin.prototype.novelAuthor = function ($) {
+        var _this = this;
+        var author = '';
+        $('p').each(function (_, el) {
+            var label = _this.normalizeText($(el).children('span').first().text());
+            if (/^author:?$/i.test(label)) {
+                author = _this.normalizeText($(el).clone().children('span').remove().end().text());
+                return false;
+            }
+        });
+        return author;
+    };
+    /** Synopsis paragraphs under the "Synopsis" heading. */
+    BloodcoreTLPlugin.prototype.novelSummary = function ($) {
+        var _this = this;
+        var heading = $('h3')
+            .filter(function (_, el) { return /^synopsis$/i.test(_this.normalizeText($(el).text())); })
+            .first();
+        var lines = [];
+        heading
+            .parent()
+            .find('p')
+            .each(function (_, el) {
+            var text = _this.normalizeText($(el).text());
+            if (text) {
+                lines.push(text);
+            }
+        });
+        return lines.join('\n');
+    };
+    /**
+     * Chapter links in page order, labelled with the "Book N" heading they sit
+     * under. The "Start Reading" button repeats the first link, so only anchors
+     * wrapping the chapter title are used.
+     */
+    BloodcoreTLPlugin.prototype.novelChapters = function ($) {
+        var _this = this;
+        var chapters = [];
+        var seen = {};
+        var book = '';
+        $('p.bg-gray-600, a[href^="/chapter/"]').each(function (_, el) {
+            var element = $(el);
+            if (el.tagName === 'p') {
+                book = _this.normalizeText(element.text());
+                return;
+            }
+            var path = _this.toPath(element.attr('href') || '');
+            var label = _this.normalizeText(element.find('p').first().text());
+            if (!CHAPTER_PATH.test(path) || !label || seen[path]) {
+                return;
+            }
+            seen[path] = true;
+            chapters.push({
+                name: book ? "".concat(book, " - ").concat(label) : label,
+                path: path,
+                chapterNumber: chapters.length + 1,
+            });
+        });
+        return chapters;
+    };
+    BloodcoreTLPlugin.prototype.loadPage = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, res, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        url = this.site + path;
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        res = _b.sent();
+                        if (!res.ok) {
+                            // Carry the status so tooling can tell a refused/blocked request
+                            // (403/503) apart from a genuine parsing failure.
+                            throw Object.assign(new Error("HTTP ".concat(res.status, " while fetching ").concat(url)), {
+                                status: res.status,
+                            });
+                        }
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, res.text()];
+                    case 2: return [2 /*return*/, _a.apply(void 0, [_b.sent()])];
+                }
+            });
+        });
+    };
+    /** Normalize a URL or href to a site-relative path without query or hash. */
+    BloodcoreTLPlugin.prototype.toPath = function (href) {
+        var raw = href
+            .trim()
+            .replace(/^https?:\/\/(www\.)?bloodcoretl\.com/i, '');
+        var path = raw.split(/[?#]/)[0];
+        return path.charAt(0) === '/' ? path : '/' + path;
+    };
+    BloodcoreTLPlugin.prototype.normalizeText = function (text) {
+        return text.replace(/\s+/g, ' ').trim();
+    };
+    return BloodcoreTLPlugin;
+}());
+exports.default = new BloodcoreTLPlugin();

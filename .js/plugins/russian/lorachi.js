@@ -1,1 +1,399 @@
-var t=this&&this.__assign||function(){return t=Object.assign||function(t){for(var e,n=1,r=arguments.length;n<r;n++)for(var o in e=arguments[n])Object.prototype.hasOwnProperty.call(e,o)&&(t[o]=e[o]);return t},t.apply(this,arguments)},e=this&&this.__awaiter||function(t,e,n,r){return new(n||(n=Promise))((function(o,a){function i(t){try{c(r.next(t))}catch(t){a(t)}}function s(t){try{c(r.throw(t))}catch(t){a(t)}}function c(t){var e;t.done?o(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(i,s)}c((r=r.apply(t,e||[])).next())}))},n=this&&this.__generator||function(t,e){var n,r,o,a={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=s(0),i.throw=s(1),i.return=s(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function s(s){return function(c){return function(s){if(n)throw new TypeError("Generator is already executing.");for(;i&&(i=0,s[0]&&(a=0)),a;)try{if(n=1,r&&(o=2&s[0]?r.return:s[0]?r.throw||((o=r.return)&&o.call(r),0):r.next)&&!(o=o.call(r,s[1])).done)return o;switch(r=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return a.label++,{value:s[1],done:!1};case 5:a.label++,r=s[1],s=[0];continue;case 7:s=a.ops.pop(),a.trys.pop();continue;default:if(!(o=a.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){a=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){a.label=s[1];break}if(6===s[0]&&a.label<o[1]){a.label=o[1],o=s;break}if(o&&a.label<o[2]){a.label=o[2],a.ops.push(s);break}o[2]&&a.ops.pop(),a.trys.pop();continue}s=e.call(t,a)}catch(t){s=[6,t],r=0}finally{n=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}},r=this&&this.__spreadArray||function(t,e,n){if(n||2===arguments.length)for(var r,o=0,a=e.length;o<a;o++)!r&&o in e||(r||(r=Array.prototype.slice.call(e,0,o)),r[o]=e[o]);return t.concat(r||Array.prototype.slice.call(e))};Object.defineProperty(exports,"__esModule",{value:!0});var o=require("@libs/fetch"),a=require("@libs/novelStatus"),i=require("@libs/filterInputs"),s=function(){function s(){this.id="lorachi",this.name="Lorachi",this.icon="src/ru/lorachi/icon.png",this.site="https://lorachi.baconana.com",this.version="1.0.3",this.api="".concat(this.site,"/api/v1"),this.headers={Accept:"application/json"},this.filters={sort:{label:"Сортировка",value:"views",options:[{label:"По просмотрам",value:"views"},{label:"По рейтингу",value:"ratings.average"},{label:"По дате",value:"createdAt"},{label:"По названию",value:"title"}],type:i.FilterTypes.Picker},order:{label:"Порядок",value:"desc",options:[{label:"По убыванию",value:"desc"},{label:"По возрастанию",value:"asc"}],type:i.FilterTypes.Picker},genre:{label:"Жанр (как на сайте, например «Юри»)",value:"",type:i.FilterTypes.TextInput}}}return s.prototype.abs=function(t){if(t)return t.startsWith("//")?"https:"+t:t.startsWith("/")?this.site+t:t},s.prototype.getJson=function(t){return e(this,void 0,void 0,(function(){var e,r,a,i,s,c;return n(this,(function(n){switch(n.label){case 0:return[4,(0,o.fetchApi)(t,{headers:this.headers})];case 1:return[4,(e=n.sent()).text()];case 2:r=n.sent();try{a=JSON.parse(r)}catch(t){throw new Error("Сайт вернул не JSON (возможно, блокировка, капча или VPN). Открой сайт в WebView.")}if(!e.ok)throw i=(null===(s=null==a?void 0:a.error)||void 0===s?void 0:s.code)?" [".concat(a.error.code,"]"):"",new Error(((null===(c=null==a?void 0:a.error)||void 0===c?void 0:c.message)||"HTTP ".concat(e.status))+i);return[2,a]}}))}))},s.prototype.toNovelItem=function(t){return{name:t.title,path:"/novel/".concat(t.id),cover:this.abs(t.coverUrl)}},s.prototype.novelId=function(t){return t.split("?")[0].split("/").filter(Boolean).pop()},s.prototype.chapterId=function(t){var e=t.match(/[?&]cid=([^&]+)/);return e?e[1]:this.novelId(t)},s.prototype.parseStatus=function(t){var e=(t||"").toLowerCase();return/ongoing|онгоинг|выходит|продолжа/.test(e)?a.NovelStatus.Ongoing:/complet|finish|заверш|законч/.test(e)?a.NovelStatus.Completed:/hiatus|pause|froz|заморож|пауз/.test(e)?a.NovelStatus.OnHiatus:/cancel|drop|брош|отмен/.test(e)?a.NovelStatus.Cancelled:/licens|лиценз/.test(e)?a.NovelStatus.Licensed:a.NovelStatus.Unknown},s.prototype.fetchCatalog=function(r,o){return e(this,void 0,void 0,(function(){var e,a,i=this;return n(this,(function(n){switch(n.label){case 0:return e=function(e){var n=new URLSearchParams(t({type:"novel",page:String(r),limit:"30"},e));return"".concat(i.api,"/catalog?").concat(n.toString())},[4,this.getJson(e(o))];case 1:return a=n.sent(),[2,((null==a?void 0:a.data)||[]).map((function(t){return i.toNovelItem(t)}))]}}))}))},s.prototype.popularNovels=function(t,r){return e(this,arguments,void 0,(function(t,e){var r,o,a,i,s,c,l=e.showLatestNovels,u=e.filters;return n(this,(function(e){return r=l?{sort:"createdAt",order:"desc"}:{sort:(null===(a=null==u?void 0:u.sort)||void 0===a?void 0:a.value)||"views",order:(null===(i=null==u?void 0:u.order)||void 0===i?void 0:i.value)||"desc"},(o=null===(c=null===(s=null==u?void 0:u.genre)||void 0===s?void 0:s.value)||void 0===c?void 0:c.trim())&&(r.genre=o),[2,this.fetchCatalog(t,r)]}))}))},s.prototype.searchNovels=function(t,r){return e(this,void 0,void 0,(function(){var e,o,a,i,s,c,l,u=this;return n(this,(function(n){switch(n.label){case 0:return(e=t.trim()).length<2?[2,[]]:(o=30,a=new URLSearchParams({q:e,type:"novel",page:String(r),limit:String(o)}),[4,this.getJson("".concat(this.api,"/search?").concat(a.toString()))]);case 1:return i=n.sent(),"number"==typeof(s=null===(c=null==i?void 0:i.meta)||void 0===c?void 0:c.total)&&(r-1)*o>=s?[2,[]]:[2,((null===(l=null==i?void 0:i.data)||void 0===l?void 0:l.novels)||[]).map((function(t){return u.toNovelItem(t)}))]}}))}))},s.prototype.parseNovel=function(t){return e(this,void 0,void 0,(function(){var e,o,a,i,s,c,l,u,p,h,v,f,d,g,m,b,y;return n(this,(function(n){switch(n.label){case 0:return e=this.novelId(t),[4,this.getJson("".concat(this.api,"/novels/").concat(e))];case 1:o=n.sent(),a=o.data,i=r(r([],a.genres||[],!0),a.tags||[],!0),s={path:"/novel/".concat(e),name:a.title,cover:this.abs(a.coverUrl),summary:a.description||void 0,author:a.author||void 0,artist:a.artist||void 0,genres:Array.from(new Set(i)).join(", ")||void 0,status:this.parseStatus(a.status||a.publishStatus),chapters:[]},c=[],l=1,n.label=2;case 2:return l<=300?[4,this.getJson("".concat(this.api,"/novels/").concat(e,"/chapters?page=").concat(l,"&limit=100"))]:[3,5];case 3:if(u=n.sent(),c.push.apply(c,u.data||[]),!(null===(m=u.meta)||void 0===m?void 0:m.hasMore))return[3,5];n.label=4;case 4:return l++,[3,2];case 5:return p=function(t){return parseFloat(t.number)},c.length>1&&(h=c[0],v=c[c.length-1],f=null!==(b=h.volume)&&void 0!==b?b:0,d=null!==(y=v.volume)&&void 0!==y?y:0,(f!==d?f>d:!isNaN(p(h))&&!isNaN(p(v))&&p(h)>p(v))&&c.reverse()),g=new Set(c.map((function(t){var e;return null!==(e=t.volume)&&void 0!==e?e:1}))).size>1,s.chapters=c.map((function(t,n){var r,o=p(t),a=t.url||"/novel/".concat(e,"/chapter/").concat(t.number),i=g?"Том ".concat(null!==(r=t.volume)&&void 0!==r?r:1,". "):"",s=t.isPaid?"🔒 ":"";return{name:"".concat(s).concat(i,"Глава ").concat(t.number).concat(t.title?": ".concat(t.title):""),path:"".concat(a,"?cid=").concat(t.id),releaseTime:t.publishedAt||void 0,chapterNumber:isNaN(o)?n+1:o}})),[2,s]}}))}))},s.prototype.parseChapter=function(t){return e(this,void 0,void 0,(function(){var e,r,o,a;return n(this,(function(n){switch(n.label){case 0:return e=this.chapterId(t),[4,this.getJson("".concat(this.api,"/chapters/").concat(e))];case 1:if(r=n.sent(),!(o=(null===(a=null==r?void 0:r.data)||void 0===a?void 0:a.content)||"").trim())throw new Error("Глава пуста (или это глава манги).");return[2,this.markdownToHtml(o)]}}))}))},s.prototype.escapeHtml=function(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")},s.prototype.safeUrl=function(t){var e=this.abs(t)||"";return/^https?:\/\//i.test(e)?e:"#"},s.prototype.inline=function(t){var e=this,n=this.escapeHtml(t);return n=(n=(n=(n=(n=(n=(n=n.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\)/g,(function(t,n,r){return'<img src="'.concat(e.safeUrl(r),'" alt="').concat(n,'">')}))).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(function(t,n,r){return'<a href="'.concat(e.safeUrl(r),'">').concat(n,"</a>")}))).replace(/\*\*\*(.+?)\*\*\*/g,"<strong><em>$1</em></strong>")).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")).replace(/__(.+?)__/g,"<strong>$1</strong>")).replace(/(^|[^*])\*([^\s*](?:[^*]*[^\s*])?)\*(?!\*)/g,"$1<em>$2</em>")).replace(/~~(.+?)~~/g,"<s>$1</s>")},s.prototype.markdownToHtml=function(t){for(var e=this,n=t.replace(/\r\n?/g,"\n").split("\n"),r=[],o=[],a=function(){o.length&&(r.push("<p>"+o.map((function(t){return e.inline(t)})).join("<br>")+"</p>"),o=[])},i=0,s=n;i<s.length;i++){var c=s[i].trim();if(c)if(/^([*_-])(\s*\1){2,}$/.test(c))a(),r.push("<hr>");else{var l=c.match(/^(#{1,6})\s+(.*)$/);if(l)a(),r.push("<h".concat(l[1].length,">").concat(this.inline(l[2]),"</h").concat(l[1].length,">"));else{var u=c.match(/^>\s?(.*)$/);u?(a(),r.push("<blockquote>".concat(this.inline(u[1]),"</blockquote>"))):o.push(c)}}else a()}return a(),r.join("\n")},s}();exports.default=new s;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
+    if (pack || arguments.length === 2) for (var i = 0, l = from.length, ar; i < l; i++) {
+        if (ar || !(i in from)) {
+            if (!ar) ar = Array.prototype.slice.call(from, 0, i);
+            ar[i] = from[i];
+        }
+    }
+    return to.concat(ar || Array.prototype.slice.call(from));
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var filterInputs_1 = require("@libs/filterInputs");
+var LorachiPlugin = /** @class */ (function () {
+    function LorachiPlugin() {
+        this.id = 'lorachi';
+        this.name = 'Lorachi';
+        this.icon = 'src/ru/lorachi/icon.png'; // положи свою иконку 96x96 (путь смотри у соседних плагинов)
+        this.site = 'https://lorachi.baconana.com';
+        this.version = '1.0.3';
+        this.api = "".concat(this.site, "/api/v1");
+        this.headers = { Accept: 'application/json' };
+        // ---------- фильтры ----------
+        this.filters = {
+            sort: {
+                label: 'Сортировка',
+                value: 'views',
+                options: [
+                    { label: 'По просмотрам', value: 'views' },
+                    { label: 'По рейтингу', value: 'ratings.average' },
+                    { label: 'По дате', value: 'createdAt' },
+                    { label: 'По названию', value: 'title' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            order: {
+                label: 'Порядок',
+                value: 'desc',
+                options: [
+                    { label: 'По убыванию', value: 'desc' },
+                    { label: 'По возрастанию', value: 'asc' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            genre: {
+                label: 'Жанр (как на сайте, например «Юри»)',
+                value: '',
+                type: filterInputs_1.FilterTypes.TextInput,
+            },
+        };
+    }
+    // ---------- helpers ----------
+    LorachiPlugin.prototype.abs = function (url) {
+        if (!url)
+            return undefined;
+        if (url.startsWith('//'))
+            return 'https:' + url;
+        if (url.startsWith('/'))
+            return this.site + url;
+        return url;
+    };
+    LorachiPlugin.prototype.getJson = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res, text, json, code;
+            var _a, _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url, { headers: this.headers })];
+                    case 1:
+                        res = _c.sent();
+                        return [4 /*yield*/, res.text()];
+                    case 2:
+                        text = _c.sent();
+                        try {
+                            json = JSON.parse(text);
+                        }
+                        catch (_d) {
+                            throw new Error('Сайт вернул не JSON (возможно, блокировка, капча или VPN). Открой сайт в WebView.');
+                        }
+                        if (!res.ok) {
+                            code = ((_a = json === null || json === void 0 ? void 0 : json.error) === null || _a === void 0 ? void 0 : _a.code) ? " [".concat(json.error.code, "]") : '';
+                            throw new Error((((_b = json === null || json === void 0 ? void 0 : json.error) === null || _b === void 0 ? void 0 : _b.message) || "HTTP ".concat(res.status)) + code);
+                        }
+                        return [2 /*return*/, json];
+                }
+            });
+        });
+    };
+    LorachiPlugin.prototype.toNovelItem = function (card) {
+        return {
+            name: card.title,
+            path: "/novel/".concat(card.id),
+            cover: this.abs(card.coverUrl),
+        };
+    };
+    LorachiPlugin.prototype.novelId = function (path) {
+        return path.split('?')[0].split('/').filter(Boolean).pop();
+    };
+    LorachiPlugin.prototype.chapterId = function (path) {
+        var m = path.match(/[?&]cid=([^&]+)/);
+        if (m)
+            return m[1];
+        return this.novelId(path);
+    };
+    LorachiPlugin.prototype.parseStatus = function (s) {
+        var v = (s || '').toLowerCase();
+        if (/ongoing|онгоинг|выходит|продолжа/.test(v))
+            return novelStatus_1.NovelStatus.Ongoing;
+        if (/complet|finish|заверш|законч/.test(v))
+            return novelStatus_1.NovelStatus.Completed;
+        if (/hiatus|pause|froz|заморож|пауз/.test(v))
+            return novelStatus_1.NovelStatus.OnHiatus;
+        if (/cancel|drop|брош|отмен/.test(v))
+            return novelStatus_1.NovelStatus.Cancelled;
+        if (/licens|лиценз/.test(v))
+            return novelStatus_1.NovelStatus.Licensed;
+        return novelStatus_1.NovelStatus.Unknown;
+    };
+    // ---------- каталог ----------
+    LorachiPlugin.prototype.fetchCatalog = function (pageNo, params) {
+        return __awaiter(this, void 0, void 0, function () {
+            var build, json, items;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        build = function (extra) {
+                            var q = new URLSearchParams(__assign({ type: 'novel', page: String(pageNo), limit: '30' }, extra));
+                            return "".concat(_this.api, "/catalog?").concat(q.toString());
+                        };
+                        return [4 /*yield*/, this.getJson(build(params))];
+                    case 1:
+                        json = _a.sent();
+                        items = (json === null || json === void 0 ? void 0 : json.data) || [];
+                        return [2 /*return*/, items.map(function (c) { return _this.toNovelItem(c); })];
+                }
+            });
+        });
+    };
+    LorachiPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var params, genre;
+            var _c, _d, _e, _f;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_g) {
+                params = showLatestNovels
+                    ? { sort: 'createdAt', order: 'desc' }
+                    : {
+                        sort: ((_c = filters === null || filters === void 0 ? void 0 : filters.sort) === null || _c === void 0 ? void 0 : _c.value) || 'views',
+                        order: ((_d = filters === null || filters === void 0 ? void 0 : filters.order) === null || _d === void 0 ? void 0 : _d.value) || 'desc',
+                    };
+                genre = (_f = (_e = filters === null || filters === void 0 ? void 0 : filters.genre) === null || _e === void 0 ? void 0 : _e.value) === null || _f === void 0 ? void 0 : _f.trim();
+                if (genre)
+                    params.genre = genre;
+                return [2 /*return*/, this.fetchCatalog(pageNo, params)];
+            });
+        });
+    };
+    LorachiPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var term, limit, q, json, total, cards;
+            var _this = this;
+            var _a, _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        term = searchTerm.trim();
+                        if (term.length < 2)
+                            return [2 /*return*/, []]; // API требует минимум 2 символа
+                        limit = 30;
+                        q = new URLSearchParams({
+                            q: term,
+                            type: 'novel',
+                            page: String(pageNo),
+                            limit: String(limit),
+                        });
+                        return [4 /*yield*/, this.getJson("".concat(this.api, "/search?").concat(q.toString()))];
+                    case 1:
+                        json = _c.sent();
+                        total = (_a = json === null || json === void 0 ? void 0 : json.meta) === null || _a === void 0 ? void 0 : _a.total;
+                        if (typeof total === 'number' && (pageNo - 1) * limit >= total)
+                            return [2 /*return*/, []];
+                        cards = ((_b = json === null || json === void 0 ? void 0 : json.data) === null || _b === void 0 ? void 0 : _b.novels) || [];
+                        return [2 /*return*/, cards.map(function (c) { return _this.toNovelItem(c); })];
+                }
+            });
+        });
+    };
+    // ---------- тайтл ----------
+    LorachiPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var id, json, n, genres, novel, refs, page, res, num, a, b, va, vb, descending, multiVolume;
+            var _a, _b, _c;
+            return __generator(this, function (_d) {
+                switch (_d.label) {
+                    case 0:
+                        id = this.novelId(novelPath);
+                        return [4 /*yield*/, this.getJson("".concat(this.api, "/novels/").concat(id))];
+                    case 1:
+                        json = _d.sent();
+                        n = json.data;
+                        genres = __spreadArray(__spreadArray([], (n.genres || []), true), (n.tags || []), true);
+                        novel = {
+                            path: "/novel/".concat(id),
+                            name: n.title,
+                            cover: this.abs(n.coverUrl),
+                            summary: n.description || undefined,
+                            author: n.author || undefined,
+                            artist: n.artist || undefined,
+                            genres: Array.from(new Set(genres)).join(', ') || undefined,
+                            status: this.parseStatus(n.status || n.publishStatus),
+                            chapters: [],
+                        };
+                        refs = [];
+                        page = 1;
+                        _d.label = 2;
+                    case 2:
+                        if (!(page <= 300)) return [3 /*break*/, 5];
+                        return [4 /*yield*/, this.getJson("".concat(this.api, "/novels/").concat(id, "/chapters?page=").concat(page, "&limit=100"))];
+                    case 3:
+                        res = _d.sent();
+                        refs.push.apply(refs, (res.data || []));
+                        if (!((_a = res.meta) === null || _a === void 0 ? void 0 : _a.hasMore))
+                            return [3 /*break*/, 5];
+                        _d.label = 4;
+                    case 4:
+                        page++;
+                        return [3 /*break*/, 2];
+                    case 5:
+                        num = function (c) { return parseFloat(c.number); };
+                        if (refs.length > 1) {
+                            a = refs[0];
+                            b = refs[refs.length - 1];
+                            va = (_b = a.volume) !== null && _b !== void 0 ? _b : 0;
+                            vb = (_c = b.volume) !== null && _c !== void 0 ? _c : 0;
+                            descending = va !== vb
+                                ? va > vb
+                                : !isNaN(num(a)) && !isNaN(num(b)) && num(a) > num(b);
+                            if (descending)
+                                refs.reverse();
+                        }
+                        multiVolume = new Set(refs.map(function (c) { var _a; return (_a = c.volume) !== null && _a !== void 0 ? _a : 1; })).size > 1;
+                        novel.chapters = refs.map(function (c, i) {
+                            var _a;
+                            var parsed = num(c);
+                            var base = c.url || "/novel/".concat(id, "/chapter/").concat(c.number);
+                            var vol = multiVolume ? "\u0422\u043E\u043C ".concat((_a = c.volume) !== null && _a !== void 0 ? _a : 1, ". ") : '';
+                            var lock = c.isPaid ? '🔒 ' : '';
+                            return {
+                                name: "".concat(lock).concat(vol, "\u0413\u043B\u0430\u0432\u0430 ").concat(c.number).concat(c.title ? ": ".concat(c.title) : ''),
+                                path: "".concat(base, "?cid=").concat(c.id),
+                                releaseTime: c.publishedAt || undefined,
+                                chapterNumber: isNaN(parsed) ? i + 1 : parsed,
+                            };
+                        });
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    // ---------- глава ----------
+    LorachiPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var id, json, content;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        id = this.chapterId(chapterPath);
+                        return [4 /*yield*/, this.getJson("".concat(this.api, "/chapters/").concat(id))];
+                    case 1:
+                        json = _b.sent();
+                        content = ((_a = json === null || json === void 0 ? void 0 : json.data) === null || _a === void 0 ? void 0 : _a.content) || '';
+                        if (!content.trim()) {
+                            throw new Error('Глава пуста (или это глава манги).');
+                        }
+                        // всегда проходим через экранирование: сырой HTML с сайта не возвращаем
+                        return [2 /*return*/, this.markdownToHtml(content)];
+                }
+            });
+        });
+    };
+    // ---------- мини-конвертер markdown -> html ----------
+    LorachiPlugin.prototype.escapeHtml = function (s) {
+        return s
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    };
+    // пропускаем только http(s)-ссылки, javascript: и прочее отбрасываем
+    LorachiPlugin.prototype.safeUrl = function (url) {
+        var full = this.abs(url) || '';
+        return /^https?:\/\//i.test(full) ? full : '#';
+    };
+    LorachiPlugin.prototype.inline = function (text) {
+        var _this = this;
+        var t = this.escapeHtml(text);
+        t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\)/g, function (_m, alt, src) { return "<img src=\"".concat(_this.safeUrl(src), "\" alt=\"").concat(alt, "\">"); });
+        t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_m, label, href) { return "<a href=\"".concat(_this.safeUrl(href), "\">").concat(label, "</a>"); });
+        t = t.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+        t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        t = t.replace(/__(.+?)__/g, '<strong>$1</strong>');
+        t = t.replace(/(^|[^*])\*([^\s*](?:[^*]*[^\s*])?)\*(?!\*)/g, '$1<em>$2</em>');
+        t = t.replace(/~~(.+?)~~/g, '<s>$1</s>');
+        return t;
+    };
+    LorachiPlugin.prototype.markdownToHtml = function (md) {
+        var _this = this;
+        var lines = md.replace(/\r\n?/g, '\n').split('\n');
+        var out = [];
+        var para = [];
+        var flush = function () {
+            if (para.length) {
+                out.push('<p>' + para.map(function (l) { return _this.inline(l); }).join('<br>') + '</p>');
+                para = [];
+            }
+        };
+        for (var _i = 0, lines_1 = lines; _i < lines_1.length; _i++) {
+            var raw = lines_1[_i];
+            var line = raw.trim();
+            if (!line) {
+                flush();
+                continue;
+            }
+            if (/^([*_-])(\s*\1){2,}$/.test(line)) {
+                flush();
+                out.push('<hr>');
+                continue;
+            }
+            var h = line.match(/^(#{1,6})\s+(.*)$/);
+            if (h) {
+                flush();
+                out.push("<h".concat(h[1].length, ">").concat(this.inline(h[2]), "</h").concat(h[1].length, ">"));
+                continue;
+            }
+            var q = line.match(/^>\s?(.*)$/);
+            if (q) {
+                flush();
+                out.push("<blockquote>".concat(this.inline(q[1]), "</blockquote>"));
+                continue;
+            }
+            para.push(line);
+        }
+        flush();
+        return out.join('\n');
+    };
+    return LorachiPlugin;
+}());
+exports.default = new LorachiPlugin();

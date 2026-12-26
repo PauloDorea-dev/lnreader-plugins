@@ -1,1 +1,303 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(i,o){function s(t){try{c(n.next(t))}catch(t){o(t)}}function a(t){try{c(n.throw(t))}catch(t){o(t)}}function c(t){var e;t.done?i(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(s,a)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},s=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return s.next=a(0),s.throw=a(1),s.return=a(2),"function"==typeof Symbol&&(s[Symbol.iterator]=function(){return this}),s;function a(a){return function(c){return function(a){if(r)throw new TypeError("Generator is already executing.");for(;s&&(s=0,a[0]&&(o=0)),o;)try{if(r=1,n&&(i=2&a[0]?n.return:a[0]?n.throw||((i=n.return)&&i.call(n),0):n.next)&&!(i=i.call(n,a[1])).done)return i;switch(n=0,i&&(a=[2&a[0],i.value]),a[0]){case 0:case 1:i=a;break;case 4:return o.label++,{value:a[1],done:!1};case 5:o.label++,n=a[1],a=[0];continue;case 7:a=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==a[0]&&2!==a[0])){o=0;continue}if(3===a[0]&&(!i||a[1]>i[0]&&a[1]<i[3])){o.label=a[1];break}if(6===a[0]&&o.label<i[1]){o.label=i[1],i=a;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(a);break}i[2]&&o.ops.pop(),o.trys.pop();continue}a=e.call(t,o)}catch(t){a=[6,t],n=0}finally{r=i=0}if(5&a[0])throw a[1];return{value:a[0]?a[1]:void 0,done:!0}}([a,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),n=require("@libs/novelStatus"),i=require("cheerio"),o=new Set(["/tseirp-reviews","/completed","/teasers","/donations","/fan-art","/about-me","/invin"]),s=/illustration/i,a=function(){function a(){this.id="tseirptranslations",this.name="Tseirp Translations",this.icon="src/en/tseirptranslations/icon.png",this.site="https://www.tseirptranslations.com",this.version="1.0.1",this.filters=void 0}return a.prototype.loadPage=function(n){return t(this,void 0,void 0,(function(){var t,o;return e(this,(function(e){switch(e.label){case 0:return[4,(0,r.fetchApi)(n)];case 1:if(!(t=e.sent()).ok)throw new Error("Tseirp Translations: HTTP ".concat(t.status,"."));return o=i.load,[4,t.text()];case 2:return[2,o.apply(void 0,[e.sent()])]}}))}))},a.prototype.pathOf=function(t){try{var e=new URL(t,this.site);if("tseirptranslations.com"!==e.hostname.replace(/^www\./,""))return;return e.pathname.replace(/\/+$/,"")||void 0}catch(t){return}},a.prototype.novelList=function(){return t(this,void 0,void 0,(function(){var t,r,n,i=this;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage(this.site)];case 1:return t=e.sent(),r=[],n=new Set,t("ul.main-menu a").each((function(e,a){var c=t(a),u=i.pathOf(c.attr("href")||"");if(u&&2===u.split("/").length&&!o.has(u)&&!s.test(u)&&!n.has(u)){n.add(u);var l=c.text().replace(/\s*~?\s*ToC\s*$/i,"").trim();if(l){var h=c.parents("li").children("a").first().attr("href")==="".concat(i.site,"/completed")||c.parents("li").children("a").toArray().some((function(e){return"/completed"===i.pathOf(t(e).attr("href")||"")}));r.push({name:l,path:u,completed:h})}}})),[2,r]}}))}))},a.prototype.coverOf=function(t){var e=t(".post-content img").first(),r=e.attr("data-src")||e.attr("src")||"";return r.startsWith("http")?r:void 0},a.prototype.toNovelItems=function(r){return t(this,void 0,void 0,(function(){var n=this;return e(this,(function(i){return[2,Promise.all(r.map((function(r){return t(n,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage(this.resolveUrl(r.path)).catch((function(){}))];case 1:return t=e.sent(),[2,{name:r.name,path:r.path,cover:t?this.coverOf(t):void 0}]}}))}))})))]}))}))},a.prototype.popularNovels=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,this.novelList()];case 1:return t=e.sent().slice(20*(r-1),20*r),[2,this.toNovelItems(t)]}}))}))},a.prototype.parseNovel=function(r){return t(this,void 0,void 0,(function(){var t,i,a,c,u,l,h,p,f,v=this;return e(this,(function(e){switch(e.label){case 0:return[4,Promise.all([this.loadPage(this.resolveUrl(r)),this.novelList()])];case 1:return t=e.sent(),i=t[0],a=t[1],c=a.find((function(t){return t.path===r})),(u=i(".post-content").first()).find("script,style,noscript,.sharedaddy,.csmi").remove(),l=[],h=new Set,u.find("a").each((function(t,e){var n=i(e),c=v.pathOf(n.attr("href")||""),u=n.text().replace(/\s+/g," ").trim();c&&u&&!h.has(c)&&((/^\/\d{4}\/\d{2}\/[^/]+$/.test(c)||/^\/[^/]+$/.test(c))&&c!==r&&!s.test(c)&&(o.has(c)||a.some((function(t){return t.path===c}))||(h.add(c),l.push({name:u,path:c}))))})),p={path:r,name:(null==c?void 0:c.name)||i(".post-title").first().text().replace(/\s+/g," ").trim(),cover:this.coverOf(i),chapters:l,status:(null==c?void 0:c.completed)?n.NovelStatus.Completed:n.NovelStatus.Ongoing},f=[],u.find("p").each((function(t,e){var r=i(e);if(!r.find("a[href]").toArray().some((function(t){return h.has(v.pathOf(i(t).attr("href")||"")||"")}))){var n=r.text().replace(/\s+/g," ").trim();if(n){var o=/^Author:\s*(.+)$/i.exec(n);o?p.author=o[1].trim():/^(Raws?|Illustrator|Source|Translated|TLC|Japanese Title|Translated Title|\*|\(Links|Description:?$|Synopsis:?$)/i.test(n)||/^This is a work of fiction/i.test(n)||f.push(n.replace(/^(Synopsis|Description):\s*/i,""))}}})),p.summary=f.join("\n\n")||void 0,[2,p]}}))}))},a.prototype.parseChapter=function(r){return t(this,void 0,void 0,(function(){var t,n,i;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage(this.resolveUrl(r))];case 1:if(t=e.sent(),(n=t(".post-content").first()).find('script,style,iframe,noscript,form,.sharedaddy,.csmi,.post-navigation,[id^="more-"]').remove(),n.find("p").each((function(e,r){var n=t(r);n.text().trim()||n.find("img").length||n.remove()})),n.find("img[data-src]").each((function(e,r){t(r).attr("src",t(r).attr("data-src")||"")})),i=n.html()||"",!n.find("img").length&&n.text().trim().length<200)throw new Error("Tseirp Translations: no readable chapter text found.");return[2,i]}}))}))},a.prototype.searchNovels=function(r,n){return t(this,void 0,void 0,(function(){var t,i;return e(this,(function(e){switch(e.label){case 0:return(t=r.toLowerCase().split(/\s+/).filter(Boolean)).length?[4,this.novelList()]:[2,[]];case 1:return i=e.sent().filter((function(e){return t.every((function(t){return e.name.toLowerCase().includes(t)}))})),[2,this.toNovelItems(i.slice(20*(n-1),20*n))]}}))}))},a.prototype.resolveUrl=function(t){var e=new URL(t,this.site);if("tseirptranslations.com"!==e.hostname.replace(/^www\./,""))throw new Error("Tseirp Translations: invalid page address.");return"".concat(this.site).concat(e.pathname).concat(e.search)},a}();exports.default=new a;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var cheerio_1 = require("cheerio");
+// Menu pages that are not novels (reviews, donations, the Dropped index, ...).
+var NON_NOVEL_PATHS = new Set([
+    '/tseirp-reviews',
+    '/completed',
+    '/teasers',
+    '/donations',
+    '/fan-art',
+    '/about-me',
+    '/invin',
+]);
+var NON_CHAPTER_PATH = /illustration/i;
+var PAGE_SIZE = 20;
+var TseirpTranslations = /** @class */ (function () {
+    function TseirpTranslations() {
+        this.id = 'tseirptranslations';
+        this.name = 'Tseirp Translations';
+        this.icon = 'src/en/tseirptranslations/icon.png';
+        this.site = 'https://www.tseirptranslations.com';
+        this.version = '1.0.1';
+        this.filters = undefined;
+    }
+    TseirpTranslations.prototype.loadPage = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _b.sent();
+                        if (!response.ok) {
+                            throw new Error("Tseirp Translations: HTTP ".concat(response.status, "."));
+                        }
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, response.text()];
+                    case 2: return [2 /*return*/, _a.apply(void 0, [_b.sent()])];
+                }
+            });
+        });
+    };
+    TseirpTranslations.prototype.pathOf = function (href) {
+        try {
+            var url = new URL(href, this.site);
+            if (url.hostname.replace(/^www\./, '') !== 'tseirptranslations.com')
+                return undefined;
+            return url.pathname.replace(/\/+$/, '') || undefined;
+        }
+        catch (_a) {
+            return undefined;
+        }
+    };
+    /** The site's novels are the pages linked from its top menu. */
+    TseirpTranslations.prototype.novelList = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, novels, seen;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(this.site)];
+                    case 1:
+                        $ = _a.sent();
+                        novels = [];
+                        seen = new Set();
+                        $('ul.main-menu a').each(function (_, el) {
+                            var anchor = $(el);
+                            var path = _this.pathOf(anchor.attr('href') || '');
+                            // Novel pages live at a single-segment address, e.g. /water-magician.
+                            if (!path || path.split('/').length !== 2)
+                                return;
+                            if (NON_NOVEL_PATHS.has(path) || NON_CHAPTER_PATH.test(path))
+                                return;
+                            if (seen.has(path))
+                                return;
+                            seen.add(path);
+                            var name = anchor
+                                .text()
+                                .replace(/\s*~?\s*ToC\s*$/i, '')
+                                .trim();
+                            if (!name)
+                                return;
+                            var completed = anchor.parents('li').children('a').first().attr('href') ===
+                                "".concat(_this.site, "/completed") ||
+                                anchor
+                                    .parents('li')
+                                    .children('a')
+                                    .toArray()
+                                    .some(function (a) { return _this.pathOf($(a).attr('href') || '') === '/completed'; });
+                            novels.push({ name: name, path: path, completed: completed });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    TseirpTranslations.prototype.coverOf = function ($) {
+        var img = $('.post-content img').first();
+        var src = img.attr('data-src') || img.attr('src') || '';
+        return src.startsWith('http') ? src : undefined;
+    };
+    TseirpTranslations.prototype.toNovelItems = function (novels) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _this = this;
+            return __generator(this, function (_a) {
+                return [2 /*return*/, Promise.all(novels.map(function (novel) { return __awaiter(_this, void 0, void 0, function () {
+                        var $;
+                        return __generator(this, function (_a) {
+                            switch (_a.label) {
+                                case 0: return [4 /*yield*/, this.loadPage(this.resolveUrl(novel.path)).catch(function () { return undefined; })];
+                                case 1:
+                                    $ = _a.sent();
+                                    return [2 /*return*/, {
+                                            name: novel.name,
+                                            path: novel.path,
+                                            cover: $ ? this.coverOf($) : undefined,
+                                        }];
+                            }
+                        });
+                    }); }))];
+            });
+        });
+    };
+    TseirpTranslations.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.novelList()];
+                    case 1:
+                        novels = (_a.sent()).slice((pageNo - 1) * PAGE_SIZE, pageNo * PAGE_SIZE);
+                        return [2 /*return*/, this.toNovelItems(novels)];
+                }
+            });
+        });
+    };
+    TseirpTranslations.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, $, entries, entry, content, chapters, seen, novel, summary;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, Promise.all([
+                            this.loadPage(this.resolveUrl(novelPath)),
+                            this.novelList(),
+                        ])];
+                    case 1:
+                        _a = _b.sent(), $ = _a[0], entries = _a[1];
+                        entry = entries.find(function (item) { return item.path === novelPath; });
+                        content = $('.post-content').first();
+                        content.find('script,style,noscript,.sharedaddy,.csmi').remove();
+                        chapters = [];
+                        seen = new Set();
+                        content.find('a').each(function (_, el) {
+                            var anchor = $(el);
+                            var path = _this.pathOf(anchor.attr('href') || '');
+                            var name = anchor.text().replace(/\s+/g, ' ').trim();
+                            if (!path || !name || seen.has(path))
+                                return;
+                            // Chapters are posts: /YYYY/MM/slug.html or a bare /slug address that is
+                            // not another table-of-contents page.
+                            var isPost = /^\/\d{4}\/\d{2}\/[^/]+$/.test(path) || /^\/[^/]+$/.test(path);
+                            if (!isPost || path === novelPath || NON_CHAPTER_PATH.test(path))
+                                return;
+                            if (NON_NOVEL_PATHS.has(path))
+                                return;
+                            if (entries.some(function (item) { return item.path === path; }))
+                                return;
+                            seen.add(path);
+                            chapters.push({ name: name, path: path });
+                        });
+                        novel = {
+                            path: novelPath,
+                            name: (entry === null || entry === void 0 ? void 0 : entry.name) ||
+                                $('.post-title').first().text().replace(/\s+/g, ' ').trim(),
+                            cover: this.coverOf($),
+                            chapters: chapters,
+                            status: (entry === null || entry === void 0 ? void 0 : entry.completed) ? novelStatus_1.NovelStatus.Completed : novelStatus_1.NovelStatus.Ongoing,
+                        };
+                        summary = [];
+                        content.find('p').each(function (_, el) {
+                            var paragraph = $(el);
+                            var linksChapter = paragraph
+                                .find('a[href]')
+                                .toArray()
+                                .some(function (a) { return seen.has(_this.pathOf($(a).attr('href') || '') || ''); });
+                            if (linksChapter)
+                                return;
+                            var text = paragraph.text().replace(/\s+/g, ' ').trim();
+                            if (!text)
+                                return;
+                            var author = /^Author:\s*(.+)$/i.exec(text);
+                            if (author) {
+                                novel.author = author[1].trim();
+                                return;
+                            }
+                            if (/^(Raws?|Illustrator|Source|Translated|TLC|Japanese Title|Translated Title|\*|\(Links|Description:?$|Synopsis:?$)/i.test(text))
+                                return;
+                            if (/^This is a work of fiction/i.test(text))
+                                return;
+                            summary.push(text.replace(/^(Synopsis|Description):\s*/i, ''));
+                        });
+                        novel.summary = summary.join('\n\n') || undefined;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    TseirpTranslations.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, content, chapter;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(this.resolveUrl(chapterPath))];
+                    case 1:
+                        $ = _a.sent();
+                        content = $('.post-content').first();
+                        content
+                            .find('script,style,iframe,noscript,form,.sharedaddy,.csmi,.post-navigation,[id^="more-"]')
+                            .remove();
+                        content.find('p').each(function (_, el) {
+                            var paragraph = $(el);
+                            if (!paragraph.text().trim() && !paragraph.find('img').length)
+                                paragraph.remove();
+                        });
+                        // Lazy-loaded images keep their real address in data-src.
+                        content.find('img[data-src]').each(function (_, el) {
+                            $(el).attr('src', $(el).attr('data-src') || '');
+                        });
+                        chapter = content.html() || '';
+                        if (!content.find('img').length && content.text().trim().length < 200)
+                            throw new Error('Tseirp Translations: no readable chapter text found.');
+                        return [2 /*return*/, chapter];
+                }
+            });
+        });
+    };
+    TseirpTranslations.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var terms, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        terms = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
+                        if (!terms.length)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.novelList()];
+                    case 1:
+                        novels = (_a.sent()).filter(function (novel) {
+                            return terms.every(function (term) { return novel.name.toLowerCase().includes(term); });
+                        });
+                        return [2 /*return*/, this.toNovelItems(novels.slice((pageNo - 1) * PAGE_SIZE, pageNo * PAGE_SIZE))];
+                }
+            });
+        });
+    };
+    TseirpTranslations.prototype.resolveUrl = function (path) {
+        var url = new URL(path, this.site);
+        if (url.hostname.replace(/^www\./, '') !== 'tseirptranslations.com')
+            throw new Error('Tseirp Translations: invalid page address.');
+        return "".concat(this.site).concat(url.pathname).concat(url.search);
+    };
+    return TseirpTranslations;
+}());
+exports.default = new TseirpTranslations();

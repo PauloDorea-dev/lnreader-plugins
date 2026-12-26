@@ -1,1 +1,383 @@
-var e=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=l,e.httpError=s,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw l(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw s(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=u,e.assertNoChallenge=function(t,r,n,o){if(a(n))throw l(e.PluginError.InvalidResponse,{message:o||"Site redirected to an app store; content is unavailable on the web.",url:n});if(u(t,r,n))throw l(e.PluginError.Captcha,{status:403,message:o,url:n||r})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var r=e.code;return"string"==typeof r&&-1!==t.indexOf(r)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),r={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},n=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],o=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function a(e){return Boolean(e&&o.test(e))}function i(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),r=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var n=r.split(".");return n.length>1&&n.pop(),n.join(".")}function l(e,t){var r=(null==t?void 0:t.message)||e,n=new Error(r);return n.name="PluginError",n.code=e,void 0!==(null==t?void 0:t.status)&&(n.status=t.status),(null==t?void 0:t.url)&&(n.url=t.url),n}function s(t,n,o){var a,i=null!==(a=r[t])&&void 0!==a?a:e.PluginError.NetworkError,s=i===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):i;return l(i,{status:t,message:n||s,url:o})}function u(e,t,r){if(a(r))return!1;if(t&&r){var o=i(t),l=i(r);if(o&&l&&o!==l)return!0}var s=e.match(/<title[^>]*>([^<]*)<\/title>/i),u=s?s[1].trim().toLowerCase():"";return!!u&&(-1!==n.indexOf(u)||/\bcloudflare\b/i.test(u))}return e}(),t=this&&this.__assign||function(){return t=Object.assign||function(e){for(var t,r=1,n=arguments.length;r<n;r++)for(var o in t=arguments[r])Object.prototype.hasOwnProperty.call(t,o)&&(e[o]=t[o]);return e},t.apply(this,arguments)},r=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(o,a){function i(e){try{s(n.next(e))}catch(e){a(e)}}function l(e){try{s(n.throw(e))}catch(e){a(e)}}function s(e){var t;e.done?o(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(i,l)}s((n=n.apply(e,t||[])).next())}))},n=this&&this.__generator||function(e,t){var r,n,o,a={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=l(0),i.throw=l(1),i.return=l(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function l(l){return function(s){return function(l){if(r)throw new TypeError("Generator is already executing.");for(;i&&(i=0,l[0]&&(a=0)),a;)try{if(r=1,n&&(o=2&l[0]?n.return:l[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,l[1])).done)return o;switch(n=0,o&&(l=[2&l[0],o.value]),l[0]){case 0:case 1:o=l;break;case 4:return a.label++,{value:l[1],done:!1};case 5:a.label++,n=l[1],l=[0];continue;case 7:l=a.ops.pop(),a.trys.pop();continue;default:if(!(o=a.trys,(o=o.length>0&&o[o.length-1])||6!==l[0]&&2!==l[0])){a=0;continue}if(3===l[0]&&(!o||l[1]>o[0]&&l[1]<o[3])){a.label=l[1];break}if(6===l[0]&&a.label<o[1]){a.label=o[1],o=l;break}if(o&&a.label<o[2]){a.label=o[2],a.ops.push(l);break}o[2]&&a.ops.pop(),a.trys.pop();continue}l=t.call(e,a)}catch(e){l=[6,e],n=0}finally{r=o=0}if(5&l[0])throw l[1];return{value:l[0]?l[1]:void 0,done:!0}}([l,s])}}};Object.defineProperty(exports,"__esModule",{value:!0});var o=require("@libs/fetch"),a=require("@libs/filterInputs"),i=require("@libs/novelStatus"),l=require("@libs/pluginError")||e,s=require("@libs/storage"),u=function(e){return"charge"===e.paywallStatus&&!e.paid},c={"site-domain":"www.botitranslation.com",Accept:"application/json",Referer:"https://www.botitranslation.com/"},p=function(){function e(){var e=this;this.id="botitranslation",this.name="Boti Translation",this.icon="src/en/botitranslation/icon.png",this.site="https://www.botitranslation.com/",this.version="1.0.0",this.pluginSettings={hideLocked:{value:!1,label:"Hide locked chapters",type:"Switch"}},this.filters={sort:{type:a.FilterTypes.Picker,label:"Sort",value:"MostPopularLocal",options:[{label:"Most popular",value:"MostPopularLocal"},{label:"Popular translations",value:"TranslationMostPopularLocal"},{label:"Most words",value:"MostWordCountLocal"},{label:"Recently updated",value:"LastUpdatedLocal"}]},status:{type:a.FilterTypes.Picker,label:"Status",value:"",options:[{label:"All",value:""},{label:"Ongoing",value:"1"},{label:"Completed",value:"2"}]},genre:{type:a.FilterTypes.CheckboxGroup,label:"Genres (any of)",value:[],options:[{label:"Fantasy",value:"1"},{label:"Sci-fi",value:"2"},{label:"Sports",value:"3"},{label:"Urban",value:"4"},{label:"Eastern Fantasy",value:"5"},{label:"Horror&Thriller",value:"6"},{label:"Video Game",value:"7"},{label:"History",value:"8"},{label:"War",value:"9"},{label:"Urban Romance",value:"10"},{label:"Fantasy Romance",value:"11"},{label:"Historical Romance",value:"12"},{label:"Teen",value:"13"},{label:"LGBT+",value:"14"}]}},this.catalogue={},this.resolveUrl=function(t,r){var n=t.split("/");return r?e.site+"story/"+n[0]:e.site+"viewer/"+n[n.length-1]}}return e.prototype.api=function(e,a,i){return r(this,void 0,void 0,(function(){var r,s,u;return n(this,(function(n){switch(n.label){case 0:return r="https://api.mystorywave.com/story-wave-backend/api/v1"+e,a&&(r+="?"+Object.keys(a).map((function(e){return encodeURIComponent(e)+"="+encodeURIComponent(a[e])})).join("&")),[4,(0,o.fetchApi)(r,t({headers:i?t(t({},c),{"Content-Type":"application/json"}):c},i))];case 1:s=n.sent(),(0,l.checkResponse)(s),n.label=2;case 2:return n.trys.push([2,4,,5]),[4,s.json()];case 3:return u=n.sent(),[3,5];case 4:throw n.sent(),(0,l.createPluginError)(l.PluginError.InvalidResponse,{url:r});case 5:if(0!==u.code||void 0===u.data||null===u.data)throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{message:"Boti Translation: "+(u.message||"no data")+" ("+e+")",url:r});return[2,u.data]}}))}))},e.prototype.mapBook=function(e){var t={name:e.title,path:String(e.id)};return e.coverImgUrl&&(t.cover=e.coverImgUrl),t},e.prototype.rankList=function(e,t,r){return this.api("/content/books/custom/"+e,void 0,{method:"POST",body:JSON.stringify({conditionJson:"{}",pageNumber:t,pageSize:r})})},e.prototype.wholeList=function(e){return r(this,void 0,void 0,(function(){var t,r,o,a,i,l;return n(this,(function(n){switch(n.label){case 0:return(t=this.catalogue[e])&&Date.now()-t.at<6e5?[2,t.list]:[4,this.rankList(e,1,2e3)];case 1:r=n.sent(),o=r.list||[],a=2,n.label=2;case 2:return o.length<(r.totalCount||0)&&a<=20?(l=(i=o).concat,[4,this.rankList(e,a,2e3)]):[3,5];case 3:o=l.apply(i,[n.sent().list||[]]),n.label=4;case 4:return a++,[3,2];case 5:return this.catalogue[e]={at:Date.now(),list:o},[2,o]}}))}))},e.prototype.popularNovels=function(e,t){return r(this,arguments,void 0,(function(e,t){var r,o,a,i,l,s,u=this,c=t.showLatestNovels,p=t.filters;return n(this,(function(t){switch(t.label){case 0:return r=c?"LastUpdatedLocal":(null===(i=null==p?void 0:p.sort)||void 0===i?void 0:i.value)||"MostPopularLocal",o=(null===(l=null==p?void 0:p.genre)||void 0===l?void 0:l.value)||[],a=(null===(s=null==p?void 0:p.status)||void 0===s?void 0:s.value)||"",o.length||a?[3,2]:[4,this.rankList(r,e,30)];case 1:return[2,(t.sent().list||[]).map((function(e){return u.mapBook(e)}))];case 2:return[4,this.wholeList(r)];case 3:return[2,t.sent().filter((function(e){return(!o.length||o.includes(String(e.genre)))&&(!a||String(e.status)===a)})).slice(30*(e-1),30*e).map((function(e){return u.mapBook(e)}))]}}))}))},e.prototype.parseNovel=function(e){return r(this,void 0,void 0,(function(){var t,r,o,a,l,c,p,h,d,v,f,b;return n(this,(function(n){switch(n.label){case 0:return t=e.replace(/[^0-9]/g,""),[4,this.api("/content/books/"+t)];case 1:r=n.sent(),o=s.storage.get("hideLocked"),a=[],l=1,c=1,n.label=2;case 2:return[4,this.api("/content/chapters/page",{bookId:t,pageNumber:l,pageSize:100})];case 3:for(p=n.sent(),c=p.totalPages||1,h=0,d=p.list||[];h<d.length;h++)v=d[h],(f=u(v))&&o||a.push({name:(f?"🔒 ":"")+v.title,path:t+"/"+v.id,chapterNumber:v.chapterOrder,releaseTime:v.publishTime?new Date(v.publishTime).toISOString().slice(0,10):void 0});l++,n.label=4;case 4:if(l<=c&&l<=500)return[3,2];n.label=5;case 5:return a.sort((function(e,t){return(e.chapterNumber||0)-(t.chapterNumber||0)})),b={path:e,name:r.title,chapters:a},r.coverImgUrl&&(b.cover=r.coverImgUrl),r.synopsis&&(b.summary=r.synopsis.replace(/\r/g,"")),r.authorPseudonym&&(b.author=r.authorPseudonym),1===r.status?b.status=i.NovelStatus.Ongoing:2===r.status&&(b.status=i.NovelStatus.Completed),[2,b]}}))}))},e.prototype.parseChapter=function(e){return r(this,void 0,void 0,(function(){var t,r;return n(this,(function(n){switch(n.label){case 0:return t=(e.split("/").pop()||"").replace(/[^0-9]/g,""),[4,this.api("/content/chapters/"+t)];case 1:if(!(r=n.sent()).content||u(r))throw(0,l.createPluginError)(l.PluginError.AuthRequired,{message:"This chapter is locked on Boti Translation. Unlock it on the site to read it.",url:this.site+"viewer/"+t});return[2,r.content]}}))}))},e.prototype.searchNovels=function(e,t){return r(this,void 0,void 0,(function(){var r=this;return n(this,(function(n){switch(n.label){case 0:return[4,this.api("/content/books/search",{keyWord:e,pageNumber:t,pageSize:30})];case 1:return[2,(n.sent().list||[]).map((function(e){return r.mapBook(e)}))]}}))}))},e}();exports.default=new p;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var novelStatus_1 = require("@libs/novelStatus");
+var pluginError_1 = require("@libs/pluginError");
+var storage_1 = require("@libs/storage");
+/**
+ * botitranslation.com is a client-side app on the shared "StoryWave" backend.
+ * All data comes from its public JSON API; the `site-domain` header tells the
+ * multi-tenant backend which catalogue to serve. Paths: the book id for a
+ * novel, `<book id>/<chapter id>` for a chapter.
+ */
+var API = 'https://api.mystorywave.com/story-wave-backend/api/v1';
+var SITE_DOMAIN = 'www.botitranslation.com';
+var PAGE_SIZE = 30;
+var CACHE_MS = 10 * 60 * 1000;
+/**
+ * A chapter is locked when it is sold ("charge") and not bought; the API then
+ * gives only a preview of about 1000 characters. "free" and "1" chapters come
+ * whole.
+ */
+var isLocked = function (c) {
+    return c.paywallStatus === 'charge' && !c.paid;
+};
+var HEADERS = {
+    'site-domain': SITE_DOMAIN,
+    'Accept': 'application/json',
+    'Referer': 'https://www.botitranslation.com/',
+};
+var BotiTranslationPlugin = /** @class */ (function () {
+    function BotiTranslationPlugin() {
+        var _this = this;
+        this.id = 'botitranslation';
+        this.name = 'Boti Translation';
+        this.icon = 'src/en/botitranslation/icon.png';
+        this.site = 'https://www.botitranslation.com/';
+        this.version = '1.0.0';
+        this.pluginSettings = {
+            hideLocked: {
+                value: false,
+                label: 'Hide locked chapters',
+                type: 'Switch',
+            },
+        };
+        // Sorts are the site's own ranking lists; genre ids and names as the API
+        // reports them; status 1 = ongoing, 2 = completed.
+        this.filters = {
+            sort: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort',
+                value: 'MostPopularLocal',
+                options: [
+                    { label: 'Most popular', value: 'MostPopularLocal' },
+                    { label: 'Popular translations', value: 'TranslationMostPopularLocal' },
+                    { label: 'Most words', value: 'MostWordCountLocal' },
+                    { label: 'Recently updated', value: 'LastUpdatedLocal' },
+                ],
+            },
+            status: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Status',
+                value: '',
+                options: [
+                    { label: 'All', value: '' },
+                    { label: 'Ongoing', value: '1' },
+                    { label: 'Completed', value: '2' },
+                ],
+            },
+            genre: {
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+                label: 'Genres (any of)',
+                value: [],
+                options: [
+                    { label: 'Fantasy', value: '1' },
+                    { label: 'Sci-fi', value: '2' },
+                    { label: 'Sports', value: '3' },
+                    { label: 'Urban', value: '4' },
+                    { label: 'Eastern Fantasy', value: '5' },
+                    { label: 'Horror&Thriller', value: '6' },
+                    { label: 'Video Game', value: '7' },
+                    { label: 'History', value: '8' },
+                    { label: 'War', value: '9' },
+                    { label: 'Urban Romance', value: '10' },
+                    { label: 'Fantasy Romance', value: '11' },
+                    { label: 'Historical Romance', value: '12' },
+                    { label: 'Teen', value: '13' },
+                    { label: 'LGBT+', value: '14' },
+                ],
+            },
+        };
+        this.catalogue = {};
+        this.resolveUrl = function (path, isNovel) {
+            var parts = path.split('/');
+            return isNovel
+                ? _this.site + 'story/' + parts[0]
+                : _this.site + 'viewer/' + parts[parts.length - 1];
+        };
+    }
+    BotiTranslationPlugin.prototype.api = function (path, params, init) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, r, json, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        url = API + path;
+                        if (params) {
+                            url +=
+                                '?' +
+                                    Object.keys(params)
+                                        .map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); })
+                                        .join('&');
+                        }
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url, __assign({ headers: init
+                                    ? __assign(__assign({}, HEADERS), { 'Content-Type': 'application/json' }) : HEADERS }, init))];
+                    case 1:
+                        r = _b.sent();
+                        (0, pluginError_1.checkResponse)(r);
+                        _b.label = 2;
+                    case 2:
+                        _b.trys.push([2, 4, , 5]);
+                        return [4 /*yield*/, r.json()];
+                    case 3:
+                        json = (_b.sent());
+                        return [3 /*break*/, 5];
+                    case 4:
+                        _a = _b.sent();
+                        throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+                    case 5:
+                        if (json.code !== 0 || json.data === undefined || json.data === null) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                message: 'Boti Translation: ' +
+                                    (json.message || 'no data') +
+                                    ' (' +
+                                    path +
+                                    ')',
+                                url: url,
+                            });
+                        }
+                        return [2 /*return*/, json.data];
+                }
+            });
+        });
+    };
+    BotiTranslationPlugin.prototype.mapBook = function (b) {
+        var novel = { name: b.title, path: String(b.id) };
+        if (b.coverImgUrl)
+            novel.cover = b.coverImgUrl;
+        return novel;
+    };
+    /** One page of a ranking list (the same request the site's home page makes). */
+    BotiTranslationPlugin.prototype.rankList = function (name, page, size) {
+        return this.api('/content/books/custom/' + name, undefined, {
+            method: 'POST',
+            body: JSON.stringify({
+                conditionJson: '{}',
+                pageNumber: page,
+                pageSize: size,
+            }),
+        });
+    };
+    /**
+     * The ranking lists ignore genre and status, so those filters run here over
+     * the whole list of the chosen order, fetched once and kept ten minutes.
+     */
+    BotiTranslationPlugin.prototype.wholeList = function (name) {
+        return __awaiter(this, void 0, void 0, function () {
+            var hit, first, list, page, _a, _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        hit = this.catalogue[name];
+                        if (hit && Date.now() - hit.at < CACHE_MS)
+                            return [2 /*return*/, hit.list];
+                        return [4 /*yield*/, this.rankList(name, 1, 2000)];
+                    case 1:
+                        first = _c.sent();
+                        list = first.list || [];
+                        page = 2;
+                        _c.label = 2;
+                    case 2:
+                        if (!(list.length < (first.totalCount || 0) && page <= 20)) return [3 /*break*/, 5];
+                        _b = (_a = list).concat;
+                        return [4 /*yield*/, this.rankList(name, page, 2000)];
+                    case 3:
+                        list = _b.apply(_a, [(_c.sent()).list || []]);
+                        _c.label = 4;
+                    case 4:
+                        page++;
+                        return [3 /*break*/, 2];
+                    case 5:
+                        this.catalogue[name] = { at: Date.now(), list: list };
+                        return [2 /*return*/, list];
+                }
+            });
+        });
+    };
+    BotiTranslationPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var sort, genres, status, page, hits;
+            var _this = this;
+            var _c, _d, _e;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_f) {
+                switch (_f.label) {
+                    case 0:
+                        sort = showLatestNovels
+                            ? 'LastUpdatedLocal'
+                            : ((_c = filters === null || filters === void 0 ? void 0 : filters.sort) === null || _c === void 0 ? void 0 : _c.value) || 'MostPopularLocal';
+                        genres = ((_d = filters === null || filters === void 0 ? void 0 : filters.genre) === null || _d === void 0 ? void 0 : _d.value) || [];
+                        status = ((_e = filters === null || filters === void 0 ? void 0 : filters.status) === null || _e === void 0 ? void 0 : _e.value) || '';
+                        if (!(!genres.length && !status)) return [3 /*break*/, 2];
+                        return [4 /*yield*/, this.rankList(sort, pageNo, PAGE_SIZE)];
+                    case 1:
+                        page = _f.sent();
+                        return [2 /*return*/, (page.list || []).map(function (b) { return _this.mapBook(b); })];
+                    case 2: return [4 /*yield*/, this.wholeList(sort)];
+                    case 3:
+                        hits = (_f.sent()).filter(function (b) {
+                            return (!genres.length || genres.includes(String(b.genre))) &&
+                                (!status || String(b.status) === status);
+                        });
+                        return [2 /*return*/, hits
+                                .slice((pageNo - 1) * PAGE_SIZE, pageNo * PAGE_SIZE)
+                                .map(function (b) { return _this.mapBook(b); })];
+                }
+            });
+        });
+    };
+    BotiTranslationPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var id, book, hideLocked, chapters, pageNumber, totalPages, page, _i, _a, c, locked, novel;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        id = novelPath.replace(/[^0-9]/g, '');
+                        return [4 /*yield*/, this.api('/content/books/' + id)];
+                    case 1:
+                        book = _b.sent();
+                        hideLocked = storage_1.storage.get('hideLocked');
+                        chapters = [];
+                        pageNumber = 1;
+                        totalPages = 1;
+                        _b.label = 2;
+                    case 2: return [4 /*yield*/, this.api('/content/chapters/page', {
+                            bookId: id,
+                            pageNumber: pageNumber,
+                            pageSize: 100,
+                        })];
+                    case 3:
+                        page = _b.sent();
+                        totalPages = page.totalPages || 1;
+                        for (_i = 0, _a = page.list || []; _i < _a.length; _i++) {
+                            c = _a[_i];
+                            locked = isLocked(c);
+                            if (locked && hideLocked)
+                                continue;
+                            chapters.push({
+                                name: (locked ? '🔒 ' : '') + c.title,
+                                path: id + '/' + c.id,
+                                chapterNumber: c.chapterOrder,
+                                releaseTime: c.publishTime
+                                    ? new Date(c.publishTime).toISOString().slice(0, 10)
+                                    : undefined,
+                            });
+                        }
+                        pageNumber++;
+                        _b.label = 4;
+                    case 4:
+                        if (pageNumber <= totalPages && pageNumber <= 500) return [3 /*break*/, 2];
+                        _b.label = 5;
+                    case 5:
+                        chapters.sort(function (a, b) { return (a.chapterNumber || 0) - (b.chapterNumber || 0); });
+                        novel = {
+                            path: novelPath,
+                            name: book.title,
+                            chapters: chapters,
+                        };
+                        if (book.coverImgUrl)
+                            novel.cover = book.coverImgUrl;
+                        if (book.synopsis)
+                            novel.summary = book.synopsis.replace(/\r/g, '');
+                        if (book.authorPseudonym)
+                            novel.author = book.authorPseudonym;
+                        if (book.status === 1)
+                            novel.status = novelStatus_1.NovelStatus.Ongoing;
+                        else if (book.status === 2)
+                            novel.status = novelStatus_1.NovelStatus.Completed;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    BotiTranslationPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var id, chapter;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        id = (chapterPath.split('/').pop() || '').replace(/[^0-9]/g, '');
+                        return [4 /*yield*/, this.api('/content/chapters/' + id)];
+                    case 1:
+                        chapter = _a.sent();
+                        if (!chapter.content || isLocked(chapter)) {
+                            // A paid chapter the reader has not unlocked comes without content.
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.AuthRequired, {
+                                message: 'This chapter is locked on Boti Translation. Unlock it on the site to read it.',
+                                url: this.site + 'viewer/' + id,
+                            });
+                        }
+                        return [2 /*return*/, chapter.content];
+                }
+            });
+        });
+    };
+    BotiTranslationPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var page;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.api('/content/books/search', {
+                            keyWord: searchTerm,
+                            pageNumber: pageNo,
+                            pageSize: PAGE_SIZE,
+                        })];
+                    case 1:
+                        page = _a.sent();
+                        return [2 /*return*/, (page.list || []).map(function (b) { return _this.mapBook(b); })];
+                }
+            });
+        });
+    };
+    return BotiTranslationPlugin;
+}());
+exports.default = new BotiTranslationPlugin();

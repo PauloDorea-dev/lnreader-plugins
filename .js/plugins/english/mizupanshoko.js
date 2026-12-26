@@ -1,1 +1,375 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(o,i){function a(t){try{c(n.next(t))}catch(t){i(t)}}function s(t){try{c(n.throw(t))}catch(t){i(t)}}function c(t){var e;t.done?o(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(a,s)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(c){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,n=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=e.call(t,i)}catch(t){s=[6,t],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),n=require("cheerio"),o=/^\/(\d{4})\/(\d{2})\/(\d{2})\/[^/]+\/$/,i=/^(chapters|part\s*\d+)$/i,a=/\[?\s*(previous|next|toc)\s*\]?/gi,s=function(){function s(){var t=this;this.id="mizupanshoko",this.name="Mizupan's Archives",this.icon="src/en/mizupanshoko/icon.png",this.site="https://mizupanshoko.wordpress.com",this.version="1.0.1",this.filters=void 0,this.resolveUrl=function(e){return t.site+t.toPath(e)},this.toNovelItem=function(t){return{name:t.name,path:t.path,cover:t.cover}}}return s.prototype.popularNovels=function(r){return t(this,void 0,void 0,(function(){return e(this,(function(t){switch(t.label){case 0:return r>1?[2,[]]:[4,this.fetchCatalogue()];case 1:return[2,t.sent().map(this.toNovelItem)]}}))}))},s.prototype.parseNovel=function(r){return t(this,void 0,void 0,(function(){var t,n,o,i,a,s;return e(this,(function(e){switch(e.label){case 0:return t=this.toPath(r),[4,this.loadNovelPage(t)];case 1:if(n=e.sent(),0===(o=this.novelChapters(n)).length)throw new Error("Mizupan's Archives: no chapters listed at ".concat(t));return i=this.toNovelPage(t,n),a={path:t,name:i.name,cover:i.cover,chapters:o},(s=this.novelSummary(n))&&(a.summary=s),[2,a]}}))}))},s.prototype.parseChapter=function(r){return t(this,void 0,void 0,(function(){var t,o,i,s;return e(this,(function(e){switch(e.label){case 0:return t=this.toPath(r),i=n.load,[4,this.fetchHtml(this.site+t)];case 1:if(o=i.apply(void 0,[e.sent()]),0===(s=this.entryContent(o)).length)throw new Error("Mizupan's Archives: no chapter text at ".concat(t));return s.find("script, style, .sharedaddy, .jp-relatedposts").remove(),s.find("p").each((function(t,e){var r=o(e).text();/\b(previous|next|toc)\b/i.test(r)&&""===r.replace(a,"").trim()&&o(e).remove()})),[2,s.html()||""]}}))}))},s.prototype.searchNovels=function(o,i){return t(this,void 0,void 0,(function(){var t,a,s,c,h,u,l,p,f,v,d,m,y=this;return e(this,(function(e){switch(e.label){case 0:return t=i>1?"".concat(this.site,"/page/").concat(i,"/"):"".concat(this.site,"/"),a="".concat(t,"?s=").concat(encodeURIComponent(o)),[4,(0,r.fetchApi)(a)];case 1:if(404===(s=e.sent()).status)return[2,[]];if(!s.ok)throw this.httpError(s.status,a);return h=n.load,[4,s.text()];case 2:return c=h.apply(void 0,[e.sent()]),[4,this.fetchCatalogue()];case 3:for(u=e.sent(),l={},p=0,f=u;p<f.length;p++)v=f[p],l[v.path]=v;return d=[],m={},c("article").each((function(t,e){var r,n=c(e),o=n.attr("class")||"";-1!==o.indexOf("type-page")?r=[y.toPath(n.find(".entry-title a").first().attr("href")||"")]:r=(o.match(/\bcategory-[\w-]+/g)||[]).map((function(t){return"/".concat(t.slice(9),"/")}));for(var i=0,a=r;i<a.length;i++){var s=a[i];l[s]&&!m[s]&&(m[s]=!0,d.push(l[s]))}})),[2,d.map(this.toNovelItem)]}}))}))},s.prototype.fetchCatalogue=function(){return t(this,void 0,void 0,(function(){var t,r,o,i,a,s,c,h,u=this;return e(this,(function(e){switch(e.label){case 0:return r=n.load,[4,this.fetchHtml(this.site+"/")];case 1:t=r.apply(void 0,[e.sent()]),o=[],t("li.menu-item > a").each((function(e,r){var n=u.toPath(t(r).attr("href")||"");"/"===n.charAt(0)&&"/"!==n&&-1===o.indexOf(n)&&o.push(n)})),i=[],a=0,s=o,e.label=2;case 2:return a<s.length?(c=s[a],[4,this.loadNovelPage(c)]):[3,5];case 3:h=e.sent(),this.novelChapters(h).length>0&&i.push(this.toNovelPage(c,h)),e.label=4;case 4:return a++,[3,2];case 5:return[2,i]}}))}))},s.prototype.loadNovelPage=function(r){return t(this,void 0,void 0,(function(){var t,o;return e(this,(function(e){switch(e.label){case 0:return o=n.load,[4,this.fetchHtml(this.site+r)];case 1:return(t=o.apply(void 0,[e.sent()]))(".jp-relatedposts, .sharedaddy, script, style").remove(),[2,t]}}))}))},s.prototype.toNovelPage=function(t,e){var r=this.normalizeText(e("h1.entry-title").first().text()),n=e('meta[property="og:image"]').attr("content")||"";return{path:t,name:r,cover:n&&-1===n.indexOf("/i/blank.jpg")?n:void 0}},s.prototype.novelChapters=function(t){var e=this,r=[],n={};return this.entryContent(t).find("a[href]").each((function(i,a){var s=e.toPath(t(a).attr("href")||""),c=o.exec(s);if(c&&!n[s]){n[s]=!0;var h=e.normalizeText(t(a).text()),u=h.match(/\b(?:Ch\.?|Chapter)\s*(\d+)/i);r.push({name:h,path:s,releaseTime:"".concat(c[1],"-").concat(c[2],"-").concat(c[3]),chapterNumber:u?Number(u[1]):r.length+1})}})),r},s.prototype.novelSummary=function(t){var e=this,r=[];return this.entryContent(t).find("p, h4").each((function(n,a){var s=t(a),c=e.normalizeText(s.text()),h=s.find("a[href]").toArray().some((function(r){return o.test(e.toPath(t(r).attr("href")||""))}));if(i.test(c)||h)return!1;c&&r.push(c)})),r.join("\n")},s.prototype.entryContent=function(t){var e=t(".entry-content").first();return 0===e.length&&(e=t("article .entry-content").first()),e},s.prototype.toPath=function(t){var e=t.trim(),r=e.match(/^https?:\/\/mizupanshoko\.wordpress\.com(\/.*)?$/i);if(/^https?:\/\//i.test(e)&&!r)return e;var n=(r?r[1]||"/":e).split(/[?#]/)[0],o="/"===n.charAt(0)?n:"/"+n;return"/"===o.charAt(o.length-1)?o:o+"/"},s.prototype.fetchHtml=function(n){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,r.fetchApi)(n)];case 1:if(!(t=e.sent()).ok)throw this.httpError(t.status,n);return[2,t.text()]}}))}))},s.prototype.httpError=function(t,e){return Object.assign(new Error("HTTP ".concat(t," while fetching ").concat(e)),{status:t})},s.prototype.normalizeText=function(t){return t.replace(/\s+/g," ").trim()},s}();exports.default=new s;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+/** Dated permalink every chapter post uses, e.g. `/2022/01/26/<slug>/`. */
+var CHAPTER_PATH = /^\/(\d{4})\/(\d{2})\/(\d{2})\/[^/]+\/$/;
+/** Headings that open a new section inside a novel page's chapter list. */
+var SECTION_HEADING = /^(chapters|part\s*\d+)$/i;
+/** Previous / TOC / Next navigation words at the top or bottom of a chapter. */
+var NAV_WORDS = /\[?\s*(previous|next|toc)\s*\]?/gi;
+/**
+ * Mizupan's Archives (mizupanshoko.wordpress.com) is a WordPress.com fan
+ * translation blog with a plain, theme-driven structure:
+ *
+ * - Each novel is a WordPress *page* (`/shisha-sosei/`) linked from the
+ *   main menu. Its entry content holds the synopsis and a hand-maintained
+ *   chapter list that links to each released chapter post. Chapters that are
+ *   not out yet appear as plain bracketed text and are not listed.
+ * - Chapters are dated posts (`/2020/07/24/shisha-sosei-chapter-1-.../`) that
+ *   sit in a per-novel category sharing the novel's slug.
+ * - The REST API is not exposed on this site, so everything is scraped from
+ *   the HTML pages.
+ * - Search is native WordPress `/?s=term`; chapter hits are mapped back to
+ *   their novel through the category slug on each result.
+ */
+var MizupanPlugin = /** @class */ (function () {
+    function MizupanPlugin() {
+        var _this = this;
+        this.id = 'mizupanshoko';
+        this.name = "Mizupan's Archives";
+        this.icon = 'src/en/mizupanshoko/icon.png';
+        this.site = 'https://mizupanshoko.wordpress.com';
+        this.version = '1.0.1';
+        this.filters = undefined;
+        this.resolveUrl = function (path) { return _this.site + _this.toPath(path); };
+        this.toNovelItem = function (novel) { return ({
+            name: novel.name,
+            path: novel.path,
+            cover: novel.cover,
+        }); };
+    }
+    MizupanPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var catalogue;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        // Every novel is linked from the main menu; there is no paginated browse.
+                        if (pageNo > 1) {
+                            return [2 /*return*/, []];
+                        }
+                        return [4 /*yield*/, this.fetchCatalogue()];
+                    case 1:
+                        catalogue = _a.sent();
+                        return [2 /*return*/, catalogue.map(this.toNovelItem)];
+                }
+            });
+        });
+    };
+    MizupanPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, $, chapters, page, novel, summary;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        path = this.toPath(novelPath);
+                        return [4 /*yield*/, this.loadNovelPage(path)];
+                    case 1:
+                        $ = _a.sent();
+                        chapters = this.novelChapters($);
+                        if (chapters.length === 0) {
+                            throw new Error("Mizupan's Archives: no chapters listed at ".concat(path));
+                        }
+                        page = this.toNovelPage(path, $);
+                        novel = {
+                            path: path,
+                            name: page.name,
+                            cover: page.cover,
+                            chapters: chapters,
+                        };
+                        summary = this.novelSummary($);
+                        if (summary) {
+                            novel.summary = summary;
+                        }
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    MizupanPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, $, _a, content;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        path = this.toPath(chapterPath);
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(this.site + path)];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        content = this.entryContent($);
+                        if (content.length === 0) {
+                            throw new Error("Mizupan's Archives: no chapter text at ".concat(path));
+                        }
+                        content.find('script, style, .sharedaddy, .jp-relatedposts').remove();
+                        // Drop the Previous / TOC / Next navigation paragraphs, which hold nothing
+                        // but those words and their links.
+                        content.find('p').each(function (_, el) {
+                            var text = $(el).text();
+                            if (/\b(previous|next|toc)\b/i.test(text) &&
+                                text.replace(NAV_WORDS, '').trim() === '') {
+                                $(el).remove();
+                            }
+                        });
+                        return [2 /*return*/, content.html() || ''];
+                }
+            });
+        });
+    };
+    MizupanPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var base, url, res, $, _a, catalogue, byPath, _i, catalogue_1, novel, found, seen;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        base = pageNo > 1 ? "".concat(this.site, "/page/").concat(pageNo, "/") : "".concat(this.site, "/");
+                        url = "".concat(base, "?s=").concat(encodeURIComponent(searchTerm));
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        res = _b.sent();
+                        if (res.status === 404) {
+                            return [2 /*return*/, []];
+                        }
+                        if (!res.ok) {
+                            throw this.httpError(res.status, url);
+                        }
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, res.text()];
+                    case 2:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        return [4 /*yield*/, this.fetchCatalogue()];
+                    case 3:
+                        catalogue = _b.sent();
+                        byPath = {};
+                        for (_i = 0, catalogue_1 = catalogue; _i < catalogue_1.length; _i++) {
+                            novel = catalogue_1[_i];
+                            byPath[novel.path] = novel;
+                        }
+                        found = [];
+                        seen = {};
+                        $('article').each(function (_, el) {
+                            var article = $(el);
+                            var classes = article.attr('class') || '';
+                            var paths;
+                            if (classes.indexOf('type-page') !== -1) {
+                                // A novel page itself matched.
+                                paths = [
+                                    _this.toPath(article.find('.entry-title a').first().attr('href') || ''),
+                                ];
+                            }
+                            else {
+                                // A chapter post: its category slug is the novel's slug.
+                                var categories = classes.match(/\bcategory-[\w-]+/g) || [];
+                                paths = categories.map(function (category) { return "/".concat(category.slice(9), "/"); });
+                            }
+                            for (var _i = 0, paths_1 = paths; _i < paths_1.length; _i++) {
+                                var path = paths_1[_i];
+                                if (byPath[path] && !seen[path]) {
+                                    seen[path] = true;
+                                    found.push(byPath[path]);
+                                }
+                            }
+                        });
+                        return [2 /*return*/, found.map(this.toNovelItem)];
+                }
+            });
+        });
+    };
+    /** Novels are the menu pages whose content links to chapter posts. */
+    MizupanPlugin.prototype.fetchCatalogue = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, paths, pages, _i, paths_2, path, $_1;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(this.site + '/')];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        paths = [];
+                        $('li.menu-item > a').each(function (_, el) {
+                            var path = _this.toPath($(el).attr('href') || '');
+                            if (path.charAt(0) === '/' &&
+                                path !== '/' &&
+                                paths.indexOf(path) === -1) {
+                                paths.push(path);
+                            }
+                        });
+                        pages = [];
+                        _i = 0, paths_2 = paths;
+                        _b.label = 2;
+                    case 2:
+                        if (!(_i < paths_2.length)) return [3 /*break*/, 5];
+                        path = paths_2[_i];
+                        return [4 /*yield*/, this.loadNovelPage(path)];
+                    case 3:
+                        $_1 = _b.sent();
+                        if (this.novelChapters($_1).length > 0) {
+                            pages.push(this.toNovelPage(path, $_1));
+                        }
+                        _b.label = 4;
+                    case 4:
+                        _i++;
+                        return [3 /*break*/, 2];
+                    case 5: return [2 /*return*/, pages];
+                }
+            });
+        });
+    };
+    MizupanPlugin.prototype.loadNovelPage = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.fetchHtml(this.site + path)];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        $('.jp-relatedposts, .sharedaddy, script, style').remove();
+                        return [2 /*return*/, $];
+                }
+            });
+        });
+    };
+    MizupanPlugin.prototype.toNovelPage = function (path, $) {
+        var name = this.normalizeText($('h1.entry-title').first().text());
+        // Novels without artwork fall back to WordPress's blank placeholder image.
+        var ogImage = $('meta[property="og:image"]').attr('content') || '';
+        var cover = ogImage && ogImage.indexOf('/i/blank.jpg') === -1 ? ogImage : undefined;
+        return { path: path, name: name, cover: cover };
+    };
+    MizupanPlugin.prototype.novelChapters = function ($) {
+        var _this = this;
+        var chapters = [];
+        var seen = {};
+        this.entryContent($)
+            .find('a[href]')
+            .each(function (_, el) {
+            var path = _this.toPath($(el).attr('href') || '');
+            var match = CHAPTER_PATH.exec(path);
+            if (!match || seen[path]) {
+                return;
+            }
+            seen[path] = true;
+            var name = _this.normalizeText($(el).text());
+            var numbered = name.match(/\b(?:Ch\.?|Chapter)\s*(\d+)/i);
+            chapters.push({
+                name: name,
+                path: path,
+                releaseTime: "".concat(match[1], "-").concat(match[2], "-").concat(match[3]),
+                chapterNumber: numbered ? Number(numbered[1]) : chapters.length + 1,
+            });
+        });
+        return chapters;
+    };
+    /** Synopsis paragraphs: everything before the chapter list begins. */
+    MizupanPlugin.prototype.novelSummary = function ($) {
+        var _this = this;
+        var lines = [];
+        this.entryContent($)
+            .find('p, h4')
+            .each(function (_, el) {
+            var element = $(el);
+            var text = _this.normalizeText(element.text());
+            var hasChapterLink = element
+                .find('a[href]')
+                .toArray()
+                .some(function (link) {
+                return CHAPTER_PATH.test(_this.toPath($(link).attr('href') || ''));
+            });
+            if (SECTION_HEADING.test(text) || hasChapterLink) {
+                return false;
+            }
+            if (text) {
+                lines.push(text);
+            }
+        });
+        return lines.join('\n');
+    };
+    MizupanPlugin.prototype.entryContent = function ($) {
+        var content = $('.entry-content').first();
+        if (content.length === 0) {
+            content = $('article .entry-content').first();
+        }
+        return content;
+    };
+    /** Normalize a URL or href to a site-relative path with a trailing slash. */
+    MizupanPlugin.prototype.toPath = function (href) {
+        var raw = href.trim();
+        var sameSite = raw.match(/^https?:\/\/mizupanshoko\.wordpress\.com(\/.*)?$/i);
+        if (/^https?:\/\//i.test(raw) && !sameSite) {
+            return raw;
+        }
+        var clean = (sameSite ? sameSite[1] || '/' : raw).split(/[?#]/)[0];
+        var path = clean.charAt(0) === '/' ? clean : '/' + clean;
+        return path.charAt(path.length - 1) === '/' ? path : path + '/';
+    };
+    MizupanPlugin.prototype.fetchHtml = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        res = _a.sent();
+                        if (!res.ok) {
+                            throw this.httpError(res.status, url);
+                        }
+                        return [2 /*return*/, res.text()];
+                }
+            });
+        });
+    };
+    MizupanPlugin.prototype.httpError = function (status, url) {
+        // Carry the status so tooling can tell a refused/blocked request
+        // (403/503) apart from a genuine parsing failure.
+        return Object.assign(new Error("HTTP ".concat(status, " while fetching ").concat(url)), {
+            status: status,
+        });
+    };
+    MizupanPlugin.prototype.normalizeText = function (text) {
+        return text.replace(/\s+/g, ' ').trim();
+    };
+    return MizupanPlugin;
+}());
+exports.default = new MizupanPlugin();

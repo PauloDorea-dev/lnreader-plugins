@@ -1,1 +1,237 @@
-var e=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=s,e.httpError=u,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw s(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw u(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=l,e.assertNoChallenge=function(t,r,n,i){if(o(n))throw s(e.PluginError.InvalidResponse,{message:i||"Site redirected to an app store; content is unavailable on the web.",url:n});if(l(t,r,n))throw s(e.PluginError.Captcha,{status:403,message:i,url:n||r})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var r=e.code;return"string"==typeof r&&-1!==t.indexOf(r)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),r={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},n=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],i=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function o(e){return Boolean(e&&i.test(e))}function a(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),r=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var n=r.split(".");return n.length>1&&n.pop(),n.join(".")}function s(e,t){var r=(null==t?void 0:t.message)||e,n=new Error(r);return n.name="PluginError",n.code=e,void 0!==(null==t?void 0:t.status)&&(n.status=t.status),(null==t?void 0:t.url)&&(n.url=t.url),n}function u(t,n,i){var o,a=null!==(o=r[t])&&void 0!==o?o:e.PluginError.NetworkError,u=a===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):a;return s(a,{status:t,message:n||u,url:i})}function l(e,t,r){if(o(r))return!1;if(t&&r){var i=a(t),s=a(r);if(i&&s&&i!==s)return!0}var u=e.match(/<title[^>]*>([^<]*)<\/title>/i),l=u?u[1].trim().toLowerCase():"";return!!l&&(-1!==n.indexOf(l)||/\bcloudflare\b/i.test(l))}return e}(),t=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(i,o){function a(e){try{u(n.next(e))}catch(e){o(e)}}function s(e){try{u(n.throw(e))}catch(e){o(e)}}function u(e){var t;e.done?i(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(a,s)}u((n=n.apply(e,t||[])).next())}))},r=this&&this.__generator||function(e,t){var r,n,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(u){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(o=0)),o;)try{if(r=1,n&&(i=2&s[0]?n.return:s[0]?n.throw||((i=n.return)&&i.call(n),0):n.next)&&!(i=i.call(n,s[1])).done)return i;switch(n=0,i&&(s=[2&s[0],i.value]),s[0]){case 0:case 1:i=s;break;case 4:return o.label++,{value:s[1],done:!1};case 5:o.label++,n=s[1],s=[0];continue;case 7:s=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==s[0]&&2!==s[0])){o=0;continue}if(3===s[0]&&(!i||s[1]>i[0]&&s[1]<i[3])){o.label=s[1];break}if(6===s[0]&&o.label<i[1]){o.label=i[1],i=s;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(s);break}i[2]&&o.ops.pop(),o.trys.pop();continue}s=t.call(e,o)}catch(e){s=[6,e],n=0}finally{r=i=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});var n=require("@libs/fetch"),i=require("@libs/pluginError")||e,o=require("cheerio"),a=function(){function e(){this.id="readhive",this.name="Readhive",this.icon="src/en/readhive/icon.png",this.site="https://readhive.org/",this.version="1.0.0"}return e.prototype.page=function(e){return t(this,void 0,void 0,(function(){var t,a;return r(this,(function(r){switch(r.label){case 0:return[4,(0,n.fetchApi)(e)];case 1:return t=r.sent(),(0,i.checkResponse)(t),[4,t.text()];case 2:return a=r.sent(),(0,i.assertNoChallenge)(a,e,t.url),[2,(0,o.load)(a)]}}))}))},e.prototype.toPath=function(e){if(e){var t=new URL(e,this.site);if(t.origin+"/"===this.site)return t.pathname.replace(/^\/+/,"")}},e.prototype.absolute=function(e){return e?new URL(e,this.site).href:void 0},e.prototype.popularNovels=function(e){return t(this,void 0,void 0,(function(){var t,n,i,o=this;return r(this,(function(r){switch(r.label){case 0:return[4,this.page(e>1?"".concat(this.site,"page/").concat(e,"/"):this.site)];case 1:return t=r.sent(),n=new Set,i=[],t('a.peer[href*="/series/"]').each((function(e,r){var a=o.toPath(t(r).attr("href"));if(a&&!n.has(a)){n.add(a);var s=t(r).find("img").first(),u=t(r).next().find("a").first().text().trim()||(s.attr("alt")||"").replace(/\s+thumbnail$/i,"").trim();u&&i.push({name:u,path:a,cover:o.absolute(s.attr("src"))})}})),[2,i]}}))}))},e.prototype.searchNovels=function(e,a){return t(this,void 0,void 0,(function(){var t,s,u,l,c,h,f,d;return r(this,(function(r){switch(r.label){case 0:return a>1?[2,[]]:(t=this.site+"ajax",[4,(0,n.fetchApi)(t,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded; charset=UTF-8","X-Requested-With":"XMLHttpRequest"},body:new URLSearchParams({action:"search",query:e.trim()}).toString()})]);case 1:s=r.sent(),(0,i.checkResponse)(s),r.label=2;case 2:return r.trys.push([2,4,,5]),[4,s.json()];case 3:return u=r.sent(),[3,5];case 4:throw r.sent(),(0,i.createPluginError)(i.PluginError.InvalidResponse,{url:t});case 5:if(!u.success||!Array.isArray(u.data))throw(0,i.createPluginError)(i.PluginError.InvalidResponse,{url:t});for(l=[],c=0,h=u.data;c<h.length;c++)f=h[c],(d=this.toPath(f.url))&&f.title&&l.push({name:(0,o.load)(f.title).root().text().trim(),path:d,cover:this.absolute(f.thumb)});return[2,l]}}))}))},e.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,n,i,o,a,s=this;return r(this,(function(r){switch(r.label){case 0:return t=e.replace(/^\/+/,"").replace(/\/?$/,"/"),[4,this.page(this.site+t)];case 1:return n=r.sent(),i=n("main").first(),(o=i.find("[x-show=\"tab === 'about'\"] div.mb-4").first()).find(".code-block, script, style").remove(),a=[],i.find('[x-show="tab === \'releases\'"] a[href*="/series/"]').each((function(e,r){if(!n(r).children("span").length){var i=s.toPath(n(r).attr("href"));if(i&&i!==t){var o=n(r).find("div span").first().text().trim();a.push({name:o||i,path:i})}}})),a.reverse(),a.forEach((function(e,t){return e.chapterNumber=t+1})),[2,{path:t,name:i.find("h1").first().text().trim(),cover:this.absolute(i.find("img").first().attr("src")),author:i.find("h1").first().nextAll("span").first().text().trim(),genres:i.find('a[href^="/genre/"]').map((function(e,t){return n(t).text().trim()})).get().join(", "),summary:o.find("p").map((function(e,t){return n(t).text().trim()})).get().filter(Boolean).join("\n\n"),chapters:a}]}}))}))},e.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,n,o,a;return r(this,(function(r){switch(r.label){case 0:return[4,this.page(this.site+e.replace(/^\/+/,""))];case 1:if(t=r.sent(),(n=t("main div.prose > div.mb-4").first()).find(".code-block, script, style, ins, iframe, noscript").remove(),n.children("div.flex-col").first().remove(),!(o=null===(a=n.html())||void 0===a?void 0:a.trim())||!n.text().trim()&&!n.find("img").length)throw(0,i.createPluginError)(i.PluginError.EmptyContent,{url:this.site+e});return[2,o]}}))}))},e}();exports.default=new a;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var pluginError_1 = require("@libs/pluginError");
+var cheerio_1 = require("cheerio");
+var ReadhivePlugin = /** @class */ (function () {
+    function ReadhivePlugin() {
+        this.id = 'readhive';
+        this.name = 'Readhive';
+        this.icon = 'src/en/readhive/icon.png';
+        this.site = 'https://readhive.org/';
+        this.version = '1.0.0';
+    }
+    ReadhivePlugin.prototype.page = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, html;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _a.sent();
+                        (0, pluginError_1.checkResponse)(response);
+                        return [4 /*yield*/, response.text()];
+                    case 2:
+                        html = _a.sent();
+                        (0, pluginError_1.assertNoChallenge)(html, url, response.url);
+                        return [2 /*return*/, (0, cheerio_1.load)(html)];
+                }
+            });
+        });
+    };
+    ReadhivePlugin.prototype.toPath = function (href) {
+        if (!href)
+            return undefined;
+        var url = new URL(href, this.site);
+        if (url.origin + '/' !== this.site)
+            return undefined;
+        return url.pathname.replace(/^\/+/, '');
+    };
+    ReadhivePlugin.prototype.absolute = function (src) {
+        return src ? new URL(src, this.site).href : undefined;
+    };
+    ReadhivePlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, seen, novels;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.page(pageNo > 1 ? "".concat(this.site, "page/").concat(pageNo, "/") : this.site)];
+                    case 1:
+                        $ = _a.sent();
+                        seen = new Set();
+                        novels = [];
+                        $('a.peer[href*="/series/"]').each(function (_, a) {
+                            var path = _this.toPath($(a).attr('href'));
+                            if (!path || seen.has(path))
+                                return;
+                            seen.add(path);
+                            var img = $(a).find('img').first();
+                            var name = $(a).next().find('a').first().text().trim() ||
+                                (img.attr('alt') || '').replace(/\s+thumbnail$/i, '').trim();
+                            if (!name)
+                                return;
+                            novels.push({ name: name, path: path, cover: _this.absolute(img.attr('src')) });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    ReadhivePlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, response, json, _a, novels, _i, _b, result, path;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        url = this.site + 'ajax';
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                                    'X-Requested-With': 'XMLHttpRequest',
+                                },
+                                body: new URLSearchParams({
+                                    action: 'search',
+                                    query: searchTerm.trim(),
+                                }).toString(),
+                            })];
+                    case 1:
+                        response = _c.sent();
+                        (0, pluginError_1.checkResponse)(response);
+                        _c.label = 2;
+                    case 2:
+                        _c.trys.push([2, 4, , 5]);
+                        return [4 /*yield*/, response.json()];
+                    case 3:
+                        json = _c.sent();
+                        return [3 /*break*/, 5];
+                    case 4:
+                        _a = _c.sent();
+                        throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+                    case 5:
+                        if (!json.success || !Array.isArray(json.data)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+                        }
+                        novels = [];
+                        for (_i = 0, _b = json.data; _i < _b.length; _i++) {
+                            result = _b[_i];
+                            path = this.toPath(result.url);
+                            if (!path || !result.title)
+                                continue;
+                            novels.push({
+                                name: (0, cheerio_1.load)(result.title).root().text().trim(),
+                                path: path,
+                                cover: this.absolute(result.thumb),
+                            });
+                        }
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    ReadhivePlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, $, main, synopsis, chapters;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        path = novelPath.replace(/^\/+/, '').replace(/\/?$/, '/');
+                        return [4 /*yield*/, this.page(this.site + path)];
+                    case 1:
+                        $ = _a.sent();
+                        main = $('main').first();
+                        synopsis = main.find('[x-show="tab === \'about\'"] div.mb-4').first();
+                        synopsis.find('.code-block, script, style').remove();
+                        chapters = [];
+                        main
+                            .find('[x-show="tab === \'releases\'"] a[href*="/series/"]')
+                            .each(function (_, a) {
+                            // A paid chapter starts with a coin badge before its title.
+                            if ($(a).children('span').length)
+                                return;
+                            var chapterPath = _this.toPath($(a).attr('href'));
+                            if (!chapterPath || chapterPath === path)
+                                return;
+                            var name = $(a).find('div span').first().text().trim();
+                            chapters.push({ name: name || chapterPath, path: chapterPath });
+                        });
+                        chapters.reverse();
+                        chapters.forEach(function (chapter, i) { return (chapter.chapterNumber = i + 1); });
+                        return [2 /*return*/, {
+                                path: path,
+                                name: main.find('h1').first().text().trim(),
+                                cover: this.absolute(main.find('img').first().attr('src')),
+                                author: main.find('h1').first().nextAll('span').first().text().trim(),
+                                genres: main
+                                    .find('a[href^="/genre/"]')
+                                    .map(function (_, a) { return $(a).text().trim(); })
+                                    .get()
+                                    .join(', '),
+                                summary: synopsis
+                                    .find('p')
+                                    .map(function (_, p) { return $(p).text().trim(); })
+                                    .get()
+                                    .filter(Boolean)
+                                    .join('\n\n'),
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    ReadhivePlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, body, html;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, this.page(this.site + chapterPath.replace(/^\/+/, ''))];
+                    case 1:
+                        $ = _b.sent();
+                        body = $('main div.prose > div.mb-4').first();
+                        body.find('.code-block, script, style, ins, iframe, noscript').remove();
+                        body.children('div.flex-col').first().remove();
+                        html = (_a = body.html()) === null || _a === void 0 ? void 0 : _a.trim();
+                        if (!html || (!body.text().trim() && !body.find('img').length)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, {
+                                url: this.site + chapterPath,
+                            });
+                        }
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    return ReadhivePlugin;
+}());
+exports.default = new ReadhivePlugin();

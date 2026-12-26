@@ -1,1 +1,424 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(i,a){function s(t){try{c(n.next(t))}catch(t){a(t)}}function o(t){try{c(n.throw(t))}catch(t){a(t)}}function c(t){var e;t.done?i(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(s,o)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,i,a={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},s=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return s.next=o(0),s.throw=o(1),s.return=o(2),"function"==typeof Symbol&&(s[Symbol.iterator]=function(){return this}),s;function o(o){return function(c){return function(o){if(r)throw new TypeError("Generator is already executing.");for(;s&&(s=0,o[0]&&(a=0)),a;)try{if(r=1,n&&(i=2&o[0]?n.return:o[0]?n.throw||((i=n.return)&&i.call(n),0):n.next)&&!(i=i.call(n,o[1])).done)return i;switch(n=0,i&&(o=[2&o[0],i.value]),o[0]){case 0:case 1:i=o;break;case 4:return a.label++,{value:o[1],done:!1};case 5:a.label++,n=o[1],o=[0];continue;case 7:o=a.ops.pop(),a.trys.pop();continue;default:if(!(i=a.trys,(i=i.length>0&&i[i.length-1])||6!==o[0]&&2!==o[0])){a=0;continue}if(3===o[0]&&(!i||o[1]>i[0]&&o[1]<i[3])){a.label=o[1];break}if(6===o[0]&&a.label<i[1]){a.label=i[1],i=o;break}if(i&&a.label<i[2]){a.label=i[2],a.ops.push(o);break}i[2]&&a.ops.pop(),a.trys.pop();continue}o=e.call(t,a)}catch(t){o=[6,t],n=0}finally{r=i=0}if(5&o[0])throw o[1];return{value:o[0]?o[1]:void 0,done:!0}}([o,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("cheerio"),n=require("@libs/fetch"),i=require("@libs/novelStatus"),a=require("@libs/storage"),s="That Time I Got Reincarnated as a Slime",o="bytes=0-23999",c=function(t){return t.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")},u=function(t,e){return t.toLowerCase().split(" ").map((function(t,r){return t&&(e||0===r)?t[0].toUpperCase()+t.slice(1):t})).join(" ")},l=function(){function l(){var t=this;this.id="tensurafan",this.name="Tensurafan",this.icon="src/en/tensurafan/icon.png",this.site="https://tensurafan.github.io",this.version="1.0.1",this.pluginSettings={termSet:{value:"default",label:'Names and terms (the same choices as "Set All Terms to ..." under Extras > Manage Selectable terms on the site; applies to chapters opened after changing it)',type:"Select",options:[{label:"Default terms",value:"default"},{label:"Official terms",value:"official"},{label:"Text-to-speech friendly terms",value:"tts"}]}},this.resolveUrl=function(e,r){return t.site+(r?"/":e)}}return l.prototype.fetchOk=function(r,i){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,(0,n.fetchApi)(r,i?{headers:i}:void 0)];case 1:if(!(t=e.sent()).ok)throw new Error("Tensurafan returned HTTP ".concat(t.status," for ").concat(r));return[2,t]}}))}))},l.prototype.getVolumeList=function(){return this.fetchOk(this.site+"/ln/volumes.json").then((function(t){return t.json()}))},l.prototype.getVolumes=function(){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return t={},[4,this.getVolumeList()];case 1:return[2,e.sent().filter((function(e){return!t[e.path]&&(t[e.path]=!0,!0)}))]}}))}))},l.prototype.getTermSet=function(){var t=a.storage.get("termSet");return"official"===t||"tts"===t?t:"default"},l.prototype.applyTerms=function(t,e,r){return t.replace(/<span class="clickable [^"]*" data-term="([^"]*)" onclick="[^"]*">\{:\s*([^]*?)\s*:\}\|\{[^}]*\}\|<\/span>/g,(function(t,n,i){var a=function(t){var n=e&&e[t];if(!n||!r||"default"===r)return t;var i="official"===r?n.officialTermIndex:n.textToSpeechIndex;return n.options[i]||t}(c(n)),s=a;return/toLowerCase\(\)/.test(i)?s=a.toLowerCase():/capitalCase\(.*,\s*true\s*\)/.test(i)?s=u(a,!0):/capitalCase\(/.test(i)&&(s=u(a,!1)),s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}))},l.prototype.parseSections=function(t){var e=(0,r.load)(this.applyTerms(t)),n=[];return e("p.toc-chapter, p.toc-chapter-space").each((function(t,r){var i=e(r).find("a.hlink").first(),a=(i.attr("href")||"").replace(/^#/,""),s=i.text().replace(/\s+/g," ").trim();a&&s&&n.push({anchor:a,title:s})})),n},l.prototype.getVolumeHtml=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return this.volumeCache&&this.volumeCache.path===r.path?[2,this.volumeCache.html]:[4,this.fetchOk(this.site+r.path).then((function(t){return t.text()}))];case 1:return t=e.sent(),this.volumeCache={path:r.path,html:t},[2,t]}}))}))},l.prototype.sectionStart=function(t,e){var r=t.indexOf('id="'.concat(e,'"'));if(r<0)return-1;var n=t.lastIndexOf("<",r);return"<div>"===t.slice(n-5,n)&&(n-=5),n},l.prototype.popularNovels=function(r){return t(this,void 0,void 0,(function(){return e(this,(function(t){switch(t.label){case 0:return r>1?[2,[]]:[4,this.getNovelItem()];case 1:return[2,[t.sent()]]}}))}))},l.prototype.getNovelItem=function(){return t(this,void 0,void 0,(function(){var t,r,n;return e(this,(function(e){switch(e.label){case 0:return[4,this.getVolumes()];case 1:return t=e.sent()[0],n={name:s,path:"/"},t?[4,this.getCover(t)]:[3,3];case 2:return r=e.sent(),[3,4];case 3:r=void 0,e.label=4;case 4:return[2,(n.cover=r,n)]}}))}))},l.prototype.getCover=function(r){return t(this,void 0,void 0,(function(){var t,n;return e(this,(function(e){switch(e.label){case 0:return[4,this.fetchOk(this.site+r.path,{Range:o}).then((function(t){return t.text()}))];case 1:return t=e.sent(),[2,(n=/<img[^>]*\ssrc="([^"{]+)"/.exec(t))?this.site+encodeURI(c(n[1])):void 0]}}))}))},l.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,a,u,l,h,f,p,v=this;return e(this,(function(e){switch(e.label){case 0:return[4,this.getVolumeList()];case 1:return t=e.sent(),[4,this.getVolumes()];case 2:return a=e.sent(),[4,Promise.all(a.map((function(t){return v.fetchOk(v.site+t.path,{Range:o}).then((function(t){return t.text()}))})))];case 3:return u=e.sent(),l={path:n,name:s,status:t.some((function(t){var e;return(null!==(e=t.progress)&&void 0!==e?e:100)<100}))?i.NovelStatus.Ongoing:i.NovelStatus.Completed},(h=(0,r.load)(u[0]||""))("p.credits-entry-space, p.credits-entry").each((function(t,e){var r=h(e).text(),n=/^Author:\s*(.+)$/.exec(r),i=/^Illustration:\s*(.+)$/.exec(r);n&&(l.author=n[1].trim()),i&&(l.artist=i[1].trim())})),(f=/<img[^>]*\ssrc="([^"{]+)"/.exec(u[0]||""))&&(l.cover=this.site+encodeURI(c(f[1]))),p=[],a.forEach((function(t,e){v.parseSections(u[e]).forEach((function(e){p.push({name:"".concat(t.name," - ").concat(e.title),path:"/read/".concat(t.id,"#").concat(e.anchor),chapterNumber:p.length+1})}))})),l.chapters=p,[2,l]}}))}))},l.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,i,a,s,o,c,u,l,h,f,p,v,d,m,g=this;return e(this,(function(e){switch(e.label){case 0:if(t=/^\/read\/([^#]+)#(.+)$/.exec(n)||[],i=t[1],a=t[2],!i)throw new Error("Unrecognised chapter path "+n);return[4,this.getVolumes()];case 1:if(!(s=e.sent().find((function(t){return t.id===i}))))throw new Error("Unknown volume "+i);return[4,this.getVolumeHtml(s)];case 2:if(o=e.sent(),c=this.parseSections(o.slice(0,24e3)),u=c.findIndex((function(t){return t.anchor===a})),l=this.sectionStart(o,a),u<0||l<0)throw new Error("Section ".concat(a," not found in ").concat(s.name));return h=c[u+1],f=h?this.sectionStart(o,h.anchor):-1,p=o.slice(l,f>l?f:void 0),"default"===(v=this.getTermSet())?[3,4]:[4,this.fetchOk(this.site+"/ln/terms.json").then((function(t){return t.json()})).then((function(t){return t.terms}))];case 3:d=e.sent(),e.label=4;case 4:return p=this.applyTerms(p,d,v).replace(/(src="[^"{]*)\{:[^?]*\?\s*'([^']*)'\s*:\s*'[^']*'\s*:\}\|\{[^}]*\}\|/g,"$1$2").replace(/<span class="icon [^"]*" data-hover-text="([^"]*)"[^>]*>[^]*?<\/span><\/span>/g,"<sup>[$1]</sup>").replace(/<div class="scenebreak">[^]*?<\/div>/g,"<hr>"),(m=(0,r.load)(p,null,!1))("script, style, noscript, iframe, object, embed, p.pagebreak").remove(),m('div:has(> img[src*="/title_cards/"])').remove(),m("img").each((function(t,e){var r=m(e),n=r.attr("src");n&&!/^[a-z][a-z\d+.-]*:/i.test(n)&&r.attr("src",g.site+encodeURI(n))})),m("*").each((function(t,e){for(var r=m(e),n=0,i=Object.keys(e.attribs);n<i.length;n++){var a=i[n];if(/^on/i.test(a))r.removeAttr(a);else if("href"===a||"src"===a){var s=e.attribs[a].split("").filter((function(t){return t.charCodeAt(0)>32})).join("").toLowerCase();(/^(javascript|vbscript):/.test(s)||s.startsWith("data:")&&!s.startsWith("data:image/"))&&r.removeAttr(a)}}})),[2,m.html()]}}))}))},l.prototype.searchNovels=function(r){return t(this,void 0,void 0,(function(){var t,n,i;return e(this,(function(e){switch(e.label){case 0:return(t=r.trim().toLowerCase())?(n="".concat(s," Tensura ").concat(this.name).toLowerCase(),t.split(/\s+/).every((function(t){return n.includes(t)}))?[4,this.getNovelItem()]:[3,2]):[2,[]];case 1:return i=[e.sent()],[3,3];case 2:i=[],e.label=3;case 3:return[2,i]}}))}))},l}();exports.default=new l;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var storage_1 = require("@libs/storage");
+// The title of the only series the site hosts.
+var NOVEL_NAME = 'That Time I Got Reincarnated as a Slime';
+// A volume's table of contents sits in its first few KB; the rest of the file
+// is the whole volume's text, which only a chapter fetch needs.
+var TOC_RANGE = 'bytes=0-23999';
+var unescapeAttr = function (value) {
+    return value
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&');
+};
+var escapeText = function (value) {
+    return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+};
+// Mirrors the site's own `capitalCase` helper from its reader controller.
+var capitalCase = function (phrase, everyWord) {
+    return phrase
+        .toLowerCase()
+        .split(' ')
+        .map(function (word, index) {
+        return word && (everyWord || index === 0)
+            ? word[0].toUpperCase() + word.slice(1)
+            : word;
+    })
+        .join(' ');
+};
+var TensurafanPlugin = /** @class */ (function () {
+    function TensurafanPlugin() {
+        var _this = this;
+        this.id = 'tensurafan';
+        this.name = 'Tensurafan';
+        this.icon = 'src/en/tensurafan/icon.png';
+        this.site = 'https://tensurafan.github.io';
+        this.version = '1.0.1';
+        this.pluginSettings = {
+            termSet: {
+                value: 'default',
+                label: 'Names and terms (the same choices as "Set All Terms to ..." under Extras > Manage Selectable terms on the site; applies to chapters opened after changing it)',
+                type: 'Select',
+                options: [
+                    { label: 'Default terms', value: 'default' },
+                    { label: 'Official terms', value: 'official' },
+                    { label: 'Text-to-speech friendly terms', value: 'tts' },
+                ],
+            },
+        };
+        this.resolveUrl = function (path, isNovel) {
+            return _this.site + (isNovel ? '/' : path);
+        };
+    }
+    TensurafanPlugin.prototype.fetchOk = function (url, headers) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url, headers ? { headers: headers } : undefined)];
+                    case 1:
+                        res = _a.sent();
+                        if (!res.ok) {
+                            throw new Error("Tensurafan returned HTTP ".concat(res.status, " for ").concat(url));
+                        }
+                        return [2 /*return*/, res];
+                }
+            });
+        });
+    };
+    TensurafanPlugin.prototype.getVolumeList = function () {
+        return this.fetchOk(this.site + '/ln/volumes.json').then(function (r) { return r.json(); });
+    };
+    TensurafanPlugin.prototype.getVolumes = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var seen;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        seen = {};
+                        return [4 /*yield*/, this.getVolumeList()];
+                    case 1: return [2 /*return*/, (_a.sent()).filter(function (volume) {
+                            if (seen[volume.path])
+                                return false;
+                            seen[volume.path] = true;
+                            return true;
+                        })];
+                }
+            });
+        });
+    };
+    TensurafanPlugin.prototype.getTermSet = function () {
+        var value = storage_1.storage.get('termSet');
+        return value === 'official' || value === 'tts' ? value : 'default';
+    };
+    /**
+     * The site renders every name as a `<span data-term>` holding a template
+     * that picks the reader's chosen term for it. Replace each one with the
+     * term from the selected set (the key itself is the site's default).
+     */
+    TensurafanPlugin.prototype.applyTerms = function (html, terms, set) {
+        var pick = function (key) {
+            var term = terms && terms[key];
+            if (!term || !set || set === 'default')
+                return key;
+            var index = set === 'official' ? term.officialTermIndex : term.textToSpeechIndex;
+            return term.options[index] || key;
+        };
+        return html.replace(/<span class="clickable [^"]*" data-term="([^"]*)" onclick="[^"]*">\{:\s*([^]*?)\s*:\}\|\{[^}]*\}\|<\/span>/g, function (_, rawKey, expression) {
+            var chosen = pick(unescapeAttr(rawKey));
+            var text = chosen;
+            if (/toLowerCase\(\)/.test(expression)) {
+                text = chosen.toLowerCase();
+            }
+            else if (/capitalCase\(.*,\s*true\s*\)/.test(expression)) {
+                text = capitalCase(chosen, true);
+            }
+            else if (/capitalCase\(/.test(expression)) {
+                text = capitalCase(chosen, false);
+            }
+            return escapeText(text);
+        });
+    };
+    TensurafanPlugin.prototype.parseSections = function (html) {
+        var $ = (0, cheerio_1.load)(this.applyTerms(html));
+        var sections = [];
+        $('p.toc-chapter, p.toc-chapter-space').each(function (_, el) {
+            var link = $(el).find('a.hlink').first();
+            var anchor = (link.attr('href') || '').replace(/^#/, '');
+            var title = link.text().replace(/\s+/g, ' ').trim();
+            if (anchor && title)
+                sections.push({ anchor: anchor, title: title });
+        });
+        return sections;
+    };
+    TensurafanPlugin.prototype.getVolumeHtml = function (volume) {
+        return __awaiter(this, void 0, void 0, function () {
+            var html;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (this.volumeCache && this.volumeCache.path === volume.path) {
+                            return [2 /*return*/, this.volumeCache.html];
+                        }
+                        return [4 /*yield*/, this.fetchOk(this.site + volume.path).then(function (r) {
+                                return r.text();
+                            })];
+                    case 1:
+                        html = _a.sent();
+                        this.volumeCache = { path: volume.path, html: html };
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    /** Start of the element carrying `id`, including a lone wrapping `<div>`. */
+    TensurafanPlugin.prototype.sectionStart = function (html, anchor) {
+        var at = html.indexOf("id=\"".concat(anchor, "\""));
+        if (at < 0)
+            return -1;
+        var start = html.lastIndexOf('<', at);
+        if (html.slice(start - 5, start) === '<div>')
+            start -= 5;
+        return start;
+    };
+    TensurafanPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.getNovelItem()];
+                    case 1: return [2 /*return*/, [_a.sent()]];
+                }
+            });
+        });
+    };
+    TensurafanPlugin.prototype.getNovelItem = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var first, _a;
+            var _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0: return [4 /*yield*/, this.getVolumes()];
+                    case 1:
+                        first = (_c.sent())[0];
+                        _b = {
+                            name: NOVEL_NAME,
+                            path: '/'
+                        };
+                        if (!first) return [3 /*break*/, 3];
+                        return [4 /*yield*/, this.getCover(first)];
+                    case 2:
+                        _a = _c.sent();
+                        return [3 /*break*/, 4];
+                    case 3:
+                        _a = undefined;
+                        _c.label = 4;
+                    case 4: return [2 /*return*/, (_b.cover = _a,
+                            _b)];
+                }
+            });
+        });
+    };
+    TensurafanPlugin.prototype.getCover = function (volume) {
+        return __awaiter(this, void 0, void 0, function () {
+            var head, src;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.fetchOk(this.site + volume.path, {
+                            Range: TOC_RANGE,
+                        }).then(function (r) { return r.text(); })];
+                    case 1:
+                        head = _a.sent();
+                        src = /<img[^>]*\ssrc="([^"{]+)"/.exec(head);
+                        return [2 /*return*/, src ? this.site + encodeURI(unescapeAttr(src[1])) : undefined];
+                }
+            });
+        });
+    };
+    TensurafanPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var listed, volumes, heads, novel, credits, cover, chapters;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getVolumeList()];
+                    case 1:
+                        listed = _a.sent();
+                        return [4 /*yield*/, this.getVolumes()];
+                    case 2:
+                        volumes = _a.sent();
+                        return [4 /*yield*/, Promise.all(volumes.map(function (volume) {
+                                return _this.fetchOk(_this.site + volume.path, { Range: TOC_RANGE }).then(function (r) {
+                                    return r.text();
+                                });
+                            }))];
+                    case 3:
+                        heads = _a.sent();
+                        novel = {
+                            path: novelPath,
+                            name: NOVEL_NAME,
+                            status: listed.some(function (volume) { var _a; return ((_a = volume.progress) !== null && _a !== void 0 ? _a : 100) < 100; })
+                                ? novelStatus_1.NovelStatus.Ongoing
+                                : novelStatus_1.NovelStatus.Completed,
+                        };
+                        credits = (0, cheerio_1.load)(heads[0] || '');
+                        credits('p.credits-entry-space, p.credits-entry').each(function (_, el) {
+                            var text = credits(el).text();
+                            var author = /^Author:\s*(.+)$/.exec(text);
+                            var artist = /^Illustration:\s*(.+)$/.exec(text);
+                            if (author)
+                                novel.author = author[1].trim();
+                            if (artist)
+                                novel.artist = artist[1].trim();
+                        });
+                        cover = /<img[^>]*\ssrc="([^"{]+)"/.exec(heads[0] || '');
+                        if (cover)
+                            novel.cover = this.site + encodeURI(unescapeAttr(cover[1]));
+                        chapters = [];
+                        volumes.forEach(function (volume, index) {
+                            _this.parseSections(heads[index]).forEach(function (section) {
+                                chapters.push({
+                                    name: "".concat(volume.name, " - ").concat(section.title),
+                                    path: "/read/".concat(volume.id, "#").concat(section.anchor),
+                                    chapterNumber: chapters.length + 1,
+                                });
+                            });
+                        });
+                        novel.chapters = chapters;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    TensurafanPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, volumeId, anchor, volume, html, sections, position, start, next, end, body, set, terms, $;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = /^\/read\/([^#]+)#(.+)$/.exec(chapterPath) || [], volumeId = _a[1], anchor = _a[2];
+                        if (!volumeId)
+                            throw new Error('Unrecognised chapter path ' + chapterPath);
+                        return [4 /*yield*/, this.getVolumes()];
+                    case 1:
+                        volume = (_b.sent()).find(function (v) { return v.id === volumeId; });
+                        if (!volume)
+                            throw new Error('Unknown volume ' + volumeId);
+                        return [4 /*yield*/, this.getVolumeHtml(volume)];
+                    case 2:
+                        html = _b.sent();
+                        sections = this.parseSections(html.slice(0, 24000));
+                        position = sections.findIndex(function (s) { return s.anchor === anchor; });
+                        start = this.sectionStart(html, anchor);
+                        if (position < 0 || start < 0) {
+                            throw new Error("Section ".concat(anchor, " not found in ").concat(volume.name));
+                        }
+                        next = sections[position + 1];
+                        end = next ? this.sectionStart(html, next.anchor) : -1;
+                        body = html.slice(start, end > start ? end : undefined);
+                        set = this.getTermSet();
+                        if (!(set !== 'default')) return [3 /*break*/, 4];
+                        return [4 /*yield*/, this.fetchOk(this.site + '/ln/terms.json')
+                                .then(function (r) { return r.json(); })
+                                .then(function (data) { return data.terms; })];
+                    case 3:
+                        terms = _b.sent();
+                        _b.label = 4;
+                    case 4:
+                        body = this.applyTerms(body, terms, set)
+                            // Illustrations are templated on the site's "coloured illustrations"
+                            // option, which is on by default: use the coloured file it names.
+                            .replace(/(src="[^"{]*)\{:[^?]*\?\s*'([^']*)'\s*:\s*'[^']*'\s*:\}\|\{[^}]*\}\|/g, '$1$2')
+                            // The footnote icon keeps its text in an attribute and shows it on tap.
+                            .replace(/<span class="icon [^"]*" data-hover-text="([^"]*)"[^>]*>[^]*?<\/span><\/span>/g, '<sup>[$1]</sup>')
+                            .replace(/<div class="scenebreak">[^]*?<\/div>/g, '<hr>');
+                        $ = (0, cheerio_1.load)(body, null, false);
+                        // The full-page title card repeats the heading that follows it as text.
+                        $('script, style, noscript, iframe, object, embed, p.pagebreak').remove();
+                        $('div:has(> img[src*="/title_cards/"])').remove();
+                        $('img').each(function (_, el) {
+                            var img = $(el);
+                            var src = img.attr('src');
+                            if (src && !/^[a-z][a-z\d+.-]*:/i.test(src)) {
+                                img.attr('src', _this.site + encodeURI(src));
+                            }
+                        });
+                        // The app renders this HTML as is, so drop event handlers and URLs that
+                        // would run script.
+                        $('*').each(function (_, el) {
+                            var node = $(el);
+                            for (var _i = 0, _a = Object.keys(el.attribs); _i < _a.length; _i++) {
+                                var name_1 = _a[_i];
+                                if (/^on/i.test(name_1)) {
+                                    node.removeAttr(name_1);
+                                }
+                                else if (name_1 === 'href' || name_1 === 'src') {
+                                    var value = el.attribs[name_1]
+                                        .split('')
+                                        .filter(function (c) { return c.charCodeAt(0) > 32; })
+                                        .join('')
+                                        .toLowerCase();
+                                    if (/^(javascript|vbscript):/.test(value) ||
+                                        (value.startsWith('data:') && !value.startsWith('data:image/'))) {
+                                        node.removeAttr(name_1);
+                                    }
+                                }
+                            }
+                        });
+                        return [2 /*return*/, $.html()];
+                }
+            });
+        });
+    };
+    TensurafanPlugin.prototype.searchNovels = function (searchTerm) {
+        return __awaiter(this, void 0, void 0, function () {
+            var query, haystack, matches, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        query = searchTerm.trim().toLowerCase();
+                        if (!query)
+                            return [2 /*return*/, []];
+                        haystack = "".concat(NOVEL_NAME, " Tensura ").concat(this.name).toLowerCase();
+                        matches = query.split(/\s+/).every(function (word) { return haystack.includes(word); });
+                        if (!matches) return [3 /*break*/, 2];
+                        return [4 /*yield*/, this.getNovelItem()];
+                    case 1:
+                        _a = [_b.sent()];
+                        return [3 /*break*/, 3];
+                    case 2:
+                        _a = [];
+                        _b.label = 3;
+                    case 3: return [2 /*return*/, _a];
+                }
+            });
+        });
+    };
+    return TensurafanPlugin;
+}());
+exports.default = new TensurafanPlugin();

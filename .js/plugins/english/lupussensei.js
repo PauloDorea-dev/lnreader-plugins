@@ -1,1 +1,376 @@
-var t=this&&this.__assign||function(){return t=Object.assign||function(t){for(var e,n=1,r=arguments.length;n<r;n++)for(var i in e=arguments[n])Object.prototype.hasOwnProperty.call(e,i)&&(t[i]=e[i]);return t},t.apply(this,arguments)},e=this&&this.__awaiter||function(t,e,n,r){return new(n||(n=Promise))((function(i,s){function o(t){try{c(r.next(t))}catch(t){s(t)}}function a(t){try{c(r.throw(t))}catch(t){s(t)}}function c(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(o,a)}c((r=r.apply(t,e||[])).next())}))},n=this&&this.__generator||function(t,e){var n,r,i,s={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=a(0),o.throw=a(1),o.return=a(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function a(a){return function(c){return function(a){if(n)throw new TypeError("Generator is already executing.");for(;o&&(o=0,a[0]&&(s=0)),s;)try{if(n=1,r&&(i=2&a[0]?r.return:a[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,a[1])).done)return i;switch(r=0,i&&(a=[2&a[0],i.value]),a[0]){case 0:case 1:i=a;break;case 4:return s.label++,{value:a[1],done:!1};case 5:s.label++,r=a[1],a=[0];continue;case 7:a=s.ops.pop(),s.trys.pop();continue;default:if(!(i=s.trys,(i=i.length>0&&i[i.length-1])||6!==a[0]&&2!==a[0])){s=0;continue}if(3===a[0]&&(!i||a[1]>i[0]&&a[1]<i[3])){s.label=a[1];break}if(6===a[0]&&s.label<i[1]){s.label=i[1],i=a;break}if(i&&s.label<i[2]){s.label=i[2],s.ops.push(a);break}i[2]&&s.ops.pop(),s.trys.pop();continue}a=e.call(t,s)}catch(t){a=[6,t],r=0}finally{n=i=0}if(5&a[0])throw a[1];return{value:a[0]?a[1]:void 0,done:!0}}([a,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),i=require("cheerio"),s=/^(?:(?:www\.)?lupus-sensei\.com|isekaimynoghra\.blogspot\.com)$/i,o=/^(?:www\.)?lupus-sensei\.com$/i,a=/^\/\d{4}\/\d{2}\/[^/]+\.html$/,c=/^(?:spoilers?\b|synopsis$|.*\bchapters$)/i,u=new Set(["src","href","alt","width","height"]),l=/^\s*(Chapter\s+\d+)\b/i,h=function(t){return/^\s*https?:/i.test(t)||!t.split(/[/?#]/)[0].includes(":")},f=function(){function f(){var t=this;this.id="lupussensei",this.name="Lupus-sensei Translations",this.site="https://www.lupus-sensei.com",this.icon="src/en/lupussensei/icon.png",this.version="1.0.1",this.resolveUrl=function(e){return new URL(e,t.site).href}}return f.prototype.getHtml=function(t){return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){switch(n.label){case 0:return[4,(0,r.fetchApi)(t)];case 1:if(!(e=n.sent()).ok)throw new Error("Lupus-sensei: HTTP ".concat(e.status," for ").concat(t));return[2,e.text()]}}))}))},f.prototype.cleanText=function(t){return t.replace(/\s+/g," ").trim()},f.prototype.postPath=function(t){if(t){var e;try{e=new URL(t.trim(),this.site)}catch(t){return}if(s.test(e.hostname)&&a.test(e.pathname))return o.test(e.hostname)?e.pathname:"https://".concat(e.hostname).concat(e.pathname)}},f.prototype.catalogue=function(){return e(this,void 0,void 0,(function(){var t,e,r,s,a=this;return n(this,(function(n){switch(n.label){case 0:return e=i.load,[4,this.getHtml(this.site)];case 1:return t=e.apply(void 0,[n.sent()]),r=[],t("#menu li a").each((function(e,n){var i=t(n).attr("href")||"",c=a.cleanText(t(n).text());if("#"!==i){if(s&&/^__\s*chapter/i.test(c)){var u;try{var l=new URL(i,a.site);o.test(l.hostname)&&(u=l.pathname)}catch(t){}u&&!r.some((function(t){return t.path===u}))&&r.push({name:s,path:u}),s=void 0}}else s=/^_(?!_)/.test(c)?c.replace(/^_/,"").trim():void 0})),[2,r]}}))}))},f.prototype.findCover=function(t,e){return e.find("img[src]").toArray().map((function(e){return t(e).attr("src")})).find((function(t){return/^https?:\/\//.test(t)}))},f.prototype.withCovers=function(i){return e(this,void 0,void 0,(function(){var e,s,o,a,c,u,l,h,f,p,d;return n(this,(function(n){switch(n.label){case 0:e=new Map,n.label=1;case 1:return n.trys.push([1,5,,6]),[4,(0,r.fetchApi)("".concat(this.site,"/feeds/posts/default/-/Chapterlist?alt=json&max-results=50"))];case 2:return(s=n.sent()).ok?[4,s.json()]:[3,4];case 3:for(o=n.sent(),a=0,c=(null===(f=null==o?void 0:o.feed)||void 0===f?void 0:f.entry)||[];a<c.length;a++)u=c[a],l=null===(p=(u.link||[]).find((function(t){return"alternate"===t.rel})))||void 0===p?void 0:p.href,h=null===(d=u.media$thumbnail)||void 0===d?void 0:d.url,l&&h&&e.set(new URL(l,this.site).pathname,h.replace(/\/s\d+(-w\d+-h\d+)?(-c)?\//,"/s640/"));n.label=4;case 4:return[3,6];case 5:return n.sent(),[3,6];case 6:return[2,i.map((function(n){return t(t({},n),{cover:e.get(n.path)})}))]}}))}))},f.prototype.popularNovels=function(t){return e(this,void 0,void 0,(function(){var e;return n(this,(function(n){switch(n.label){case 0:return t>1?[2,[]]:(e=this.withCovers,[4,this.catalogue()]);case 1:return[2,e.apply(this,[n.sent()])]}}))}))},f.prototype.parseNovel=function(t){return e(this,void 0,void 0,(function(){var e,r,s,o,a,u,h,f,p,d,v=this;return n(this,(function(n){switch(n.label){case 0:return r=i.load,[4,this.getHtml(this.resolveUrl(t))];case 1:return e=r.apply(void 0,[n.sent()]),(s=e(".post-body").first()).find("script, style").remove(),[4,this.catalogue().then((function(e){return e.find((function(e){return e.path===t}))})).catch((function(){}))];case 2:if(o=n.sent(),a=this.cleanText(e("h3.post-title, h1.post-title").first().text()).replace(/\s*[-–]?\s*Chapter List$/i,"").trim(),u=[],h=new Set,f="",p=function(t){if("text"!==t.type){if("tag"===t.type){if("a"===t.name){var n=v.postPath(e(t).attr("href")),r=v.cleanText(e(t).text());if(!n||!r||c.test(r)||h.has(n))return;return h.add(n),void u.push({name:f&&/^ep\b/i.test(r)?"".concat(f," - ").concat(r):r,path:n})}(t.children||[]).forEach(p)}}else{var i=l.exec(v.cleanText(t.data||""));i&&(f=i[1])}},s.contents().each((function(t,e){return p(e)})),!u.length)throw new Error("Lupus-sensei: no chapters were found for this novel.");return d=this.findCover(e,s),[2,{path:t,name:(null==o?void 0:o.name)||a||"Untitled",cover:d,chapters:u}]}}))}))},f.prototype.parseChapter=function(t){return e(this,void 0,void 0,(function(){var e,r,s,o,a,c,l=this;return n(this,(function(n){switch(n.label){case 0:return r=i.load,[4,this.getHtml(this.resolveUrl(t))];case 1:for(e=r.apply(void 0,[n.sent()]),(s=e(".post-body").first()).find("script, style, noscript, iframe, object, embed, form, svg, base, meta, .adsbygoogle").remove(),s.find("*").addBack().contents().filter((function(t,e){return"comment"===e.type})).remove(),s.find("span, font").each((function(t,n){e(n).replaceWith(e(n).contents())})),s.find("*").each((function(t,n){if("tag"===n.type)for(var r=0,i=Object.entries(n.attribs);r<i.length;r++){var s=i[r],o=s[0],a=s[1];u.has(o)&&("href"!==o&&"src"!==o||h(a))||e(n).removeAttr(o)}})),s.find("p, div").each((function(t,n){var r=e(n);r.find("img, hr").length||l.cleanText(r.text())||r.find("p, div").length||r.remove()})),o=s.contents().first();o.length&&(o.is("br")||"text"===o[0].type&&!this.cleanText(o.text()));)o.remove(),o=s.contents().first();if(a=(null===(c=s.html())||void 0===c?void 0:c.trim())||"",this.cleanText((0,i.load)(a).text()).length<100)throw new Error("Lupus-sensei: no readable chapter text found.");return[2,a]}}))}))},f.prototype.searchNovels=function(t,r){return e(this,void 0,void 0,(function(){var e,i;return n(this,(function(n){switch(n.label){case 0:return!(e=t.toLowerCase().split(/\s+/).filter(Boolean)).length||r>1?[2,[]]:[4,this.catalogue()];case 1:return[2,(i=n.sent().filter((function(t){return e.every((function(e){return t.name.toLowerCase().includes(e)}))}))).length?this.withCovers(i):[]]}}))}))},f}();exports.default=new f;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+// Chapters of the oldest series live on the translator's earlier blog.
+var CHAPTER_HOST = /^(?:(?:www\.)?lupus-sensei\.com|isekaimynoghra\.blogspot\.com)$/i;
+var SITE_HOST = /^(?:www\.)?lupus-sensei\.com$/i;
+// Blogger post URLs look like /2021/02/slug.html.
+var POST_PATH = /^\/\d{4}\/\d{2}\/[^/]+\.html$/;
+// Entries in a chapter list that are not chapters of the novel.
+var NOT_CHAPTER = /^(?:spoilers?\b|synopsis$|.*\bchapters$)/i;
+var KEEP_ATTRIBUTES = new Set(['src', 'href', 'alt', 'width', 'height']);
+var CHAPTER_GROUP = /^\s*(Chapter\s+\d+)\b/i;
+// Allows http(s) URLs and scheme-less (relative) ones; anything else, such as
+// `javascript:` or `data:`, is rejected.
+var isSafeUrl = function (value) {
+    return /^\s*https?:/i.test(value) || !value.split(/[/?#]/)[0].includes(':');
+};
+var LupusSenseiPlugin = /** @class */ (function () {
+    function LupusSenseiPlugin() {
+        var _this = this;
+        this.id = 'lupussensei';
+        this.name = 'Lupus-sensei Translations';
+        this.site = 'https://www.lupus-sensei.com';
+        this.icon = 'src/en/lupussensei/icon.png';
+        this.version = '1.0.1';
+        this.resolveUrl = function (path) { return new URL(path, _this.site).href; };
+    }
+    LupusSenseiPlugin.prototype.getHtml = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _a.sent();
+                        if (!response.ok) {
+                            throw new Error("Lupus-sensei: HTTP ".concat(response.status, " for ").concat(url));
+                        }
+                        return [2 /*return*/, response.text()];
+                }
+            });
+        });
+    };
+    LupusSenseiPlugin.prototype.cleanText = function (text) {
+        return text.replace(/\s+/g, ' ').trim();
+    };
+    /**
+     * Site-relative path for the blog's own posts, an absolute URL for posts
+     * that are hosted on the sibling blog, undefined for everything else.
+     */
+    LupusSenseiPlugin.prototype.postPath = function (href) {
+        if (!href)
+            return undefined;
+        var url;
+        try {
+            url = new URL(href.trim(), this.site);
+        }
+        catch (_a) {
+            return undefined;
+        }
+        if (!CHAPTER_HOST.test(url.hostname) || !POST_PATH.test(url.pathname)) {
+            return undefined;
+        }
+        return SITE_HOST.test(url.hostname)
+            ? url.pathname
+            : "https://".concat(url.hostname).concat(url.pathname);
+    };
+    /**
+     * The novels are the entries of the site's "Novels" menu: a title entry
+     * followed by that novel's "Chapter List" page.
+     */
+    LupusSenseiPlugin.prototype.catalogue = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, novels, title;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.getHtml(this.site)];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        novels = [];
+                        $('#menu li a').each(function (_, el) {
+                            var href = $(el).attr('href') || '';
+                            var text = _this.cleanText($(el).text());
+                            if (href === '#') {
+                                title = /^_(?!_)/.test(text)
+                                    ? text.replace(/^_/, '').trim()
+                                    : undefined;
+                                return;
+                            }
+                            if (!title || !/^__\s*chapter/i.test(text))
+                                return;
+                            var path;
+                            try {
+                                var url = new URL(href, _this.site);
+                                if (SITE_HOST.test(url.hostname))
+                                    path = url.pathname;
+                            }
+                            catch (_a) {
+                                // ignore malformed menu links
+                            }
+                            if (path && !novels.some(function (novel) { return novel.path === path; })) {
+                                novels.push({ name: title, path: path });
+                            }
+                            title = undefined;
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    LupusSenseiPlugin.prototype.findCover = function ($, body) {
+        return body
+            .find('img[src]')
+            .toArray()
+            .map(function (img) { return $(img).attr('src'); })
+            .find(function (src) { return /^https?:\/\//.test(src); });
+    };
+    /**
+     * The menu has no images, so covers come from the blog's label feed: one
+     * request lists every chapter-list post with its thumbnail. Any failure
+     * leaves the default cover.
+     */
+    LupusSenseiPlugin.prototype.withCovers = function (novels) {
+        return __awaiter(this, void 0, void 0, function () {
+            var covers, response, json, _i, _a, entry, href, thumbnail, _b;
+            var _c, _d, _e;
+            return __generator(this, function (_f) {
+                switch (_f.label) {
+                    case 0:
+                        covers = new Map();
+                        _f.label = 1;
+                    case 1:
+                        _f.trys.push([1, 5, , 6]);
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site, "/feeds/posts/default/-/Chapterlist?alt=json&max-results=50"))];
+                    case 2:
+                        response = _f.sent();
+                        if (!response.ok) return [3 /*break*/, 4];
+                        return [4 /*yield*/, response.json()];
+                    case 3:
+                        json = _f.sent();
+                        for (_i = 0, _a = ((_c = json === null || json === void 0 ? void 0 : json.feed) === null || _c === void 0 ? void 0 : _c.entry) || []; _i < _a.length; _i++) {
+                            entry = _a[_i];
+                            href = (_d = (entry.link || []).find(function (link) { return link.rel === 'alternate'; })) === null || _d === void 0 ? void 0 : _d.href;
+                            thumbnail = (_e = entry['media$thumbnail']) === null || _e === void 0 ? void 0 : _e.url;
+                            if (!href || !thumbnail)
+                                continue;
+                            covers.set(new URL(href, this.site).pathname, thumbnail.replace(/\/s\d+(-w\d+-h\d+)?(-c)?\//, '/s640/'));
+                        }
+                        _f.label = 4;
+                    case 4: return [3 /*break*/, 6];
+                    case 5:
+                        _b = _f.sent();
+                        return [3 /*break*/, 6];
+                    case 6: return [2 /*return*/, novels.map(function (novel) { return (__assign(__assign({}, novel), { cover: covers.get(novel.path) })); })];
+                }
+            });
+        });
+    };
+    LupusSenseiPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        // The menu lists every series on one page.
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        _a = this.withCovers;
+                        return [4 /*yield*/, this.catalogue()];
+                    case 1: return [2 /*return*/, _a.apply(this, [_b.sent()])];
+                }
+            });
+        });
+    };
+    LupusSenseiPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, body, listed, pageTitle, chapters, seen, group, walk, cover;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.getHtml(this.resolveUrl(novelPath))];
+                    case 1:
+                        $ = _a.apply(void 0, [_b.sent()]);
+                        body = $('.post-body').first();
+                        body.find('script, style').remove();
+                        return [4 /*yield*/, this.catalogue()
+                                .then(function (novels) { return novels.find(function (novel) { return novel.path === novelPath; }); })
+                                .catch(function () { return undefined; })];
+                    case 2:
+                        listed = _b.sent();
+                        pageTitle = this.cleanText($('h3.post-title, h1.post-title').first().text())
+                            .replace(/\s*[-–]?\s*Chapter List$/i, '')
+                            .trim();
+                        chapters = [];
+                        seen = new Set();
+                        group = '';
+                        walk = function (node) {
+                            if (node.type === 'text') {
+                                var match = CHAPTER_GROUP.exec(_this.cleanText(node.data || ''));
+                                if (match)
+                                    group = match[1];
+                                return;
+                            }
+                            if (node.type !== 'tag')
+                                return;
+                            if (node.name === 'a') {
+                                var path = _this.postPath($(node).attr('href'));
+                                var name_1 = _this.cleanText($(node).text());
+                                if (!path || !name_1 || NOT_CHAPTER.test(name_1) || seen.has(path))
+                                    return;
+                                seen.add(path);
+                                chapters.push({
+                                    name: group && /^ep\b/i.test(name_1) ? "".concat(group, " - ").concat(name_1) : name_1,
+                                    path: path,
+                                });
+                                return;
+                            }
+                            (node.children || []).forEach(walk);
+                        };
+                        body.contents().each(function (_, node) { return walk(node); });
+                        if (!chapters.length) {
+                            throw new Error('Lupus-sensei: no chapters were found for this novel.');
+                        }
+                        cover = this.findCover($, body);
+                        return [2 /*return*/, {
+                                path: novelPath,
+                                name: (listed === null || listed === void 0 ? void 0 : listed.name) || pageTitle || 'Untitled',
+                                cover: cover,
+                                chapters: chapters,
+                            }];
+                }
+            });
+        });
+    };
+    LupusSenseiPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, _a, body, first, blank, chapter;
+            var _this = this;
+            var _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, this.getHtml(this.resolveUrl(chapterPath))];
+                    case 1:
+                        $ = _a.apply(void 0, [_c.sent()]);
+                        body = $('.post-body').first();
+                        body
+                            .find('script, style, noscript, iframe, object, embed, form, svg, base, meta, .adsbygoogle')
+                            .remove();
+                        // Word-export leftovers (conditional comments) sit inside the post.
+                        body
+                            .find('*')
+                            .addBack()
+                            .contents()
+                            .filter(function (_, node) { return node.type === 'comment'; })
+                            .remove();
+                        // Pasted Word markup carries megabytes of inline styling: keep only the
+                        // attributes that matter for reading.
+                        body.find('span, font').each(function (_, el) {
+                            $(el).replaceWith($(el).contents());
+                        });
+                        body.find('*').each(function (_, el) {
+                            if (el.type !== 'tag')
+                                return;
+                            for (var _i = 0, _a = Object.entries(el.attribs); _i < _a.length; _i++) {
+                                var _b = _a[_i], attr = _b[0], value = _b[1];
+                                // Links and images must stay http(s) or relative: the HTML is shown
+                                // verbatim, so `javascript:` and similar schemes must not survive.
+                                if (!KEEP_ATTRIBUTES.has(attr) ||
+                                    ((attr === 'href' || attr === 'src') && !isSafeUrl(value))) {
+                                    $(el).removeAttr(attr);
+                                }
+                            }
+                        });
+                        body.find('p, div').each(function (_, el) {
+                            var node = $(el);
+                            if (!node.find('img, hr').length &&
+                                !_this.cleanText(node.text()) &&
+                                !node.find('p, div').length) {
+                                node.remove();
+                            }
+                        });
+                        // Posts often open with a few blank lines.
+                        for (first = body.contents().first(); first.length;) {
+                            blank = first.is('br') ||
+                                (first[0].type === 'text' && !this.cleanText(first.text()));
+                            if (!blank)
+                                break;
+                            first.remove();
+                            first = body.contents().first();
+                        }
+                        chapter = ((_b = body.html()) === null || _b === void 0 ? void 0 : _b.trim()) || '';
+                        if (this.cleanText((0, cheerio_1.load)(chapter).text()).length < 100) {
+                            throw new Error('Lupus-sensei: no readable chapter text found.');
+                        }
+                        return [2 /*return*/, chapter];
+                }
+            });
+        });
+    };
+    LupusSenseiPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var tokens, matches;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        tokens = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
+                        if (!tokens.length || pageNo > 1)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.catalogue()];
+                    case 1:
+                        matches = (_a.sent()).filter(function (novel) {
+                            return tokens.every(function (token) { return novel.name.toLowerCase().includes(token); });
+                        });
+                        return [2 /*return*/, matches.length ? this.withCovers(matches) : []];
+                }
+            });
+        });
+    };
+    return LupusSenseiPlugin;
+}());
+exports.default = new LupusSenseiPlugin();

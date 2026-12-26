@@ -1,1 +1,646 @@
-var e=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=l,e.httpError=u,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw l(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw u(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=s,e.assertNoChallenge=function(t,r,a,n){if(o(a))throw l(e.PluginError.InvalidResponse,{message:n||"Site redirected to an app store; content is unavailable on the web.",url:a});if(s(t,r,a))throw l(e.PluginError.Captcha,{status:403,message:n,url:a||r})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var r=e.code;return"string"==typeof r&&-1!==t.indexOf(r)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),r={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},a=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],n=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function o(e){return Boolean(e&&n.test(e))}function i(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),r=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var a=r.split(".");return a.length>1&&a.pop(),a.join(".")}function l(e,t){var r=(null==t?void 0:t.message)||e,a=new Error(r);return a.name="PluginError",a.code=e,void 0!==(null==t?void 0:t.status)&&(a.status=t.status),(null==t?void 0:t.url)&&(a.url=t.url),a}function u(t,a,n){var o,i=null!==(o=r[t])&&void 0!==o?o:e.PluginError.NetworkError,u=i===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):i;return l(i,{status:t,message:a||u,url:n})}function s(e,t,r){if(o(r))return!1;if(t&&r){var n=i(t),l=i(r);if(n&&l&&n!==l)return!0}var u=e.match(/<title[^>]*>([^<]*)<\/title>/i),s=u?u[1].trim().toLowerCase():"";return!!s&&(-1!==a.indexOf(s)||/\bcloudflare\b/i.test(s))}return e}(),t=this&&this.__awaiter||function(e,t,r,a){return new(r||(r=Promise))((function(n,o){function i(e){try{u(a.next(e))}catch(e){o(e)}}function l(e){try{u(a.throw(e))}catch(e){o(e)}}function u(e){var t;e.done?n(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(i,l)}u((a=a.apply(e,t||[])).next())}))},r=this&&this.__generator||function(e,t){var r,a,n,o={label:0,sent:function(){if(1&n[0])throw n[1];return n[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=l(0),i.throw=l(1),i.return=l(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function l(l){return function(u){return function(l){if(r)throw new TypeError("Generator is already executing.");for(;i&&(i=0,l[0]&&(o=0)),o;)try{if(r=1,a&&(n=2&l[0]?a.return:l[0]?a.throw||((n=a.return)&&n.call(a),0):a.next)&&!(n=n.call(a,l[1])).done)return n;switch(a=0,n&&(l=[2&l[0],n.value]),l[0]){case 0:case 1:n=l;break;case 4:return o.label++,{value:l[1],done:!1};case 5:o.label++,a=l[1],l=[0];continue;case 7:l=o.ops.pop(),o.trys.pop();continue;default:if(!(n=o.trys,(n=n.length>0&&n[n.length-1])||6!==l[0]&&2!==l[0])){o=0;continue}if(3===l[0]&&(!n||l[1]>n[0]&&l[1]<n[3])){o.label=l[1];break}if(6===l[0]&&o.label<n[1]){o.label=n[1],n=l;break}if(n&&o.label<n[2]){o.label=n[2],o.ops.push(l);break}n[2]&&o.ops.pop(),o.trys.pop();continue}l=t.call(e,o)}catch(e){l=[6,e],a=0}finally{r=n=0}if(5&l[0])throw l[1];return{value:l[0]?l[1]:void 0,done:!0}}([l,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});var a=require("cheerio"),n=require("@libs/fetch"),o=require("@libs/novelStatus"),i=require("@libs/filterInputs"),l=require("@libs/pluginError")||e,u=function(){function e(){var e=this;this.id="meionovel",this.name="MeioNovel",this.version="3.0.0",this.icon="src/id/meionovel/icon.png",this.site="https://meionovels.com/",this.resolveUrl=function(t){return e.url(t)},this.filters={sort:{label:"Urutkan",value:"populer",options:[{label:"Terbaru",value:"terbaru"},{label:"Paling Populer",value:"populer"},{label:"Rating Tertinggi",value:"rating"},{label:"Paling Banyak Dibaca",value:"dibaca"},{label:"A–Z",value:"az"}],type:i.FilterTypes.Picker},type:{label:"Tipe",value:"",options:[{label:"Semua",value:""},{label:"Light Novel Jepang",value:"light_novel_jepang"},{label:"Web Novel China",value:"web_novel_china"},{label:"Web Novel Korea",value:"web_novel_korea"},{label:"Web Novel Jepang",value:"web_novel_jepang"},{label:"Web Novel Original",value:"web_novel_original"}],type:i.FilterTypes.Picker},status:{label:"Status",value:"",options:[{label:"Semua",value:""},{label:"Berjalan",value:"ongoing"},{label:"Tamat",value:"completed"},{label:"Hiatus",value:"hiatus"},{label:"Dihentikan",value:"dropped"}],type:i.FilterTypes.Picker},jalur:{label:"Jalur",value:"",options:[{label:"Semua",value:""},{label:"HTL",value:"htl"}],type:i.FilterTypes.Picker},genres:{label:"Genre",value:[],options:[{label:"Action",value:"action"},{label:"Adventure",value:"adventure"},{label:"Comedy",value:"comedy"},{label:"Cooking",value:"cooking"},{label:"Drama",value:"drama"},{label:"Ecchi",value:"ecchi"},{label:"Fanfiction",value:"fanfiction"},{label:"Fantasy",value:"fantasy"},{label:"Gender Bender",value:"gender-bender"},{label:"Harem",value:"harem"},{label:"Historical",value:"historical"},{label:"Horror",value:"horror"},{label:"Isekai",value:"isekai"},{label:"Josei",value:"josei"},{label:"Magic",value:"magic"},{label:"Martial Arts",value:"martial-arts"},{label:"Mature",value:"mature"},{label:"Mecha",value:"mecha"},{label:"Musik",value:"musik"},{label:"Mystery",value:"mystery"},{label:"One shot",value:"one-shot"},{label:"Psychological",value:"psychological"},{label:"Reverse Harem",value:"reverse-harem"},{label:"Romance",value:"romance"},{label:"School Life",value:"school-life"},{label:"Sci-fi",value:"sci-fi"},{label:"Seinen",value:"seinen"},{label:"Shoujo",value:"shoujo"},{label:"Shoujo Ai",value:"shoujo-ai"},{label:"Shounen",value:"shounen"},{label:"Slice of Life",value:"slice-of-life"},{label:"Smut",value:"smut"},{label:"Sports",value:"sports"},{label:"Supernatural",value:"supernatural"},{label:"Tragedy",value:"tragedy"},{label:"Virtual Reality",value:"virtual-reality"},{label:"Wuxia",value:"wuxia"},{label:"Xianxia",value:"xianxia"},{label:"Xuanhuan",value:"xuanhuan"},{label:"Yuri",value:"yuri"}],type:i.FilterTypes.CheckboxGroup},genreMode:{label:"Bila memilih lebih dari satu genre",value:"dan",options:[{label:"Punya semua genre terpilih",value:"dan"},{label:"Punya salah satu",value:"atau"}],type:i.FilterTypes.Picker}}}return e.prototype.url=function(e){return/^https?:\/\//.test(e)?e:this.site+e.replace(/^\/+/,"")},e.prototype.toPath=function(e){if(e){var t=e.match(/^https?:\/\/(?:www\.)?meionovels\.com\/(.*)$/);return(t?t[1]:e.replace(/^\/+/,"")).split("#")[0]||void 0}},e.prototype.parseBody=function(e,t){var r;try{r=JSON.parse(e)}catch(e){return}if("diblokir"===(null==r?void 0:r.kode))throw(0,l.createPluginError)(l.PluginError.RateLimited,{status:403,url:t,message:"MeioNovel has temporarily blocked access"+("string"==typeof r.pesan?': "'+r.pesan+'"':".")+" Wait a while, then open the site in WebView and try again."});return r},e.prototype.lockedError=function(e){return(0,l.createPluginError)(l.PluginError.AuthRequired,{url:e,message:"Chapter not available here - it may be locked on MeioNovel (coins or Premium). Open it in WebView."})},e.prototype.fetchHtml=function(e,a){return t(this,void 0,void 0,(function(){var t,o;return r(this,(function(r){switch(r.label){case 0:return[4,(0,n.fetchApi)(e)];case 1:return[4,(t=r.sent()).text()];case 2:return o=r.sent(),(0,l.assertNoChallenge)(o,e,t.url),this.parseBody(o,e),(0,l.checkResponse)(t,{notFoundCode:a}),[2,o]}}))}))},e.prototype.postJson=function(e,a,o,i){return t(this,void 0,void 0,(function(){var t,u,s,c;return r(this,(function(r){switch(r.label){case 0:return[4,(0,n.fetchApi)(e,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json","X-CSRF-TOKEN":a,"X-Requested-With":"XMLHttpRequest",Referer:o,Origin:this.site.replace(/\/+$/,"")},body:JSON.stringify(i)})];case 1:return[4,(t=r.sent()).text()];case 2:if(u=r.sent(),(s=this.parseBody(u,e))||(0,l.assertNoChallenge)(u,e,t.url),c=s||{},419===t.status)throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{status:419,url:e,message:"MeioNovel session expired. Open the site in WebView, then try again."});if(!t.ok)throw(0,l.createPluginError)(429===t.status?l.PluginError.RateLimited:l.PluginError.NetworkError,{status:t.status,url:e,message:"string"==typeof c.pesan?c.pesan:void 0});return[2,c]}}))}))},e.prototype.fetchChapterList=function(e,n,o,i){return t(this,void 0,void 0,(function(){var t,u,s,c,h,p,v,f=this;return r(this,(function(r){switch(r.label){case 0:if(t=e.match(/chapterList\(JSON\.parse\('([^']+)'\)\)/),u=e.match(/<meta name="csrf-token" content="([^"]+)"/),!t||!u)throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{url:n});if(!(s=JSON.parse(t[1].replace(/\\u0022/g,'"').replace(/\\+\//g,"/"))).url||!s.token)throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{url:n});return[4,this.postJson(s.url,u[1],n,{novel:s.novel,token:s.token,params:"1"===i?{}:{page:i}})];case 1:if("string"!=typeof(c=r.sent()).html)throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{url:s.url});return h=(0,a.load)(c.html),p=[],h("[data-chapter-scroll]").each((function(e,t){var r=h(t).prev("h3").find("span").first().text().trim();h(t).find('a[id^="ch-"]').not(".trap-link").each((function(e,t){var a=f.toPath(h(t).attr("href"));if(a&&a!==o&&0===a.indexOf(o)){var n=h(t).children("span").first().text().trim(),l=h(t).children("span").eq(1).text().trim(),u=n.match(/(\d+(?:\.\d+)?)/);p.push({name:(r?r+" ":"")+(n||"Chapter")+(l?" - "+l:""),path:a,releaseTime:h(t).find("time").attr("datetime")||void 0,chapterNumber:!r&&u?parseFloat(u[1]):void 0,page:i})}}))})),v=1,h('nav a[href*="page="]').each((function(e,t){var r=(h(t).attr("href")||"").match(/[?&]page=(\d+)/);r&&Number(r[1])>v&&(v=Number(r[1]))})),[2,{chapters:p,totalPages:v}]}}))}))},e.prototype.parsePage=function(e,a){return t(this,void 0,void 0,(function(){var t,n,o;return r(this,(function(r){switch(r.label){case 0:return t=this.novelPathOf(e),n=this.url(t)+("1"===a?"":"?page="+a),[4,this.fetchHtml(n,l.PluginError.NovelNotFound)];case 1:return o=r.sent(),[4,this.fetchChapterList(o,n,t,a)];case 2:return[2,{chapters:r.sent().chapters}]}}))}))},e.prototype.novelPathOf=function(e){return e.replace(/^\/+/,"").replace(/\/*$/,"/")},e.prototype.readConfig=function(e,t){var r=e.match(new RegExp(t+":\\s*'([^']*)'"));return r?r[1].replace(/\\\//g,"/"):void 0},e.prototype.parseCards=function(e){var t=this,r=[];return e("main article").each((function(a,n){var o=e(n).find("h3 a").first(),i=t.toPath(o.attr("href"));i&&/^novel\/[^/]+\/$/.test(i)&&r.push({name:o.text().trim(),path:i,cover:e(n).find("img").first().attr("src")})})),r},e.prototype.browse=function(e){return t(this,void 0,void 0,(function(){var t;return r(this,(function(r){switch(r.label){case 0:return[4,this.fetchHtml(this.site+"jelajahi?"+e.join("&"),l.PluginError.NotFound)];case 1:return t=r.sent(),[2,this.parseCards((0,a.load)(t))]}}))}))},e.prototype.popularNovels=function(e,a){return t(this,arguments,void 0,(function(e,t){var a,n,o,i,l=t.showLatestNovels,u=t.filters;return r(this,(function(t){if(a=["sort="+(l?"terbaru":u.sort.value),"page="+e],u.type.value&&a.push("type="+u.type.value),u.status.value&&a.push("status="+u.status.value),u.jalur.value&&a.push("jalur="+u.jalur.value),u.genres.value.length){for(n=0,o=u.genres.value;n<o.length;n++)i=o[n],a.push("genre%5B%5D="+i);a.push("op="+u.genreMode.value)}return[2,this.browse(a)]}))}))},e.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,n,i,u,s,c,h,p,v,f,d,g,b;return r(this,(function(r){switch(r.label){case 0:return t=this.novelPathOf(e),n=this.url(t),[4,this.fetchHtml(n,l.PluginError.NovelNotFound)];case 1:return i=r.sent(),u=(0,a.load)(i),s=u("main h1").first(),c=s.parent(),h={path:t,totalPages:1,name:s.text().trim()||"Untitled",cover:u('main img[alt^="Cover"]').first().attr("src"),author:c.find('a[href*="/novel-author/"]').map((function(e,t){return u(t).text().trim()})).get().join(", "),artist:c.find('a[href*="/novel-artist/"]').map((function(e,t){return u(t).text().trim()})).get().join(", "),genres:c.find('a[href*="/novel-genre/"]').map((function(e,t){return u(t).text().trim()})).get().join(","),summary:c.find("p.m-0.mb-3").map((function(e,t){return u(t).text().trim()})).get().filter(Boolean).join("\n\n")},p=c.find("span").first().text(),"berjalan"===(v=null===(b=p.split("·").pop())||void 0===b?void 0:b.trim().toLowerCase())?h.status=o.NovelStatus.Ongoing:"tamat"===v?h.status=o.NovelStatus.Completed:"hiatus"===v?h.status=o.NovelStatus.OnHiatus:"dihentikan"===v&&(h.status=o.NovelStatus.Cancelled),(f=parseFloat(u("[data-rating-average]").first().text().replace(",",".")))>0&&(h.rating=f,(d=parseInt(u("[data-rating-total]").first().text().replace(/\D/g,""),10))&&(h.ratingCount=d)),[4,this.fetchChapterList(i,n,t,"1")];case 2:return g=r.sent(),h.chapters=g.chapters,h.totalPages=g.totalPages,[2,h]}}))}))},e.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,a,n,o,i,u,s,h,p,v,f,d;return r(this,(function(r){switch(r.label){case 0:return t=this.url(e),[4,this.fetchHtml(t,l.PluginError.ChapterNotFound)];case 1:if(a=r.sent(),n=this.readConfig(a,"contentToken"),o=this.readConfig(a,"contentUrl"),i=a.match(/chapterId:\s*(\d+)/),u=a.match(/<meta name="csrf-token" content="([^"]+)"/),!n)throw this.lockedError(t);if(!o||!i||!u)throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{url:t});r.label=2;case 2:return r.trys.push([2,4,,5]),[4,this.postJson(o,u[1],t,{chapter:Number(i[1]),token:n})];case 3:return s=r.sent(),[3,5];case 4:if(h=r.sent(),v=(p=h).code,f=p.status,v===l.PluginError.NetworkError&&(401===f||402===f||403===f))throw this.lockedError(t);throw h;case 5:if("string"!=typeof s.k||!Array.isArray(s.p))throw(0,l.createPluginError)(l.PluginError.InvalidResponse,{url:o});if(d=function(e,t){for(var r=c(e),a=[],n=0,o=t.slice().sort((function(e,t){return e[0]-t[0]}));n<o.length;n++)for(var i=o[n],l=i[0],u=c(i[1]),s=0;s<u.length;s++)a.push(u[s]^r[(s+l)%r.length]);return function(e){var t="",r=0;for(;r<e.length;){var a=e[r++],n=void 0;(n=a<128?a:a>=240?(7&a)<<18|(63&e[r++])<<12|(63&e[r++])<<6|63&e[r++]:a>=224?(15&a)<<12|(63&e[r++])<<6|63&e[r++]:(31&a)<<6|63&e[r++])>65535?(n-=65536,t+=String.fromCharCode(55296+(n>>10),56320+(1023&n))):t+=String.fromCharCode(n)}return t}(a)}(s.k,s.p),!d.trim())throw(0,l.createPluginError)(l.PluginError.EmptyContent,{url:t});return[2,d]}}))}))},e.prototype.searchNovels=function(e,a){return t(this,void 0,void 0,(function(){return r(this,(function(t){return[2,this.browse(["q="+encodeURIComponent(e.trim()),"page="+a])]}))}))},e}(),s="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";function c(e){for(var t=[],r=0,a=0,n=0,o=e.replace(/[^A-Za-z0-9+/]/g,"");n<o.length;n++){var i=o[n];r=16777215&(r<<6|s.indexOf(i)),(a+=6)>=8&&(a-=8,t.push(r>>a&255))}return t}exports.default=new u;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var filterInputs_1 = require("@libs/filterInputs");
+var pluginError_1 = require("@libs/pluginError");
+/**
+ * MeioNovel replaced its Madara (WordPress) site with its own Laravel app, so
+ * it no longer fits the madara multisrc template. Novel and chapter URLs kept
+ * their old shape (`novel/<slug>/`, `novel/<slug>/<chapter-slug>/`), so paths
+ * saved by the madara version still resolve.
+ *
+ * - Listing and search: `/jelajahi?q=…&page=…`.
+ * - Novel page: details are in the HTML; the chapter list is loaded by the
+ *   page's own script from `POST /baca/daftar` with a short-lived token the
+ *   page embeds.
+ * - Chapter page: the text is not in the HTML. The page's script fetches it
+ *   from `POST /baca/isi` with a short-lived, session-bound token and gets
+ *   `{ k, p: [[offset, base64], …] }`: each part is XORed with the key `k`
+ *   (offset into the key = the part's byte offset). The plugin makes the same
+ *   two requests the page makes and decodes the parts the same way.
+ * - A chapter page without a content token, or a refused content request, is
+ *   reported as "not available here, may be locked (coins/Premium)". This was
+ *   built from the free-chapter page structure; no real locked chapter was
+ *   available to check it against.
+ * - The chapter list contains hidden `.trap-link` rows (honeypot links to
+ *   `baca/arsip/…`); they are skipped and must never be requested.
+ * - The site blocks visitors it thinks are automated (403 with
+ *   `kode: "diblokir"`); that is reported to the reader instead of an empty
+ *   chapter.
+ */
+var MeioNovel = /** @class */ (function () {
+    function MeioNovel() {
+        var _this = this;
+        this.id = 'meionovel';
+        this.name = 'MeioNovel';
+        this.version = '3.0.0';
+        this.icon = 'src/id/meionovel/icon.png';
+        this.site = 'https://meionovels.com/';
+        this.resolveUrl = function (path) { return _this.url(path); };
+        this.filters = {
+            sort: {
+                label: 'Urutkan',
+                value: 'populer',
+                options: [
+                    { label: 'Terbaru', value: 'terbaru' },
+                    { label: 'Paling Populer', value: 'populer' },
+                    { label: 'Rating Tertinggi', value: 'rating' },
+                    { label: 'Paling Banyak Dibaca', value: 'dibaca' },
+                    { label: 'A–Z', value: 'az' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            type: {
+                label: 'Tipe',
+                value: '',
+                options: [
+                    { label: 'Semua', value: '' },
+                    { label: 'Light Novel Jepang', value: 'light_novel_jepang' },
+                    { label: 'Web Novel China', value: 'web_novel_china' },
+                    { label: 'Web Novel Korea', value: 'web_novel_korea' },
+                    { label: 'Web Novel Jepang', value: 'web_novel_jepang' },
+                    { label: 'Web Novel Original', value: 'web_novel_original' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            status: {
+                label: 'Status',
+                value: '',
+                options: [
+                    { label: 'Semua', value: '' },
+                    { label: 'Berjalan', value: 'ongoing' },
+                    { label: 'Tamat', value: 'completed' },
+                    { label: 'Hiatus', value: 'hiatus' },
+                    { label: 'Dihentikan', value: 'dropped' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            jalur: {
+                label: 'Jalur',
+                value: '',
+                options: [
+                    { label: 'Semua', value: '' },
+                    { label: 'HTL', value: 'htl' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+            genres: {
+                label: 'Genre',
+                value: [],
+                options: [
+                    { label: 'Action', value: 'action' },
+                    { label: 'Adventure', value: 'adventure' },
+                    { label: 'Comedy', value: 'comedy' },
+                    { label: 'Cooking', value: 'cooking' },
+                    { label: 'Drama', value: 'drama' },
+                    { label: 'Ecchi', value: 'ecchi' },
+                    { label: 'Fanfiction', value: 'fanfiction' },
+                    { label: 'Fantasy', value: 'fantasy' },
+                    { label: 'Gender Bender', value: 'gender-bender' },
+                    { label: 'Harem', value: 'harem' },
+                    { label: 'Historical', value: 'historical' },
+                    { label: 'Horror', value: 'horror' },
+                    { label: 'Isekai', value: 'isekai' },
+                    { label: 'Josei', value: 'josei' },
+                    { label: 'Magic', value: 'magic' },
+                    { label: 'Martial Arts', value: 'martial-arts' },
+                    { label: 'Mature', value: 'mature' },
+                    { label: 'Mecha', value: 'mecha' },
+                    { label: 'Musik', value: 'musik' },
+                    { label: 'Mystery', value: 'mystery' },
+                    { label: 'One shot', value: 'one-shot' },
+                    { label: 'Psychological', value: 'psychological' },
+                    { label: 'Reverse Harem', value: 'reverse-harem' },
+                    { label: 'Romance', value: 'romance' },
+                    { label: 'School Life', value: 'school-life' },
+                    { label: 'Sci-fi', value: 'sci-fi' },
+                    { label: 'Seinen', value: 'seinen' },
+                    { label: 'Shoujo', value: 'shoujo' },
+                    { label: 'Shoujo Ai', value: 'shoujo-ai' },
+                    { label: 'Shounen', value: 'shounen' },
+                    { label: 'Slice of Life', value: 'slice-of-life' },
+                    { label: 'Smut', value: 'smut' },
+                    { label: 'Sports', value: 'sports' },
+                    { label: 'Supernatural', value: 'supernatural' },
+                    { label: 'Tragedy', value: 'tragedy' },
+                    { label: 'Virtual Reality', value: 'virtual-reality' },
+                    { label: 'Wuxia', value: 'wuxia' },
+                    { label: 'Xianxia', value: 'xianxia' },
+                    { label: 'Xuanhuan', value: 'xuanhuan' },
+                    { label: 'Yuri', value: 'yuri' },
+                ],
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+            },
+            genreMode: {
+                label: 'Bila memilih lebih dari satu genre',
+                value: 'dan',
+                options: [
+                    { label: 'Punya semua genre terpilih', value: 'dan' },
+                    { label: 'Punya salah satu', value: 'atau' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+        };
+    }
+    MeioNovel.prototype.url = function (path) {
+        if (/^https?:\/\//.test(path))
+            return path;
+        return this.site + path.replace(/^\/+/, '');
+    };
+    MeioNovel.prototype.toPath = function (href) {
+        if (!href)
+            return undefined;
+        var match = href.match(/^https?:\/\/(?:www\.)?meionovels\.com\/(.*)$/);
+        var path = match ? match[1] : href.replace(/^\/+/, '');
+        return path.split('#')[0] || undefined;
+    };
+    /** Parses a JSON body, throwing if it is the site's own block response. */
+    MeioNovel.prototype.parseBody = function (text, url) {
+        var data;
+        try {
+            data = JSON.parse(text);
+        }
+        catch (_a) {
+            return undefined;
+        }
+        if ((data === null || data === void 0 ? void 0 : data.kode) === 'diblokir') {
+            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.RateLimited, {
+                status: 403,
+                url: url,
+                message: 'MeioNovel has temporarily blocked access' +
+                    (typeof data.pesan === 'string' ? ': "' + data.pesan + '"' : '.') +
+                    ' Wait a while, then open the site in WebView and try again.',
+            });
+        }
+        return data;
+    };
+    MeioNovel.prototype.lockedError = function (url) {
+        return (0, pluginError_1.createPluginError)(pluginError_1.PluginError.AuthRequired, {
+            url: url,
+            message: 'Chapter not available here - it may be locked on MeioNovel (coins or Premium). Open it in WebView.',
+        });
+    };
+    MeioNovel.prototype.fetchHtml = function (url, notFoundCode) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res, html;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        res = _a.sent();
+                        return [4 /*yield*/, res.text()];
+                    case 2:
+                        html = _a.sent();
+                        // The Cloudflare check answers 403: report it as "open in WebView".
+                        (0, pluginError_1.assertNoChallenge)(html, url, res.url);
+                        this.parseBody(html, url);
+                        (0, pluginError_1.checkResponse)(res, { notFoundCode: notFoundCode });
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    /** POST to one of the site's `/baca/*` endpoints the way its own script does. */
+    MeioNovel.prototype.postJson = function (endpoint, csrf, referer, body) {
+        return __awaiter(this, void 0, void 0, function () {
+            var res, text, parsed, data;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(endpoint, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': csrf,
+                                'X-Requested-With': 'XMLHttpRequest',
+                                'Referer': referer,
+                                'Origin': this.site.replace(/\/+$/, ''),
+                            },
+                            body: JSON.stringify(body),
+                        })];
+                    case 1:
+                        res = _a.sent();
+                        return [4 /*yield*/, res.text()];
+                    case 2:
+                        text = _a.sent();
+                        parsed = this.parseBody(text, endpoint);
+                        if (!parsed)
+                            (0, pluginError_1.assertNoChallenge)(text, endpoint, res.url);
+                        data = parsed || {};
+                        if (res.status === 419) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                status: 419,
+                                url: endpoint,
+                                message: 'MeioNovel session expired. Open the site in WebView, then try again.',
+                            });
+                        }
+                        if (!res.ok) {
+                            throw (0, pluginError_1.createPluginError)(res.status === 429 ? pluginError_1.PluginError.RateLimited : pluginError_1.PluginError.NetworkError, {
+                                status: res.status,
+                                url: endpoint,
+                                message: typeof data.pesan === 'string' ? data.pesan : undefined,
+                            });
+                        }
+                        return [2 /*return*/, data];
+                }
+            });
+        });
+    };
+    /**
+     * The novel page loads its chapter list with `POST /baca/daftar`, using a
+     * token embedded in `chapterList(JSON.parse('…'))`. Long lists are split
+     * into pages of 100 (`?page=N`); like the site, each page is one page load
+     * plus one list request.
+     */
+    MeioNovel.prototype.fetchChapterList = function (html, pageUrl, novelPath, page) {
+        return __awaiter(this, void 0, void 0, function () {
+            var configMatch, csrf, config, data, $, chapters, totalPages;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        configMatch = html.match(/chapterList\(JSON\.parse\('([^']+)'\)\)/);
+                        csrf = html.match(/<meta name="csrf-token" content="([^"]+)"/);
+                        if (!configMatch || !csrf) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: pageUrl });
+                        }
+                        config = JSON.parse(
+                        // A JS string literal holding JSON: `\u0022` is `"`, `\\\/` is `/`.
+                        configMatch[1].replace(/\\u0022/g, '"').replace(/\\+\//g, '/'));
+                        if (!config.url || !config.token) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: pageUrl });
+                        }
+                        return [4 /*yield*/, this.postJson(config.url, csrf[1], pageUrl, {
+                                novel: config.novel,
+                                token: config.token,
+                                params: page === '1' ? {} : { page: page },
+                            })];
+                    case 1:
+                        data = _a.sent();
+                        if (typeof data.html !== 'string') {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: config.url });
+                        }
+                        $ = (0, cheerio_1.load)(data.html);
+                        chapters = [];
+                        $('[data-chapter-scroll]').each(function (_, group) {
+                            // Light novels group chapters under a "Volume N" heading.
+                            var volume = $(group).prev('h3').find('span').first().text().trim();
+                            // `.trap-link` rows are hidden honeypot links; never follow them.
+                            $(group)
+                                .find('a[id^="ch-"]')
+                                .not('.trap-link')
+                                .each(function (_, el) {
+                                var path = _this.toPath($(el).attr('href'));
+                                if (!path || path === novelPath || path.indexOf(novelPath) !== 0) {
+                                    return;
+                                }
+                                var label = $(el).children('span').first().text().trim();
+                                var title = $(el).children('span').eq(1).text().trim();
+                                var number = label.match(/(\d+(?:\.\d+)?)/);
+                                chapters.push({
+                                    name: (volume ? volume + ' ' : '') +
+                                        (label || 'Chapter') +
+                                        (title ? ' - ' + title : ''),
+                                    path: path,
+                                    releaseTime: $(el).find('time').attr('datetime') || undefined,
+                                    chapterNumber: !volume && number ? parseFloat(number[1]) : undefined,
+                                    page: page,
+                                });
+                            });
+                        });
+                        totalPages = 1;
+                        $('nav a[href*="page="]').each(function (_, el) {
+                            var match = ($(el).attr('href') || '').match(/[?&]page=(\d+)/);
+                            if (match && Number(match[1]) > totalPages) {
+                                totalPages = Number(match[1]);
+                            }
+                        });
+                        return [2 /*return*/, { chapters: chapters, totalPages: totalPages }];
+                }
+            });
+        });
+    };
+    MeioNovel.prototype.parsePage = function (novelPath, page) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, url, html, list;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        path = this.novelPathOf(novelPath);
+                        url = this.url(path) + (page === '1' ? '' : '?page=' + page);
+                        return [4 /*yield*/, this.fetchHtml(url, pluginError_1.PluginError.NovelNotFound)];
+                    case 1:
+                        html = _a.sent();
+                        return [4 /*yield*/, this.fetchChapterList(html, url, path, page)];
+                    case 2:
+                        list = _a.sent();
+                        return [2 /*return*/, { chapters: list.chapters }];
+                }
+            });
+        });
+    };
+    /** Paths saved by the madara version look like `novel/<slug>/`. */
+    MeioNovel.prototype.novelPathOf = function (novelPath) {
+        return novelPath.replace(/^\/+/, '').replace(/\/*$/, '/');
+    };
+    MeioNovel.prototype.readConfig = function (html, key) {
+        var match = html.match(new RegExp(key + ":\\s*'([^']*)'"));
+        return match ? match[1].replace(/\\\//g, '/') : undefined;
+    };
+    MeioNovel.prototype.parseCards = function ($) {
+        var _this = this;
+        var novels = [];
+        $('main article').each(function (_, el) {
+            var link = $(el).find('h3 a').first();
+            var path = _this.toPath(link.attr('href'));
+            if (!path || !/^novel\/[^/]+\/$/.test(path))
+                return;
+            novels.push({
+                name: link.text().trim(),
+                path: path,
+                cover: $(el).find('img').first().attr('src'),
+            });
+        });
+        return novels;
+    };
+    MeioNovel.prototype.browse = function (params) {
+        return __awaiter(this, void 0, void 0, function () {
+            var html;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.fetchHtml(this.site + 'jelajahi?' + params.join('&'), pluginError_1.PluginError.NotFound)];
+                    case 1:
+                        html = _a.sent();
+                        return [2 /*return*/, this.parseCards((0, cheerio_1.load)(html))];
+                }
+            });
+        });
+    };
+    MeioNovel.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var params, _i, _c, genre;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_d) {
+                params = [
+                    'sort=' + (showLatestNovels ? 'terbaru' : filters.sort.value),
+                    'page=' + pageNo,
+                ];
+                if (filters.type.value)
+                    params.push('type=' + filters.type.value);
+                if (filters.status.value)
+                    params.push('status=' + filters.status.value);
+                if (filters.jalur.value)
+                    params.push('jalur=' + filters.jalur.value);
+                if (filters.genres.value.length) {
+                    for (_i = 0, _c = filters.genres.value; _i < _c.length; _i++) {
+                        genre = _c[_i];
+                        params.push('genre%5B%5D=' + genre);
+                    }
+                    params.push('op=' + filters.genreMode.value);
+                }
+                return [2 /*return*/, this.browse(params)];
+            });
+        });
+    };
+    MeioNovel.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var path, url, html, $, title, details, novel, badge, status, rating, count, list;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        path = this.novelPathOf(novelPath);
+                        url = this.url(path);
+                        return [4 /*yield*/, this.fetchHtml(url, pluginError_1.PluginError.NovelNotFound)];
+                    case 1:
+                        html = _b.sent();
+                        $ = (0, cheerio_1.load)(html);
+                        title = $('main h1').first();
+                        details = title.parent();
+                        novel = {
+                            path: path,
+                            totalPages: 1,
+                            name: title.text().trim() || 'Untitled',
+                            cover: $('main img[alt^="Cover"]').first().attr('src'),
+                            author: details
+                                .find('a[href*="/novel-author/"]')
+                                .map(function (_, el) { return $(el).text().trim(); })
+                                .get()
+                                .join(', '),
+                            artist: details
+                                .find('a[href*="/novel-artist/"]')
+                                .map(function (_, el) { return $(el).text().trim(); })
+                                .get()
+                                .join(', '),
+                            genres: details
+                                .find('a[href*="/novel-genre/"]')
+                                .map(function (_, el) { return $(el).text().trim(); })
+                                .get()
+                                .join(','),
+                            summary: details
+                                .find('p.m-0.mb-3')
+                                .map(function (_, el) { return $(el).text().trim(); })
+                                .get()
+                                .filter(Boolean)
+                                .join('\n\n'),
+                        };
+                        badge = details.find('span').first().text();
+                        status = (_a = badge.split('·').pop()) === null || _a === void 0 ? void 0 : _a.trim().toLowerCase();
+                        if (status === 'berjalan')
+                            novel.status = novelStatus_1.NovelStatus.Ongoing;
+                        else if (status === 'tamat')
+                            novel.status = novelStatus_1.NovelStatus.Completed;
+                        else if (status === 'hiatus')
+                            novel.status = novelStatus_1.NovelStatus.OnHiatus;
+                        else if (status === 'dihentikan')
+                            novel.status = novelStatus_1.NovelStatus.Cancelled;
+                        rating = parseFloat($('[data-rating-average]').first().text().replace(',', '.'));
+                        if (rating > 0) {
+                            novel.rating = rating;
+                            count = parseInt($('[data-rating-total]').first().text().replace(/\D/g, ''), 10);
+                            if (count)
+                                novel.ratingCount = count;
+                        }
+                        return [4 /*yield*/, this.fetchChapterList(html, url, path, '1')];
+                    case 2:
+                        list = _b.sent();
+                        novel.chapters = list.chapters;
+                        novel.totalPages = list.totalPages;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    MeioNovel.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, html, token, contentUrl, chapterId, csrf, data, error_1, _a, code, status_1, content;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        url = this.url(chapterPath);
+                        return [4 /*yield*/, this.fetchHtml(url, pluginError_1.PluginError.ChapterNotFound)];
+                    case 1:
+                        html = _b.sent();
+                        token = this.readConfig(html, 'contentToken');
+                        contentUrl = this.readConfig(html, 'contentUrl');
+                        chapterId = html.match(/chapterId:\s*(\d+)/);
+                        csrf = html.match(/<meta name="csrf-token" content="([^"]+)"/);
+                        // A free chapter's page always embeds a content token. Without one the
+                        // text is not offered to an anonymous reader (most likely a coin/Premium
+                        // chapter), so say so instead of returning an empty chapter.
+                        if (!token) {
+                            throw this.lockedError(url);
+                        }
+                        if (!contentUrl || !chapterId || !csrf) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+                        }
+                        _b.label = 2;
+                    case 2:
+                        _b.trys.push([2, 4, , 5]);
+                        return [4 /*yield*/, this.postJson(contentUrl, csrf[1], url, {
+                                chapter: Number(chapterId[1]),
+                                token: token,
+                            })];
+                    case 3:
+                        data = _b.sent();
+                        return [3 /*break*/, 5];
+                    case 4:
+                        error_1 = _b.sent();
+                        _a = error_1, code = _a.code, status_1 = _a.status;
+                        if (code === pluginError_1.PluginError.NetworkError &&
+                            (status_1 === 401 || status_1 === 402 || status_1 === 403)) {
+                            throw this.lockedError(url);
+                        }
+                        throw error_1;
+                    case 5:
+                        if (typeof data.k !== 'string' || !Array.isArray(data.p)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, {
+                                url: contentUrl,
+                            });
+                        }
+                        content = decodeContent(data.k, data.p);
+                        if (!content.trim()) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.EmptyContent, { url: url });
+                        }
+                        return [2 /*return*/, content];
+                }
+            });
+        });
+    };
+    MeioNovel.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                return [2 /*return*/, this.browse([
+                        'q=' + encodeURIComponent(searchTerm.trim()),
+                        'page=' + pageNo,
+                    ])];
+            });
+        });
+    };
+    return MeioNovel;
+}());
+var BASE64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+// Hermes has no atob/TextDecoder, so base64 and UTF-8 are decoded by hand.
+function base64ToBytes(input) {
+    var clean = input.replace(/[^A-Za-z0-9+/]/g, '');
+    var bytes = [];
+    var buffer = 0;
+    var bits = 0;
+    for (var _i = 0, clean_1 = clean; _i < clean_1.length; _i++) {
+        var char = clean_1[_i];
+        buffer = ((buffer << 6) | BASE64.indexOf(char)) & 0xffffff;
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            bytes.push((buffer >> bits) & 0xff);
+        }
+    }
+    return bytes;
+}
+function utf8Decode(bytes) {
+    var out = '';
+    var i = 0;
+    while (i < bytes.length) {
+        var b = bytes[i++];
+        var cp = void 0;
+        if (b < 0x80) {
+            cp = b;
+        }
+        else if (b >= 0xf0) {
+            cp =
+                ((b & 0x07) << 18) |
+                    ((bytes[i++] & 0x3f) << 12) |
+                    ((bytes[i++] & 0x3f) << 6) |
+                    (bytes[i++] & 0x3f);
+        }
+        else if (b >= 0xe0) {
+            cp =
+                ((b & 0x0f) << 12) | ((bytes[i++] & 0x3f) << 6) | (bytes[i++] & 0x3f);
+        }
+        else {
+            cp = ((b & 0x1f) << 6) | (bytes[i++] & 0x3f);
+        }
+        if (cp > 0xffff) {
+            cp -= 0x10000;
+            out += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 0x3ff));
+        }
+        else {
+            out += String.fromCharCode(cp);
+        }
+    }
+    return out;
+}
+/** Same decoding as the site's reader script (`wa()` in its app bundle). */
+function decodeContent(key, parts) {
+    var keyBytes = base64ToBytes(key);
+    // Join the decrypted bytes of every part first and decode UTF-8 once, so a
+    // character split across two parts is still decoded correctly.
+    var bytes = [];
+    for (var _i = 0, _a = parts.slice().sort(function (a, b) { return a[0] - b[0]; }); _i < _a.length; _i++) {
+        var _b = _a[_i], offset = _b[0], chunk = _b[1];
+        var partBytes = base64ToBytes(chunk);
+        for (var i = 0; i < partBytes.length; i++) {
+            bytes.push(partBytes[i] ^ keyBytes[(i + offset) % keyBytes.length]);
+        }
+    }
+    return utf8Decode(bytes);
+}
+exports.default = new MeioNovel();

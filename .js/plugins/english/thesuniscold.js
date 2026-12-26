@@ -1,1 +1,294 @@
-var e=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=s,e.httpError=u,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw s(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw u(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=l,e.assertNoChallenge=function(t,r,n,o){if(i(n))throw s(e.PluginError.InvalidResponse,{message:o||"Site redirected to an app store; content is unavailable on the web.",url:n});if(l(t,r,n))throw s(e.PluginError.Captcha,{status:403,message:o,url:n||r})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var r=e.code;return"string"==typeof r&&-1!==t.indexOf(r)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),r={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},n=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],o=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function i(e){return Boolean(e&&o.test(e))}function a(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),r=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!r)return"";var n=r.split(".");return n.length>1&&n.pop(),n.join(".")}function s(e,t){var r=(null==t?void 0:t.message)||e,n=new Error(r);return n.name="PluginError",n.code=e,void 0!==(null==t?void 0:t.status)&&(n.status=t.status),(null==t?void 0:t.url)&&(n.url=t.url),n}function u(t,n,o){var i,a=null!==(i=r[t])&&void 0!==i?i:e.PluginError.NetworkError,u=a===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):a;return s(a,{status:t,message:n||u,url:o})}function l(e,t,r){if(i(r))return!1;if(t&&r){var o=a(t),s=a(r);if(o&&s&&o!==s)return!0}var u=e.match(/<title[^>]*>([^<]*)<\/title>/i),l=u?u[1].trim().toLowerCase():"";return!!l&&(-1!==n.indexOf(l)||/\bcloudflare\b/i.test(l))}return e}(),t=this&&this.__assign||function(){return t=Object.assign||function(e){for(var t,r=1,n=arguments.length;r<n;r++)for(var o in t=arguments[r])Object.prototype.hasOwnProperty.call(t,o)&&(e[o]=t[o]);return e},t.apply(this,arguments)},r=this&&this.__awaiter||function(e,t,r,n){return new(r||(r=Promise))((function(o,i){function a(e){try{u(n.next(e))}catch(e){i(e)}}function s(e){try{u(n.throw(e))}catch(e){i(e)}}function u(e){var t;e.done?o(e.value):(t=e.value,t instanceof r?t:new r((function(e){e(t)}))).then(a,s)}u((n=n.apply(e,t||[])).next())}))},n=this&&this.__generator||function(e,t){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(u){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,n=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=t.call(e,i)}catch(e){s=[6,e],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});var o=require("@libs/fetch"),i=require("@libs/filterInputs"),a=require("@libs/pluginError")||e,s=require("cheerio"),u=[{name:"108 Maidens of Destiny",path:"108-maidens-of-destiny",cover:"https://i0.wp.com/thesuniscold.translatednovels.com/wp-content/uploads/2017/01/108-bigger-212x300.png?resize=212%2C300"},{name:"Maiden Galaxy",path:"maiden-galaxy"},{name:"Investiture of the Star Generals",path:"investiture-of-the-star-generals",cover:"https://i0.wp.com/thesuniscold.translatednovels.com/wp-content/uploads/2025/02/92075s.jpg?resize=187%2C272&ssl=1"},{name:"Back to the Apocalypse",path:"projects/back-to-the-apocalypse",cover:"https://i0.wp.com/thesuniscold.translatednovels.com/wp-content/uploads/2017/02/baijing-264x300.jpg?resize=264%2C300"}],l=function(e){return String(null!=e?e:"").replace(/\s+/g," ").trim()},c=function(){function e(){var e=this;this.id="thesuniscold",this.name="The Sun Is Cold",this.icon="src/en/thesuniscold/icon.png",this.site="https://thesuniscold.translatednovels.com/",this.version="1.0.0",this.filters={sort:{type:i.FilterTypes.Picker,label:"Sort",value:"site",options:[{label:"Site order",value:"site"},{label:"Title A-Z",value:"asc"},{label:"Title Z-A",value:"desc"}]}},this.resolveUrl=function(t){return e.site+t}}return e.prototype.api=function(e){return r(this,void 0,void 0,(function(){var t,r;return n(this,(function(n){switch(n.label){case 0:return t=this.site+"wp-json/wp/v2/"+e,[4,(0,o.fetchApi)(t)];case 1:r=n.sent(),(0,a.checkResponse)(r),n.label=2;case 2:return n.trys.push([2,4,,5]),[4,r.json()];case 3:return[2,n.sent()];case 4:throw n.sent(),(0,a.createPluginError)(a.PluginError.InvalidResponse,{url:t});case 5:return[2]}}))}))},e.prototype.toPath=function(e){if(!e)return null;var t=this.site.replace(/^https?:\/\//,""),r=e.replace(/^https?:\/\//,"");return r.startsWith(t)?r.slice(t.length).replace(/(^\/+|\/+$)/g,""):null},e.prototype.popularNovels=function(e,t){return r(this,arguments,void 0,(function(e,t){var r,o,i,a=t.filters;return n(this,(function(t){return 1!==e?[2,[]]:(r=u.slice(),"site"!==(o=(null===(i=null==a?void 0:a.sort)||void 0===i?void 0:i.value)||"site")&&(r.sort((function(e,t){return e.name.localeCompare(t.name)})),"desc"===o&&r.reverse()),[2,r])}))}))},e.prototype.searchNovels=function(e,t){return r(this,void 0,void 0,(function(){var r;return n(this,(function(n){return 1!==t?[2,[]]:(r=e.toLowerCase(),[2,u.filter((function(e){return e.name.toLowerCase().includes(r)}))])}))}))},e.prototype.parseNovel=function(e){return r(this,void 0,void 0,(function(){var r,o,i,u,c,p,h,d,f,v,g,m=this;return n(this,(function(n){switch(n.label){case 0:return r=e.replace(/\/+$/,"").split("/").pop()||"",[4,this.api("pages?slug="+encodeURIComponent(r))];case 1:if(1!==(o=n.sent()).length)throw(0,a.createPluginError)(a.PluginError.NovelNotFound,{url:this.site+e});return i=(0,s.load)(o[0].content.rendered),u=[],c={},i("a").each((function(t,r){var n=m.toPath(i(r).attr("href"));if(n&&!c[n]&&(n.startsWith(e+"/")||/^archives\//.test(n))){var o=l(i(r).text());o&&(c[n]=!0,u.push({name:o,path:n}))}})),p=u.map((function(e){return function(e,t){var r=e.match(/(?:chapter|chap|ch)[^0-9]{0,3}(\d+(?:\.\d+)?)/i)||t.match(/chapter[-_]?(\d+(?:\.\d+)?)/i);if(r)return parseFloat(r[1]);if(/chapter/i.test(e+" "+t)){var n=(e+" "+t).match(/(\d+(?:\.\d+)?)/);if(n)return parseFloat(n[1])}return null}(e.name,e.path)})),h=u,u.length>3&&p.filter((function(e){return null!==e})).length>=.6*u.length&&(h=u.map((function(e,t){var r;return{c:e,n:null!==(r=p[t])&&void 0!==r?r:1/0,i:t}})).sort((function(e,t){return e.n-t.n||e.i-t.i})).map((function(e){var r;return t(t({},e.c),{chapterNumber:null!==(r=p[e.i])&&void 0!==r?r:void 0})}))),d={path:e,name:l((0,s.load)(o[0].title.rendered).root().text()),chapters:h},f=i("img").first(),(v=f.attr("data-lazy-src")||f.attr("src"))&&(d.cover=v),(g=i("p").filter((function(e,t){return!i(t).find("a").length&&l(i(t).text()).length>40})).first().text().trim())&&(d.summary=g),[2,d]}}))}))},e.prototype.parseChapter=function(e){return r(this,void 0,void 0,(function(){var t,r,i,s,u,l,c,p,h,d;return n(this,(function(n){switch(n.label){case 0:return(t=e.match(/^archives\/(\d+)$/))?(i=this.site+"wp-json/wp/v2/posts/"+t[1],[4,(0,o.fetchApi)(i)]):[3,3];case 1:return s=n.sent(),(0,a.checkResponse)(s,{notFoundCode:a.PluginError.ChapterNotFound}),[4,s.json()];case 2:return r=n.sent(),[3,7];case 3:u=e.replace(/\/+$/,"").split("/").pop()||"",l=0,c=["pages","posts"],n.label=4;case 4:return l<c.length?(p=c[l],[4,this.api(p+"?slug="+encodeURIComponent(u))]):[3,7];case 5:if(1===(h=n.sent()).length)return r=h[0],[3,7];n.label=6;case 6:return l++,[3,4];case 7:if(!(null===(d=null==r?void 0:r.content)||void 0===d?void 0:d.rendered))throw(0,a.createPluginError)(a.PluginError.ChapterNotFound,{url:this.site+e});return[2,r.content.rendered]}}))}))},e}();exports.default=new c;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var filterInputs_1 = require("@libs/filterInputs");
+var pluginError_1 = require("@libs/pluginError");
+var cheerio_1 = require("cheerio");
+/**
+ * thesuniscold.translatednovels.com is a WordPress translation blog with four
+ * novels. Each novel is a page listing its chapters as links; chapters are
+ * pages or posts. The site lists its novels only in its menu, so they are
+ * listed here; everything else comes from the public REST API.
+ */
+var NOVELS = [
+    {
+        name: '108 Maidens of Destiny',
+        path: '108-maidens-of-destiny',
+        cover: 'https://i0.wp.com/thesuniscold.translatednovels.com/wp-content/uploads/2017/01/108-bigger-212x300.png?resize=212%2C300',
+    },
+    { name: 'Maiden Galaxy', path: 'maiden-galaxy' },
+    {
+        name: 'Investiture of the Star Generals',
+        path: 'investiture-of-the-star-generals',
+        cover: 'https://i0.wp.com/thesuniscold.translatednovels.com/wp-content/uploads/2025/02/92075s.jpg?resize=187%2C272&ssl=1',
+    },
+    {
+        name: 'Back to the Apocalypse',
+        path: 'projects/back-to-the-apocalypse',
+        cover: 'https://i0.wp.com/thesuniscold.translatednovels.com/wp-content/uploads/2017/02/baijing-264x300.jpg?resize=264%2C300',
+    },
+];
+var clean = function (s) {
+    return String(s !== null && s !== void 0 ? s : '')
+        .replace(/\s+/g, ' ')
+        .trim();
+};
+/**
+ * A chapter number, only when "chapter" is near the digits, so a side story
+ * such as "Extra 3: ..." is not taken for chapter 3.
+ */
+var chapterNumber = function (name, path) {
+    var m = name.match(/(?:chapter|chap|ch)[^0-9]{0,3}(\d+(?:\.\d+)?)/i) ||
+        path.match(/chapter[-_]?(\d+(?:\.\d+)?)/i);
+    if (m)
+        return parseFloat(m[1]);
+    if (/chapter/i.test(name + ' ' + path)) {
+        var m2 = (name + ' ' + path).match(/(\d+(?:\.\d+)?)/);
+        if (m2)
+            return parseFloat(m2[1]);
+    }
+    return null;
+};
+var TheSunIsColdPlugin = /** @class */ (function () {
+    function TheSunIsColdPlugin() {
+        var _this = this;
+        this.id = 'thesuniscold';
+        this.name = 'The Sun Is Cold';
+        this.icon = 'src/en/thesuniscold/icon.png';
+        this.site = 'https://thesuniscold.translatednovels.com/';
+        this.version = '1.0.0';
+        this.filters = {
+            sort: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort',
+                value: 'site',
+                options: [
+                    { label: 'Site order', value: 'site' },
+                    { label: 'Title A-Z', value: 'asc' },
+                    { label: 'Title Z-A', value: 'desc' },
+                ],
+            },
+        };
+        this.resolveUrl = function (path) { return _this.site + path; };
+    }
+    TheSunIsColdPlugin.prototype.api = function (path) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, r, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        url = this.site + 'wp-json/wp/v2/' + path;
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        r = _b.sent();
+                        (0, pluginError_1.checkResponse)(r);
+                        _b.label = 2;
+                    case 2:
+                        _b.trys.push([2, 4, , 5]);
+                        return [4 /*yield*/, r.json()];
+                    case 3: return [2 /*return*/, (_b.sent())];
+                    case 4:
+                        _a = _b.sent();
+                        throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.InvalidResponse, { url: url });
+                    case 5: return [2 /*return*/];
+                }
+            });
+        });
+    };
+    TheSunIsColdPlugin.prototype.toPath = function (url) {
+        if (!url)
+            return null;
+        var host = this.site.replace(/^https?:\/\//, '');
+        var u = url.replace(/^https?:\/\//, '');
+        return u.startsWith(host)
+            ? u.slice(host.length).replace(/(^\/+|\/+$)/g, '')
+            : null;
+    };
+    TheSunIsColdPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var list, sort;
+            var _c;
+            var filters = _b.filters;
+            return __generator(this, function (_d) {
+                if (pageNo !== 1)
+                    return [2 /*return*/, []];
+                list = NOVELS.slice();
+                sort = ((_c = filters === null || filters === void 0 ? void 0 : filters.sort) === null || _c === void 0 ? void 0 : _c.value) || 'site';
+                if (sort !== 'site') {
+                    list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+                    if (sort === 'desc')
+                        list.reverse();
+                }
+                return [2 /*return*/, list];
+            });
+        });
+    };
+    TheSunIsColdPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var q;
+            return __generator(this, function (_a) {
+                if (pageNo !== 1)
+                    return [2 /*return*/, []];
+                q = searchTerm.toLowerCase();
+                return [2 /*return*/, NOVELS.filter(function (n) { return n.name.toLowerCase().includes(q); })];
+            });
+        });
+    };
+    TheSunIsColdPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var slug, pages, $, found, seen, numbers, chapters, novel, img, cover, summary;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        slug = novelPath.replace(/\/+$/, '').split('/').pop() || '';
+                        return [4 /*yield*/, this.api('pages?slug=' + encodeURIComponent(slug))];
+                    case 1:
+                        pages = _a.sent();
+                        if (pages.length !== 1) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.NovelNotFound, {
+                                url: this.site + novelPath,
+                            });
+                        }
+                        $ = (0, cheerio_1.load)(pages[0].content.rendered);
+                        found = [];
+                        seen = {};
+                        $('a').each(function (_, el) {
+                            var path = _this.toPath($(el).attr('href'));
+                            if (!path || seen[path])
+                                return;
+                            if (!path.startsWith(novelPath + '/') && !/^archives\//.test(path))
+                                return;
+                            var name = clean($(el).text());
+                            if (!name)
+                                return;
+                            seen[path] = true;
+                            found.push({ name: name, path: path });
+                        });
+                        numbers = found.map(function (c) { return chapterNumber(c.name, c.path); });
+                        chapters = found;
+                        if (found.length > 3 &&
+                            numbers.filter(function (n) { return n !== null; }).length >= found.length * 0.6) {
+                            chapters = found
+                                .map(function (c, i) { var _a; return ({ c: c, n: (_a = numbers[i]) !== null && _a !== void 0 ? _a : Infinity, i: i }); })
+                                .sort(function (a, b) { return a.n - b.n || a.i - b.i; })
+                                .map(function (x) { var _a; return (__assign(__assign({}, x.c), { chapterNumber: (_a = numbers[x.i]) !== null && _a !== void 0 ? _a : undefined })); });
+                        }
+                        novel = {
+                            path: novelPath,
+                            name: clean((0, cheerio_1.load)(pages[0].title.rendered).root().text()),
+                            chapters: chapters,
+                        };
+                        img = $('img').first();
+                        cover = img.attr('data-lazy-src') || img.attr('src');
+                        if (cover)
+                            novel.cover = cover;
+                        summary = $('p')
+                            .filter(function (_, p) { return !$(p).find('a').length && clean($(p).text()).length > 40; })
+                            .first()
+                            .text()
+                            .trim();
+                        if (summary)
+                            novel.summary = summary;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    TheSunIsColdPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var archive, item, url, r, slug, _i, _a, kind, found;
+            var _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        archive = chapterPath.match(/^archives\/(\d+)$/);
+                        if (!archive) return [3 /*break*/, 3];
+                        url = this.site + 'wp-json/wp/v2/posts/' + archive[1];
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        r = _c.sent();
+                        (0, pluginError_1.checkResponse)(r, { notFoundCode: pluginError_1.PluginError.ChapterNotFound });
+                        return [4 /*yield*/, r.json()];
+                    case 2:
+                        item = (_c.sent());
+                        return [3 /*break*/, 7];
+                    case 3:
+                        slug = chapterPath.replace(/\/+$/, '').split('/').pop() || '';
+                        _i = 0, _a = ['pages', 'posts'];
+                        _c.label = 4;
+                    case 4:
+                        if (!(_i < _a.length)) return [3 /*break*/, 7];
+                        kind = _a[_i];
+                        return [4 /*yield*/, this.api(kind + '?slug=' + encodeURIComponent(slug))];
+                    case 5:
+                        found = _c.sent();
+                        if (found.length === 1) {
+                            item = found[0];
+                            return [3 /*break*/, 7];
+                        }
+                        _c.label = 6;
+                    case 6:
+                        _i++;
+                        return [3 /*break*/, 4];
+                    case 7:
+                        if (!((_b = item === null || item === void 0 ? void 0 : item.content) === null || _b === void 0 ? void 0 : _b.rendered)) {
+                            throw (0, pluginError_1.createPluginError)(pluginError_1.PluginError.ChapterNotFound, {
+                                url: this.site + chapterPath,
+                            });
+                        }
+                        return [2 /*return*/, item.content.rendered];
+                }
+            });
+        });
+    };
+    return TheSunIsColdPlugin;
+}());
+exports.default = new TheSunIsColdPlugin();

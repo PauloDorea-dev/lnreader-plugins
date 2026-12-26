@@ -1,1 +1,282 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(o,i){function a(t){try{c(n.next(t))}catch(t){i(t)}}function s(t){try{c(n.throw(t))}catch(t){i(t)}}function c(t){var e;t.done?o(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(a,s)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(c){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,n=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=e.call(t,i)}catch(t){s=[6,t],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),n=require("cheerio"),o="ynvermoon.wordpress.com",i=new Set(["/fanart","/contents","/about","/contact"]),a=function(){function a(){this.id="ynvermoon",this.name="Ynver Moon",this.icon="src/en/ynvermoon/icon.png",this.site="https://".concat(o),this.version="1.0.1",this.filters=void 0}return a.prototype.loadPage=function(o){return t(this,void 0,void 0,(function(){var t,i;return e(this,(function(e){switch(e.label){case 0:return[4,(0,r.fetchApi)(o)];case 1:if(!(t=e.sent()).ok)throw new Error("Ynver Moon: HTTP ".concat(t.status,"."));return i=n.load,[4,t.text()];case 2:return[2,i.apply(void 0,[e.sent()])]}}))}))},a.prototype.pathOf=function(t){try{var e=new URL(t,this.site);if(e.hostname!==o)return;return e.pathname.replace(/\/+$/,"")||void 0}catch(t){return}},a.prototype.novelList=function(){return t(this,void 0,void 0,(function(){var t,r,n,o=this;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage(this.site)];case 1:return t=e.sent(),r=[],n=new Set,t("#primary-menu a").each((function(e,a){var s=t(a),c=o.pathOf(s.attr("href")||"");if(c&&2===c.split("/").length&&!i.has(c)&&!n.has(c)){var u=s.text().replace(/\s+/g," ").trim();u&&(n.add(c),r.push({name:u,path:c}))}})),[2,r]}}))}))},a.prototype.coverOf=function(t){var e=t.find("img").first().attr("src")||"";return e.startsWith("http")?e.replace(/\?.*$/,""):void 0},a.prototype.toNovelItems=function(r){return t(this,void 0,void 0,(function(){var n=this;return e(this,(function(o){return[2,Promise.all(r.map((function(r){return t(n,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage(this.resolveUrl(r.path)).catch((function(){}))];case 1:return t=e.sent(),[2,{name:r.name,path:r.path,cover:t?this.coverOf(t(".entry-content").first()):void 0}]}}))}))})))]}))}))},a.prototype.popularNovels=function(r){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return r>1?[2,[]]:(t=this.toNovelItems,[4,this.novelList()]);case 1:return[2,t.apply(this,[e.sent()])]}}))}))},a.prototype.parseNovel=function(r){return t(this,void 0,void 0,(function(){var t,n,o,i,a,s,c,u,h,l,f=this;return e(this,(function(e){switch(e.label){case 0:return[4,Promise.all([this.loadPage(this.resolveUrl(r)),this.novelList()])];case 1:return t=e.sent(),n=t[0],o=t[1],i=o.find((function(t){return t.path===r})),(a=n(".entry-content").first()).find("script,style,noscript,#jp-post-flair,.sharedaddy").remove(),s=[],c=new Set,a.find("a").each((function(t,e){var o=n(e),i=f.pathOf(o.attr("href")||""),a=o.text().replace(/\s+/g," ").trim();if(i&&a&&!c.has(i)&&i!==r){var u=/^\/(\d{4})\/(\d{2})\/(\d{2})\/[^/]+$/.exec(i);u&&(c.add(i),s.push({name:/^\d+$/.test(a)?"Chapter ".concat(a):a,path:i,releaseTime:new Date(Date.UTC(Number(u[1]),Number(u[2])-1,Number(u[3]))).toISOString()}))}})),s.forEach((function(t,e){var r=/^Chapter\s*(\d+(?:\.\d+)?)\b/i.exec(t.name);t.chapterNumber=r?Number(r[1]):e+1})),u={path:r,name:(null==i?void 0:i.name)||n(".entry-title").first().text().replace(/\s+/g," ").trim(),cover:this.coverOf(a),chapters:s},h=[],l=!1,a.children().each((function(t,e){var r=n(e);if(r.is("hr"))l&&h.length&&(l=!1);else{var o=r.text().replace(/\s+/g," ").trim(),i=/^Author:\s*(.+)$/i.exec(o);!i||u.author?/^Synopsis:?$/i.test(o)?l=!0:l&&o&&h.push(o.replace(/^Synopsis:\s*/i,"")):u.author=i[1].trim()}})),u.summary=h.join("\n\n")||void 0,[2,u]}}))}))},a.prototype.parseChapter=function(r){return t(this,void 0,void 0,(function(){var t,n,o;return e(this,(function(e){switch(e.label){case 0:return[4,this.loadPage(this.resolveUrl(r))];case 1:if(t=e.sent(),(n=t(".entry-content").first()).find('script,style,iframe,noscript,form,#jp-post-flair,.sharedaddy,.wpcnt,[id^="more-"]').remove(),n.find("p").each((function(e,r){var n=t(r);n.text().trim()||n.find("img").length||n.remove()})),o=n.html()||"",!n.find("img").length&&n.text().trim().length<200)throw new Error("Ynver Moon: no readable chapter text found.");return[2,o.trim()]}}))}))},a.prototype.searchNovels=function(r,n){return t(this,void 0,void 0,(function(){var t,o;return e(this,(function(e){switch(e.label){case 0:return n>1?[2,[]]:(t=r.toLowerCase().split(/\s+/).filter(Boolean)).length?[4,this.novelList()]:[2,[]];case 1:return o=e.sent().filter((function(e){return t.every((function(t){return e.name.toLowerCase().includes(t)}))})),[2,this.toNovelItems(o)]}}))}))},a.prototype.resolveUrl=function(t){var e=new URL(t,this.site);if(e.hostname!==o)throw new Error("Ynver Moon: invalid address.");return"".concat(this.site).concat(e.pathname).concat(e.search)},a}();exports.default=new a;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+var HOST = 'ynvermoon.wordpress.com';
+// Menu entries that are not novels.
+var NON_NOVEL_PATHS = new Set(['/fanart', '/contents', '/about', '/contact']);
+var YnverMoonPlugin = /** @class */ (function () {
+    function YnverMoonPlugin() {
+        this.id = 'ynvermoon';
+        this.name = 'Ynver Moon';
+        this.icon = 'src/en/ynvermoon/icon.png';
+        this.site = "https://".concat(HOST);
+        this.version = '1.0.1';
+        this.filters = undefined;
+    }
+    YnverMoonPlugin.prototype.loadPage = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var response, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        response = _b.sent();
+                        if (!response.ok) {
+                            throw new Error("Ynver Moon: HTTP ".concat(response.status, "."));
+                        }
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, response.text()];
+                    case 2: return [2 /*return*/, _a.apply(void 0, [_b.sent()])];
+                }
+            });
+        });
+    };
+    /** Returns the on-site path of a link, or undefined for external links. */
+    YnverMoonPlugin.prototype.pathOf = function (href) {
+        try {
+            var url = new URL(href, this.site);
+            if (url.hostname !== HOST)
+                return undefined;
+            return url.pathname.replace(/\/+$/, '') || undefined;
+        }
+        catch (_a) {
+            return undefined;
+        }
+    };
+    /** The site's novels are the table-of-contents pages in its top menu. */
+    YnverMoonPlugin.prototype.novelList = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, novels, seen;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(this.site)];
+                    case 1:
+                        $ = _a.sent();
+                        novels = [];
+                        seen = new Set();
+                        $('#primary-menu a').each(function (_, el) {
+                            var anchor = $(el);
+                            var path = _this.pathOf(anchor.attr('href') || '');
+                            // Novel pages live at a single-segment address, e.g. /sore-itadakimasu.
+                            if (!path || path.split('/').length !== 2)
+                                return;
+                            if (NON_NOVEL_PATHS.has(path) || seen.has(path))
+                                return;
+                            var name = anchor.text().replace(/\s+/g, ' ').trim();
+                            if (!name)
+                                return;
+                            seen.add(path);
+                            novels.push({ name: name, path: path });
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    YnverMoonPlugin.prototype.coverOf = function (content) {
+        var src = content.find('img').first().attr('src') || '';
+        return src.startsWith('http') ? src.replace(/\?.*$/, '') : undefined;
+    };
+    YnverMoonPlugin.prototype.toNovelItems = function (novels) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _this = this;
+            return __generator(this, function (_a) {
+                return [2 /*return*/, Promise.all(novels.map(function (novel) { return __awaiter(_this, void 0, void 0, function () {
+                        var $;
+                        return __generator(this, function (_a) {
+                            switch (_a.label) {
+                                case 0: return [4 /*yield*/, this.loadPage(this.resolveUrl(novel.path)).catch(function () { return undefined; })];
+                                case 1:
+                                    $ = _a.sent();
+                                    return [2 /*return*/, {
+                                            name: novel.name,
+                                            path: novel.path,
+                                            cover: $ ? this.coverOf($('.entry-content').first()) : undefined,
+                                        }];
+                            }
+                        });
+                    }); }))];
+            });
+        });
+    };
+    YnverMoonPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        // The whole catalogue is a handful of pages, so there is only one page.
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        _a = this.toNovelItems;
+                        return [4 /*yield*/, this.novelList()];
+                    case 1: return [2 /*return*/, _a.apply(this, [_b.sent()])];
+                }
+            });
+        });
+    };
+    YnverMoonPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, $, entries, entry, content, chapters, chapterPaths, novel, summary, inSynopsis;
+            var _this = this;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, Promise.all([
+                            this.loadPage(this.resolveUrl(novelPath)),
+                            this.novelList(),
+                        ])];
+                    case 1:
+                        _a = _b.sent(), $ = _a[0], entries = _a[1];
+                        entry = entries.find(function (item) { return item.path === novelPath; });
+                        content = $('.entry-content').first();
+                        content.find('script,style,noscript,#jp-post-flair,.sharedaddy').remove();
+                        chapters = [];
+                        chapterPaths = new Set();
+                        content.find('a').each(function (_, el) {
+                            var anchor = $(el);
+                            var path = _this.pathOf(anchor.attr('href') || '');
+                            var label = anchor.text().replace(/\s+/g, ' ').trim();
+                            if (!path || !label || chapterPaths.has(path) || path === novelPath)
+                                return;
+                            var dated = /^\/(\d{4})\/(\d{2})\/(\d{2})\/[^/]+$/.exec(path);
+                            if (!dated)
+                                return;
+                            chapterPaths.add(path);
+                            chapters.push({
+                                name: /^\d+$/.test(label) ? "Chapter ".concat(label) : label,
+                                path: path,
+                                releaseTime: new Date(Date.UTC(Number(dated[1]), Number(dated[2]) - 1, Number(dated[3]))).toISOString(),
+                            });
+                        });
+                        chapters.forEach(function (chapter, index) {
+                            var numbered = /^Chapter\s*(\d+(?:\.\d+)?)\b/i.exec(chapter.name);
+                            chapter.chapterNumber = numbered ? Number(numbered[1]) : index + 1;
+                        });
+                        novel = {
+                            path: novelPath,
+                            name: (entry === null || entry === void 0 ? void 0 : entry.name) ||
+                                $('.entry-title').first().text().replace(/\s+/g, ' ').trim(),
+                            cover: this.coverOf(content),
+                            chapters: chapters,
+                        };
+                        summary = [];
+                        inSynopsis = false;
+                        content.children().each(function (_, el) {
+                            var node = $(el);
+                            if (node.is('hr')) {
+                                if (inSynopsis && summary.length)
+                                    inSynopsis = false;
+                                return;
+                            }
+                            var text = node.text().replace(/\s+/g, ' ').trim();
+                            var author = /^Author:\s*(.+)$/i.exec(text);
+                            if (author && !novel.author) {
+                                novel.author = author[1].trim();
+                                return;
+                            }
+                            if (/^Synopsis:?$/i.test(text)) {
+                                inSynopsis = true;
+                                return;
+                            }
+                            if (inSynopsis && text)
+                                summary.push(text.replace(/^Synopsis:\s*/i, ''));
+                        });
+                        novel.summary = summary.join('\n\n') || undefined;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    YnverMoonPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, content, chapter;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.loadPage(this.resolveUrl(chapterPath))];
+                    case 1:
+                        $ = _a.sent();
+                        content = $('.entry-content').first();
+                        content
+                            .find('script,style,iframe,noscript,form,#jp-post-flair,.sharedaddy,.wpcnt,[id^="more-"]')
+                            .remove();
+                        content.find('p').each(function (_, el) {
+                            var paragraph = $(el);
+                            if (!paragraph.text().trim() && !paragraph.find('img').length)
+                                paragraph.remove();
+                        });
+                        chapter = content.html() || '';
+                        if (!content.find('img').length && content.text().trim().length < 200)
+                            throw new Error('Ynver Moon: no readable chapter text found.');
+                        return [2 /*return*/, chapter.trim()];
+                }
+            });
+        });
+    };
+    YnverMoonPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var terms, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        terms = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
+                        if (!terms.length)
+                            return [2 /*return*/, []];
+                        return [4 /*yield*/, this.novelList()];
+                    case 1:
+                        novels = (_a.sent()).filter(function (novel) {
+                            return terms.every(function (term) { return novel.name.toLowerCase().includes(term); });
+                        });
+                        return [2 /*return*/, this.toNovelItems(novels)];
+                }
+            });
+        });
+    };
+    YnverMoonPlugin.prototype.resolveUrl = function (path) {
+        var url = new URL(path, this.site);
+        if (url.hostname !== HOST)
+            throw new Error('Ynver Moon: invalid address.');
+        return "".concat(this.site).concat(url.pathname).concat(url.search);
+    };
+    return YnverMoonPlugin;
+}());
+exports.default = new YnverMoonPlugin();

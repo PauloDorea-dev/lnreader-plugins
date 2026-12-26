@@ -1,1 +1,258 @@
-var e=this&&this.__assign||function(){return e=Object.assign||function(e){for(var t,n=1,r=arguments.length;n<r;n++)for(var o in t=arguments[n])Object.prototype.hasOwnProperty.call(t,o)&&(e[o]=t[o]);return e},e.apply(this,arguments)},t=this&&this.__awaiter||function(e,t,n,r){return new(n||(n=Promise))((function(o,a){function i(e){try{c(r.next(e))}catch(e){a(e)}}function l(e){try{c(r.throw(e))}catch(e){a(e)}}function c(e){var t;e.done?o(e.value):(t=e.value,t instanceof n?t:new n((function(e){e(t)}))).then(i,l)}c((r=r.apply(e,t||[])).next())}))},n=this&&this.__generator||function(e,t){var n,r,o,a={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},i=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return i.next=l(0),i.throw=l(1),i.return=l(2),"function"==typeof Symbol&&(i[Symbol.iterator]=function(){return this}),i;function l(l){return function(c){return function(l){if(n)throw new TypeError("Generator is already executing.");for(;i&&(i=0,l[0]&&(a=0)),a;)try{if(n=1,r&&(o=2&l[0]?r.return:l[0]?r.throw||((o=r.return)&&o.call(r),0):r.next)&&!(o=o.call(r,l[1])).done)return o;switch(r=0,o&&(l=[2&l[0],o.value]),l[0]){case 0:case 1:o=l;break;case 4:return a.label++,{value:l[1],done:!1};case 5:a.label++,r=l[1],l=[0];continue;case 7:l=a.ops.pop(),a.trys.pop();continue;default:if(!(o=a.trys,(o=o.length>0&&o[o.length-1])||6!==l[0]&&2!==l[0])){a=0;continue}if(3===l[0]&&(!o||l[1]>o[0]&&l[1]<o[3])){a.label=l[1];break}if(6===l[0]&&a.label<o[1]){a.label=o[1],o=l;break}if(o&&a.label<o[2]){a.label=o[2],a.ops.push(l);break}o[2]&&a.ops.pop(),a.trys.pop();continue}l=t.call(e,a)}catch(e){l=[6,e],r=0}finally{n=o=0}if(5&l[0])throw l[1];return{value:l[0]?l[1]:void 0,done:!0}}([l,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/filterInputs"),o=require("@libs/fetch"),a=require("@libs/novelStatus"),i=require("cheerio"),l="https://www.lewenn.com/",c=/^lw\d+\/$/,u=/^lw\d+\/\d+\.html$/,s=/乐文小说网|lewenn\.com|^\(https?:\/\//,h=function(e){if(e)try{return new URL(e,l).pathname.replace(/^\//,"")}catch(e){return}},f=function(){function f(){var e=this;this.id="lewenn",this.name="乐文小说网",this.site=l,this.version="1.0.1",this.icon="src/cn/lewenn/icon.png",this.filters={genre:{label:"分类",value:"home",options:[{label:"首页",value:"home"},{label:"玄幻魔法",value:"1"},{label:"武侠修真",value:"2"},{label:"都市言情",value:"3"},{label:"历史军事",value:"4"},{label:"侦探推理",value:"5"},{label:"网游动漫",value:"6"},{label:"科幻小说",value:"7"},{label:"恐怖灵异",value:"8"},{label:"其他类型",value:"10"},{label:"全本小说",value:"full"}],type:r.FilterTypes.Picker}},this.resolveUrl=function(t){return e.site+t}}return f.prototype.parseNovelList=function(e){var t=[],n=new Set;return e("a[href]").each((function(r,o){var a=e(o),i=a.text().replace(/\u00a0/g," ").trim(),l=h(a.attr("href"));i&&l&&c.test(l)&&!n.has(l)&&(n.add(l),t.push({name:i,path:l}))})),t},f.prototype.popularNovels=function(e,r){return t(this,arguments,void 0,(function(e,t){var r,a,l,c=t.filters;return n(this,(function(t){switch(t.label){case 0:return e>1?[2,[]]:(r=c.genre.value,a="home"===r?this.site:"full"===r?"".concat(this.site,"full.html"):"".concat(this.site,"class/").concat(r,"_1.html"),[4,(0,o.fetchText)(a,void 0,"gbk")]);case 1:if(!(l=t.sent()))throw new Error("[LeWenn] Failed to fetch: ".concat(a));return[2,this.parseNovelList((0,i.load)(l))]}}))}))},f.prototype.parseNovel=function(e){return t(this,void 0,void 0,(function(){var t,r,l,u,s;return n(this,(function(n){switch(n.label){case 0:if(!c.test(e))throw new Error("[LeWenn] Invalid novel path: ".concat(e));return t=this.resolveUrl(e),[4,(0,o.fetchText)(t,void 0,"gbk")];case 1:if(!(r=n.sent()))throw new Error("[LeWenn] Failed to fetch: ".concat(t));return l=(0,i.load)(r),u=function(e){var t;return(null===(t=l('meta[property="'.concat(e,'"]')).attr("content"))||void 0===t?void 0:t.trim())||""},s=u("og:novel:status"),[2,{path:e,name:u("og:novel:book_name"),cover:u("og:image"),summary:l("#intro").text().replace(/\u00a0/g," ").trim()||void 0,author:u("og:novel:author")||void 0,genres:u("og:novel:category")||void 0,status:s.includes("完结")?a.NovelStatus.Completed:s?a.NovelStatus.Ongoing:a.NovelStatus.Unknown,chapters:this.parseChapterList(l)}]}}))}))},f.prototype.parseChapterList=function(t){var n=new Map,r=!1;t(".listmain dl").children().each((function(e,o){var a=t(o);if(a.is("dt"))r=a.text().includes("正文");else if(a.is("dd")&&r){var i=h(a.find("a").attr("href")),l=a.find("a").text().trim();i&&l&&u.test(i)&&n.set(i,{name:l,path:i})}}));var o=[];return n.forEach((function(t){return o.push(e(e({},t),{chapterNumber:o.length+1}))})),o},f.prototype.parseChapter=function(e){return t(this,void 0,void 0,(function(){var t,r,a,l,c;return n(this,(function(n){switch(n.label){case 0:if(!u.test(e))throw new Error("[LeWenn] Invalid chapter path: ".concat(e));return t=this.resolveUrl(e),[4,(0,o.fetchText)(t,void 0,"gbk")];case 1:if(!(r=n.sent()))throw new Error("[LeWenn] Failed to fetch chapter: ".concat(t));if(a=(0,i.load)(r),(l=a("#content")).find("script, ins, iframe").remove(),!(c=(l.html()||"").split(/<br\s*\/?>/i).map((function(e){return(0,i.load)(e).text().replace(/\u00a0/g," ").trim()})).filter((function(e){return e&&!s.test(e)})).map((function(e){return"<p>".concat(e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),"</p>")}))).length)throw new Error("[LeWenn] Chapter content not found: ".concat(t));return[2,c.join("")]}}))}))},f.prototype.searchNovels=function(){return t(this,void 0,void 0,(function(){return n(this,(function(e){return[2,[]]}))}))},f}();exports.default=new f;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var filterInputs_1 = require("@libs/filterInputs");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var cheerio_1 = require("cheerio");
+var SITE = 'https://www.lewenn.com/';
+// novel: lw11754/ ; chapter: lw11754/30307582.html
+var NOVEL_PATH = /^lw\d+\/$/;
+var CHAPTER_PATH = /^lw\d+\/\d+\.html$/;
+// promotional lines that the chapter body carries after the text
+var AD_LINE = /乐文小说网|lewenn\.com|^\(https?:\/\//;
+var toPath = function (href) {
+    if (!href)
+        return undefined;
+    try {
+        return new URL(href, SITE).pathname.replace(/^\//, '');
+    }
+    catch (_a) {
+        return undefined;
+    }
+};
+var LeWennPlugin = /** @class */ (function () {
+    function LeWennPlugin() {
+        var _this = this;
+        this.id = 'lewenn';
+        this.name = '乐文小说网';
+        this.site = SITE;
+        this.version = '1.0.1';
+        this.icon = 'src/cn/lewenn/icon.png';
+        this.filters = {
+            genre: {
+                label: '分类',
+                value: 'home',
+                options: [
+                    { label: '首页', value: 'home' },
+                    { label: '玄幻魔法', value: '1' },
+                    { label: '武侠修真', value: '2' },
+                    { label: '都市言情', value: '3' },
+                    { label: '历史军事', value: '4' },
+                    { label: '侦探推理', value: '5' },
+                    { label: '网游动漫', value: '6' },
+                    { label: '科幻小说', value: '7' },
+                    { label: '恐怖灵异', value: '8' },
+                    { label: '其他类型', value: '10' },
+                    { label: '全本小说', value: 'full' },
+                ],
+                type: filterInputs_1.FilterTypes.Picker,
+            },
+        };
+        this.resolveUrl = function (path) { return _this.site + path; };
+    }
+    // collects every book link on a page; the chapter links in the update
+    // rows point at /lwN/<id>.html and are skipped by the NOVEL_PATH check
+    LeWennPlugin.prototype.parseNovelList = function ($) {
+        var novels = [];
+        var seen = new Set();
+        $('a[href]').each(function (_i, el) {
+            var $a = $(el);
+            var name = $a
+                .text()
+                .replace(/\u00a0/g, ' ')
+                .trim();
+            var path = toPath($a.attr('href'));
+            if (!name || !path || !NOVEL_PATH.test(path) || seen.has(path))
+                return;
+            seen.add(path);
+            novels.push({ name: name, path: path });
+        });
+        return novels;
+    };
+    LeWennPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var genre, url, body;
+            var filters = _b.filters;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        // the site serves each listing as a single page (/class/1_2.html is 404)
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        genre = filters.genre.value;
+                        url = genre === 'home'
+                            ? this.site
+                            : genre === 'full'
+                                ? "".concat(this.site, "full.html")
+                                : "".concat(this.site, "class/").concat(genre, "_1.html");
+                        return [4 /*yield*/, (0, fetch_1.fetchText)(url, undefined, 'gbk')];
+                    case 1:
+                        body = _c.sent();
+                        if (!body)
+                            throw new Error("[LeWenn] Failed to fetch: ".concat(url));
+                        return [2 /*return*/, this.parseNovelList((0, cheerio_1.load)(body))];
+                }
+            });
+        });
+    };
+    LeWennPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, body, $, getMeta, statusText;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (!NOVEL_PATH.test(novelPath))
+                            throw new Error("[LeWenn] Invalid novel path: ".concat(novelPath));
+                        url = this.resolveUrl(novelPath);
+                        return [4 /*yield*/, (0, fetch_1.fetchText)(url, undefined, 'gbk')];
+                    case 1:
+                        body = _a.sent();
+                        if (!body)
+                            throw new Error("[LeWenn] Failed to fetch: ".concat(url));
+                        $ = (0, cheerio_1.load)(body);
+                        getMeta = function (prop) { var _a; return ((_a = $("meta[property=\"".concat(prop, "\"]")).attr('content')) === null || _a === void 0 ? void 0 : _a.trim()) || ''; };
+                        statusText = getMeta('og:novel:status');
+                        return [2 /*return*/, {
+                                path: novelPath,
+                                name: getMeta('og:novel:book_name'),
+                                cover: getMeta('og:image'),
+                                summary: $('#intro')
+                                    .text()
+                                    .replace(/\u00a0/g, ' ')
+                                    .trim() || undefined,
+                                author: getMeta('og:novel:author') || undefined,
+                                genres: getMeta('og:novel:category') || undefined,
+                                status: statusText.includes('完结')
+                                    ? novelStatus_1.NovelStatus.Completed
+                                    : statusText
+                                        ? novelStatus_1.NovelStatus.Ongoing
+                                        : novelStatus_1.NovelStatus.Unknown,
+                                chapters: this.parseChapterList($),
+                            }];
+                }
+            });
+        });
+    };
+    // the page lists the newest 12 chapters under a 最新章节 heading, then the
+    // whole book under 正文卷 in reading order; only the 正文卷 block is kept
+    LeWennPlugin.prototype.parseChapterList = function ($) {
+        var mainText = new Map();
+        var inMainText = false;
+        $('.listmain dl')
+            .children()
+            .each(function (_i, el) {
+            var $el = $(el);
+            if ($el.is('dt')) {
+                inMainText = $el.text().includes('正文');
+                return;
+            }
+            if (!$el.is('dd') || !inMainText)
+                return;
+            var path = toPath($el.find('a').attr('href'));
+            var name = $el.find('a').text().trim();
+            if (!path || !name || !CHAPTER_PATH.test(path))
+                return;
+            mainText.set(path, { name: name, path: path });
+        });
+        var list = [];
+        mainText.forEach(function (chapter) {
+            return list.push(__assign(__assign({}, chapter), { chapterNumber: list.length + 1 }));
+        });
+        return list;
+    };
+    LeWennPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, body, $, $content, paragraphs;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (!CHAPTER_PATH.test(chapterPath))
+                            throw new Error("[LeWenn] Invalid chapter path: ".concat(chapterPath));
+                        url = this.resolveUrl(chapterPath);
+                        return [4 /*yield*/, (0, fetch_1.fetchText)(url, undefined, 'gbk')];
+                    case 1:
+                        body = _a.sent();
+                        if (!body)
+                            throw new Error("[LeWenn] Failed to fetch chapter: ".concat(url));
+                        $ = (0, cheerio_1.load)(body);
+                        $content = $('#content');
+                        $content.find('script, ins, iframe').remove();
+                        paragraphs = ($content.html() || '')
+                            .split(/<br\s*\/?>/i)
+                            .map(function (part) {
+                            return (0, cheerio_1.load)(part)
+                                .text()
+                                .replace(/\u00a0/g, ' ')
+                                .trim();
+                        })
+                            .filter(function (line) { return line && !AD_LINE.test(line); })
+                            .map(function (line) {
+                            return "<p>".concat(line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), "</p>");
+                        });
+                        if (!paragraphs.length)
+                            throw new Error("[LeWenn] Chapter content not found: ".concat(url));
+                        return [2 /*return*/, paragraphs.join('')];
+                }
+            });
+        });
+    };
+    // lewenn.com has no search of its own; its search provider
+    // (so.biqusoso.com) redirects to a region-blocked domain, so search returns
+    // nothing rather than calling it
+    LeWennPlugin.prototype.searchNovels = function () {
+        return __awaiter(this, void 0, void 0, function () {
+            return __generator(this, function (_a) {
+                return [2 /*return*/, []];
+            });
+        });
+    };
+    return LeWennPlugin;
+}());
+exports.default = new LeWennPlugin();

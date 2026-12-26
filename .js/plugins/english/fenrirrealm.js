@@ -1,1 +1,1753 @@
-var e,t=function(){var e={};Object.defineProperty(e,"__esModule",{value:!0}),e.PluginError=e.NovelStatus=void 0,e.createPluginError=s,e.httpError=u,e.checkResponse=function(e,t){if(e.ok||(null==t?void 0:t.search)&&404===e.status)return e;if(404===e.status&&(null==t?void 0:t.notFoundCode))throw s(t.notFoundCode,{status:e.status,message:t.message,url:e.url||void 0});throw u(e.status,null==t?void 0:t.message,e.url||void 0)},e.isChallengeHtml=l,e.assertNoChallenge=function(t,n,r,a){if(i(r))throw s(e.PluginError.InvalidResponse,{message:a||"Site redirected to an app store; content is unavailable on the web.",url:r});if(l(t,n,r))throw s(e.PluginError.Captcha,{status:403,message:a,url:r||n})},e.isPluginError=function(e){if(!(e instanceof Error))return!1;var n=e.code;return"string"==typeof n&&-1!==t.indexOf(n)},e.NovelStatus={Unknown:"Unknown",Ongoing:"Ongoing",Completed:"Completed",Licensed:"Licensed",PublishingFinished:"Publishing Finished",Cancelled:"Cancelled",OnHiatus:"On Hiatus",STUB:"STUB",Inactive:"Inactive"},e.PluginError={Captcha:"Captcha error, please open in webview",Cloudflare:"Cloudflare is blocking requests. Try again later.",RateLimited:"Too many requests (429). Please try again later.",NotFound:"Content not found (404), it may have been removed from this source.",NovelNotFound:"Novel not found (404), it may have been removed from this source.",ChapterNotFound:"Chapter not found (404), it may have been removed from this source.",AuthRequired:"Authentication required. Please log in via WebView.",EmptyContent:"No readable content was found.",InvalidResponse:"Invalid response from source.",NetworkError:"Could not reach site, please try to open in webview."};var t=Object.keys(e.PluginError).map((function(t){return e.PluginError[t]})),n={401:e.PluginError.AuthRequired,403:e.PluginError.Cloudflare,404:e.PluginError.NotFound,429:e.PluginError.RateLimited,503:e.PluginError.Cloudflare},r=["bot verification","you are being redirected...","un instant...","one moment...","just a moment...","redirecting...","attention required! | cloudflare"],a=/^https?:\/\/(?:play\.google\.com|apps\.apple\.com)(?:[/?#]|$)/i;function i(e){return Boolean(e&&a.test(e))}function o(e){var t=e.match(/^https?:\/\/([^/?#]+)/i),n=(t?t[1]:"").toLowerCase().replace(/^www\./,"");if(!n)return"";var r=n.split(".");return r.length>1&&r.pop(),r.join(".")}function s(e,t){var n=(null==t?void 0:t.message)||e,r=new Error(n);return r.name="PluginError",r.code=e,void 0!==(null==t?void 0:t.status)&&(r.status=t.status),(null==t?void 0:t.url)&&(r.url=t.url),r}function u(t,r,a){var i,o=null!==(i=n[t])&&void 0!==i?i:e.PluginError.NetworkError,u=o===e.PluginError.NetworkError&&t?"Could not reach site (".concat(t,"), please try to open in webview."):o;return s(o,{status:t,message:r||u,url:a})}function l(e,t,n){if(i(n))return!1;if(t&&n){var a=o(t),s=o(n);if(a&&s&&a!==s)return!0}var u=e.match(/<title[^>]*>([^<]*)<\/title>/i),l=u?u[1].trim().toLowerCase():"";return!!l&&(-1!==r.indexOf(l)||/\bcloudflare\b/i.test(l))}return e}(),n=this&&this.__assign||function(){return n=Object.assign||function(e){for(var t,n=1,r=arguments.length;n<r;n++)for(var a in t=arguments[n])Object.prototype.hasOwnProperty.call(t,a)&&(e[a]=t[a]);return e},n.apply(this,arguments)},r=this&&this.__createBinding||(Object.create?function(e,t,n,r){void 0===r&&(r=n);var a=Object.getOwnPropertyDescriptor(t,n);a&&!("get"in a?!t.__esModule:a.writable||a.configurable)||(a={enumerable:!0,get:function(){return t[n]}}),Object.defineProperty(e,r,a)}:function(e,t,n,r){void 0===r&&(r=n),e[r]=t[n]}),a=this&&this.__setModuleDefault||(Object.create?function(e,t){Object.defineProperty(e,"default",{enumerable:!0,value:t})}:function(e,t){e.default=t}),i=this&&this.__importStar||(e=function(t){return e=Object.getOwnPropertyNames||function(e){var t=[];for(var n in e)Object.prototype.hasOwnProperty.call(e,n)&&(t[t.length]=n);return t},e(t)},function(t){if(t&&t.__esModule)return t;var n={};if(null!=t)for(var i=e(t),o=0;o<i.length;o++)"default"!==i[o]&&r(n,t,i[o]);return a(n,t),n}),o=this&&this.__awaiter||function(e,t,n,r){return new(n||(n=Promise))((function(a,i){function o(e){try{u(r.next(e))}catch(e){i(e)}}function s(e){try{u(r.throw(e))}catch(e){i(e)}}function u(e){var t;e.done?a(e.value):(t=e.value,t instanceof n?t:new n((function(e){e(t)}))).then(o,s)}u((r=r.apply(e,t||[])).next())}))},s=this&&this.__generator||function(e,t){var n,r,a,i={label:0,sent:function(){if(1&a[0])throw a[1];return a[1]},trys:[],ops:[]},o=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return o.next=s(0),o.throw=s(1),o.return=s(2),"function"==typeof Symbol&&(o[Symbol.iterator]=function(){return this}),o;function s(s){return function(u){return function(s){if(n)throw new TypeError("Generator is already executing.");for(;o&&(o=0,s[0]&&(i=0)),i;)try{if(n=1,r&&(a=2&s[0]?r.return:s[0]?r.throw||((a=r.return)&&a.call(r),0):r.next)&&!(a=a.call(r,s[1])).done)return a;switch(r=0,a&&(s=[2&s[0],a.value]),s[0]){case 0:case 1:a=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,r=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(a=i.trys,(a=a.length>0&&a[a.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!a||s[1]>a[0]&&s[1]<a[3])){i.label=s[1];break}if(6===s[0]&&i.label<a[1]){i.label=a[1],a=s;break}if(a&&i.label<a[2]){i.label=a[2],i.ops.push(s);break}a[2]&&i.ops.pop(),i.trys.pop();continue}s=t.call(e,i)}catch(e){s=[6,e],r=0}finally{n=a=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,u])}}};Object.defineProperty(exports,"__esModule",{value:!0});for(var u=i(require("@libs/fetch")),l=u.fetchApi,c=require("cheerio"),d=require("@libs/filterInputs"),h=require("@libs/storage"),p=require("@libs/aes"),f=require("@libs/pluginError")||t,v="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",g=new Int16Array(128),m=0;m<g.length;m++)g[m]=-1;for(m=0;m<64;m++)g[v.charCodeAt(m)]=m;function b(e){for(var t=[],n=0;n<e.length;){var r=e[n++];if(r<128)t.push(String.fromCharCode(r));else if(192==(224&r)&&n<e.length){var a=e[n++];t.push(String.fromCharCode((31&r)<<6|63&a))}else if(224==(240&r)&&n+1<e.length){a=e[n++];var i=e[n++];t.push(String.fromCharCode((15&r)<<12|(63&a)<<6|63&i))}else if(240==(248&r)&&n+2<e.length){var o=((7&r)<<18|(63&(a=e[n++]))<<12|(63&(i=e[n++]))<<6|63&e[n++])-65536;t.push(String.fromCharCode(55296+(o>>10),56320+(1023&o)))}}return t.join("")}var y=new Uint32Array([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298]);function w(e,t){return e>>>t|e<<32-t}function k(e){var t=function(e){for(var t=[],n=0;n<e.length;n++){var r=e.charCodeAt(n);r<128?t.push(r):r<2048?t.push(192|r>>6,128|63&r):r>=55296&&r<=56319&&n+1<e.length&&e.charCodeAt(n+1)>=56320&&e.charCodeAt(n+1)<=57343?(r=65536+(r-55296<<10|e.charCodeAt(++n)-56320),t.push(240|r>>18,128|r>>12&63,128|r>>6&63,128|63&r)):t.push(224|r>>12,128|r>>6&63,128|63&r)}return new Uint8Array(t)}(e),n=8*t.length,r=1+(t.length+8>>6)<<6,a=new Uint8Array(r);a.set(t),a[t.length]=128;var i=new DataView(a.buffer);i.setUint32(r-4,n>>>0,!1),i.setUint32(r-8,Math.floor(n/4294967296)>>>0,!1);for(var o=1779033703,s=3144134277,u=1013904242,l=2773480762,c=1359893119,d=2600822924,h=528734635,p=1541459225,f=new Uint32Array(64),v=0;v<r;v+=64){for(var g=0;g<16;g++)f[g]=i.getUint32(v+4*g,!1);for(g=16;g<64;g++){var m=w(f[g-15],7)^w(f[g-15],18)^f[g-15]>>>3,b=w(f[g-2],17)^w(f[g-2],19)^f[g-2]>>>10;f[g]=f[g-16]+m+f[g-7]+b>>>0}var k=o,C=s,x=u,R=l,F=c,A=d,T=h,E=p;for(g=0;g<64;g++){var j=E+(w(F,6)^w(F,11)^w(F,25))+(F&A^~F&T)+y[g]+f[g]>>>0,_=k&C^k&x^C&x;E=T,T=A,A=F,F=R+j>>>0,R=x,x=C,C=k,k=j+((w(k,2)^w(k,13)^w(k,22))+_>>>0)>>>0}o=o+k>>>0,s=s+C>>>0,u=u+x>>>0,l=l+R>>>0,c=c+F>>>0,d=d+A>>>0,h=h+T>>>0,p=p+E>>>0}var U=new Uint8Array(32),S=new DataView(U.buffer);return S.setUint32(0,o,!1),S.setUint32(4,s,!1),S.setUint32(8,u,!1),S.setUint32(12,l,!1),S.setUint32(16,c,!1),S.setUint32(20,d,!1),S.setUint32(24,h,!1),S.setUint32(28,p,!1),U}function C(e){var t=e[0],n=(t^t<<11)>>>0;n=(n^n>>>8)>>>0;var r=e[3];e[0]=e[1],e[1]=e[2],e[2]=r;var a=(r^r>>>19^n)>>>0;return e[3]=a,a}function x(e){for(var t=e.replace(/[\s=]+$/g,"").replace(/\s+/g,""),n=3*t.length>>2,r=new Uint8Array(n),a=0,i=0,o=0,s=0;s<t.length;s++){var u=t.charCodeAt(s),l=u<128?g[u]:-1;l<0||(i=i<<6|l,(o+=6)>=8&&(o-=8,r[a++]=i>>o&255))}return a===r.length?r:r.subarray(0,a)}var R=/[\u200B-\u200D\uFEFF\u200E\u200F\u202A-\u202E\u{E0000}-\u{E007F}\u{E0100}-\u{E01EF}]/gu;function F(e){return e.replace(R,"")}var A={"ᴀ":"a","ʙ":"b","ᴄ":"c","ᴅ":"d","ᴇ":"e","ꜰ":"f","ɢ":"g","ʜ":"h","ɪ":"i","ᴊ":"j","ᴋ":"k","ʟ":"l","ᴍ":"m","ɴ":"n","ᴏ":"o","ᴘ":"p","ꞯ":"q","ʀ":"r","ꜱ":"s","ᴛ":"t","ᴜ":"u","ᴠ":"v","ᴡ":"w","ʏ":"y","ᴢ":"z","а":"a","А":"a","е":"e","Е":"e","о":"o","О":"o","р":"p","Р":"p","с":"c","С":"c","х":"x","Х":"x","і":"i","І":"i","у":"y","н":"h","Н":"h","Т":"t","М":"m"};function T(e){for(var t="",n=0,r=e;n<r.length;n++){var a=r[n],i=A[a];if(i)t+=i;else{var o=a.charCodeAt(0);if(o>=65&&o<=90)t+=String.fromCharCode(o+32);else if(o>=65281&&o<=65374){var s=o-65248;t+=String.fromCharCode(s>=65&&s<=90?s+32:s)}else t+=a}}return t}var E="[^a-z0-9\\s<>]{0,3}",j="(?:https?:\\/\\/)?(?:(?:www|m)\\.)?"+"n".concat(E,"[o0]").concat(E,"v").concat(E,"[e3]").concat(E,"[li1|]").concat(E)+"(?:\\s*[^a-z0-9\\s<>]+\\s*)?"+"f".concat(E,"[i1l|]").concat(E,"r").concat(E,"[e3]").concat(E)+"".concat("(?:\\s*[^a-z0-9\\s<>]+\\s*)","(?:net|com|org)")+'(?:\\s+(?:for\\s+[^.!?\\u2026"\\u201C\\u201D\\n]{1,60}|to\\s+(?:read|continue|unlock|access|view|get)[^.!?\\u2026"\\u201C\\u201D\\n]{0,50}|directly|now|today))?[)\\]}>]*[.!?]?',_=new RegExp(j),U=new RegExp("(?:^|\\s+)".concat("(?:this\\s+(?:chapter|novel|story|content)|read\\s+|original\\s+|get\\s+|find\\s+|visit\\s+|follow\\s+|continue\\s+|sourced?\\s+|the\\s+(?:source|original|official|latest|most)|new\\s+(?:novel|chapter)|for\\s+more|check\\s+out|discover\\s+|stay\\s+|enjoy\\s+|updated\\s+|published\\s+|hosted\\s+|exclusive\\s+|access\\s+|support\\s+|you\\s+can\\s+read|please\\s+read|if\\s+you\\s+want)",'(?:[^.!?\\u2026"\\u201C\\u201D]|\\.(?=\\S)){0,90}').concat(j),"g"),S=new RegExp('([.!?\\u2026]["\\u201D\'\\u2019)\\]]*)(\\s+(?:[^.!?\\u2026"\\u201C\\u201D]|\\.(?=\\S)){0,100}'.concat(j,")"),"g"),P=new RegExp('^\\s*(?:[^.!?\\u2026"\\u201C\\u201D]|\\.(?=\\S)){0,80}'.concat(j,"\\s*$"),"g"),O=/\b(?:at|on|from|by|via|visit|read|only|source|free|chapter|story|novel|available|updated|published|content|hosted|original)\b/,M=new RegExp("\\s*".concat(j),"g"),N=/<div\b[^>]*\baria-hidden=(?:"true"|'true')[^>]*>[^<]*<\/div>/gi,D=/<style\b[^>]*>[\s\S]*?<\/style>/gi,V='[aria-hidden="true"], .reader-attribution, [data-fr-attr], style, script',I=/^\s*\{/,W=/^chapter [0-9]+ . /i,L=/[^a-z0-9\s<>]\s*(?:[n\u0274\uFF2E\uFF4E][e\u1D07\u0435\u0415\uFF25\uFF45][t\u1D1B\u0422\uFF34\uFF54]|[c\u1D04\u0441\u0421\uFF23\uFF43][o\u1D0F\u043E\u041E\uFF2F\uFF4F][m\u1D0D\u041C\uFF2D\uFF4D]|[o\u1D0F\u043E\u041E\uFF2F\uFF4F][r\u0280\uFF32\uFF52][g\u0262\uFF27\uFF47])/i;function H(e,t,n){var r=T(e);t.lastIndex=0;for(var a,i="",o=0;null!==(a=t.exec(r));)if(0!==a[0].length){var s=n&&a[1]?a[1].length:0,u=a.index+s,l=a.index+a[0].length;i+=e.slice(o,u),o=l}else t.lastIndex++;return 0===o?e:i+=e.slice(o)}function q(e){return e.replace(N,"").replace(D,"")}function B(e){var t=e.trim();return t.startsWith("Copy reference:")||t.startsWith("Bookmark:")}function $(e,t){(t?t.find("span, small"):e("p, div, span, small")).each((function(t,n){B(e(n).text())&&e(n).remove()}))}var G=new Set(["br","hr","img","p","div","h1","h2","h3","h4","h5","h6","li","blockquote","section","article","pre","table","ul","ol"]);function z(e,t,n){var r=T(e.map((function(e){return e.text})).join(""));t.lastIndex=0;for(var a,i=[];null!==(a=t.exec(r));)if(0!==a[0].length){var o=n&&a[1]?a[1].length:0,s=a.index+o;(b=a.index+a[0].length)>s&&i.push([s,b])}else t.lastIndex++;if(0===i.length)return!1;for(var u=0,l=0,c=0,d=e;c<d.length;c++){var h=d[c],p=u,f=u+h.text.length;for(u=f;l<i.length&&i[l][1]<=p;)l++;if(!(l>=i.length||i[l][0]>=f)){for(var v="",g=p,m=l;m<i.length&&i[m][0]<f;){s=i[m][0];var b=i[m][1];if(s>g&&(v+=h.text.slice(g-p,s-p)),b>g&&(g=b),b>f)break;m++}g<f&&(v+=h.text.slice(g-p)),h.text=v}}return!0}function J(e){if(0===e.length)return!1;if(1===e.length){var t=function(e){if(e.length<13||!L.test(e))return e;var t=T(e);if(!_.test(t))return e;var n=H(e,U,!1);return _.test(T(n))&&(n=H(n,S,!0)),n.length<=120&&O.test(T(n))&&_.test(T(n))&&(n=H(n,P,!1)),_.test(T(n))&&(n=H(n,M,!1)),""===n.trim()?"":(n=/^[\s\u00A0]/.test(e)?n.replace(/^[\s\u00A0]+/," "):n.replace(/^[\s\u00A0]+/,""),/[\s\u00A0]$/.test(e)||(n=n.replace(/[\s\u00A0]+$/,"")),n)}((p=e[0]).text);return t!==p.text&&(p.node.data=t,!0)}var n=e.map((function(e){return e.text})).join("");if(n.length<13||!L.test(n)||!_.test(T(n)))return!1;var r=z(e,U,!1),a=function(){return e.map((function(e){return e.text})).join("")},i=a();if(_.test(T(i))&&z(e,S,!0)&&(r=!0,i=a()),i.length<=120&&O.test(T(i))&&_.test(T(i))&&z(e,P,!1)&&(r=!0,i=a()),_.test(T(i))&&z(e,M,!1)&&(r=!0,i=a()),!r)return!1;if(""===i.trim()){for(var o=0,s=e;o<s.length;o++){(p=s[o]).node.data=""}return!0}var u=e.findIndex((function(e){return e.text.length>0}));-1!==u&&(0===u&&/^[\s\u00A0]/.test(n)?e[u].text=e[u].text.replace(/^[\s\u00A0]+/," "):/^[\s\u00A0]/.test(n)||(e[u].text=e[u].text.replace(/^[\s\u00A0]+/,"")));for(var l=-1,c=e.length-1;c>=0;c--)if(e[c].text.length>0){l=c;break}-1===l||/[\s\u00A0]$/.test(n)||(e[l].text=e[l].text.replace(/[\s\u00A0]+$/,""));for(var d=0,h=e;d<h.length;d++){var p;(p=h[d]).node.data!==p.text&&(p.node.data=p.text)}return!0}function X(e,t,n){var r,a=!1,i=[],o=[],s=function(){i.length>0&&(J(i)&&(a=!0),i=[])},u=function(t){if("text"===t.type){var r=t.data||"",l=n?F(r):r;return l!==r&&(t.data=l),void i.push({node:t,text:l})}if("tag"===t.type){if(G.has(t.name))return s(),void("br"!==t.name&&"hr"!==t.name&&"img"!==t.name&&X(e,t,n)&&(a=!0));o.push(t);for(var c=0,d=t.children?t.children.slice():[];c<d.length;c++){var h=d[c];u(h)}}};if("text"===t.type)return u(t),s(),a;if("children"in t&&Array.isArray(t.children)){for(var l=0,c=t.children.slice();l<c.length;l++){var d=c[l];u(d)}if(s(),a){for(var h=o.length-1;h>=0;h--){var p=e(o[h]);""===p.text().trim()&&0===p.find("img, br, hr").length&&p.remove()}if("tag"===t.type){var f=e(t);if(""===f.text().trim()&&0===f.find("img, br, hr").length)f.remove();else if("p"===t.name&&(null===(r=t.children)||void 0===r?void 0:r.length)){var v=t.children[t.children.length-1];"text"===v.type&&v.data&&(v.data=v.data.replace(/[\s\u00A0]+$/,""))}}}}return a}function Y(e){var t=F(q(e)),n=(0,c.load)(t,null,!1);if(n(V).remove(),-1===t.indexOf("Copy reference:")&&-1===t.indexOf("Bookmark:")||$(n),L.test(t)||-1!==t.indexOf("&#")){var r=n.root()[0];r&&X(n,r,!1)}return n.html().trim()}function K(e,t){var n=q(e),r=(0,c.load)(n,null,!t),a=r('[id^="reader-area-"], .reader-area.touch-manipulation, div.content-area');if(0===a.length)return"";a.find(V).remove();var i=r(ee);if(0===i.length)return"";var o=-1!==n.indexOf("Copy reference:")||-1!==n.indexOf("Bookmark:"),s=[];return i.each((function(e,t){var n,a=r(t);if(o){if(B(a.text()))return;$(r,a)}if(X(r,t,!0),null!=t.parent){var i=null===(n=a.html())||void 0===n?void 0:n.trim();i&&s.push("<p>".concat(i,"</p>"))}})),s.join("\n")}function Q(e){return e.replace(/^([^/]+)\/([^/]+)\/\2\//,"$1/$2/")}function Z(e){var t;try{var n=null!==(t=e.split(".")[0])&&void 0!==t?t:"";if(!n)return{vid:"",cid:null,exp:null};var r=n.replace(/-/g,"+").replace(/_/g,"/"),a=b(x(r+"=".repeat((4-r.length%4)%4))),i=JSON.parse(a);return{vid:"string"==typeof(null==i?void 0:i.vid)?i.vid:"",cid:"number"==typeof(null==i?void 0:i.cid)&&i.cid>0?i.cid:null,exp:"number"==typeof(null==i?void 0:i.exp)&&i.exp>0?i.exp:null}}catch(e){return{vid:"",cid:null,exp:null}}}var ee=['[id^="reader-area-"]',".reader-area.touch-manipulation","div.content-area"].map((function(e){return"".concat(e," ").concat('p:not([aria-hidden="true"]):not([aria-hidden="true"] p)')})).join(", "),te=function(){function e(){this.id="fenrir",this.name="Fenrir Realm",this.icon="src/en/fenrirrealm/icon.png",this.site="https://fenrirealm.com",this.version="1.2.3",this.imageRequestInit=void 0,this.cachedReadToken=null,this.lastMintRefusal=null,this.readTokenGetUnsupported=!1,this.consecutiveMint403=0,this.mintCooldownUntil=0,this.hideLocked=h.storage.get("hideLocked"),this.pluginSettings={hideLocked:{value:"",label:"Hide locked chapters",type:"Switch"}},this.filters={status:{type:d.FilterTypes.Picker,label:"Status",value:"",options:[{label:"All",value:""},{label:"Ongoing",value:"on-going"},{label:"Completed",value:"completed"},{label:"Hiatus",value:"hiatus"},{label:"On Hold",value:"on-hold"},{label:"Dropped",value:"dropped"}]},sort:{type:d.FilterTypes.Picker,label:"Sort",value:"popular",options:[{label:"Popular",value:"popular"},{label:"Latest",value:"latest"},{label:"Updated",value:"updated"}]},genres:{type:d.FilterTypes.CheckboxGroup,label:"Genres",value:[],options:[{label:"Action",value:"1"},{label:"Adult",value:"2"},{label:"Adventure",value:"3"},{label:"Comedy",value:"4"},{label:"Drama",value:"5"},{label:"Ecchi",value:"6"},{label:"Fantasy",value:"7"},{label:"Gender Bender",value:"8"},{label:"Harem",value:"9"},{label:"Historical",value:"10"},{label:"Horror",value:"11"},{label:"Josei",value:"12"},{label:"Martial Arts",value:"13"},{label:"Mature",value:"14"},{label:"Mecha",value:"15"},{label:"Mystery",value:"16"},{label:"Psychological",value:"17"},{label:"Romance",value:"18"},{label:"School Life",value:"19"},{label:"Sci-fi",value:"20"},{label:"Seinen",value:"21"},{label:"Shoujo",value:"22"},{label:"Shoujo Ai",value:"23"},{label:"Shounen",value:"24"},{label:"Shounen Ai",value:"25"},{label:"Slice of Life",value:"26"},{label:"Smut",value:"27"},{label:"Sports",value:"28"},{label:"Supernatural",value:"29"},{label:"Tragedy",value:"30"},{label:"Wuxia",value:"31"},{label:"Xianxia",value:"32"},{label:"Xuanhuan",value:"33"},{label:"Yaoi",value:"34"},{label:"Yuri",value:"35"}]}}}return e.prototype.setCachedReadToken=function(e,t){if(e){var n=Z(e),r="number"==typeof t&&t>0?t:null!==n.exp?n.exp:Math.floor(Date.now()/1e3)+300;this.cachedReadToken={value:e,vid:n.vid,expiresAt:r,cid:null!==n.cid?n.cid:null}}},e.prototype.getActiveTokenValue=function(){return this.cachedReadToken?1e3*this.cachedReadToken.expiresAt-Date.now()<5e3?(this.cachedReadToken=null,null):this.cachedReadToken.value:null},e.prototype.getCachedReadToken=function(e){var t=this.getActiveTokenValue();return t&&this.cachedReadToken?null!=e&&null!==this.cachedReadToken.cid&&this.cachedReadToken.cid!==e?null:t:null},e.prototype.captureReadTokenHeader=function(e){var t,n,r,a,i=null===(n=null===(t=e.headers)||void 0===t?void 0:t.get)||void 0===n?void 0:n.call(t,"x-read-token-issued");if(i){this.consecutiveMint403=0,this.mintCooldownUntil=0;var o=null===(a=null===(r=e.headers)||void 0===r?void 0:r.get)||void 0===a?void 0:a.call(r,"x-read-token-expires-at"),s=o?parseInt(o,10):NaN;this.setCachedReadToken(i,Number.isFinite(s)?s:null)}},e.prototype.resolveRemintTarget=function(e,t){return e.remint_chapter_uuid||e.remint_chapter_id||e.uuid||e.id||t||null},e.prototype.buildChapterHeaders=function(){var e={Accept:"application/json","X-Accepts-Encrypted-Content":"3"},t=this.getActiveTokenValue();return t&&(e.Cookie="fr_read=".concat(t)),e},e.prototype.hasFetchViaWebview=function(){return"function"==typeof u.fetchViaWebview},e.prototype.canAttemptMint=function(e,t,n){return!(Date.now()<this.mintCooldownUntil)&&(!n||null!=e&&String(e)!==String(null!=t?t:""))},e.prototype.createRateLimitedError=function(){return(0,f.createPluginError)(f.PluginError.RateLimited,{status:429,message:"Rate limited by Fenrir Realm (Too Many Attempts). Please wait a moment before loading more chapters."})},e.prototype.remintAndRefetch=function(e,t){return o(this,void 0,void 0,(function(){var n;return s(this,(function(r){switch(r.label){case 0:return[4,this.mintReadToken(t)];case 1:return r.sent()?[4,l(e,{headers:this.buildChapterHeaders()})]:[2,null];case 2:if(429===(n=r.sent()).status)throw this.createRateLimitedError();return this.captureReadTokenHeader(n),[2,n]}}))}))},e.prototype.mintReadToken=function(e){return o(this,void 0,void 0,(function(){var t,n,r,a,i,u=this;return s(this,(function(c){switch(c.label){case 0:this.lastMintRefusal=null,c.label=1;case 1:return c.trys.push([1,5,,6]),t={},null!=e&&""!==e&&(t.chapter_id=String(e)),n=function(e){return o(u,void 0,void 0,(function(){var n,r,a;return s(this,(function(i){switch(i.label){case 0:return n={"Content-Type":"application/json",Accept:"application/json"},e&&(n.Cookie="fr_read=".concat(e)),[4,l("".concat(this.site,"/api/read-token"),{method:"POST",headers:n,body:JSON.stringify(t)})];case 1:return(r=i.sent()).ok?[4,r.json()]:(this.lastMintRefusal=r,[2,null]);case 2:return[2,(null==(a=i.sent())?void 0:a.active)&&"string"==typeof a.token&&""!==a.token?a:null]}}))}))},r=this.getActiveTokenValue(),[4,n(r)];case 2:return(a=c.sent())||!r?[3,4]:(this.cachedReadToken=null,[4,n(null)]);case 3:a=c.sent(),c.label=4;case 4:return a?(this.lastMintRefusal=null,this.consecutiveMint403=0,this.mintCooldownUntil=0,this.setCachedReadToken(a.token,a.expires_at),[2,!0]):(this.cachedReadToken=null,403===(null===(i=this.lastMintRefusal)||void 0===i?void 0:i.status)&&this.hasFetchViaWebview()&&(this.consecutiveMint403++,this.consecutiveMint403>=2&&(this.mintCooldownUntil=Date.now()+12e4)),[2,!1]);case 5:return c.sent(),[2,!1];case 6:return[2]}}))}))},e.prototype.verifyInWebViewError=function(e){var t=new Error("Chapter is protected by Cloudflare Turnstile. Please open this chapter in WebView to verify and try again.");return e&&!e.ok?(t.status=e.status,t.response=e):t.status=403,t},e.prototype.getReadToken=function(e){return o(this,void 0,void 0,(function(){var t,n,r,a,i;return s(this,(function(o){switch(o.label){case 0:if(null!==(t=this.getCachedReadToken(e)))return[2,t];if(this.readTokenGetUnsupported)return[2,null];o.label=1;case 1:return o.trys.push([1,4,,5]),n={Accept:"application/json"},(r=this.getActiveTokenValue())&&(n.Cookie="fr_read=".concat(r)),[4,l("".concat(this.site,"/api/read-token"),{method:"GET",headers:n})];case 2:return 405===(a=o.sent()).status?(this.readTokenGetUnsupported=!0,[2,null]):a.ok?[4,a.json()]:[2,null];case 3:return(null==(i=o.sent())?void 0:i.active)&&"string"==typeof i.token&&""!==i.token?(this.setCachedReadToken(i.token,"number"==typeof i.expires_at?i.expires_at:null),[2,i.token]):[2,null];case 4:return o.sent(),[2,null];case 5:return[2]}}))}))},e.prototype.getChapterCid=function(e){return"number"==typeof e.content_cid&&e.content_cid>0?e.content_cid:"number"==typeof e.id&&e.id>0?e.id:null},e.prototype.decryptWithToken=function(e,t){var n;try{var r="fragmented-v2"===e.content_scheme,a=r?(null===(n=this.cachedReadToken)||void 0===n?void 0:n.value)===t?this.cachedReadToken.vid:function(e){return Z(e).vid}(t):"",i=this.getChapterCid(e),o=null!=i?i:e.uuid||e.id||"",s=Array.isArray(e.content)?function(e,t){var n=e.length;if(n<2)return 1===n?e[0]:"";for(var r=k(t),a=new DataView(r.buffer,r.byteOffset,r.byteLength),i=new Uint32Array([a.getUint32(0,!0),a.getUint32(4,!0),a.getUint32(8,!0),a.getUint32(12,!0)]),o=new Array(n),s=0;s<n;s++)o[s]=s;for(s=n-1;s>0;s--){var u=C(i)%(s+1),l=o[s];o[s]=o[u],o[u]=l}var c=new Array(n);for(s=0;s<n;s++)c[o[s]]=e[s];return c.join("")}(e.content,r?"".concat(t,":").concat(a,":").concat(o,":").concat("fr-frag-v2"):"".concat(t,":").concat(o,":").concat("fr-frag-v1")):"string"==typeof e.content?e.content:"";if(!s)return null;var u=x(s);if(u.length<=28)return null;var l=k(r&&""!==a?"".concat(t,":").concat(a,":").concat(o,":").concat("fr-content-v2"):"".concat(t,":").concat(o,":").concat("fr-content-v1")),c=u.subarray(0,12),d=u.subarray(12);return b((0,p.gcm)(l,c).decrypt(d))}catch(e){return null}},e.prototype.formatChapterContent=function(e){if(I.test(e))try{var t=JSON.parse(e);if("doc"===t.type||"systemWindow"===t.type)return Y(t.content.map((function(e){var t,n,r;if("paragraph"===e.type){var a=(null===(t=e.content)||void 0===t?void 0:t.map((function(e){var t;if("text"===e.type){var n=e.text;if(e.marks)for(var r=0,a=e.marks;r<a.length;r++){var i=a[r];"bold"===i.type&&(n="<b>".concat(n,"</b>")),"italic"===i.type&&(n="<i>".concat(n,"</i>")),"underline"===i.type&&(n="<u>".concat(n,"</u>")),"strike"===i.type&&(n="<strike>".concat(n,"</strike>")),"link"===i.type&&(n='<a href="'.concat(null===(t=i.attrs)||void 0===t?void 0:t.href,'">').concat(n,"</a>"))}return n}return"hardBreak"===e.type?"<br>":""})).join(""))||"";return"<p>".concat(a,"</p>")}if("heading"===e.type){var i=(null===(n=e.attrs)||void 0===n?void 0:n.level)||1;a=(null===(r=e.content)||void 0===r?void 0:r.map((function(e){return e.text})).join(""))||"";return"<h".concat(i,">").concat(a,"</h").concat(i,">")}return""})).join("\n"))}catch(e){}return Y(e)},e.prototype.popularNovels=function(e,t){return o(this,arguments,void 0,(function(e,t){var n,r=this,a=t.showLatestNovels,i=t.filters;return s(this,(function(t){switch(t.label){case 0:return n=new URLSearchParams({page:e.toString(),per_page:"20",sort:a?"latest":i.sort.value}),i.status.value&&n.append("statuses[]",i.status.value),i.genres.value.forEach((function(e){return n.append("genres[]",e)})),[4,l("".concat(this.site,"/api/new/v2/series?").concat(n.toString())).then((function(e){return o(r,void 0,void 0,(function(){var t;return s(this,(function(n){if(t=new Error("There was an error fetching the data from the server. Please try to open it in WebView"),!e.ok)throw t.status=e.status,t;return[2,e.json().catch((function(){throw t}))]}))}))}))];case 1:return[2,(t.sent().data||[]).map((function(e){return r.parseNovelFromApi(e)}))]}}))}))},e.prototype.parseNovel=function(e){return o(this,void 0,void 0,(function(){var t,n,r,a,i,o,u,d,h,p,v,g,m,b,y,w,k,C,x,R;return s(this,(function(s){switch(s.label){case 0:return t=e,[4,Promise.all([l("".concat(this.site,"/api/new/v2/series/").concat(e,"/chapters"),{}),l("".concat(this.site,"/api/new/v2/series/").concat(e),{})])];case 1:return n=s.sent(),r=n[0],a=n[1],(i=r).ok?[3,6]:(o=e.match(/^\d+-(.+)$/),u=o?o[1]:e,[4,l("".concat(this.site,"/api/new/v2/series/").concat(u,"/chapters"),{})]);case 2:return i=s.sent(),t=u,i.ok?[3,5]:(d=u.replace(/-/g," ").split(" "),h=d.find((function(e){return e.length>3}))||d[0],[4,l("".concat(this.site,"/api/series/filter?page=1&per_page=20&search=").concat(encodeURIComponent(h))).then((function(e){return e.json()}))]);case 3:return(p=s.sent()).data&&p.data.length>0?(t=p.data[0].slug,[4,l("".concat(this.site,"/api/new/v2/series/").concat(t,"/chapters"),{})]):[3,5];case 4:i=s.sent(),s.label=5;case 5:if(!i.ok)throw new Error("Novel not found. It may have been removed or its URL changed significantly.");s.label=6;case 6:return v="".concat(this.site,"/api/new/v2/series/").concat(t),[4,Promise.all([t===e&&a.ok?a.json():l(v).then((function(e){return(0,f.checkResponse)(e),e.json()})),i.json()])];case 7:return g=s.sent(),m=g[0],b=g[1],y=(0,c.load)(m.description||""),w=y("p"),k={path:t,name:m.title||"",summary:w.length>0?w.map((function(e,t){return y(t).text()})).get().join("\n\n"):y.text()||"",author:(null===(x=m.user)||void 0===x?void 0:x.name)||(null===(R=m.user)||void 0===R?void 0:R.username)||"",cover:m.cover?this.site+"/"+m.cover:void 0,genres:(m.genres||[]).map((function(e){return e.name})).join(","),status:m.status||"Unknown"},C=b,this.hideLocked&&(C=C.filter((function(e){var t;return!(null===(t=e.locked)||void 0===t?void 0:t.price)}))),k.chapters=C.map((function(e){var n,r,a,i,o,s,u=Q(t+(null==(null===(n=e.group)||void 0===n?void 0:n.index)?"":"/"+(null===(r=e.group)||void 0===r?void 0:r.slug))+"/"+(e.slug||"chapter-"+e.number)),l=e.uuid||e.id;return{name:((null===(a=e.locked)||void 0===a?void 0:a.price)?"🔒 ":"")+(null==(null===(i=e.group)||void 0===i?void 0:i.index)?"":"Vol "+(null===(o=e.group)||void 0===o?void 0:o.index)+" ")+"Chapter "+e.number+(e.title&&e.title.trim()!="Chapter "+e.number?" - "+e.title.replace(W,""):""),path:u+(l?"~~".concat(l):""),releaseTime:e.created_at,chapterNumber:e.number+1e4*((null===(s=e.group)||void 0===s?void 0:s.index)||0)}})).sort((function(e,t){return e.chapterNumber-t.chapterNumber})),[2,k]}}))}))},e.prototype.extractChapterHtml=function(e){if(/confirm you['’]re human to continue reading/i.test(e))return"";var t=e.indexOf('id="reader-area-');if(-1!==t){var n=e.lastIndexOf("<",t);if(-1!==n){var r=K(e.slice(n),!0);if(r)return r}}return K(e,!1)},e.prototype.fetchChapterViaWebview=function(e){return o(this,void 0,void 0,(function(){var t,n,r;return s(this,(function(a){switch(a.label){case 0:if("function"!=typeof(t=u.fetchViaWebview))return[2,null];a.label=1;case 1:return a.trys.push([1,3,,4]),[4,t(this.resolveUrl(e),{waitForSelector:ee,timeoutMs:6e4,settleMs:400})];case 2:return(null==(n=a.sent())?void 0:n.ok)&&n.html&&(r=this.extractChapterHtml(n.html))?(this.consecutiveMint403=0,this.mintCooldownUntil=0,[2,r]):[2,null];case 3:return a.sent(),[2,null];case 4:return[2]}}))}))},e.prototype.fetchViaWebviewOrThrow=function(e,t){return o(this,void 0,void 0,(function(){var n;return s(this,(function(r){switch(r.label){case 0:return[4,this.fetchChapterViaWebview(e)];case 1:if(n=r.sent())return[2,n];throw this.verifyInWebViewError(t)}}))}))},e.prototype.parseChapter=function(e){return o(this,void 0,void 0,(function(){var t,r,a,i,o,u,c,d,h,p,f,v,g,m,b,y,w,k,C,x,R,F,A,T,E,j,_,U,S,P,O,M,N,D,V,I,W,L;return s(this,(function(s){switch(s.label){case 0:return t=e.split("~~"),r=t[0],a=t[1],i=Q(r),o=a&&"undefined"!==a?a:void 0,this.lastMintRefusal=null,u=o?"".concat(this.site,"/api/new/v2/chapters/").concat(o):"".concat(this.site,"/api/new/v2/series/").concat(i),c=o&&/^\d+$/.test(o)?parseInt(o,10):null,h=!1,null===this.getCachedReadToken(c)&&Date.now()>=this.mintCooldownUntil?(d=o||null,[4,this.mintReadToken(d)]):[3,2];case 1:s.sent()||403!==(null===(D=this.lastMintRefusal)||void 0===D?void 0:D.status)||(h=!0),s.label=2;case 2:return[4,l(u,{headers:this.buildChapterHeaders()})];case 3:if((p=s.sent()).ok||404!==p.status)return[3,10];f=i.split("/")[0],s.label=4;case 4:return s.trys.push([4,9,,10]),[4,l("".concat(this.site,"/api/new/v2/series/").concat(f,"/chapters"))];case 5:return(v=s.sent()).ok?[4,v.json()]:[3,8];case 6:return g=s.sent(),m=i.split("/").slice(1).join("/"),b=g.find((function(e){var t,n=e.slug||"chapter-".concat(e.number);return e.uuid&&e.uuid===o||e.id&&String(e.id)===o||n===m||((null===(t=e.group)||void 0===t?void 0:t.slug)?"".concat(e.group.slug,"/").concat(n):n)===m||n===i})),(y=(null==b?void 0:b.uuid)||(null==b?void 0:b.id))?(u="".concat(this.site,"/api/new/v2/chapters/").concat(y),[4,l(u,{headers:this.buildChapterHeaders()})]):[3,8];case 7:p=s.sent(),s.label=8;case 8:return[3,10];case 9:return s.sent(),[3,10];case 10:if(429===p.status)throw this.createRateLimitedError();return this.captureReadTokenHeader(p),403!==p.status?[3,13]:!h&&Date.now()>=this.mintCooldownUntil?[4,this.remintAndRefetch(u,o||null)]:[3,12];case 11:(R=s.sent())&&(p=R),s.label=12;case 12:if(!p.ok&&403===p.status)return[2,this.fetchViaWebviewOrThrow(e,403===(null===(V=this.lastMintRefusal)||void 0===V?void 0:V.status)?this.lastMintRefusal:p)];s.label=13;case 13:return 401===p.status||503===p.status?[2,this.fetchViaWebviewOrThrow(e,p)]:p.ok?[4,p.json()]:[3,25];case 14:if(P=s.sent(),this.captureReadTokenHeader(p),"locked"!==P.content_format)return[3,17];if((null===(I=P.locked)||void 0===I?void 0:I.price)&&P.locked.price>0&&!(null===(W=P.bought)||void 0===W?void 0:W.bought_at)&&!P.bypass)throw new Error("This chapter is locked (paid). Please unlock it on Fenrir Realm first.");return x=this.resolveRemintTarget(P,o),this.canAttemptMint(x,d,h)?[4,this.remintAndRefetch(u,x)]:[3,17];case 15:return(null==(R=s.sent())?void 0:R.ok)?[4,R.json()]:[3,17];case 16:P=s.sent(),s.label=17;case 17:return"encrypted"!==P.content_format?[3,24]:(w=this.getChapterCid(P),[4,this.getReadToken(w)]);case 18:return k=s.sent(),(C=k?this.decryptWithToken(P,k):null)?[3,23]:(x=this.resolveRemintTarget(P,o),this.canAttemptMint(x,d,h)?[4,this.remintAndRefetch(u,x)]:[3,23]);case 19:return(null==(R=s.sent())?void 0:R.ok)?[4,R.json()]:[3,23];case 20:return F=s.sent(),A=this.getChapterCid(F),"encrypted"!==F.content_format?[3,22]:[4,this.getReadToken(A)];case 21:return T=s.sent(),C=T?this.decryptWithToken(F,T):null,[3,23];case 22:"locked"!==F.content_format&&"string"==typeof F.content&&F.content&&(C=F.content),s.label=23;case 23:if(C)return[2,this.formatChapterContent(C)];P=n(n({},P),{content:"",content_format:"locked"}),s.label=24;case 24:if("locked"===P.content_format)return this.cachedReadToken=null,[2,this.fetchViaWebviewOrThrow(e,this.lastMintRefusal)];if("string"==typeof P.content&&P.content)return[2,this.formatChapterContent(P.content)];s.label=25;case 25:return E=this.resolveUrl(e),[4,l(E)];case 26:return[4,s.sent().text()];case 27:return j=s.sent(),(_=this.extractChapterHtml(j))?[2,_]:[4,this.fetchChapterViaWebview(e)];case 28:if(U=s.sent())return[2,U];s.label=29;case 29:return s.trys.push([29,32,,33]),S="".concat(this.resolveUrl(e),"/__data.json?x-sveltekit-invalidated=001"),[4,l(S)];case 30:return[4,s.sent().json()];case 31:return P=s.sent(),O=P.nodes,(M=null===(L=null==O?void 0:O.find((function(e){return"data"===e.type})))||void 0===L?void 0:L.data)&&(N=M.find((function(e){return"string"==typeof e&&e.includes('{"type":"doc"')})))?[2,this.formatChapterContent(N)]:[3,33];case 32:return s.sent(),[3,33];case 33:throw this.verifyInWebViewError(this.lastMintRefusal)}}))}))},e.prototype.searchNovels=function(e,t){return o(this,void 0,void 0,(function(){var n,r,a,i,o=this;return s(this,(function(s){switch(s.label){case 0:return n="".concat(this.site,"/api/series/filter?page=").concat(t,"&per_page=20&search=").concat(encodeURIComponent(e)),[4,l(n).then((function(e){return e.json()}))];case 1:return r=s.sent(),1!==t||r.data&&0!==r.data.length?[3,3]:(a=e.split(" "),(i=a.find((function(e){return e.length>3}))||a[0])&&i!==e?(n="".concat(this.site,"/api/series/filter?page=").concat(t,"&per_page=20&search=").concat(encodeURIComponent(i)),[4,l(n).then((function(e){return e.json()}))]):[3,3]);case 2:r=s.sent(),s.label=3;case 3:return[2,(r.data||[]).map((function(e){return o.parseNovelFromApi(e)}))]}}))}))},e.prototype.parseNovelFromApi=function(e){return{name:e.title,path:e.slug,cover:this.site+"/"+e.cover,summary:e.description,status:e.status,genres:e.genres.map((function(e){return e.name})).join(",")}},e.prototype.resolveUrl=function(e){var t=Q(e.split("~~")[0]);return"".concat(this.site,"/series/").concat(t)},e}();exports.default=new te;
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetchLib = __importStar(require("@libs/fetch"));
+var fetchApi = fetchLib.fetchApi;
+var cheerio_1 = require("cheerio");
+var filterInputs_1 = require("@libs/filterInputs");
+var storage_1 = require("@libs/storage");
+var aes_1 = require("@libs/aes");
+var pluginError_1 = require("@libs/pluginError");
+var CONTENT_SALT_V1 = 'fr-content-v1';
+var FRAG_SALT_V1 = 'fr-frag-v1';
+var CONTENT_SALT_V2 = 'fr-content-v2';
+var FRAG_SALT_V2 = 'fr-frag-v2';
+var AES_GCM_IV_LENGTH = 12;
+var AES_GCM_TAG_LENGTH = 16;
+var MINT_403_COOLDOWN_MS = 2 * 60 * 1000;
+var BASE64_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+var BASE64_LOOKUP = new Int16Array(128);
+for (var i = 0; i < BASE64_LOOKUP.length; i++) {
+    BASE64_LOOKUP[i] = -1;
+}
+for (var i = 0; i < BASE64_CHARS.length; i++) {
+    BASE64_LOOKUP[BASE64_CHARS.charCodeAt(i)] = i;
+}
+function utf8Encode(input) {
+    var out = [];
+    for (var i = 0; i < input.length; i++) {
+        var code = input.charCodeAt(i);
+        if (code < 0x80) {
+            out.push(code);
+        }
+        else if (code < 0x800) {
+            out.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
+        }
+        else if (code >= 0xd800 &&
+            code <= 0xdbff &&
+            i + 1 < input.length &&
+            input.charCodeAt(i + 1) >= 0xdc00 &&
+            input.charCodeAt(i + 1) <= 0xdfff) {
+            var low = input.charCodeAt(++i);
+            code = 0x10000 + (((code - 0xd800) << 10) | (low - 0xdc00));
+            out.push(0xf0 | (code >> 18), 0x80 | ((code >> 12) & 0x3f), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+        }
+        else {
+            out.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
+        }
+    }
+    return new Uint8Array(out);
+}
+function utf8Decode(bytes) {
+    var parts = [];
+    var i = 0;
+    while (i < bytes.length) {
+        var b0 = bytes[i++];
+        if (b0 < 0x80) {
+            parts.push(String.fromCharCode(b0));
+        }
+        else if ((b0 & 0xe0) === 0xc0 && i < bytes.length) {
+            var b1 = bytes[i++];
+            parts.push(String.fromCharCode(((b0 & 0x1f) << 6) | (b1 & 0x3f)));
+        }
+        else if ((b0 & 0xf0) === 0xe0 && i + 1 < bytes.length) {
+            var b1 = bytes[i++];
+            var b2 = bytes[i++];
+            parts.push(String.fromCharCode(((b0 & 0x0f) << 12) | ((b1 & 0x3f) << 6) | (b2 & 0x3f)));
+        }
+        else if ((b0 & 0xf8) === 0xf0 && i + 2 < bytes.length) {
+            var b1 = bytes[i++];
+            var b2 = bytes[i++];
+            var b3 = bytes[i++];
+            var cp = (((b0 & 0x07) << 18) |
+                ((b1 & 0x3f) << 12) |
+                ((b2 & 0x3f) << 6) |
+                (b3 & 0x3f)) -
+                0x10000;
+            parts.push(String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 0x3ff)));
+        }
+    }
+    return parts.join('');
+}
+var SHA256_K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1,
+    0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+    0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786,
+    0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
+    0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
+    0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+    0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a,
+    0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+    0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+]);
+function rotr32(x, n) {
+    return (x >>> n) | (x << (32 - n));
+}
+function sha256Bytes(input) {
+    var bytes = utf8Encode(input);
+    var bitLen = bytes.length * 8;
+    var padLen = (((bytes.length + 8) >> 6) + 1) << 6;
+    var buf = new Uint8Array(padLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    var view = new DataView(buf.buffer);
+    view.setUint32(padLen - 4, bitLen >>> 0, false);
+    view.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000) >>> 0, false);
+    var h0 = 0x6a09e667;
+    var h1 = 0xbb67ae85;
+    var h2 = 0x3c6ef372;
+    var h3 = 0xa54ff53a;
+    var h4 = 0x510e527f;
+    var h5 = 0x9b05688c;
+    var h6 = 0x1f83d9ab;
+    var h7 = 0x5be0cd19;
+    var w = new Uint32Array(64);
+    for (var i = 0; i < padLen; i += 64) {
+        for (var j = 0; j < 16; j++) {
+            w[j] = view.getUint32(i + j * 4, false);
+        }
+        for (var j = 16; j < 64; j++) {
+            var s0 = rotr32(w[j - 15], 7) ^ rotr32(w[j - 15], 18) ^ (w[j - 15] >>> 3);
+            var s1 = rotr32(w[j - 2], 17) ^ rotr32(w[j - 2], 19) ^ (w[j - 2] >>> 10);
+            w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+        }
+        var a = h0;
+        var b = h1;
+        var c = h2;
+        var d = h3;
+        var e = h4;
+        var f = h5;
+        var g = h6;
+        var h = h7;
+        for (var j = 0; j < 64; j++) {
+            var S1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25);
+            var ch = (e & f) ^ (~e & g);
+            var temp1 = (h + S1 + ch + SHA256_K[j] + w[j]) >>> 0;
+            var S0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22);
+            var maj = (a & b) ^ (a & c) ^ (b & c);
+            var temp2 = (S0 + maj) >>> 0;
+            h = g;
+            g = f;
+            f = e;
+            e = (d + temp1) >>> 0;
+            d = c;
+            c = b;
+            b = a;
+            a = (temp1 + temp2) >>> 0;
+        }
+        h0 = (h0 + a) >>> 0;
+        h1 = (h1 + b) >>> 0;
+        h2 = (h2 + c) >>> 0;
+        h3 = (h3 + d) >>> 0;
+        h4 = (h4 + e) >>> 0;
+        h5 = (h5 + f) >>> 0;
+        h6 = (h6 + g) >>> 0;
+        h7 = (h7 + h) >>> 0;
+    }
+    var out = new Uint8Array(32);
+    var outView = new DataView(out.buffer);
+    outView.setUint32(0, h0, false);
+    outView.setUint32(4, h1, false);
+    outView.setUint32(8, h2, false);
+    outView.setUint32(12, h3, false);
+    outView.setUint32(16, h4, false);
+    outView.setUint32(20, h5, false);
+    outView.setUint32(24, h6, false);
+    outView.setUint32(28, h7, false);
+    return out;
+}
+function xorshift128Next(state) {
+    var t = state[0];
+    var r = (t ^ (t << 11)) >>> 0;
+    r = (r ^ (r >>> 8)) >>> 0;
+    var o = state[3];
+    state[0] = state[1];
+    state[1] = state[2];
+    state[2] = o;
+    var f = (o ^ (o >>> 19) ^ r) >>> 0;
+    state[3] = f;
+    return f;
+}
+function unshuffleFragments(fragments, seedStr) {
+    var count = fragments.length;
+    if (count < 2)
+        return count === 1 ? fragments[0] : '';
+    var digest = sha256Bytes(seedStr);
+    var view = new DataView(digest.buffer, digest.byteOffset, digest.byteLength);
+    var state = new Uint32Array([
+        view.getUint32(0, true),
+        view.getUint32(4, true),
+        view.getUint32(8, true),
+        view.getUint32(12, true),
+    ]);
+    var perm = new Array(count);
+    for (var i = 0; i < count; i++) {
+        perm[i] = i;
+    }
+    for (var i = count - 1; i > 0; i--) {
+        var j = xorshift128Next(state) % (i + 1);
+        var tmp = perm[i];
+        perm[i] = perm[j];
+        perm[j] = tmp;
+    }
+    var restored = new Array(count);
+    for (var i = 0; i < count; i++) {
+        restored[perm[i]] = fragments[i];
+    }
+    return restored.join('');
+}
+function decodeBase64Bytes(b64) {
+    var clean = b64.replace(/[\s=]+$/g, '').replace(/\s+/g, '');
+    var outLen = (clean.length * 3) >> 2;
+    var bytes = new Uint8Array(outLen);
+    var outIdx = 0;
+    var buffer = 0;
+    var bits = 0;
+    for (var i = 0; i < clean.length; i++) {
+        var code = clean.charCodeAt(i);
+        var val = code < 128 ? BASE64_LOOKUP[code] : -1;
+        if (val < 0)
+            continue;
+        buffer = (buffer << 6) | val;
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            bytes[outIdx++] = (buffer >> bits) & 0xff;
+        }
+    }
+    return outIdx === bytes.length ? bytes : bytes.subarray(0, outIdx);
+}
+var INVISIBLE_CHARS_REGEX = 
+// eslint-disable-next-line no-misleading-character-class
+/[\u200B-\u200D\uFEFF\u200E\u200F\u202A-\u202E\u{E0000}-\u{E007F}\u{E0100}-\u{E01EF}]/gu;
+function stripInvisibleChars(text) {
+    return text.replace(INVISIBLE_CHARS_REGEX, '');
+}
+var WATERMARK_HOMOGLYPH_MAP = {
+    '\u1D00': 'a',
+    '\u0299': 'b',
+    '\u1D04': 'c',
+    '\u1D05': 'd',
+    '\u1D07': 'e',
+    '\uA730': 'f',
+    '\u0262': 'g',
+    '\u029C': 'h',
+    '\u026A': 'i',
+    '\u1D0A': 'j',
+    '\u1D0B': 'k',
+    '\u029F': 'l',
+    '\u1D0D': 'm',
+    '\u0274': 'n',
+    '\u1D0F': 'o',
+    '\u1D18': 'p',
+    '\uA7AF': 'q',
+    '\u0280': 'r',
+    '\uA731': 's',
+    '\u1D1B': 't',
+    '\u1D1C': 'u',
+    '\u1D20': 'v',
+    '\u1D21': 'w',
+    '\u028F': 'y',
+    '\u1D22': 'z',
+    '\u0430': 'a',
+    '\u0410': 'a',
+    '\u0435': 'e',
+    '\u0415': 'e',
+    '\u043E': 'o',
+    '\u041E': 'o',
+    '\u0440': 'p',
+    '\u0420': 'p',
+    '\u0441': 'c',
+    '\u0421': 'c',
+    '\u0445': 'x',
+    '\u0425': 'x',
+    '\u0456': 'i',
+    '\u0406': 'i',
+    '\u0443': 'y',
+    '\u043D': 'h',
+    '\u041D': 'h',
+    '\u0422': 't',
+    '\u041C': 'm',
+};
+function normalizeForWatermarkMatch(text) {
+    var out = '';
+    for (var _i = 0, text_1 = text; _i < text_1.length; _i++) {
+        var ch = text_1[_i];
+        var mapped = WATERMARK_HOMOGLYPH_MAP[ch];
+        if (mapped) {
+            out += mapped;
+            continue;
+        }
+        var code = ch.charCodeAt(0);
+        if (code >= 0x41 && code <= 0x5a) {
+            out += String.fromCharCode(code + 32);
+        }
+        else if (code >= 0xff01 && code <= 0xff5e) {
+            var ascii = code - 0xfee0;
+            out += String.fromCharCode(ascii >= 0x41 && ascii <= 0x5a ? ascii + 32 : ascii);
+        }
+        else {
+            out += ch;
+        }
+    }
+    return out;
+}
+var WATERMARK_SEP = '[^a-z0-9\\s<>]{0,3}';
+var WATERMARK_DOT = '(?:\\s*[^a-z0-9\\s<>]+\\s*)';
+var WATERMARK_LEADIN_TERMS = '(?:this\\s+(?:chapter|novel|story|content)|read\\s+|original\\s+|get\\s+|find\\s+|visit\\s+|follow\\s+|continue\\s+|sourced?\\s+|the\\s+(?:source|original|official|latest|most)|new\\s+(?:novel|chapter)|for\\s+more|check\\s+out|discover\\s+|stay\\s+|enjoy\\s+|updated\\s+|published\\s+|hosted\\s+|exclusive\\s+|access\\s+|support\\s+|you\\s+can\\s+read|please\\s+read|if\\s+you\\s+want)';
+var NOVELFIRE_DOMAIN_PATTERN = '(?:https?:\\/\\/)?(?:(?:www|m)\\.)?' +
+    "n".concat(WATERMARK_SEP, "[o0]").concat(WATERMARK_SEP, "v").concat(WATERMARK_SEP, "[e3]").concat(WATERMARK_SEP, "[li1|]").concat(WATERMARK_SEP) +
+    '(?:\\s*[^a-z0-9\\s<>]+\\s*)?' +
+    "f".concat(WATERMARK_SEP, "[i1l|]").concat(WATERMARK_SEP, "r").concat(WATERMARK_SEP, "[e3]").concat(WATERMARK_SEP) +
+    "".concat(WATERMARK_DOT, "(?:net|com|org)") +
+    '(?:\\s+(?:for\\s+[^.!?\\u2026"\\u201C\\u201D\\n]{1,60}|to\\s+(?:read|continue|unlock|access|view|get)[^.!?\\u2026"\\u201C\\u201D\\n]{0,50}|directly|now|today))?' +
+    '[)\\]}>]*[.!?]?';
+var NOVELFIRE_DOMAIN_REGEX = new RegExp(NOVELFIRE_DOMAIN_PATTERN);
+var KNOWN_LEADIN_WATERMARK_REGEX = new RegExp("(?:^|\\s+)".concat(WATERMARK_LEADIN_TERMS, "(?:[^.!?\\u2026\"\\u201C\\u201D]|\\.(?=\\S)){0,90}").concat(NOVELFIRE_DOMAIN_PATTERN), 'g');
+var AFTER_BOUNDARY_WATERMARK_REGEX = new RegExp("([.!?\\u2026][\"\\u201D'\\u2019)\\]]*)(\\s+(?:[^.!?\\u2026\"\\u201C\\u201D]|\\.(?=\\S)){0,100}".concat(NOVELFIRE_DOMAIN_PATTERN, ")"), 'g');
+var LEADING_WATERMARK_REGEX = new RegExp("^\\s*(?:[^.!?\\u2026\"\\u201C\\u201D]|\\.(?=\\S)){0,80}".concat(NOVELFIRE_DOMAIN_PATTERN, "\\s*$"), 'g');
+var STANDALONE_PROMO_CUE_REGEX = /\b(?:at|on|from|by|via|visit|read|only|source|free|chapter|story|novel|available|updated|published|content|hosted|original)\b/;
+var BARE_DOMAIN_WATERMARK_REGEX = new RegExp("\\s*".concat(NOVELFIRE_DOMAIN_PATTERN), 'g');
+var FLAT_ARIA_HIDDEN_DIV_REGEX = /<div\b[^>]*\baria-hidden=(?:"true"|'true')[^>]*>[^<]*<\/div>/gi;
+var STYLE_TAG_REGEX = /<style\b[^>]*>[\s\S]*?<\/style>/gi;
+var HIDDEN_ELEMENTS_SELECTOR = '[aria-hidden="true"], .reader-attribution, [data-fr-attr], style, script';
+var READER_CONTAINER_SELECTOR = '[id^="reader-area-"], .reader-area.touch-manipulation, div.content-area';
+var FIRST_NON_WS_BRACE_REGEX = /^\s*\{/;
+var CHAPTER_TITLE_PREFIX_REGEX = /^chapter [0-9]+ . /i;
+var WATERMARK_TLD_FAST_REGEX = /[^a-z0-9\s<>]\s*(?:[n\u0274\uFF2E\uFF4E][e\u1D07\u0435\u0415\uFF25\uFF45][t\u1D1B\u0422\uFF34\uFF54]|[c\u1D04\u0441\u0421\uFF23\uFF43][o\u1D0F\u043E\u041E\uFF2F\uFF4F][m\u1D0D\u041C\uFF2D\uFF4D]|[o\u1D0F\u043E\u041E\uFF2F\uFF4F][r\u0280\uFF32\uFF52][g\u0262\uFF27\uFF47])/i;
+function removeMatchesFromText(text, regex, keepGroup1) {
+    var normalized = normalizeForWatermarkMatch(text);
+    regex.lastIndex = 0;
+    var result = '';
+    var lastIndex = 0;
+    var match;
+    while ((match = regex.exec(normalized)) !== null) {
+        if (match[0].length === 0) {
+            regex.lastIndex++;
+            continue;
+        }
+        var keepLen = keepGroup1 && match[1] ? match[1].length : 0;
+        var cutStart = match.index + keepLen;
+        var cutEnd = match.index + match[0].length;
+        result += text.slice(lastIndex, cutStart);
+        lastIndex = cutEnd;
+    }
+    if (lastIndex === 0)
+        return text;
+    result += text.slice(lastIndex);
+    return result;
+}
+function stripScrapedWatermarks(text) {
+    if (text.length < 13 || !WATERMARK_TLD_FAST_REGEX.test(text)) {
+        return text;
+    }
+    var normalizedInitial = normalizeForWatermarkMatch(text);
+    if (!NOVELFIRE_DOMAIN_REGEX.test(normalizedInitial)) {
+        return text;
+    }
+    var out = removeMatchesFromText(text, KNOWN_LEADIN_WATERMARK_REGEX, false);
+    if (NOVELFIRE_DOMAIN_REGEX.test(normalizeForWatermarkMatch(out))) {
+        out = removeMatchesFromText(out, AFTER_BOUNDARY_WATERMARK_REGEX, true);
+    }
+    if (out.length <= 120 &&
+        STANDALONE_PROMO_CUE_REGEX.test(normalizeForWatermarkMatch(out)) &&
+        NOVELFIRE_DOMAIN_REGEX.test(normalizeForWatermarkMatch(out))) {
+        out = removeMatchesFromText(out, LEADING_WATERMARK_REGEX, false);
+    }
+    if (NOVELFIRE_DOMAIN_REGEX.test(normalizeForWatermarkMatch(out))) {
+        out = removeMatchesFromText(out, BARE_DOMAIN_WATERMARK_REGEX, false);
+    }
+    if (out.trim() === '')
+        return '';
+    if (/^[\s\u00A0]/.test(text)) {
+        out = out.replace(/^[\s\u00A0]+/, ' ');
+    }
+    else {
+        out = out.replace(/^[\s\u00A0]+/, '');
+    }
+    if (!/[\s\u00A0]$/.test(text)) {
+        out = out.replace(/[\s\u00A0]+$/, '');
+    }
+    return out;
+}
+function preStripRawHtml(html) {
+    return html
+        .replace(FLAT_ARIA_HIDDEN_DIV_REGEX, '')
+        .replace(STYLE_TAG_REGEX, '');
+}
+function isAttributionText(text) {
+    var trimmed = text.trim();
+    return (trimmed.startsWith('Copy reference:') || trimmed.startsWith('Bookmark:'));
+}
+function removeAttributionElements($, root) {
+    var targets = root ? root.find('span, small') : $('p, div, span, small');
+    targets.each(function (_, el) {
+        if (isAttributionText($(el).text())) {
+            $(el).remove();
+        }
+    });
+}
+var BLOCK_OR_BREAK_TAGS = new Set([
+    'br',
+    'hr',
+    'img',
+    'p',
+    'div',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'li',
+    'blockquote',
+    'section',
+    'article',
+    'pre',
+    'table',
+    'ul',
+    'ol',
+]);
+function applyRegexCutsToSegments(segments, regex, keepGroup1) {
+    var fullText = segments.map(function (s) { return s.text; }).join('');
+    var normalized = normalizeForWatermarkMatch(fullText);
+    regex.lastIndex = 0;
+    var cuts = [];
+    var match;
+    while ((match = regex.exec(normalized)) !== null) {
+        if (match[0].length === 0) {
+            regex.lastIndex++;
+            continue;
+        }
+        var keepLen = keepGroup1 && match[1] ? match[1].length : 0;
+        var cutStart = match.index + keepLen;
+        var cutEnd = match.index + match[0].length;
+        if (cutEnd > cutStart) {
+            cuts.push([cutStart, cutEnd]);
+        }
+    }
+    if (cuts.length === 0) {
+        return false;
+    }
+    var offset = 0;
+    var cutIdx = 0;
+    for (var _i = 0, segments_1 = segments; _i < segments_1.length; _i++) {
+        var seg = segments_1[_i];
+        var segStart = offset;
+        var segEnd = offset + seg.text.length;
+        offset = segEnd;
+        while (cutIdx < cuts.length && cuts[cutIdx][1] <= segStart) {
+            cutIdx++;
+        }
+        if (cutIdx >= cuts.length || cuts[cutIdx][0] >= segEnd) {
+            continue;
+        }
+        var rebuilt = '';
+        var pos = segStart;
+        var idx = cutIdx;
+        while (idx < cuts.length && cuts[idx][0] < segEnd) {
+            var cutStart = cuts[idx][0];
+            var cutEnd = cuts[idx][1];
+            if (cutStart > pos) {
+                rebuilt += seg.text.slice(pos - segStart, cutStart - segStart);
+            }
+            if (cutEnd > pos) {
+                pos = cutEnd;
+            }
+            if (cutEnd > segEnd) {
+                break;
+            }
+            idx++;
+        }
+        if (pos < segEnd) {
+            rebuilt += seg.text.slice(pos - segStart);
+        }
+        seg.text = rebuilt;
+    }
+    return true;
+}
+function cleanTextSegments(segments) {
+    if (segments.length === 0) {
+        return false;
+    }
+    if (segments.length === 1) {
+        var seg = segments[0];
+        var cleaned = stripScrapedWatermarks(seg.text);
+        if (cleaned !== seg.text) {
+            seg.node.data = cleaned;
+            return true;
+        }
+        return false;
+    }
+    var originalFull = segments.map(function (s) { return s.text; }).join('');
+    if (originalFull.length < 13 ||
+        !WATERMARK_TLD_FAST_REGEX.test(originalFull) ||
+        !NOVELFIRE_DOMAIN_REGEX.test(normalizeForWatermarkMatch(originalFull))) {
+        return false;
+    }
+    var changed = applyRegexCutsToSegments(segments, KNOWN_LEADIN_WATERMARK_REGEX, false);
+    var currentJoined = function () { return segments.map(function (s) { return s.text; }).join(''); };
+    var joined = currentJoined();
+    if (NOVELFIRE_DOMAIN_REGEX.test(normalizeForWatermarkMatch(joined))) {
+        if (applyRegexCutsToSegments(segments, AFTER_BOUNDARY_WATERMARK_REGEX, true)) {
+            changed = true;
+            joined = currentJoined();
+        }
+    }
+    if (joined.length <= 120 &&
+        STANDALONE_PROMO_CUE_REGEX.test(normalizeForWatermarkMatch(joined)) &&
+        NOVELFIRE_DOMAIN_REGEX.test(normalizeForWatermarkMatch(joined))) {
+        if (applyRegexCutsToSegments(segments, LEADING_WATERMARK_REGEX, false)) {
+            changed = true;
+            joined = currentJoined();
+        }
+    }
+    if (NOVELFIRE_DOMAIN_REGEX.test(normalizeForWatermarkMatch(joined))) {
+        if (applyRegexCutsToSegments(segments, BARE_DOMAIN_WATERMARK_REGEX, false)) {
+            changed = true;
+            joined = currentJoined();
+        }
+    }
+    if (!changed) {
+        return false;
+    }
+    if (joined.trim() === '') {
+        for (var _i = 0, segments_2 = segments; _i < segments_2.length; _i++) {
+            var seg = segments_2[_i];
+            seg.node.data = '';
+        }
+        return true;
+    }
+    var firstIdx = segments.findIndex(function (s) { return s.text.length > 0; });
+    if (firstIdx !== -1) {
+        if (firstIdx === 0 && /^[\s\u00A0]/.test(originalFull)) {
+            segments[firstIdx].text = segments[firstIdx].text.replace(/^[\s\u00A0]+/, ' ');
+        }
+        else if (!/^[\s\u00A0]/.test(originalFull)) {
+            segments[firstIdx].text = segments[firstIdx].text.replace(/^[\s\u00A0]+/, '');
+        }
+    }
+    var lastIdx = -1;
+    for (var i = segments.length - 1; i >= 0; i--) {
+        if (segments[i].text.length > 0) {
+            lastIdx = i;
+            break;
+        }
+    }
+    if (lastIdx !== -1 && !/[\s\u00A0]$/.test(originalFull)) {
+        segments[lastIdx].text = segments[lastIdx].text.replace(/[\s\u00A0]+$/, '');
+    }
+    for (var _a = 0, segments_3 = segments; _a < segments_3.length; _a++) {
+        var seg = segments_3[_a];
+        if (seg.node.data !== seg.text) {
+            seg.node.data = seg.text;
+        }
+    }
+    return true;
+}
+function cleanNodeWatermarks($, node, stripInvisible) {
+    var _a;
+    var watermarkRemoved = false;
+    var run = [];
+    var inlineTags = [];
+    var flushRun = function () {
+        if (run.length > 0) {
+            if (cleanTextSegments(run)) {
+                watermarkRemoved = true;
+            }
+            run = [];
+        }
+    };
+    var collect = function (child) {
+        if (child.type === 'text') {
+            var original = child.data || '';
+            var base = stripInvisible ? stripInvisibleChars(original) : original;
+            if (base !== original) {
+                child.data = base;
+            }
+            run.push({ node: child, text: base });
+            return;
+        }
+        if (child.type === 'tag') {
+            if (BLOCK_OR_BREAK_TAGS.has(child.name)) {
+                flushRun();
+                if (child.name !== 'br' &&
+                    child.name !== 'hr' &&
+                    child.name !== 'img') {
+                    if (cleanNodeWatermarks($, child, stripInvisible)) {
+                        watermarkRemoved = true;
+                    }
+                }
+                return;
+            }
+            inlineTags.push(child);
+            var grandChildren = child.children ? child.children.slice() : [];
+            for (var _i = 0, grandChildren_1 = grandChildren; _i < grandChildren_1.length; _i++) {
+                var gc = grandChildren_1[_i];
+                collect(gc);
+            }
+        }
+    };
+    if (node.type === 'text') {
+        collect(node);
+        flushRun();
+        return watermarkRemoved;
+    }
+    if ('children' in node && Array.isArray(node.children)) {
+        var children = node.children.slice();
+        for (var _i = 0, children_1 = children; _i < children_1.length; _i++) {
+            var child = children_1[_i];
+            collect(child);
+        }
+        flushRun();
+        if (watermarkRemoved) {
+            for (var i = inlineTags.length - 1; i >= 0; i--) {
+                var inlineEl = $(inlineTags[i]);
+                if (inlineEl.text().trim() === '' &&
+                    inlineEl.find('img, br, hr').length === 0) {
+                    inlineEl.remove();
+                }
+            }
+            if (node.type === 'tag') {
+                var $el = $(node);
+                if ($el.text().trim() === '' && $el.find('img, br, hr').length === 0) {
+                    $el.remove();
+                }
+                else if (node.name === 'p' && ((_a = node.children) === null || _a === void 0 ? void 0 : _a.length)) {
+                    var last = node.children[node.children.length - 1];
+                    if (last.type === 'text' && last.data) {
+                        last.data = last.data.replace(/[\s\u00A0]+$/, '');
+                    }
+                }
+            }
+        }
+    }
+    return watermarkRemoved;
+}
+function cleanChapterHtml(html) {
+    var sanitized = stripInvisibleChars(preStripRawHtml(html));
+    var $ = (0, cheerio_1.load)(sanitized, null, false);
+    $(HIDDEN_ELEMENTS_SELECTOR).remove();
+    if (sanitized.indexOf('Copy reference:') !== -1 ||
+        sanitized.indexOf('Bookmark:') !== -1) {
+        removeAttributionElements($);
+    }
+    if (WATERMARK_TLD_FAST_REGEX.test(sanitized) ||
+        sanitized.indexOf('&#') !== -1) {
+        var rootNode = $.root()[0];
+        if (rootNode) {
+            cleanNodeWatermarks($, rootNode, false);
+        }
+    }
+    return $.html().trim();
+}
+function extractFromHtml(sourceHtml, isFragment) {
+    var pre = preStripRawHtml(sourceHtml);
+    var $ = (0, cheerio_1.load)(pre, null, !isFragment);
+    var containers = $(READER_CONTAINER_SELECTOR);
+    if (containers.length === 0) {
+        return '';
+    }
+    containers.find(HIDDEN_ELEMENTS_SELECTOR).remove();
+    var paragraphs = $(readerParagraphSelector);
+    if (paragraphs.length === 0) {
+        return '';
+    }
+    var hasAttribText = pre.indexOf('Copy reference:') !== -1 || pre.indexOf('Bookmark:') !== -1;
+    var parts = [];
+    paragraphs.each(function (_, el) {
+        var _a;
+        var $el = $(el);
+        if (hasAttribText) {
+            if (isAttributionText($el.text())) {
+                return;
+            }
+            removeAttributionElements($, $el);
+        }
+        cleanNodeWatermarks($, el, true);
+        if (el.parent == null) {
+            return;
+        }
+        var innerHtml = (_a = $el.html()) === null || _a === void 0 ? void 0 : _a.trim();
+        if (innerHtml) {
+            parts.push("<p>".concat(innerHtml, "</p>"));
+        }
+    });
+    return parts.join('\n');
+}
+function normalizeSlugPath(path) {
+    return path.replace(/^([^/]+)\/([^/]+)\/\2\//, '$1/$2/');
+}
+function parseReadTokenPayload(token) {
+    var _a;
+    try {
+        var payloadPart = (_a = token.split('.')[0]) !== null && _a !== void 0 ? _a : '';
+        if (!payloadPart)
+            return { vid: '', cid: null, exp: null };
+        var b64 = payloadPart.replace(/-/g, '+').replace(/_/g, '/');
+        var padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+        var decoded = utf8Decode(decodeBase64Bytes(padded));
+        var parsed = JSON.parse(decoded);
+        return {
+            vid: typeof (parsed === null || parsed === void 0 ? void 0 : parsed.vid) === 'string' ? parsed.vid : '',
+            cid: typeof (parsed === null || parsed === void 0 ? void 0 : parsed.cid) === 'number' && parsed.cid > 0 ? parsed.cid : null,
+            exp: typeof (parsed === null || parsed === void 0 ? void 0 : parsed.exp) === 'number' && parsed.exp > 0 ? parsed.exp : null,
+        };
+    }
+    catch (_b) {
+        return { vid: '', cid: null, exp: null };
+    }
+}
+function extractVidFromReadToken(token) {
+    return parseReadTokenPayload(token).vid;
+}
+// The reader box also holds hidden decoy paragraphs that have text before the
+// chapter does; waiting on them would read the page too early.
+var visibleParagraph = 'p:not([aria-hidden="true"]):not([aria-hidden="true"] p)';
+var readerParagraphSelector = [
+    '[id^="reader-area-"]',
+    '.reader-area.touch-manipulation',
+    'div.content-area',
+]
+    .map(function (box) { return "".concat(box, " ").concat(visibleParagraph); })
+    .join(', ');
+/** The reader page runs the site's own check first; this is the most it gets. */
+var WEBVIEW_TIMEOUT_MS = 60000;
+var FenrirRealmPlugin = /** @class */ (function () {
+    function FenrirRealmPlugin() {
+        this.id = 'fenrir';
+        this.name = 'Fenrir Realm';
+        this.icon = 'src/en/fenrirrealm/icon.png';
+        this.site = 'https://fenrirealm.com';
+        this.version = '1.2.3';
+        this.imageRequestInit = undefined;
+        this.cachedReadToken = null;
+        this.lastMintRefusal = null;
+        this.readTokenGetUnsupported = false;
+        this.consecutiveMint403 = 0;
+        this.mintCooldownUntil = 0;
+        this.hideLocked = storage_1.storage.get('hideLocked');
+        this.pluginSettings = {
+            hideLocked: {
+                value: '',
+                label: 'Hide locked chapters',
+                type: 'Switch',
+            },
+        };
+        this.filters = {
+            status: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Status',
+                value: '',
+                options: [
+                    { label: 'All', value: '' },
+                    { label: 'Ongoing', value: 'on-going' },
+                    { label: 'Completed', value: 'completed' },
+                    { label: 'Hiatus', value: 'hiatus' },
+                    { label: 'On Hold', value: 'on-hold' },
+                    { label: 'Dropped', value: 'dropped' },
+                ],
+            },
+            sort: {
+                type: filterInputs_1.FilterTypes.Picker,
+                label: 'Sort',
+                value: 'popular',
+                options: [
+                    { label: 'Popular', value: 'popular' },
+                    { label: 'Latest', value: 'latest' },
+                    { label: 'Updated', value: 'updated' },
+                ],
+            },
+            genres: {
+                type: filterInputs_1.FilterTypes.CheckboxGroup,
+                label: 'Genres',
+                value: [],
+                options: [
+                    { 'label': 'Action', 'value': '1' },
+                    { 'label': 'Adult', 'value': '2' },
+                    {
+                        'label': 'Adventure',
+                        'value': '3',
+                    },
+                    { 'label': 'Comedy', 'value': '4' },
+                    { 'label': 'Drama', 'value': '5' },
+                    {
+                        'label': 'Ecchi',
+                        'value': '6',
+                    },
+                    { 'label': 'Fantasy', 'value': '7' },
+                    { 'label': 'Gender Bender', 'value': '8' },
+                    {
+                        'label': 'Harem',
+                        'value': '9',
+                    },
+                    { 'label': 'Historical', 'value': '10' },
+                    { 'label': 'Horror', 'value': '11' },
+                    {
+                        'label': 'Josei',
+                        'value': '12',
+                    },
+                    { 'label': 'Martial Arts', 'value': '13' },
+                    { 'label': 'Mature', 'value': '14' },
+                    {
+                        'label': 'Mecha',
+                        'value': '15',
+                    },
+                    { 'label': 'Mystery', 'value': '16' },
+                    { 'label': 'Psychological', 'value': '17' },
+                    {
+                        'label': 'Romance',
+                        'value': '18',
+                    },
+                    { 'label': 'School Life', 'value': '19' },
+                    { 'label': 'Sci-fi', 'value': '20' },
+                    {
+                        'label': 'Seinen',
+                        'value': '21',
+                    },
+                    { 'label': 'Shoujo', 'value': '22' },
+                    { 'label': 'Shoujo Ai', 'value': '23' },
+                    {
+                        'label': 'Shounen',
+                        'value': '24',
+                    },
+                    { 'label': 'Shounen Ai', 'value': '25' },
+                    { 'label': 'Slice of Life', 'value': '26' },
+                    {
+                        'label': 'Smut',
+                        'value': '27',
+                    },
+                    { 'label': 'Sports', 'value': '28' },
+                    { 'label': 'Supernatural', 'value': '29' },
+                    {
+                        'label': 'Tragedy',
+                        'value': '30',
+                    },
+                    { 'label': 'Wuxia', 'value': '31' },
+                    { 'label': 'Xianxia', 'value': '32' },
+                    {
+                        'label': 'Xuanhuan',
+                        'value': '33',
+                    },
+                    { 'label': 'Yaoi', 'value': '34' },
+                    { 'label': 'Yuri', 'value': '35' },
+                ],
+            },
+        };
+    }
+    FenrirRealmPlugin.prototype.setCachedReadToken = function (token, expiresAt) {
+        if (!token)
+            return;
+        var parsed = parseReadTokenPayload(token);
+        var resolvedExp = typeof expiresAt === 'number' && expiresAt > 0
+            ? expiresAt
+            : parsed.exp !== null
+                ? parsed.exp
+                : Math.floor(Date.now() / 1000) + 300;
+        this.cachedReadToken = {
+            value: token,
+            vid: parsed.vid,
+            expiresAt: resolvedExp,
+            cid: parsed.cid !== null ? parsed.cid : null,
+        };
+    };
+    FenrirRealmPlugin.prototype.getActiveTokenValue = function () {
+        if (!this.cachedReadToken)
+            return null;
+        if (this.cachedReadToken.expiresAt * 1000 - Date.now() < 5000) {
+            this.cachedReadToken = null;
+            return null;
+        }
+        return this.cachedReadToken.value;
+    };
+    FenrirRealmPlugin.prototype.getCachedReadToken = function (chapterId) {
+        var value = this.getActiveTokenValue();
+        if (!value || !this.cachedReadToken)
+            return null;
+        if (chapterId != null &&
+            this.cachedReadToken.cid !== null &&
+            this.cachedReadToken.cid !== chapterId) {
+            return null;
+        }
+        return value;
+    };
+    FenrirRealmPlugin.prototype.captureReadTokenHeader = function (res) {
+        var _a, _b, _c, _d;
+        var issued = (_b = (_a = res.headers) === null || _a === void 0 ? void 0 : _a.get) === null || _b === void 0 ? void 0 : _b.call(_a, 'x-read-token-issued');
+        if (!issued)
+            return;
+        this.consecutiveMint403 = 0;
+        this.mintCooldownUntil = 0;
+        var expHeader = (_d = (_c = res.headers) === null || _c === void 0 ? void 0 : _c.get) === null || _d === void 0 ? void 0 : _d.call(_c, 'x-read-token-expires-at');
+        var parsedExp = expHeader ? parseInt(expHeader, 10) : NaN;
+        this.setCachedReadToken(issued, Number.isFinite(parsedExp) ? parsedExp : null);
+    };
+    FenrirRealmPlugin.prototype.resolveRemintTarget = function (data, fallbackId) {
+        return (data.remint_chapter_uuid ||
+            data.remint_chapter_id ||
+            data.uuid ||
+            data.id ||
+            fallbackId ||
+            null);
+    };
+    FenrirRealmPlugin.prototype.buildChapterHeaders = function () {
+        var headers = {
+            'Accept': 'application/json',
+            'X-Accepts-Encrypted-Content': '3',
+        };
+        var activeToken = this.getActiveTokenValue();
+        if (activeToken) {
+            headers['Cookie'] = "fr_read=".concat(activeToken);
+        }
+        return headers;
+    };
+    FenrirRealmPlugin.prototype.hasFetchViaWebview = function () {
+        var fetchViaWebview = fetchLib
+            .fetchViaWebview;
+        return typeof fetchViaWebview === 'function';
+    };
+    FenrirRealmPlugin.prototype.canAttemptMint = function (remintTarget, attemptedTarget, initialRefused403) {
+        if (Date.now() < this.mintCooldownUntil) {
+            return false;
+        }
+        if (initialRefused403 &&
+            (remintTarget == null ||
+                String(remintTarget) === String(attemptedTarget !== null && attemptedTarget !== void 0 ? attemptedTarget : ''))) {
+            return false;
+        }
+        return true;
+    };
+    FenrirRealmPlugin.prototype.createRateLimitedError = function () {
+        return (0, pluginError_1.createPluginError)(pluginError_1.PluginError.RateLimited, {
+            status: 429,
+            message: 'Rate limited by Fenrir Realm (Too Many Attempts). Please wait a moment before loading more chapters.',
+        });
+    };
+    FenrirRealmPlugin.prototype.remintAndRefetch = function (apiUrl, remintTarget) {
+        return __awaiter(this, void 0, void 0, function () {
+            var retryRes;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.mintReadToken(remintTarget)];
+                    case 1:
+                        if (!(_a.sent())) {
+                            return [2 /*return*/, null];
+                        }
+                        return [4 /*yield*/, fetchApi(apiUrl, {
+                                headers: this.buildChapterHeaders(),
+                            })];
+                    case 2:
+                        retryRes = _a.sent();
+                        if (retryRes.status === 429) {
+                            throw this.createRateLimitedError();
+                        }
+                        this.captureReadTokenHeader(retryRes);
+                        return [2 /*return*/, retryRes];
+                }
+            });
+        });
+    };
+    FenrirRealmPlugin.prototype.mintReadToken = function (chapterTarget) {
+        return __awaiter(this, void 0, void 0, function () {
+            var payload_1, requestMint, activeToken, data, _a;
+            var _this = this;
+            var _b;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        this.lastMintRefusal = null;
+                        _c.label = 1;
+                    case 1:
+                        _c.trys.push([1, 5, , 6]);
+                        payload_1 = {};
+                        if (chapterTarget !== null &&
+                            chapterTarget !== undefined &&
+                            chapterTarget !== '') {
+                            payload_1.chapter_id = String(chapterTarget);
+                        }
+                        requestMint = function (cookieToken) { return __awaiter(_this, void 0, void 0, function () {
+                            var headers, res, data;
+                            return __generator(this, function (_a) {
+                                switch (_a.label) {
+                                    case 0:
+                                        headers = {
+                                            'Content-Type': 'application/json',
+                                            'Accept': 'application/json',
+                                        };
+                                        if (cookieToken) {
+                                            headers['Cookie'] = "fr_read=".concat(cookieToken);
+                                        }
+                                        return [4 /*yield*/, fetchApi("".concat(this.site, "/api/read-token"), {
+                                                method: 'POST',
+                                                headers: headers,
+                                                body: JSON.stringify(payload_1),
+                                            })];
+                                    case 1:
+                                        res = _a.sent();
+                                        if (!res.ok) {
+                                            this.lastMintRefusal = res;
+                                            return [2 /*return*/, null];
+                                        }
+                                        return [4 /*yield*/, res.json()];
+                                    case 2:
+                                        data = _a.sent();
+                                        return [2 /*return*/, (data === null || data === void 0 ? void 0 : data.active) &&
+                                                typeof data.token === 'string' &&
+                                                data.token !== ''
+                                                ? data
+                                                : null];
+                                }
+                            });
+                        }); };
+                        activeToken = this.getActiveTokenValue();
+                        return [4 /*yield*/, requestMint(activeToken)];
+                    case 2:
+                        data = _c.sent();
+                        if (!(!data && activeToken)) return [3 /*break*/, 4];
+                        this.cachedReadToken = null;
+                        return [4 /*yield*/, requestMint(null)];
+                    case 3:
+                        data = _c.sent();
+                        _c.label = 4;
+                    case 4:
+                        if (data) {
+                            this.lastMintRefusal = null;
+                            this.consecutiveMint403 = 0;
+                            this.mintCooldownUntil = 0;
+                            this.setCachedReadToken(data.token, data.expires_at);
+                            return [2 /*return*/, true];
+                        }
+                        this.cachedReadToken = null;
+                        if (((_b = this.lastMintRefusal) === null || _b === void 0 ? void 0 : _b.status) === 403 && this.hasFetchViaWebview()) {
+                            this.consecutiveMint403++;
+                            if (this.consecutiveMint403 >= 2) {
+                                this.mintCooldownUntil = Date.now() + MINT_403_COOLDOWN_MS;
+                            }
+                        }
+                        return [2 /*return*/, false];
+                    case 5:
+                        _a = _c.sent();
+                        return [2 /*return*/, false];
+                    case 6: return [2 /*return*/];
+                }
+            });
+        });
+    };
+    FenrirRealmPlugin.prototype.verifyInWebViewError = function (refusal) {
+        var error = new Error('Chapter is protected by Cloudflare Turnstile. Please open this chapter in WebView to verify and try again.');
+        if (refusal && !refusal.ok) {
+            error.status = refusal.status;
+            error.response = refusal;
+        }
+        else {
+            error.status = 403;
+        }
+        return error;
+    };
+    FenrirRealmPlugin.prototype.getReadToken = function (chapterId) {
+        return __awaiter(this, void 0, void 0, function () {
+            var cached, headers, activeToken, res, data, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        cached = this.getCachedReadToken(chapterId);
+                        if (cached !== null)
+                            return [2 /*return*/, cached];
+                        if (this.readTokenGetUnsupported)
+                            return [2 /*return*/, null];
+                        _b.label = 1;
+                    case 1:
+                        _b.trys.push([1, 4, , 5]);
+                        headers = {
+                            'Accept': 'application/json',
+                        };
+                        activeToken = this.getActiveTokenValue();
+                        if (activeToken) {
+                            headers['Cookie'] = "fr_read=".concat(activeToken);
+                        }
+                        return [4 /*yield*/, fetchApi("".concat(this.site, "/api/read-token"), {
+                                method: 'GET',
+                                headers: headers,
+                            })];
+                    case 2:
+                        res = _b.sent();
+                        if (res.status === 405) {
+                            this.readTokenGetUnsupported = true;
+                            return [2 /*return*/, null];
+                        }
+                        if (!res.ok)
+                            return [2 /*return*/, null];
+                        return [4 /*yield*/, res.json()];
+                    case 3:
+                        data = _b.sent();
+                        if ((data === null || data === void 0 ? void 0 : data.active) && typeof data.token === 'string' && data.token !== '') {
+                            this.setCachedReadToken(data.token, typeof data.expires_at === 'number' ? data.expires_at : null);
+                            return [2 /*return*/, data.token];
+                        }
+                        return [2 /*return*/, null];
+                    case 4:
+                        _a = _b.sent();
+                        return [2 /*return*/, null];
+                    case 5: return [2 /*return*/];
+                }
+            });
+        });
+    };
+    FenrirRealmPlugin.prototype.getChapterCid = function (data) {
+        if (typeof data.content_cid === 'number' && data.content_cid > 0) {
+            return data.content_cid;
+        }
+        if (typeof data.id === 'number' && data.id > 0) {
+            return data.id;
+        }
+        return null;
+    };
+    FenrirRealmPlugin.prototype.decryptWithToken = function (chapterData, token) {
+        var _a;
+        try {
+            var isV2 = chapterData.content_scheme === 'fragmented-v2';
+            var vid = isV2
+                ? ((_a = this.cachedReadToken) === null || _a === void 0 ? void 0 : _a.value) === token
+                    ? this.cachedReadToken.vid
+                    : extractVidFromReadToken(token)
+                : '';
+            var cid = this.getChapterCid(chapterData);
+            var saltTarget = cid !== null && cid !== undefined
+                ? cid
+                : chapterData.uuid || chapterData.id || '';
+            var b64Cipher = Array.isArray(chapterData.content)
+                ? unshuffleFragments(chapterData.content, isV2
+                    ? "".concat(token, ":").concat(vid, ":").concat(saltTarget, ":").concat(FRAG_SALT_V2)
+                    : "".concat(token, ":").concat(saltTarget, ":").concat(FRAG_SALT_V1))
+                : typeof chapterData.content === 'string'
+                    ? chapterData.content
+                    : '';
+            if (!b64Cipher)
+                return null;
+            var raw = decodeBase64Bytes(b64Cipher);
+            if (raw.length <= AES_GCM_IV_LENGTH + AES_GCM_TAG_LENGTH)
+                return null;
+            var keySeed = isV2 && vid !== ''
+                ? "".concat(token, ":").concat(vid, ":").concat(saltTarget, ":").concat(CONTENT_SALT_V2)
+                : "".concat(token, ":").concat(saltTarget, ":").concat(CONTENT_SALT_V1);
+            var keyBytes = sha256Bytes(keySeed);
+            var iv = raw.subarray(0, AES_GCM_IV_LENGTH);
+            var ciphertextWithTag = raw.subarray(AES_GCM_IV_LENGTH);
+            var decrypted = (0, aes_1.gcm)(keyBytes, iv).decrypt(ciphertextWithTag);
+            return utf8Decode(decrypted);
+        }
+        catch (_b) {
+            return null;
+        }
+    };
+    FenrirRealmPlugin.prototype.formatChapterContent = function (content) {
+        if (FIRST_NON_WS_BRACE_REGEX.test(content)) {
+            try {
+                // Attempt 1: Handle legacy stringified TipTap JSON AST schema
+                var parsedContent = JSON.parse(content);
+                if (parsedContent.type === 'doc' ||
+                    parsedContent.type === 'systemWindow') {
+                    var rendered = parsedContent.content
+                        .map(function (node) {
+                        var _a, _b, _c;
+                        if (node.type === 'paragraph') {
+                            var innerHtml = ((_a = node.content) === null || _a === void 0 ? void 0 : _a.map(function (c) {
+                                var _a;
+                                if (c.type === 'text') {
+                                    var text = c.text;
+                                    if (c.marks) {
+                                        for (var _i = 0, _b = c.marks; _i < _b.length; _i++) {
+                                            var mark = _b[_i];
+                                            if (mark.type === 'bold')
+                                                text = "<b>".concat(text, "</b>");
+                                            if (mark.type === 'italic')
+                                                text = "<i>".concat(text, "</i>");
+                                            if (mark.type === 'underline')
+                                                text = "<u>".concat(text, "</u>");
+                                            if (mark.type === 'strike')
+                                                text = "<strike>".concat(text, "</strike>");
+                                            if (mark.type === 'link')
+                                                text = "<a href=\"".concat((_a = mark.attrs) === null || _a === void 0 ? void 0 : _a.href, "\">").concat(text, "</a>");
+                                        }
+                                    }
+                                    return text;
+                                }
+                                if (c.type === 'hardBreak')
+                                    return '<br>';
+                                return '';
+                            }).join('')) || '';
+                            return "<p>".concat(innerHtml, "</p>");
+                        }
+                        if (node.type === 'heading') {
+                            var level = ((_b = node.attrs) === null || _b === void 0 ? void 0 : _b.level) || 1;
+                            var innerHtml = ((_c = node.content) === null || _c === void 0 ? void 0 : _c.map(function (c) { return c.text; }).join('')) || '';
+                            return "<h".concat(level, ">").concat(innerHtml, "</h").concat(level, ">");
+                        }
+                        return '';
+                    })
+                        .join('\n');
+                    return cleanChapterHtml(rendered);
+                }
+            }
+            catch (_a) {
+                // Fall through to HTML cleaner
+            }
+        }
+        /**
+         * HTML Response Cleaner:
+         * Fenrir Realm inserts anti-scraping & watermark elements:
+         * 1. Scramble hidden divs (`[aria-hidden="true"]`)
+         * 2. Inline `<style>` blocks
+         * 3. Reader attributions / Copy references (`.reader-attribution`, `[data-fr-attr]`)
+         * 4. Zero-width characters (`\u200B-\u200D\uFEFF`)
+         * 5. Scraped aggregator watermarks (e.g. `novel•fire.net`)
+         */
+        return cleanChapterHtml(content);
+    };
+    FenrirRealmPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var params, res;
+            var _this = this;
+            var showLatestNovels = _b.showLatestNovels, filters = _b.filters;
+            return __generator(this, function (_c) {
+                switch (_c.label) {
+                    case 0:
+                        params = new URLSearchParams({
+                            page: pageNo.toString(),
+                            per_page: '20',
+                            sort: showLatestNovels ? 'latest' : filters.sort.value,
+                        });
+                        if (filters.status.value) {
+                            params.append('statuses[]', filters.status.value);
+                        }
+                        filters.genres.value.forEach(function (g) { return params.append('genres[]', g); });
+                        return [4 /*yield*/, fetchApi("".concat(this.site, "/api/new/v2/series?").concat(params.toString())).then(function (r) { return __awaiter(_this, void 0, void 0, function () {
+                                var error;
+                                return __generator(this, function (_a) {
+                                    error = new Error('There was an error fetching the data from the server. Please try to open it in WebView');
+                                    // Keep the real HTTP status so a block page is distinguishable from a
+                                    // parsing failure.
+                                    if (!r.ok) {
+                                        error.status = r.status;
+                                        throw error;
+                                    }
+                                    return [2 /*return*/, r.json().catch(function () {
+                                            throw error;
+                                        })];
+                                });
+                            }); })];
+                    case 1:
+                        res = _c.sent();
+                        return [2 /*return*/, (res.data || []).map(function (r) { return _this.parseNovelFromApi(r); })];
+                }
+            });
+        });
+    };
+    FenrirRealmPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var cleanNovelPath, _a, initialChaptersRes, initialSeriesRes, apiRes, slugMatch, searchSlug, words, SearchStr, searchRes, seriesUrl, _b, seriesData, rawChapters, summaryCheerio, summaryParagraphs, novel, chapters;
+            var _c, _d;
+            return __generator(this, function (_e) {
+                switch (_e.label) {
+                    case 0:
+                        cleanNovelPath = novelPath;
+                        return [4 /*yield*/, Promise.all([
+                                fetchApi("".concat(this.site, "/api/new/v2/series/").concat(novelPath, "/chapters"), {}),
+                                fetchApi("".concat(this.site, "/api/new/v2/series/").concat(novelPath), {}),
+                            ])];
+                    case 1:
+                        _a = _e.sent(), initialChaptersRes = _a[0], initialSeriesRes = _a[1];
+                        apiRes = initialChaptersRes;
+                        if (!!apiRes.ok) return [3 /*break*/, 6];
+                        slugMatch = novelPath.match(/^\d+-(.+)$/);
+                        searchSlug = slugMatch ? slugMatch[1] : novelPath;
+                        return [4 /*yield*/, fetchApi("".concat(this.site, "/api/new/v2/series/").concat(searchSlug, "/chapters"), {})];
+                    case 2:
+                        apiRes = _e.sent();
+                        cleanNovelPath = searchSlug;
+                        if (!!apiRes.ok) return [3 /*break*/, 5];
+                        words = searchSlug.replace(/-/g, ' ').split(' ');
+                        SearchStr = words.find(function (w) { return w.length > 3; }) || words[0];
+                        return [4 /*yield*/, fetchApi("".concat(this.site, "/api/series/filter?page=1&per_page=20&search=").concat(encodeURIComponent(SearchStr))).then(function (r) { return r.json(); })];
+                    case 3:
+                        searchRes = _e.sent();
+                        if (!(searchRes.data && searchRes.data.length > 0)) return [3 /*break*/, 5];
+                        cleanNovelPath = searchRes.data[0].slug;
+                        return [4 /*yield*/, fetchApi("".concat(this.site, "/api/new/v2/series/").concat(cleanNovelPath, "/chapters"), {})];
+                    case 4:
+                        apiRes = _e.sent();
+                        _e.label = 5;
+                    case 5:
+                        if (!apiRes.ok) {
+                            throw new Error('Novel not found. It may have been removed or its URL changed significantly.');
+                        }
+                        _e.label = 6;
+                    case 6:
+                        seriesUrl = "".concat(this.site, "/api/new/v2/series/").concat(cleanNovelPath);
+                        return [4 /*yield*/, Promise.all([
+                                cleanNovelPath === novelPath && initialSeriesRes.ok
+                                    ? initialSeriesRes.json()
+                                    : fetchApi(seriesUrl).then(function (r) {
+                                        (0, pluginError_1.checkResponse)(r);
+                                        return r.json();
+                                    }),
+                                apiRes.json(),
+                            ])];
+                    case 7:
+                        _b = _e.sent(), seriesData = _b[0], rawChapters = _b[1];
+                        summaryCheerio = (0, cheerio_1.load)(seriesData.description || '');
+                        summaryParagraphs = summaryCheerio('p');
+                        novel = {
+                            path: cleanNovelPath,
+                            name: seriesData.title || '',
+                            summary: summaryParagraphs.length > 0
+                                ? summaryParagraphs
+                                    .map(function (_, el) { return summaryCheerio(el).text(); })
+                                    .get()
+                                    .join('\n\n')
+                                : summaryCheerio.text() || '',
+                            author: ((_c = seriesData.user) === null || _c === void 0 ? void 0 : _c.name) || ((_d = seriesData.user) === null || _d === void 0 ? void 0 : _d.username) || '',
+                            cover: seriesData.cover ? this.site + '/' + seriesData.cover : undefined,
+                            genres: (seriesData.genres || []).map(function (g) { return g.name; }).join(','),
+                            status: seriesData.status || 'Unknown',
+                        };
+                        chapters = rawChapters;
+                        if (this.hideLocked) {
+                            chapters = chapters.filter(function (c) { var _a; return !((_a = c.locked) === null || _a === void 0 ? void 0 : _a.price); });
+                        }
+                        novel.chapters = chapters
+                            .map(function (c) {
+                            var _a, _b, _c, _d, _e, _f;
+                            var rawPath = cleanNovelPath +
+                                (((_a = c.group) === null || _a === void 0 ? void 0 : _a.index) == null ? '' : '/' + ((_b = c.group) === null || _b === void 0 ? void 0 : _b.slug)) +
+                                '/' +
+                                (c.slug || 'chapter-' + c.number);
+                            var resolvedPath = normalizeSlugPath(rawPath);
+                            var chapterTarget = c.uuid || c.id;
+                            return {
+                                name: (((_c = c.locked) === null || _c === void 0 ? void 0 : _c.price) ? '🔒 ' : '') +
+                                    (((_d = c.group) === null || _d === void 0 ? void 0 : _d.index) == null ? '' : 'Vol ' + ((_e = c.group) === null || _e === void 0 ? void 0 : _e.index) + ' ') +
+                                    'Chapter ' +
+                                    c.number +
+                                    (c.title && c.title.trim() != 'Chapter ' + c.number
+                                        ? ' - ' + c.title.replace(CHAPTER_TITLE_PREFIX_REGEX, '')
+                                        : ''),
+                                path: resolvedPath + (chapterTarget ? "~~".concat(chapterTarget) : ''),
+                                releaseTime: c.created_at,
+                                chapterNumber: c.number + (((_f = c.group) === null || _f === void 0 ? void 0 : _f.index) || 0) * 10000,
+                            };
+                        })
+                            .sort(function (a, b) { return a.chapterNumber - b.chapterNumber; });
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    FenrirRealmPlugin.prototype.extractChapterHtml = function (body) {
+        if (/confirm you['’]re human to continue reading/i.test(body)) {
+            return '';
+        }
+        var markerIdx = body.indexOf('id="reader-area-');
+        if (markerIdx !== -1) {
+            var tagStart = body.lastIndexOf('<', markerIdx);
+            if (tagStart !== -1) {
+                var sliced = extractFromHtml(body.slice(tagStart), true);
+                if (sliced) {
+                    return sliced;
+                }
+            }
+        }
+        return extractFromHtml(body, false);
+    };
+    FenrirRealmPlugin.prototype.fetchChapterViaWebview = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var fetchViaWebview, res, extracted, _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        fetchViaWebview = fetchLib.fetchViaWebview;
+                        if (typeof fetchViaWebview !== 'function') {
+                            return [2 /*return*/, null];
+                        }
+                        _b.label = 1;
+                    case 1:
+                        _b.trys.push([1, 3, , 4]);
+                        return [4 /*yield*/, fetchViaWebview(this.resolveUrl(chapterPath), {
+                                waitForSelector: readerParagraphSelector,
+                                timeoutMs: WEBVIEW_TIMEOUT_MS,
+                                settleMs: 400,
+                            })];
+                    case 2:
+                        res = _b.sent();
+                        if (!(res === null || res === void 0 ? void 0 : res.ok) || !res.html) {
+                            return [2 /*return*/, null];
+                        }
+                        extracted = this.extractChapterHtml(res.html);
+                        if (extracted) {
+                            this.consecutiveMint403 = 0;
+                            this.mintCooldownUntil = 0;
+                            return [2 /*return*/, extracted];
+                        }
+                        return [2 /*return*/, null];
+                    case 3:
+                        _a = _b.sent();
+                        return [2 /*return*/, null];
+                    case 4: return [2 /*return*/];
+                }
+            });
+        });
+    };
+    FenrirRealmPlugin.prototype.fetchViaWebviewOrThrow = function (chapterPath, res) {
+        return __awaiter(this, void 0, void 0, function () {
+            var webviewContent;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.fetchChapterViaWebview(chapterPath)];
+                    case 1:
+                        webviewContent = _a.sent();
+                        if (webviewContent) {
+                            return [2 /*return*/, webviewContent];
+                        }
+                        throw this.verifyInWebViewError(res);
+                }
+            });
+        });
+    };
+    FenrirRealmPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a, rawSlugPath, rawChapterId, slugPath, chapterId, apiUrl, initialCid, attemptedMintTarget, initialMintRefused403, minted, res, novelSlug, chaptersRes, list, targetSlug_1, matched, targetId, _b, retryRes, json, remintTarget, retryRes, tokenCid, token, decrypted, remintTarget, retryRes, retryJson, retryCid, freshToken, url, result, body, chapterText, webviewContent, jsonUrl, jsonRes, json, nodes, data, contentStr, _c;
+            var _d, _e, _f, _g, _h;
+            return __generator(this, function (_j) {
+                switch (_j.label) {
+                    case 0:
+                        _a = chapterPath.split('~~'), rawSlugPath = _a[0], rawChapterId = _a[1];
+                        slugPath = normalizeSlugPath(rawSlugPath);
+                        chapterId = rawChapterId && rawChapterId !== 'undefined' ? rawChapterId : undefined;
+                        this.lastMintRefusal = null;
+                        apiUrl = chapterId
+                            ? "".concat(this.site, "/api/new/v2/chapters/").concat(chapterId)
+                            : "".concat(this.site, "/api/new/v2/series/").concat(slugPath);
+                        initialCid = chapterId && /^\d+$/.test(chapterId) ? parseInt(chapterId, 10) : null;
+                        initialMintRefused403 = false;
+                        if (!(this.getCachedReadToken(initialCid) === null &&
+                            Date.now() >= this.mintCooldownUntil)) return [3 /*break*/, 2];
+                        attemptedMintTarget = chapterId || null;
+                        return [4 /*yield*/, this.mintReadToken(attemptedMintTarget)];
+                    case 1:
+                        minted = _j.sent();
+                        if (!minted && ((_d = this.lastMintRefusal) === null || _d === void 0 ? void 0 : _d.status) === 403) {
+                            initialMintRefused403 = true;
+                        }
+                        _j.label = 2;
+                    case 2: return [4 /*yield*/, fetchApi(apiUrl, { headers: this.buildChapterHeaders() })];
+                    case 3:
+                        res = _j.sent();
+                        if (!(!res.ok && res.status === 404)) return [3 /*break*/, 10];
+                        novelSlug = slugPath.split('/')[0];
+                        _j.label = 4;
+                    case 4:
+                        _j.trys.push([4, 9, , 10]);
+                        return [4 /*yield*/, fetchApi("".concat(this.site, "/api/new/v2/series/").concat(novelSlug, "/chapters"))];
+                    case 5:
+                        chaptersRes = _j.sent();
+                        if (!chaptersRes.ok) return [3 /*break*/, 8];
+                        return [4 /*yield*/, chaptersRes.json()];
+                    case 6:
+                        list = _j.sent();
+                        targetSlug_1 = slugPath.split('/').slice(1).join('/');
+                        matched = list.find(function (c) {
+                            var _a;
+                            var chSlug = c.slug || "chapter-".concat(c.number);
+                            return ((c.uuid && c.uuid === chapterId) ||
+                                (c.id && String(c.id) === chapterId) ||
+                                chSlug === targetSlug_1 ||
+                                (((_a = c.group) === null || _a === void 0 ? void 0 : _a.slug) ? "".concat(c.group.slug, "/").concat(chSlug) : chSlug) ===
+                                    targetSlug_1 ||
+                                chSlug === slugPath);
+                        });
+                        targetId = (matched === null || matched === void 0 ? void 0 : matched.uuid) || (matched === null || matched === void 0 ? void 0 : matched.id);
+                        if (!targetId) return [3 /*break*/, 8];
+                        apiUrl = "".concat(this.site, "/api/new/v2/chapters/").concat(targetId);
+                        return [4 /*yield*/, fetchApi(apiUrl, {
+                                headers: this.buildChapterHeaders(),
+                            })];
+                    case 7:
+                        res = _j.sent();
+                        _j.label = 8;
+                    case 8: return [3 /*break*/, 10];
+                    case 9:
+                        _b = _j.sent();
+                        return [3 /*break*/, 10];
+                    case 10:
+                        if (res.status === 429) {
+                            throw this.createRateLimitedError();
+                        }
+                        this.captureReadTokenHeader(res);
+                        if (!(res.status === 403)) return [3 /*break*/, 13];
+                        if (!(!initialMintRefused403 && Date.now() >= this.mintCooldownUntil)) return [3 /*break*/, 12];
+                        return [4 /*yield*/, this.remintAndRefetch(apiUrl, chapterId || null)];
+                    case 11:
+                        retryRes = _j.sent();
+                        if (retryRes) {
+                            res = retryRes;
+                        }
+                        _j.label = 12;
+                    case 12:
+                        if (!res.ok && res.status === 403) {
+                            return [2 /*return*/, this.fetchViaWebviewOrThrow(chapterPath, ((_e = this.lastMintRefusal) === null || _e === void 0 ? void 0 : _e.status) === 403 ? this.lastMintRefusal : res)];
+                        }
+                        _j.label = 13;
+                    case 13:
+                        if (res.status === 401 || res.status === 503) {
+                            return [2 /*return*/, this.fetchViaWebviewOrThrow(chapterPath, res)];
+                        }
+                        if (!res.ok) return [3 /*break*/, 25];
+                        return [4 /*yield*/, res.json()];
+                    case 14:
+                        json = _j.sent();
+                        this.captureReadTokenHeader(res);
+                        if (!(json.content_format === 'locked')) return [3 /*break*/, 17];
+                        if (((_f = json.locked) === null || _f === void 0 ? void 0 : _f.price) &&
+                            json.locked.price > 0 &&
+                            !((_g = json.bought) === null || _g === void 0 ? void 0 : _g.bought_at) &&
+                            !json.bypass) {
+                            throw new Error('This chapter is locked (paid). Please unlock it on Fenrir Realm first.');
+                        }
+                        remintTarget = this.resolveRemintTarget(json, chapterId);
+                        if (!this.canAttemptMint(remintTarget, attemptedMintTarget, initialMintRefused403)) return [3 /*break*/, 17];
+                        return [4 /*yield*/, this.remintAndRefetch(apiUrl, remintTarget)];
+                    case 15:
+                        retryRes = _j.sent();
+                        if (!(retryRes === null || retryRes === void 0 ? void 0 : retryRes.ok)) return [3 /*break*/, 17];
+                        return [4 /*yield*/, retryRes.json()];
+                    case 16:
+                        json = _j.sent();
+                        _j.label = 17;
+                    case 17:
+                        if (!(json.content_format === 'encrypted')) return [3 /*break*/, 24];
+                        tokenCid = this.getChapterCid(json);
+                        return [4 /*yield*/, this.getReadToken(tokenCid)];
+                    case 18:
+                        token = _j.sent();
+                        decrypted = token ? this.decryptWithToken(json, token) : null;
+                        if (!!decrypted) return [3 /*break*/, 23];
+                        remintTarget = this.resolveRemintTarget(json, chapterId);
+                        if (!this.canAttemptMint(remintTarget, attemptedMintTarget, initialMintRefused403)) return [3 /*break*/, 23];
+                        return [4 /*yield*/, this.remintAndRefetch(apiUrl, remintTarget)];
+                    case 19:
+                        retryRes = _j.sent();
+                        if (!(retryRes === null || retryRes === void 0 ? void 0 : retryRes.ok)) return [3 /*break*/, 23];
+                        return [4 /*yield*/, retryRes.json()];
+                    case 20:
+                        retryJson = _j.sent();
+                        retryCid = this.getChapterCid(retryJson);
+                        if (!(retryJson.content_format === 'encrypted')) return [3 /*break*/, 22];
+                        return [4 /*yield*/, this.getReadToken(retryCid)];
+                    case 21:
+                        freshToken = _j.sent();
+                        decrypted = freshToken
+                            ? this.decryptWithToken(retryJson, freshToken)
+                            : null;
+                        return [3 /*break*/, 23];
+                    case 22:
+                        if (retryJson.content_format !== 'locked' &&
+                            typeof retryJson.content === 'string' &&
+                            retryJson.content) {
+                            decrypted = retryJson.content;
+                        }
+                        _j.label = 23;
+                    case 23:
+                        if (decrypted) {
+                            return [2 /*return*/, this.formatChapterContent(decrypted)];
+                        }
+                        json = __assign(__assign({}, json), { content: '', content_format: 'locked' });
+                        _j.label = 24;
+                    case 24:
+                        if (json.content_format === 'locked') {
+                            this.cachedReadToken = null;
+                            return [2 /*return*/, this.fetchViaWebviewOrThrow(chapterPath, this.lastMintRefusal)];
+                        }
+                        if (typeof json.content === 'string' && json.content) {
+                            return [2 /*return*/, this.formatChapterContent(json.content)];
+                        }
+                        _j.label = 25;
+                    case 25:
+                        url = this.resolveUrl(chapterPath);
+                        return [4 /*yield*/, fetchApi(url)];
+                    case 26:
+                        result = _j.sent();
+                        return [4 /*yield*/, result.text()];
+                    case 27:
+                        body = _j.sent();
+                        chapterText = this.extractChapterHtml(body);
+                        if (chapterText) {
+                            return [2 /*return*/, chapterText];
+                        }
+                        return [4 /*yield*/, this.fetchChapterViaWebview(chapterPath)];
+                    case 28:
+                        webviewContent = _j.sent();
+                        if (webviewContent) {
+                            return [2 /*return*/, webviewContent];
+                        }
+                        _j.label = 29;
+                    case 29:
+                        _j.trys.push([29, 32, , 33]);
+                        jsonUrl = "".concat(this.resolveUrl(chapterPath), "/__data.json?x-sveltekit-invalidated=001");
+                        return [4 /*yield*/, fetchApi(jsonUrl)];
+                    case 30:
+                        jsonRes = _j.sent();
+                        return [4 /*yield*/, jsonRes.json()];
+                    case 31:
+                        json = _j.sent();
+                        nodes = json.nodes;
+                        data = (_h = nodes === null || nodes === void 0 ? void 0 : nodes.find(function (n) { return n.type === 'data'; })) === null || _h === void 0 ? void 0 : _h.data;
+                        if (data) {
+                            contentStr = data.find(function (d) { return typeof d === 'string' && d.includes('{"type":"doc"'); });
+                            if (contentStr) {
+                                return [2 /*return*/, this.formatChapterContent(contentStr)];
+                            }
+                        }
+                        return [3 /*break*/, 33];
+                    case 32:
+                        _c = _j.sent();
+                        return [3 /*break*/, 33];
+                    case 33: throw this.verifyInWebViewError(this.lastMintRefusal);
+                }
+            });
+        });
+    };
+    FenrirRealmPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var url, res, words, fallbackTerm;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        url = "".concat(this.site, "/api/series/filter?page=").concat(pageNo, "&per_page=20&search=").concat(encodeURIComponent(searchTerm));
+                        return [4 /*yield*/, fetchApi(url).then(function (r) { return r.json(); })];
+                    case 1:
+                        res = _a.sent();
+                        if (!(pageNo === 1 && (!res.data || res.data.length === 0))) return [3 /*break*/, 3];
+                        words = searchTerm.split(' ');
+                        fallbackTerm = words.find(function (w) { return w.length > 3; }) || words[0];
+                        if (!(fallbackTerm && fallbackTerm !== searchTerm)) return [3 /*break*/, 3];
+                        url = "".concat(this.site, "/api/series/filter?page=").concat(pageNo, "&per_page=20&search=").concat(encodeURIComponent(fallbackTerm));
+                        return [4 /*yield*/, fetchApi(url).then(function (r) { return r.json(); })];
+                    case 2:
+                        res = _a.sent();
+                        _a.label = 3;
+                    case 3: return [2 /*return*/, (res.data || []).map(function (novel) {
+                            return _this.parseNovelFromApi(novel);
+                        })];
+                }
+            });
+        });
+    };
+    FenrirRealmPlugin.prototype.parseNovelFromApi = function (apiData) {
+        return {
+            name: apiData.title,
+            path: apiData.slug,
+            cover: this.site + '/' + apiData.cover,
+            summary: apiData.description,
+            status: apiData.status,
+            genres: apiData.genres.map(function (g) { return g.name; }).join(','),
+        };
+    };
+    FenrirRealmPlugin.prototype.resolveUrl = function (path) {
+        var chapterPath = normalizeSlugPath(path.split('~~')[0]);
+        return "".concat(this.site, "/series/").concat(chapterPath);
+    };
+    return FenrirRealmPlugin;
+}());
+exports.default = new FenrirRealmPlugin();

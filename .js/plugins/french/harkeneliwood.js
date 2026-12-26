@@ -1,1 +1,280 @@
-var t=this&&this.__awaiter||function(t,e,n,r){return new(n||(n=Promise))((function(i,o){function s(t){try{c(r.next(t))}catch(t){o(t)}}function a(t){try{c(r.throw(t))}catch(t){o(t)}}function c(t){var e;t.done?i(t.value):(e=t.value,e instanceof n?e:new n((function(t){t(e)}))).then(s,a)}c((r=r.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var n,r,i,o={label:0,sent:function(){if(1&i[0])throw i[1];return i[1]},trys:[],ops:[]},s=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return s.next=a(0),s.throw=a(1),s.return=a(2),"function"==typeof Symbol&&(s[Symbol.iterator]=function(){return this}),s;function a(a){return function(c){return function(a){if(n)throw new TypeError("Generator is already executing.");for(;s&&(s=0,a[0]&&(o=0)),o;)try{if(n=1,r&&(i=2&a[0]?r.return:a[0]?r.throw||((i=r.return)&&i.call(r),0):r.next)&&!(i=i.call(r,a[1])).done)return i;switch(r=0,i&&(a=[2&a[0],i.value]),a[0]){case 0:case 1:i=a;break;case 4:return o.label++,{value:a[1],done:!1};case 5:o.label++,r=a[1],a=[0];continue;case 7:a=o.ops.pop(),o.trys.pop();continue;default:if(!(i=o.trys,(i=i.length>0&&i[i.length-1])||6!==a[0]&&2!==a[0])){o=0;continue}if(3===a[0]&&(!i||a[1]>i[0]&&a[1]<i[3])){o.label=a[1];break}if(6===a[0]&&o.label<i[1]){o.label=i[1],i=a;break}if(i&&o.label<i[2]){o.label=i[2],o.ops.push(a);break}i[2]&&o.ops.pop(),o.trys.pop();continue}a=e.call(t,o)}catch(t){a=[6,t],r=0}finally{n=i=0}if(5&a[0])throw a[1];return{value:a[0]?a[1]:void 0,done:!0}}([a,c])}}},n=this&&this.__importDefault||function(t){return t&&t.__esModule?t:{default:t}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("cheerio"),i=require("@libs/fetch"),o=require("@libs/novelStatus"),s=n(require("dayjs")),a=new Set(["bot verification","you are being redirected...","un instant...","just a moment...","redirecting..."]);function c(n,r){return t(this,void 0,void 0,(function(){var t,o,s,c,u;return e(this,(function(e){switch(e.label){case 0:return[4,(0,i.fetchApi)(n,r)];case 1:if(!(t=e.sent()).ok)throw new Error("HTTP ".concat(t.status," while loading ").concat(n));return[4,t.text()];case 2:if(o=e.sent(),(s=null===(u=null===(c=o.match(/<title[^>]*>(.*?)<\/title>/is))||void 0===c?void 0:c[1])||void 0===u?void 0:u.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim().toLowerCase())&&a.has(s))throw new Error("Bot challenge while loading ".concat(n));return[2,o]}}))}))}var u=function(){function n(){this.id="harkeneliwood",this.name="HarkenEliwood",this.icon="src/fr/harkeneliwood/icon.png",this.site="https://harkeneliwood.wordpress.com",this.version="1.0.4"}return n.prototype.getCheerio=function(n){return t(this,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return t=r.load,[4,c(n,{headers:{"Accept-Encoding":"deflate"}})];case 1:return[2,t.apply(void 0,[e.sent()])]}}))}))},n.prototype.popularNovels=function(n){return t(this,void 0,void 0,(function(){var r,i,o,s,a=this;return e(this,(function(c){switch(c.label){case 0:return n>1?[2,[]]:(r=[],o=this.site,[4,this.getCheerio(o+"/projets/")]);case 1:return(s=c.sent())("#content .entry-content [href]").not('[rel="nofollow noopener noreferrer"]').each((function(t,e){var n=s(e).text().trim(),o=s(e).attr("href");o&&n&&(i={name:n,path:o.replace(a.site,"")},r.push(i))})),[4,Promise.all(r.map((function(n){return t(a,void 0,void 0,(function(){var t;return e(this,(function(e){switch(e.label){case 0:return[4,this.getCheerio(this.site+n.path)];case 1:return t=e.sent(),n.cover=t("#content .entry-content p img").first().attr("src"),[2]}}))}))})))];case 2:return c.sent(),[2,r]}}))}))},n.prototype.parseNovel=function(n){return t(this,void 0,void 0,(function(){var t,r,i,a=this;return e(this,(function(e){switch(e.label){case 0:return t={path:n,name:"Sans titre"},[4,this.getCheerio(this.site+n)];case 1:return r=e.sent(),t.name=r("#content h1.entry-title").text().trim(),t.cover=r("#content .entry-content p img").first().attr("src"),t.summary=this.getSummary(r("#content .entry-content").text()),t.author=this.getAuthor(r("#content .entry-content").text()),t.status=o.NovelStatus.Unknown,i=[],r("#content .entry-content p a").each((function(t,e){var n=r(e).text().trim(),o=r(e).attr("href");if(o&&o.includes(a.site)&&n){var c=(0,s.default)(null==o?void 0:o.substring(a.site.length+1,a.site.length+11)).format("YYYY-MM-DD");i.push({name:n,path:o.replace(a.site,""),releaseTime:c})}})),t.chapters=i,[2,t]}}))}))},n.prototype.getSummary=function(t){var e="",n=/([\s\S]*)Raw :/i,r=/Synopsis :([\s\S]*)Traduction anglaise/i.exec(t),i=/Synopsis :([\s\S]*)Raw :/i.exec(t),o=/Synopsis 1 :([\s\S]*)Synopsis 2 :([\s\S]*)Raw :/i.exec(t),s=/Synopsis :([\s\S]*)Prélude/i.exec(t),a=/Synospis :([\s\S]*)Original /i.exec(t);if(e=null!==r?r[1]:null!==i?i[1]:null!==o?o[1]+o[2]:null!==s?s[1]:null!==a?a[1]:t,n.test(e)){var c=n.exec(e);null!==c&&(e=c[1])}return e.trim()},n.prototype.getAuthor=function(t){var e=/Auteur\s*:\s*(.*?)\s*(?:\r?\n|$)/i.exec(t);return null!==e&&""!==e[1].trim()?e[1].trim():""},n.prototype.parseChapter=function(n){return t(this,void 0,void 0,(function(){var t,r,i;return e(this,(function(e){switch(e.label){case 0:return[4,this.getCheerio(this.site+n)];case 1:return t=e.sent(),r=t("h1.entry-title"),(i=t("div.entry-content")).find("script, style, ins, iframe, .ads").remove(),[2,(r.html()||"")+(i.html()||"")]}}))}))},n.prototype.searchNovels=function(n,r){return t(this,void 0,void 0,(function(){return e(this,(function(t){switch(t.label){case 0:return 1!==r?[2,[]]:[4,this.popularNovels(1)];case 1:return[2,t.sent().filter((function(t){return t.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().includes(n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim())}))]}}))}))},n}();exports.default=new u;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var cheerio_1 = require("cheerio");
+var fetch_1 = require("@libs/fetch");
+var novelStatus_1 = require("@libs/novelStatus");
+var dayjs_1 = __importDefault(require("dayjs"));
+var challengeTitles = new Set([
+    'bot verification',
+    'you are being redirected...',
+    'un instant...',
+    'just a moment...',
+    'redirecting...',
+]);
+function fetchCheckedHtml(url, init) {
+    return __awaiter(this, void 0, void 0, function () {
+        var response, html, title;
+        var _a, _b;
+        return __generator(this, function (_c) {
+            switch (_c.label) {
+                case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)(url, init)];
+                case 1:
+                    response = _c.sent();
+                    if (!response.ok)
+                        throw new Error("HTTP ".concat(response.status, " while loading ").concat(url));
+                    return [4 /*yield*/, response.text()];
+                case 2:
+                    html = _c.sent();
+                    title = (_b = (_a = html
+                        .match(/<title[^>]*>(.*?)<\/title>/is)) === null || _a === void 0 ? void 0 : _a[1]) === null || _b === void 0 ? void 0 : _b.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+                    if (title && challengeTitles.has(title))
+                        throw new Error("Bot challenge while loading ".concat(url));
+                    return [2 /*return*/, html];
+            }
+        });
+    });
+}
+var HarkenEliwoodPlugin = /** @class */ (function () {
+    function HarkenEliwoodPlugin() {
+        this.id = 'harkeneliwood';
+        this.name = 'HarkenEliwood';
+        this.icon = 'src/fr/harkeneliwood/icon.png';
+        this.site = 'https://harkeneliwood.wordpress.com';
+        this.version = '1.0.4';
+    }
+    HarkenEliwoodPlugin.prototype.getCheerio = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0:
+                        _a = cheerio_1.load;
+                        return [4 /*yield*/, fetchCheckedHtml(url, {
+                                headers: { 'Accept-Encoding': 'deflate' },
+                            })];
+                    case 1: return [2 /*return*/, _a.apply(void 0, [_b.sent()])];
+                }
+            });
+        });
+    };
+    HarkenEliwoodPlugin.prototype.popularNovels = function (pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novels, novel, url, $;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo > 1)
+                            return [2 /*return*/, []];
+                        novels = [];
+                        url = this.site;
+                        return [4 /*yield*/, this.getCheerio(url + '/projets/')];
+                    case 1:
+                        $ = _a.sent();
+                        $('#content .entry-content [href]')
+                            // We don't collect items for Facebook and Twitter.
+                            .not('[rel="nofollow noopener noreferrer"]')
+                            .each(function (i, elem) {
+                            var novelName = $(elem).text().trim();
+                            var novelUrl = $(elem).attr('href');
+                            if (novelUrl && novelName) {
+                                novel = {
+                                    name: novelName,
+                                    path: novelUrl.replace(_this.site, ''),
+                                };
+                                novels.push(novel);
+                            }
+                        });
+                        return [4 /*yield*/, Promise.all(novels.map(function (item) { return __awaiter(_this, void 0, void 0, function () {
+                                var detail;
+                                return __generator(this, function (_a) {
+                                    switch (_a.label) {
+                                        case 0: return [4 /*yield*/, this.getCheerio(this.site + item.path)];
+                                        case 1:
+                                            detail = _a.sent();
+                                            item.cover = detail('#content .entry-content p img')
+                                                .first()
+                                                .attr('src');
+                                            return [2 /*return*/];
+                                    }
+                                });
+                            }); }))];
+                    case 2:
+                        _a.sent();
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    HarkenEliwoodPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novel, $, chapters;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        novel = {
+                            path: novelPath,
+                            name: 'Sans titre',
+                        };
+                        return [4 /*yield*/, this.getCheerio(this.site + novelPath)];
+                    case 1:
+                        $ = _a.sent();
+                        novel.name = $('#content h1.entry-title').text().trim();
+                        novel.cover = $('#content .entry-content p img').first().attr('src');
+                        novel.summary = this.getSummary($('#content .entry-content').text());
+                        novel.author = this.getAuthor($('#content .entry-content').text());
+                        novel.status = novelStatus_1.NovelStatus.Unknown;
+                        chapters = [];
+                        $('#content .entry-content p a').each(function (i, elem) {
+                            var chapterName = $(elem).text().trim();
+                            var chapterUrl = $(elem).attr('href');
+                            // Check if the chapter URL exists and contains the site name.
+                            if (chapterUrl && chapterUrl.includes(_this.site) && chapterName) {
+                                var releaseDate = (0, dayjs_1.default)(chapterUrl === null || chapterUrl === void 0 ? void 0 : chapterUrl.substring(_this.site.length + 1, _this.site.length + 11)).format('YYYY-MM-DD');
+                                chapters.push({
+                                    name: chapterName,
+                                    path: chapterUrl.replace(_this.site, ''),
+                                    releaseTime: releaseDate,
+                                });
+                            }
+                        });
+                        novel.chapters = chapters;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    HarkenEliwoodPlugin.prototype.getSummary = function (text) {
+        var resume = '';
+        var regexResume1 = /Synopsis :([\s\S]*)Traduction anglaise/i;
+        var regexResume2 = /Synopsis :([\s\S]*)Raw :/i;
+        var regexResume3 = /Synopsis 1 :([\s\S]*)Synopsis 2 :([\s\S]*)Raw :/i;
+        var regexResume4 = /Synopsis :([\s\S]*)Prélude/i;
+        var regexResume5 = /Synospis :([\s\S]*)Original /i;
+        var regexResume6 = /([\s\S]*)Raw :/i;
+        var match1 = regexResume1.exec(text);
+        var match2 = regexResume2.exec(text);
+        var match3 = regexResume3.exec(text);
+        var match4 = regexResume4.exec(text);
+        var match5 = regexResume5.exec(text);
+        if (match1 !== null) {
+            resume = match1[1];
+        }
+        else if (match2 !== null) {
+            resume = match2[1];
+        }
+        else if (match3 !== null) {
+            resume = match3[1] + match3[2];
+        }
+        else if (match4 !== null) {
+            resume = match4[1];
+        }
+        else if (match5 !== null) {
+            resume = match5[1];
+        }
+        else {
+            resume = text;
+        }
+        if (regexResume6.test(resume)) {
+            var match6 = regexResume6.exec(resume);
+            if (match6 !== null) {
+                resume = match6[1];
+            }
+        }
+        return resume.trim();
+    };
+    HarkenEliwoodPlugin.prototype.getAuthor = function (text) {
+        var regexAuteur = /Auteur\s*:\s*(.*?)\s*(?:\r?\n|$)/i;
+        var match = regexAuteur.exec(text);
+        if (match !== null && match[1].trim() !== '') {
+            return match[1].trim();
+        }
+        return '';
+    };
+    HarkenEliwoodPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var $, title, chapter;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0: return [4 /*yield*/, this.getCheerio(this.site + chapterPath)];
+                    case 1:
+                        $ = _a.sent();
+                        title = $('h1.entry-title');
+                        chapter = $('div.entry-content');
+                        chapter.find('script, style, ins, iframe, .ads').remove();
+                        return [2 /*return*/, (title.html() || '') + (chapter.html() || '')];
+                }
+            });
+        });
+    };
+    HarkenEliwoodPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var popularNovels, novels;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (pageNo !== 1)
+                            return [2 /*return*/, []];
+                        popularNovels = this.popularNovels(1);
+                        return [4 /*yield*/, popularNovels];
+                    case 1:
+                        novels = (_a.sent()).filter(function (novel) {
+                            return novel.name
+                                .toLowerCase()
+                                .normalize('NFD')
+                                .replace(/[\u0300-\u036f]/g, '')
+                                .trim()
+                                .includes(searchTerm
+                                .toLowerCase()
+                                .normalize('NFD')
+                                .replace(/[\u0300-\u036f]/g, '')
+                                .trim());
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    return HarkenEliwoodPlugin;
+}());
+exports.default = new HarkenEliwoodPlugin();

@@ -1,1 +1,480 @@
-var t=this&&this.__awaiter||function(t,e,r,n){return new(r||(r=Promise))((function(o,i){function a(t){try{c(n.next(t))}catch(t){i(t)}}function s(t){try{c(n.throw(t))}catch(t){i(t)}}function c(t){var e;t.done?o(t.value):(e=t.value,e instanceof r?e:new r((function(t){t(e)}))).then(a,s)}c((n=n.apply(t,e||[])).next())}))},e=this&&this.__generator||function(t,e){var r,n,o,i={label:0,sent:function(){if(1&o[0])throw o[1];return o[1]},trys:[],ops:[]},a=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return a.next=s(0),a.throw=s(1),a.return=s(2),"function"==typeof Symbol&&(a[Symbol.iterator]=function(){return this}),a;function s(s){return function(c){return function(s){if(r)throw new TypeError("Generator is already executing.");for(;a&&(a=0,s[0]&&(i=0)),i;)try{if(r=1,n&&(o=2&s[0]?n.return:s[0]?n.throw||((o=n.return)&&o.call(n),0):n.next)&&!(o=o.call(n,s[1])).done)return o;switch(n=0,o&&(s=[2&s[0],o.value]),s[0]){case 0:case 1:o=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,n=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(o=i.trys,(o=o.length>0&&o[o.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!o||s[1]>o[0]&&s[1]<o[3])){i.label=s[1];break}if(6===s[0]&&i.label<o[1]){i.label=o[1],o=s;break}if(o&&i.label<o[2]){i.label=o[2],i.ops.push(s);break}o[2]&&i.ops.pop(),i.trys.pop();continue}s=e.call(t,i)}catch(t){s=[6,t],n=0}finally{r=o=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,c])}}};Object.defineProperty(exports,"__esModule",{value:!0});var r=require("@libs/fetch"),n=require("cheerio"),o=require("@libs/novelStatus"),i=function(){function t(t,e){this.haystack=[],this.options=Object.assign({caseSensitive:!1,sort:!1},e),this.getItems=t}return t.prototype.getOptions=function(){return this.options},t.prototype.setOptions=function(t){this.options=Object.assign(this.options,t)},t.prototype.setHaystack=function(t){this.haystack=t},t.prototype.getHaystack=function(){return this.haystack},t.prototype.search=function(t){if(0===t.length)return this.haystack;for(var e=[],r=0,n=this.haystack;r<n.length;r++)for(var o=n[r],i=0,a=this.getItems(o);i<a.length;i++){var s=a[i],c=this.isMatch(s,t);if(void 0!==c){e.push({item:o,score:c});break}}return this.options.sort&&e.sort((function(t,e){return t.score-e.score})),e.map((function(t){return t.item}))},t.prototype.isMatch=function(t,e){this.options.caseSensitive||(t=t.toLocaleLowerCase(),e=e.toLocaleLowerCase());var r=this.nearestIndexesFor(t,e);if(void 0!==r)return t===e?1:r.length>1?r[r.length-1]-r[0]+2:2+r[0]},t.prototype.nearestIndexesFor=function(t,e){for(var r=e.split(""),n=[],o=0,i=this.idxFirstLetter(t,e);o<i.length;o++){var a=i[o];n.push([a]);for(var s=1;s<r.length;s++){var c=r[s],u=t.indexOf(c,a+1);if(-1===u){n.pop();break}n[n.length-1].push(u),u++}}if(0!==n.length)return n.sort((function(t,e){return 1===t.length?t[0]-e[0]:t[t.length-1]-t[0]-(e[e.length-1]-e[0])}))[0]},t.prototype.idxFirstLetter=function(t,e){var r=e[0];return t.split("").map((function(t,e){if(t===r)return e})).filter((function(t){return void 0!==t}))},t}(),a=function(){function a(){this.id="ReLib",this.name="Re:Library",this.icon="src/en/relibrary/icon.png",this.site="https://re-library.com",this.version="1.0.5",this.imageRequestInit={headers:{Referer:"https://re-library.com/"}},this.searchFunc=new i((function(t){return[t.name]}),{sort:!0,caseSensitive:!1})}return a.prototype.popularNovelsInner=function(o){return t(this,void 0,void 0,(function(){var t,i,a,s,c=this;return e(this,(function(e){switch(e.label){case 0:return t=[],[4,(0,r.fetchApi)(o)];case 1:if(!(i=e.sent()).ok)throw Object.assign(new Error("Could not load ".concat(o," (HTTP ").concat(i.status,")")),{status:i.status,response:i});return[4,i.text()];case 2:return a=e.sent(),(s=(0,n.load)(a))(".relibrary-top-novels .relibrary-novel-card").each((function(e,r){var n={},o=s(r).find(".relibrary-title a");if(n.name=o.text().trim(),n.path=o.attr("href"),n.name&&void 0!==n.path){var i=s(r).find("img.relibrary-cover");n.cover=i.attr("data-cfsrc")||i.attr("src"),n.path=new URL(n.path,c.site).pathname,t.push(n)}})),[2,t]}}))}))},a.prototype.lastestNovelsInner=function(o){return t(this,void 0,void 0,(function(){var t,i,a,s,c=this;return e(this,(function(e){switch(e.label){case 0:return t=[],[4,(0,r.fetchApi)(o)];case 1:if(!(i=e.sent()).ok)throw Object.assign(new Error("Could not load ".concat(o," (HTTP ").concat(i.status,")")),{status:i.status,response:i});return[4,i.text()];case 2:return a=e.sent(),(s=(0,n.load)(a))("article.type-page.page").each((function(e,r){var n={},o=s(r).find(".entry-title > a").first();if(n.name=o.text().trim(),n.path=o.attr("href"),n.name&&void 0!==n.path){var i=s(r).find("img.relibrary-cover");n.cover=i.attr("data-cfsrc")||i.attr("src"),n.path=new URL(n.path,c.site).pathname,t.push(n)}})),[2,t]}}))}))},a.prototype.popularNovels=function(r,n){return t(this,arguments,void 0,(function(t,r){var n=r.showLatestNovels;return e(this,(function(e){return n?[2,this.lastestNovelsInner("".concat(this.site,"/tag/translations/page/").concat(t))]:1===t?[2,this.popularNovelsInner("".concat(this.site,"/translations/most-popular/"))]:[2,[]]}))}))},a.prototype.parseNovel=function(i){return t(this,void 0,void 0,(function(){var t,a,s,c,u,h=this;return e(this,(function(e){switch(e.label){case 0:return t={path:i},[4,(0,r.fetchApi)("".concat(this.site).concat(i))];case 1:return[4,e.sent().text()];case 2:if(a=e.sent(),s=(0,n.load)(a),t.name=s("header.entry-header > .entry-title").text().trim(),void 0===t.name||"404 – Page not found"===t.name)throw new Error("Invalid novel for url ".concat(i));return t.cover=s(".entry-content > table img").attr("data-cfsrc")||s(".entry-content > table img").attr("src"),t.status=o.NovelStatus.Unknown,s(".entry-content > table > tbody > tr > td > p").each((function(e,r){if(s(r).find("strong").text().toLowerCase().trim().startsWith("status")){s(r).find("strong").remove();var i=s(r).text().toLowerCase().trim();i.includes("on-going")?t.status=o.NovelStatus.Ongoing:i.includes("completed")?t.status=o.NovelStatus.Completed:i.includes("hiatus")?t.status=o.NovelStatus.OnHiatus:i.includes("cancelled")?t.status=o.NovelStatus.Cancelled:t.status=(0,n.load)(r).text()}else s(r).find("strong").text().toLowerCase().trim().startsWith("Category")&&(s(r).find("strong").remove(),t.genres=s(r).text())})),t.summary=s(".entry-content > div.su-box > div.su-box-content").text(),c=[],u=0,s(".entry-content > div.su-accordion").each((function(t,e){s(e).find("li > a").each((function(t,e){var r;u+=1;var n=null===(r=s(e).attr("href"))||void 0===r?void 0:r.trim();void 0!==s(e).text()&&n&&c.push({name:s(e).text(),path:new URL(n,h.site).pathname,chapterNumber:u,releaseTime:null})}))})),t.chapters=c,[2,t]}}))}))},a.prototype.parseChapter=function(o){return t(this,void 0,void 0,(function(){var t,i,a,s,c,u,h,l,f,p,v,d,m,y,g;return e(this,(function(e){switch(e.label){case 0:return[4,(0,r.fetchApi)("".concat(this.site).concat(o))];case 1:if(!(t=e.sent()).ok)throw Object.assign(new Error("Could not load chapter ".concat(o," (HTTP ").concat(t.status,")")),{status:t.status,response:t});return[4,t.text()];case 2:if(i=e.sent(),a=(0,n.load)(i),s=a(".entry-content"),(c=s.find("form.post-password-form")).length)throw u=c.find(".ppw-pcp-pf-desc-below-form").text().trim(),new Error("This chapter is password protected (early access) on Re:Library".concat(u?" ".concat(u):""));if((h=s.find(".PageLink + hr").first()).length){for(l=h.prev();l.length;)l.remove(),l=h.prev();(f=h.prev(".PageLink")).length&&f.remove(),(p=h.next()).is("table")?p.remove():p.children().first().filter("table").remove(),h.remove()}if((v=s.find("hr + .PageLink").first()).length){for(d=v.next();d.length;)m=d.next(),d.remove(),d=m;v.prev().remove(),v.remove()}if(s.find("script, style, noscript").remove(),s.find("*").each((function(t,e){for(var r=a(e),n=0,o=Object.keys(e.attribs);n<o.length;n++){var i=o[n];if(/^on/i.test(i))r.removeAttr(i);else if("href"===i||"src"===i){var s=e.attribs[i].split("").filter((function(t){return t.charCodeAt(0)>32})).join("").toLowerCase();(/^(javascript|vbscript):/.test(s)||s.startsWith("data:")&&!s.startsWith("data:image/"))&&r.removeAttr(i)}}})),!(y=null===(g=s.html())||void 0===g?void 0:g.trim()))throw new Error("No chapter text found at ".concat(o));return[2,y]}}))}))},a.prototype.searchNovels=function(o,i){return t(this,void 0,void 0,(function(){var t,a,s,c=this;return e(this,(function(e){switch(e.label){case 0:return 1!==i?[2,[]]:(t=[],[4,(0,r.fetchApi)("".concat(this.site,"/translations/"))]);case 1:return[4,e.sent().text()];case 2:return a=e.sent(),(s=(0,n.load)(a))("article article").each((function(e,r){var n=s(r),o=n.find("a").attr("href");o&&n.find("a").text()&&t.push({name:n.find("h4").text(),path:new URL(o,c.site).pathname,cover:n.find("img").attr("data-cfsrc")||n.find("img").attr("src")})})),this.searchFunc.setHaystack(t),[2,this.searchFunc.search(o)]}}))}))},a}();exports.default=new a;
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g = Object.create((typeof Iterator === "function" ? Iterator : Object).prototype);
+    return g.next = verb(0), g["throw"] = verb(1), g["return"] = verb(2), typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (g && (g = 0, op[0] && (_ = 0)), _) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var fetch_1 = require("@libs/fetch");
+var cheerio_1 = require("cheerio");
+var novelStatus_1 = require("@libs/novelStatus");
+// Shamelessly stolen from 'https://raw.githubusercontent.com/wouterrutgers/fuzzy-search/master/src/FuzzySearch.mjs'
+// I did modify the code a fair bit, but the algorithm is still the same under the hood.
+// The original code is under ISC, which stipluate that it needs to retain the copyright notice, so here it is.
+//
+// It only applies to the code in the FuzzySearch Class, even though I did modify it a fair bit
+/*
+Copyright (c) 2016, Wouter Rutgers
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+*/
+var FuzzySearch = /** @class */ (function () {
+    function FuzzySearch(getItems, options) {
+        this.haystack = [];
+        this.options = Object.assign({
+            caseSensitive: false,
+            sort: false,
+        }, options);
+        this.getItems = getItems;
+    }
+    FuzzySearch.prototype.getOptions = function () {
+        return this.options;
+    };
+    FuzzySearch.prototype.setOptions = function (options) {
+        this.options = Object.assign(this.options, options);
+    };
+    FuzzySearch.prototype.setHaystack = function (items) {
+        this.haystack = items;
+    };
+    FuzzySearch.prototype.getHaystack = function () {
+        return this.haystack;
+    };
+    FuzzySearch.prototype.search = function (query) {
+        if (query.length === 0) {
+            return this.haystack;
+        }
+        var results = [];
+        for (var _a = 0, _b = this.haystack; _a < _b.length; _a++) {
+            var item = _b[_a];
+            for (var _c = 0, _d = this.getItems(item); _c < _d.length; _c++) {
+                var value = _d[_c];
+                var score = this.isMatch(value, query);
+                if (score !== undefined) {
+                    results.push({ item: item, score: score });
+                    /// We don't want to have multiple occurence of the same item, so only take one if it is found
+                    break;
+                }
+            }
+        }
+        if (this.options.sort) {
+            results.sort(function (a, b) { return a.score - b.score; });
+        }
+        return results.map(function (result) { return result.item; });
+    };
+    FuzzySearch.prototype.isMatch = function (item, query) {
+        if (!this.options.caseSensitive) {
+            item = item.toLocaleLowerCase();
+            query = query.toLocaleLowerCase();
+        }
+        var indexes = this.nearestIndexesFor(item, query);
+        if (indexes === undefined) {
+            return;
+        }
+        // Exact matches should be first.
+        if (item === query) {
+            return 1;
+        }
+        // If we have more than 2 letters, matches close to each other should be first.
+        if (indexes.length > 1) {
+            return 2 + (indexes[indexes.length - 1] - indexes[0]);
+        }
+        // Matches closest to the start of the string should be first.
+        return 2 + indexes[0];
+    };
+    FuzzySearch.prototype.nearestIndexesFor = function (item, query) {
+        var letters = query.split('');
+        var indexes = [];
+        var idxFL = this.idxFirstLetter(item, query);
+        for (var _a = 0, idxFL_1 = idxFL; _a < idxFL_1.length; _a++) {
+            var idx = idxFL_1[_a];
+            indexes.push([idx]);
+            for (var i = 1; i < letters.length; i++) {
+                var letter = letters[i];
+                var index = item.indexOf(letter, idx + 1);
+                if (index === -1) {
+                    indexes.pop();
+                    break;
+                }
+                indexes[indexes.length - 1].push(index);
+                index++;
+            }
+        }
+        if (indexes.length === 0) {
+            return;
+        }
+        return indexes.sort(function (a, b) {
+            if (a.length === 1) {
+                return a[0] - b[0];
+            }
+            var res_a = a[a.length - 1] - a[0];
+            var res_b = b[b.length - 1] - b[0];
+            return res_a - res_b;
+        })[0];
+    };
+    FuzzySearch.prototype.idxFirstLetter = function (item, query) {
+        var match = query[0];
+        return item
+            .split('')
+            .map(function (letter, index) {
+            if (letter !== match) {
+                return;
+            }
+            return index;
+        })
+            .filter(function (index) { return index !== undefined; });
+    };
+    return FuzzySearch;
+}());
+var ReLibraryPlugin = /** @class */ (function () {
+    function ReLibraryPlugin() {
+        this.id = 'ReLib';
+        this.name = 'Re:Library';
+        this.icon = 'src/en/relibrary/icon.png';
+        this.site = 'https://re-library.com';
+        this.version = '1.0.5';
+        this.imageRequestInit = {
+            headers: {
+                Referer: 'https://re-library.com/',
+            },
+        };
+        this.searchFunc = new FuzzySearch(function (item) { return [item.name]; }, {
+            sort: true,
+            caseSensitive: false,
+        });
+    }
+    ReLibraryPlugin.prototype.popularNovelsInner = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novels, result, body, loadedCheerio;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        novels = [];
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        result = _a.sent();
+                        if (!result.ok) {
+                            throw Object.assign(new Error("Could not load ".concat(url, " (HTTP ").concat(result.status, ")")), { status: result.status, response: result });
+                        }
+                        return [4 /*yield*/, result.text()];
+                    case 2:
+                        body = _a.sent();
+                        loadedCheerio = (0, cheerio_1.load)(body);
+                        loadedCheerio('.relibrary-top-novels .relibrary-novel-card').each(function (_i, el) {
+                            var novel = {};
+                            var title = loadedCheerio(el).find('.relibrary-title a');
+                            novel.name = title.text().trim();
+                            novel.path = title.attr('href');
+                            if (!novel.name || novel.path === undefined)
+                                return;
+                            var cover = loadedCheerio(el).find('img.relibrary-cover');
+                            novel.cover = cover.attr('data-cfsrc') || cover.attr('src');
+                            novel.path = new URL(novel.path, _this.site).pathname;
+                            novels.push(novel);
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    ReLibraryPlugin.prototype.lastestNovelsInner = function (url) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novels, result, body, loadedCheerio;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        novels = [];
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)(url)];
+                    case 1:
+                        result = _a.sent();
+                        if (!result.ok) {
+                            throw Object.assign(new Error("Could not load ".concat(url, " (HTTP ").concat(result.status, ")")), { status: result.status, response: result });
+                        }
+                        return [4 /*yield*/, result.text()];
+                    case 2:
+                        body = _a.sent();
+                        loadedCheerio = (0, cheerio_1.load)(body);
+                        loadedCheerio('article.type-page.page').each(function (_i, el) {
+                            var novel = {};
+                            // The title heading also wraps the novel card, so only read its link.
+                            var title = loadedCheerio(el).find('.entry-title > a').first();
+                            novel.name = title.text().trim();
+                            novel.path = title.attr('href');
+                            if (!novel.name || novel.path === undefined)
+                                return;
+                            var cover = loadedCheerio(el).find('img.relibrary-cover');
+                            novel.cover = cover.attr('data-cfsrc') || cover.attr('src');
+                            novel.path = new URL(novel.path, _this.site).pathname;
+                            novels.push(novel);
+                        });
+                        return [2 /*return*/, novels];
+                }
+            });
+        });
+    };
+    ReLibraryPlugin.prototype.popularNovels = function (pageNo_1, _a) {
+        return __awaiter(this, arguments, void 0, function (pageNo, _b) {
+            var showLatestNovels = _b.showLatestNovels;
+            return __generator(this, function (_c) {
+                // The most-popular page only has a single page, so we return an empty array in case you ask for the impossible
+                // the lastest page do have paginated result, so we support that.
+                if (showLatestNovels)
+                    return [2 /*return*/, this.lastestNovelsInner("".concat(this.site, "/tag/translations/page/").concat(pageNo))];
+                else if (pageNo === 1)
+                    return [2 /*return*/, this.popularNovelsInner("".concat(this.site, "/translations/most-popular/"))];
+                else
+                    return [2 /*return*/, []];
+                return [2 /*return*/];
+            });
+        });
+    };
+    ReLibraryPlugin.prototype.parseNovel = function (novelPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novel, result, body, loadedCheerio, chapters, chapter_idx;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        novel = {
+                            path: novelPath,
+                        };
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site).concat(novelPath))];
+                    case 1:
+                        result = _a.sent();
+                        return [4 /*yield*/, result.text()];
+                    case 2:
+                        body = _a.sent();
+                        loadedCheerio = (0, cheerio_1.load)(body);
+                        // If it doesn't find the name I should just throw an error (or early return) since the scraping is broken
+                        novel.name = loadedCheerio('header.entry-header > .entry-title')
+                            .text()
+                            .trim();
+                        if (novel.name === undefined || novel.name === '404 – Page not found')
+                            throw new Error("Invalid novel for url ".concat(novelPath));
+                        // Find the cover
+                        novel.cover =
+                            loadedCheerio('.entry-content > table img').attr('data-cfsrc') ||
+                                loadedCheerio('.entry-content > table img').attr('src');
+                        novel.status = novelStatus_1.NovelStatus.Unknown;
+                        loadedCheerio('.entry-content > table > tbody > tr > td > p').each(function (_i, el) {
+                            // Handle the novel status
+                            // Sadly some novels just state the status inside the summary...
+                            if (loadedCheerio(el)
+                                .find('strong')
+                                .text()
+                                .toLowerCase()
+                                .trim()
+                                .startsWith('status')) {
+                                loadedCheerio(el).find('strong').remove();
+                                var status_1 = loadedCheerio(el).text().toLowerCase().trim();
+                                if (status_1.includes('on-going')) {
+                                    novel.status = novelStatus_1.NovelStatus.Ongoing;
+                                }
+                                else if (status_1.includes('completed')) {
+                                    novel.status = novelStatus_1.NovelStatus.Completed;
+                                }
+                                else if (status_1.includes('hiatus')) {
+                                    novel.status = novelStatus_1.NovelStatus.OnHiatus;
+                                }
+                                else if (status_1.includes('cancelled')) {
+                                    novel.status = novelStatus_1.NovelStatus.Cancelled;
+                                }
+                                else {
+                                    novel.status = (0, cheerio_1.load)(el).text();
+                                }
+                            }
+                            // Handle the genres
+                            else if (loadedCheerio(el)
+                                .find('strong')
+                                .text()
+                                .toLowerCase()
+                                .trim()
+                                .startsWith('Category')) {
+                                loadedCheerio(el).find('strong').remove();
+                                novel.genres = loadedCheerio(el).text();
+                            }
+                        });
+                        novel.summary = loadedCheerio('.entry-content > div.su-box > div.su-box-content').text();
+                        chapters = [];
+                        chapter_idx = 0;
+                        loadedCheerio('.entry-content > div.su-accordion').each(function (_i1, el) {
+                            loadedCheerio(el)
+                                .find('li > a')
+                                .each(function (_i2, chap_el) {
+                                var _a;
+                                chapter_idx += 1;
+                                var chap_path = (_a = loadedCheerio(chap_el).attr('href')) === null || _a === void 0 ? void 0 : _a.trim();
+                                if (loadedCheerio(chap_el).text() === undefined || !chap_path)
+                                    return;
+                                chapters.push({
+                                    name: loadedCheerio(chap_el).text(),
+                                    path: new URL(chap_path, _this.site).pathname,
+                                    chapterNumber: chapter_idx,
+                                    // we KNOW that we can't get the released time (at least without any additional fetches), so set it to null purposfully
+                                    releaseTime: null,
+                                });
+                            });
+                        });
+                        novel.chapters = chapters;
+                        return [2 /*return*/, novel];
+                }
+            });
+        });
+    };
+    ReLibraryPlugin.prototype.parseChapter = function (chapterPath) {
+        return __awaiter(this, void 0, void 0, function () {
+            var result, body, loadedCheerio, entryContent, passwordForm, unlock, pageLinkHr, prev, pageLink, afterNav, hrAfterPageLink, next, temp, html;
+            var _a;
+            return __generator(this, function (_b) {
+                switch (_b.label) {
+                    case 0: return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site).concat(chapterPath))];
+                    case 1:
+                        result = _b.sent();
+                        if (!result.ok) {
+                            throw Object.assign(new Error("Could not load chapter ".concat(chapterPath, " (HTTP ").concat(result.status, ")")), { status: result.status, response: result });
+                        }
+                        return [4 /*yield*/, result.text()];
+                    case 2:
+                        body = _b.sent();
+                        loadedCheerio = (0, cheerio_1.load)(body);
+                        entryContent = loadedCheerio('.entry-content');
+                        passwordForm = entryContent.find('form.post-password-form');
+                        if (passwordForm.length) {
+                            unlock = passwordForm
+                                .find('.ppw-pcp-pf-desc-below-form')
+                                .text()
+                                .trim();
+                            throw new Error("This chapter is password protected (early access) on Re:Library".concat(unlock ? " ".concat(unlock) : ''));
+                        }
+                        pageLinkHr = entryContent.find('.PageLink + hr').first();
+                        if (pageLinkHr.length) {
+                            prev = pageLinkHr.prev();
+                            while (prev.length) {
+                                prev.remove();
+                                prev = pageLinkHr.prev();
+                            }
+                            pageLink = pageLinkHr.prev('.PageLink');
+                            if (pageLink.length) {
+                                pageLink.remove();
+                            }
+                            afterNav = pageLinkHr.next();
+                            if (afterNav.is('table'))
+                                afterNav.remove();
+                            else
+                                afterNav.children().first().filter('table').remove();
+                            pageLinkHr.remove();
+                        }
+                        hrAfterPageLink = entryContent.find('hr + .PageLink').first();
+                        if (hrAfterPageLink.length) {
+                            next = hrAfterPageLink.next();
+                            while (next.length) {
+                                temp = next.next();
+                                next.remove();
+                                next = temp;
+                            }
+                            hrAfterPageLink.prev().remove();
+                            hrAfterPageLink.remove();
+                        }
+                        // The app renders this HTML as is, so drop event handlers and URLs that
+                        // would run script.
+                        entryContent.find('script, style, noscript').remove();
+                        entryContent.find('*').each(function (_i, el) {
+                            var node = loadedCheerio(el);
+                            for (var _a = 0, _b = Object.keys(el.attribs); _a < _b.length; _a++) {
+                                var name_1 = _b[_a];
+                                if (/^on/i.test(name_1)) {
+                                    node.removeAttr(name_1);
+                                }
+                                else if (name_1 === 'href' || name_1 === 'src') {
+                                    var value = el.attribs[name_1]
+                                        .split('')
+                                        .filter(function (c) { return c.charCodeAt(0) > 32; })
+                                        .join('')
+                                        .toLowerCase();
+                                    if (/^(javascript|vbscript):/.test(value) ||
+                                        (value.startsWith('data:') && !value.startsWith('data:image/'))) {
+                                        node.removeAttr(name_1);
+                                    }
+                                }
+                            }
+                        });
+                        html = (_a = entryContent.html()) === null || _a === void 0 ? void 0 : _a.trim();
+                        if (!html)
+                            throw new Error("No chapter text found at ".concat(chapterPath));
+                        return [2 /*return*/, html];
+                }
+            });
+        });
+    };
+    ReLibraryPlugin.prototype.searchNovels = function (searchTerm, pageNo) {
+        return __awaiter(this, void 0, void 0, function () {
+            var novels, req, body, loadedCheerio;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        // We only want to serve a single "page" since we do the search client side.
+                        if (pageNo !== 1)
+                            return [2 /*return*/, []];
+                        novels = [];
+                        return [4 /*yield*/, (0, fetch_1.fetchApi)("".concat(this.site, "/translations/"))];
+                    case 1:
+                        req = _a.sent();
+                        return [4 /*yield*/, req.text()];
+                    case 2:
+                        body = _a.sent();
+                        loadedCheerio = (0, cheerio_1.load)(body);
+                        loadedCheerio('article article').each(function (_i, el) {
+                            var e = loadedCheerio(el);
+                            var href = e.find('a').attr('href');
+                            if (href && e.find('a').text()) {
+                                novels.push({
+                                    name: e.find('h4').text(),
+                                    path: new URL(href, _this.site).pathname,
+                                    cover: e.find('img').attr('data-cfsrc') || e.find('img').attr('src'),
+                                });
+                            }
+                        });
+                        this.searchFunc.setHaystack(novels);
+                        return [2 /*return*/, this.searchFunc.search(searchTerm)];
+                }
+            });
+        });
+    };
+    return ReLibraryPlugin;
+}());
+exports.default = new ReLibraryPlugin();
